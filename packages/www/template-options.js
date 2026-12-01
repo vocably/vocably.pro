@@ -157,13 +157,13 @@ module.exports = {
             'https://lh3.googleusercontent.com/a/ACg8ocK-kJ49OCvErwRxHkVDOkos_a5oRKroOCioSzAzsxccE-CXJTs=s48-w48-h48',
         },
         {
-          name: 'Doston Kamilov',
-          date: '22 Sept 2025',
-          text: 'Лучшее расширение для изучения языка, а еще огромное спасибо разработчику за отзывчивость',
+          name: 'Vitalii',
+          date: '7 Apr 2025',
+          text: "Дуже класна пріложуха. Особливо коли працює у зв'язці App в смартфоні та Extension в Хром браузері. Це ніби Комбо фаталіті.",
           stars: 5,
-          url: 'https://chromewebstore.google.com/reviews/79a4e5ba-ddea-4ae8-acb8-905848174b45',
+          url: 'https://chromewebstore.google.com/reviews/590977f3-5ef5-41fd-8a68-d58a5748766f',
           image:
-            'https://lh3.googleusercontent.com/a/ACg8ocIJ8h9AvGsRQ3VlPa94GeQIGgjuS6BhgBqr78BEqLgUpOWK1A=s48-w48-h48',
+            'https://lh3.googleusercontent.com/a/ACg8ocKbUus4_PNl4ZNbM1XwozKj63f1Qc6MwcRcRsUbt7Iz-05MeQ=s48-w48-h48',
         },
         {
           name: '12C6-42-Huỳnh Thiên Phú',
@@ -175,13 +175,13 @@ module.exports = {
             'https://lh3.googleusercontent.com/a-/ALV-UjVF-uKjVQnNTu0WtXdi7YBrgNrqcEVGU7QB_FwKhAZYLEoftrMl=s48-w48-h48',
         },
         {
-          name: 'Vitalii',
-          date: '7 Apr 2025',
-          text: "Дуже класна пріложуха. Особливо коли працює у зв'язці App в смартфоні та Extension в Хром браузері. Це ніби Комбо фаталіті.",
+          name: 'Doston Kamilov',
+          date: '22 Sept 2025',
+          text: 'Лучшее расширение для изучения языка, а еще огромное спасибо разработчику за отзывчивость',
           stars: 5,
-          url: 'https://chromewebstore.google.com/reviews/590977f3-5ef5-41fd-8a68-d58a5748766f',
+          url: 'https://chromewebstore.google.com/reviews/79a4e5ba-ddea-4ae8-acb8-905848174b45',
           image:
-            'https://lh3.googleusercontent.com/a/ACg8ocKbUus4_PNl4ZNbM1XwozKj63f1Qc6MwcRcRsUbt7Iz-05MeQ=s48-w48-h48',
+            'https://lh3.googleusercontent.com/a/ACg8ocIJ8h9AvGsRQ3VlPa94GeQIGgjuS6BhgBqr78BEqLgUpOWK1A=s48-w48-h48',
         },
         {
           name: 'CAIO VICTOR FERREIRA DO NASCIMENTO',
