@@ -1042,9 +1042,15 @@
       }
     }
 
+    /* The padding (cancelled by the negative margin) leaves room for the
+       hover lift and shadow of the cards, which overflow: hidden would
+       otherwise cut off. The sides reach into the container's px-4 gutter
+       and no further, so the page doesn't scroll sideways. */
     .wall-wrapper {
       position: relative;
-      max-height: 560px;
+      max-height: calc(560px + 1.5rem);
+      margin: -1.5rem -1.5rem 0;
+      padding: 1.5rem 1.5rem 0;
       overflow: hidden;
     }
 
@@ -1097,7 +1103,8 @@
       break-inside: avoid;
       transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 
-      &:hover {
+      /* Only cards with a review link are clickable, so only they react. */
+      &:has(a.review-name):hover {
         transform: translateY(-2px);
         border-color: rgba(var(--v-color-primary-rgb), 0.18);
         box-shadow:
@@ -1188,8 +1195,14 @@
       white-space: nowrap;
     }
 
-    a.review-name:hover {
-      color: var(--v-color-primary);
+    /* Stretches the review link over its card, so the whole card opens the
+       review. Cards without a link have a plain span here. */
+    a.review-name::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      border-radius: inherit;
     }
 
     .review-source {
@@ -1222,6 +1235,13 @@
       }
     }
 
+    /* Experiment: monochrome store icons, tab stars and avatars. */
+    .platform-logo,
+    .review-avatar,
+    .review-tab-rating .bi-star-fill {
+      filter: grayscale(1);
+    }
+
     .review-title {
       margin-bottom: -0.5rem;
       padding-right: 2rem;
@@ -1244,6 +1264,9 @@
       padding-bottom: 1.5rem;
       background: linear-gradient(to bottom, rgba(246, 247, 249, 0), var(--wall-bg) 75%);
       pointer-events: none;
+      /* Above the card links (z-index: 1), which would otherwise take the
+         clicks meant for the button. */
+      z-index: 2;
     }
 
     .wall-more-button {
