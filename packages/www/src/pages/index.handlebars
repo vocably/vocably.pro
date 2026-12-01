@@ -1066,6 +1066,21 @@
       .wall-grid { column-count: 1; }
     }
 
+    /* CSS columns fill top to bottom, which scrambles the order of the reviews
+       in template-options.js. Once the script below has dealt the cards into
+       columns left to right, the grid becomes a row of those columns. */
+    .wall-grid.is-arranged {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.25rem;
+      column-count: auto;
+    }
+
+    .wall-column {
+      flex: 1 1 0;
+      min-width: 0;
+    }
+
     .review-card {
       position: relative;
       display: flex;
@@ -1318,6 +1333,40 @@
       const wrapper = document.getElementById('wallWrapper');
       wrapper.classList.add('expanded');
     });
+
+    (() => {
+      // Card i goes to column i % n, so reading across the rows follows the
+      // order of the reviews in template-options.js.
+      const lg = window.matchMedia('(min-width: 992px)');
+      const sm = window.matchMedia('(min-width: 576px)');
+      const grids = Array.from(document.querySelectorAll('.wall-grid')).map((grid) => ({
+        grid,
+        cards: Array.from(grid.querySelectorAll('.review-card')),
+        count: 0,
+      }));
+
+      const arrange = () => {
+        const count = lg.matches ? 3 : sm.matches ? 2 : 1;
+        grids.forEach((item) => {
+          if (item.count === count) {
+            return;
+          }
+          item.count = count;
+          const columns = Array.from({ length: count }, () => {
+            const column = document.createElement('div');
+            column.className = 'wall-column';
+            return column;
+          });
+          item.cards.forEach((card, i) => columns[i % count].appendChild(card));
+          item.grid.replaceChildren(...columns);
+          item.grid.classList.add('is-arranged');
+        });
+      };
+
+      arrange();
+      lg.addEventListener('change', arrange);
+      sm.addEventListener('change', arrange);
+    })();
 
     (() => {
       const tabs = Array.from(document.querySelectorAll('.review-tab'));
