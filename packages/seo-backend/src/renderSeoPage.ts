@@ -74,26 +74,90 @@ export const assertValidTemplate = (templateHtml: string) => {
   }
 };
 
-const itemMeaning = (item: AnalysisItem): string =>
-  `<span class="text-nowrap">${htmlSpecialChars(item.source)}</span>`;
+const nowrap = (text: string): string =>
+  `<span class="text-nowrap">${htmlSpecialChars(text)}</span>`;
 
+/** "feminine, plural: die Übungen" for nouns, empty for other words. */
+const nounForms = (item: AnalysisItem): string =>
+  item.partOfSpeech === 'noun'
+    ? [item.g, item.pluralForm && `plural: ${nowrap(item.pluralForm)}`]
+        .filter(Boolean)
+        .join(', ')
+    : '';
+
+const normalizeMeaning = (meaning: string): string =>
+  meaning.trim().toLowerCase().replace(/^to /, '');
+
+/**
+ * Up to two English meanings of a translation other than the searched word
+ * itself, so the visitor can tell the translations apart: betätigen →
+ * "operate, activate".
+ */
+const distinctiveMeanings = (item: AnalysisItem, word: string): string =>
+  item.translation
+    // Notes such as "to live (usually of animals)" are too long for a list.
+    .replace(/\s*\([^)]*\)/g, '')
+    .split(',')
+    .map((meaning) => meaning.trim())
+    .filter(
+      (meaning) =>
+        meaning && normalizeMeaning(meaning) !== normalizeMeaning(word)
+    )
+    .slice(0, 2)
+    .join(', ');
+
+const withParentheses = (text: string): string => (text ? ` (${text})` : '');
+
+const maxAlternatives = 4;
+
+/**
+ * "exercise in German is usually die Übung /ˈyːbʊŋ/ (feminine, plural: die
+ * Übungen). Depending on the meaning, it can also be betätigen (operate,
+ * activate), ausüben (practice, exert) or trainieren (train, work out)."
+ */
 const buildSeoParagraph = (translationCards: TranslationCards): string => {
-  const start = `<strong>${htmlSpecialChars(translationCards.source)}</strong> in ${
-    languageList[translationCards.sourceLanguage]
-  }`;
+  const word = translationCards.source;
+  const [main, ...others] = translationCards.items;
+  const alternatives = others.filter(
+    (item, index) =>
+      item.source !== main.source &&
+      others.findIndex(({ source }) => source === item.source) === index
+  );
 
-  if (translationCards.items.length === 1) {
-    return start + ` is ${itemMeaning(translationCards.items[0])}.`;
+  const mainSentence = `<strong>${htmlSpecialChars(word)}</strong> in ${
+    languageList[translationCards.sourceLanguage]
+  } is ${alternatives.length > 0 ? 'usually ' : ''}${nowrap(main.source)}${
+    main.ipa
+      ? ` <span class="text-nowrap text-body-secondary">/${htmlSpecialChars(
+          main.ipa
+        )}/</span>`
+      : ''
+  }${withParentheses(nounForms(main))}.`;
+
+  if (alternatives.length === 0) {
+    return mainSentence;
   }
 
-  const meaning = translationCards.items.map(itemMeaning);
-
-  return (
-    start +
-    ` can be: ` +
-    [meaning.slice(0, -1).join(', '), meaning.slice(-1)].join(' or ') +
-    '.'
+  const listed = alternatives.slice(0, maxAlternatives).map(
+    (item) =>
+      nowrap(item.source) +
+      // The meanings of phrase variants only restate the phrase.
+      (item.partOfSpeech === 'phrase'
+        ? ''
+        : withParentheses(htmlSpecialChars(distinctiveMeanings(item, word))))
   );
+  const rest = alternatives.length - listed.length;
+
+  const list =
+    rest > 0
+      ? `${listed.join(', ')} and ${rest} more below`
+      : listed.length > 1
+        ? `${listed.slice(0, -1).join(', ')} or ${listed[listed.length - 1]}`
+        : listed[0];
+
+  return main.partOfSpeech === 'phrase'
+    ? `${mainSentence} Other ways to say it: ${list}.`
+    : `${mainSentence} Depending on the meaning, it can also be ${list}.`;
 };
 
 // Search engines cut descriptions at about 155–160 characters.
