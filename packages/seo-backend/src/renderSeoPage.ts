@@ -75,9 +75,7 @@ export const assertValidTemplate = (templateHtml: string) => {
 };
 
 const itemMeaning = (item: AnalysisItem): string =>
-  `<strong class="text-nowrap">${htmlSpecialChars(item.source)}</strong>${
-    item.partOfSpeech ? ` (${htmlSpecialChars(item.partOfSpeech)})` : ''
-  }`;
+  `<span class="text-nowrap">${htmlSpecialChars(item.source)}</span>`;
 
 const buildSeoParagraph = (translationCards: TranslationCards): string => {
   const start = `<strong>${htmlSpecialChars(translationCards.source)}</strong> in ${
@@ -96,6 +94,41 @@ const buildSeoParagraph = (translationCards: TranslationCards): string => {
     [meaning.slice(0, -1).join(', '), meaning.slice(-1)].join(' or ') +
     '.'
   );
+};
+
+// Search engines cut descriptions at about 155–160 characters.
+const maxDescriptionLength = 160;
+const descriptionSuffix = '. Definitions, examples and pronunciation.';
+
+/**
+ * '"exercise" in German: die Übung, betätigen, ausüben, trainieren.
+ * Definitions, examples and pronunciation.' The translations make the
+ * description unique per page; as many are listed as fit in the length search
+ * engines show, but always at least one.
+ */
+const buildDescription = (
+  pageName: string,
+  translationCards: TranslationCards
+): string => {
+  const start = `${pageName}: `;
+  const translations: string[] = [];
+
+  for (const source of new Set(
+    translationCards.items.map((item) => item.source)
+  )) {
+    const length =
+      start.length +
+      [...translations, source].join(', ').length +
+      descriptionSuffix.length;
+
+    if (translations.length > 0 && length > maxDescriptionLength) {
+      break;
+    }
+
+    translations.push(source);
+  }
+
+  return start + translations.join(', ') + descriptionSuffix;
 };
 
 const sha256 = (input: string): string =>
@@ -120,8 +153,11 @@ export const renderSeoPage = async ({
   const languageName = trimLanguage(languageList[sourceLanguage]);
   const pageName = getSeoPageName(word, sourceLanguage);
   const title = `${pageName} | Vocably`;
-  const description = `${pageName} | Vocably - a dictionary for ${languageName} learners`;
+  const description = buildDescription(pageName, translationCards);
   const canonicalUrl = `${canonicalBaseUrl}/${getSeoPagePath(wordSlug, pair)}`;
+  // The page is about saying the word in the study language (the source
+  // language of the pair): How to say "exercise" in German.
+  const heading = `How to say "${word}" in ${languageName}`;
 
   const searchValues = {
     text: word,
@@ -164,9 +200,14 @@ export const renderSeoPage = async ({
     .replace(
       replaceExpressions.container,
       () =>
-        `<div id="search"><vocably-search-form values='${htmlSpecialChars(
+        // The search page removes #seo-heading and #explanation once the
+        // visitor searches for another word. The form is kept out of search
+        // snippets: its text is the same on every page.
+        `<div id="search"><h1 id="seo-heading" class="h4 mb-3" style="margin-left: 12px;">${htmlSpecialChars(
+          heading
+        )}</h1><div data-nosnippet><vocably-search-form values='${htmlSpecialChars(
           JSON.stringify(searchValues)
-        )}'></vocably-search-form><p class="mb-2" style="margin-left: 12px;" id="explanation">${buildSeoParagraph(
+        )}'></vocably-search-form></div><p class="mb-2" style="margin-left: 12px;" id="explanation">${buildSeoParagraph(
           translationCards
         )}</p><div class="results-container"><vocably-translation result="${htmlSpecialChars(
           JSON.stringify({ success: true, value: translationCards })

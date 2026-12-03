@@ -493,6 +493,9 @@ searchForm.addEventListener(
   'formSubmit',
   async (e: CustomEvent<SearchValues>) => {
     if (isSearchValues(e.detail)) {
+      // The heading and the paragraph of the prerendered SEO page describe
+      // its own word only.
+      document.getElementById('seo-heading')?.remove();
       document.getElementById('explanation')?.remove();
       saveSearchValues(e.detail);
     }
