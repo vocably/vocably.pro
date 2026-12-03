@@ -606,7 +606,7 @@
 
         <h1>How to Use AI as a Language Learner</h1>
 
-        <div class="ai-picker">
+        <div class="ai-picker" data-nosnippet>
           <label for="language" class="ai-picker-label">I'm learning</label>
           <select id="language" name="language" class="ai-picker-select form-select">
             {{#each htmlWebpackPlugin.options.environment.languages}}
@@ -619,7 +619,7 @@
           <span class="ai-example-logos" aria-hidden="true"><img src="assets/chatgpt.svg" alt="" width="16" height="16" /><img src="assets/gemini.svg" alt="" width="16" height="16" /><img src="assets/claude.svg" alt="" width="16" height="16" /></span>
           <span>Your chat in <strong translate="no">ChatGPT</strong>, <strong translate="no">Gemini</strong> or <strong translate="no">Claude</strong> with the prompt<span data-example-fallback-note hidden> (example shown in English)</span></span>
         </p>
-        <figure class="ai-example" aria-labelledby="ai-example-caption">
+        <div class="ai-example" role="figure" aria-labelledby="ai-example-caption" data-nosnippet>
           <div class="ai-chat-header" aria-hidden="true">
             <span class="ai-chat-dots"><span></span><span></span><span></span></span>
             <span class="ai-chat-title">New chat</span>
@@ -651,7 +651,7 @@
             <span class="ai-chat-input">Ask anything</span>
             <span class="ai-chat-send" aria-hidden="true"><i class="bi bi-arrow-up"></i></span>
           </button>
-        </figure>
+        </div>
 
         <p class="ai-lede">If you're an A2+ language learner who wants to try using AI in your target language, you're probably wondering:</p>
 
