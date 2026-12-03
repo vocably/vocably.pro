@@ -1,6 +1,7 @@
 import * as Bowser from 'bowser';
 import { GoogleLanguage, isGoogleLanguage, languageList } from '@vocably/model';
 import { trimLanguage } from '@vocably/sulna';
+import { aiExamples } from './ai/examples';
 import { promptTranslations } from './ai/promptTranslations';
 import { searchConfig } from './constants';
 
@@ -65,6 +66,49 @@ copyButton.addEventListener('click', (e) => {
   }, 2000);
 });
 
+const rtlLanguages = ['ar', 'he', 'fa', 'ur', 'yi', 'ps', 'sd', 'ug'];
+
+const exampleElement = <T extends HTMLElement = HTMLElement>(name: string) =>
+  document.querySelector(`[data-example-${name}]`) as T;
+
+const capitalize = (text: string, language: string) =>
+  text.charAt(0).toLocaleUpperCase(language) + text.slice(1);
+
+const renderExample = (language: GoogleLanguage) => {
+  const example = aiExamples[language] ?? aiExamples.en;
+  if (!example) return;
+  const exampleLanguage = aiExamples[language] ? language : 'en';
+
+  const user = exampleElement('user');
+  const ai = exampleElement('ai');
+  [user, ai].forEach((el) => {
+    el.lang = exampleLanguage;
+    if (rtlLanguages.includes(exampleLanguage)) {
+      el.dir = 'rtl';
+    } else {
+      el.removeAttribute('dir');
+    }
+  });
+
+  const headingDir = rtlLanguages.includes(language) ? 'rtl' : 'ltr';
+  (['grammar', 'response'] as const).forEach((key) => {
+    const heading = exampleElement(key);
+    heading.lang = language;
+    heading.dir = headingDir;
+    heading.textContent = capitalize(
+      promptTranslations[language][key],
+      language
+    );
+  });
+
+  user.textContent = example.user;
+  exampleElement('corrections').innerHTML = example.corrections
+    .map((correction) => `<li>${correction}</li>`)
+    .join('');
+  exampleElement('answer').textContent = example.answer;
+  exampleElement('fallback-note').hidden = exampleLanguage === language;
+};
+
 const changeLanguage = () => {
   const language = isGoogleLanguage(languageSelector.value)
     ? languageSelector.value
@@ -92,6 +136,8 @@ The rest of the response goes here.
 //////////////`;
 
   promptSnippet.innerText = prompt;
+
+  renderExample(language);
 
   document
     .querySelectorAll('[data-language-string]')
@@ -143,3 +189,40 @@ selectTab(
     ? requestedTab
     : 'chatgpt'
 );
+
+// The example chat is only a picture. When someone tries to use it, explain
+// that the prompt has to be added to their own AI assistant first.
+const exampleChat = document.querySelector('.ai-example') as HTMLElement;
+const chatNotice = exampleChat.querySelector(
+  '[data-chat-notice]'
+) as HTMLElement;
+const chatComposer = exampleChat.querySelector(
+  '[data-chat-composer]'
+) as HTMLButtonElement;
+
+const showChatNotice = () => {
+  // Selecting text in the example is not an attempt to chat.
+  if (!(window.getSelection()?.isCollapsed ?? true)) return;
+  chatNotice.hidden = false;
+  exampleChat.classList.add('is-interactive-notice');
+};
+
+exampleChat.addEventListener('click', (e) => {
+  if ((e.target as HTMLElement).closest('[data-chat-notice]')) return;
+  showChatNotice();
+});
+
+// Typing into the fake input box.
+chatComposer.addEventListener('keydown', (e) => {
+  if (e.key.length === 1 || e.key === 'Enter') {
+    e.preventDefault();
+    showChatNotice();
+  }
+});
+
+chatNotice
+  .querySelector('[data-chat-notice-link]')
+  ?.addEventListener('click', (e) => {
+    e.preventDefault();
+    document.getElementById('setup')?.scrollIntoView({ behavior: 'smooth' });
+  });
