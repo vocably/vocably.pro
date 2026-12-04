@@ -14,15 +14,21 @@ import { createContext, FC, PropsWithChildren, useEffect, useRef } from 'react';
 import { AppState } from 'react-native';
 import { getTimeZone } from 'react-native-localize';
 import {
-  fetchStudyStreak,
   getUserMetadata as apiGetUserMetadata,
   getUserStaticMetadata as apiGetUserStaticMetadata,
-  putStudyStreak,
   saveUserMetadata as apiSaveUserMetadata,
 } from './api';
 import * as asyncAppStorage from './asyncAppStorage';
-import { getStorageId } from './getStorageId';
+import { getStorageId, isAnonymousUser } from './getStorageId';
 import { Loader } from './loaders/Loader';
+import {
+  addStudyStreakTransformation,
+  applyStudyStreakTransformation,
+  loadStudyStreakFromStorage,
+  saveStudyStreakToStorage,
+  StudyStreakTransformation,
+  syncStudyStreak as syncStudyStreakWithServer,
+} from './studyStreak/studyStreak';
 import { useAsync } from './useAsync';
 
 type UserMetadataContextValues = {
@@ -115,42 +121,6 @@ const saveUserStaticMetadataToStorage = async (
   await asyncAppStorage.setItem(key, JSON.stringify(userStaticMetadata));
 };
 
-export const loadStudyStreakFromStorage = async (): Promise<StudyStreak> => {
-  const userSubResult = await getStorageId();
-  if (!userSubResult.success) {
-    return defaultStudyStreak;
-  }
-
-  const key = `${userSubResult.value}.studyStreak`;
-
-  const studyStreak = await asyncAppStorage.getItem(key);
-
-  if (studyStreak) {
-    return JSON.parse(studyStreak);
-  }
-
-  const studyStreakResult = await fetchStudyStreak();
-
-  if (!studyStreakResult.success) {
-    return defaultStudyStreak;
-  }
-
-  await saveStudyStreakToStorage(studyStreakResult.value);
-
-  return studyStreakResult.value;
-};
-
-const saveStudyStreakToStorage = async (studyStreak: StudyStreak) => {
-  const userSubResult = await getStorageId();
-  if (!userSubResult.success) {
-    return;
-  }
-
-  const key = `${userSubResult.value}.studyStreak`;
-
-  await asyncAppStorage.setItem(key, JSON.stringify(studyStreak));
-};
-
 type Props = {};
 
 export const UserMetadataContainer: FC<PropsWithChildren<Props>> = ({
@@ -233,23 +203,16 @@ export const UserMetadataContainer: FC<PropsWithChildren<Props>> = ({
 
     isStudyStreakSyncingRef.current = true;
 
-    // We use storage metadata so it is not staled
-    const storageStreak = await loadStudyStreakFromStorage();
-    const loadResult = await fetchStudyStreak();
+    try {
+      const syncResult = await syncStudyStreakWithServer();
+      if (syncResult.success === false) {
+        return;
+      }
 
-    if (loadResult.success === false) {
+      await setStudyStreakState(syncResult.value);
+    } finally {
       isStudyStreakSyncingRef.current = false;
-      return;
     }
-
-    if (loadResult.value.lastStudyDay > storageStreak.lastStudyDay) {
-      await setStudyStreakState(loadResult.value);
-      isStudyStreakSyncingRef.current = false;
-      return;
-    }
-
-    await putStudyStreak(storageStreak);
-    isStudyStreakSyncingRef.current = false;
   };
 
   const refresh = async () => {
@@ -319,9 +282,26 @@ export const UserMetadataContainer: FC<PropsWithChildren<Props>> = ({
     }
 
     const today = dateToString(new Date());
-    const toBeSaved = setStreak(studyStreakState.value, today, getTimeZone());
+    const timezone = getTimeZone();
 
-    await setStudyStreakState(toBeSaved);
+    if (await isAnonymousUser()) {
+      await setStudyStreakState(
+        setStreak(studyStreakState.value, today, timezone)
+      );
+      return;
+    }
+
+    const transformation: StudyStreakTransformation = {
+      type: 'studied',
+      day: today,
+      timezone,
+    };
+
+    await addStudyStreakTransformation(transformation);
+    // Optimistic value. The sync recomputes it from the latest server streak.
+    await setStudyStreakState(
+      applyStudyStreakTransformation(studyStreakState.value, transformation)
+    );
     syncStudyStreak();
   };
 

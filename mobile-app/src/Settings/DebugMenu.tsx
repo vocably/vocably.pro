@@ -5,7 +5,7 @@ import { Button, IconButton, Text, useTheme } from 'react-native-paper';
 import { clear, getAll } from '../asyncAppStorage';
 import { loadTransformationsFromStorage } from '../languages/useLanguageTransformations';
 import { CustomSurface } from '../ui/CustomSurface';
-import { loadStudyStreakFromStorage } from '../UserMetadataContainer';
+import { loadStudyStreakFromStorage } from '../studyStreak/studyStreak';
 
 type Props = {};
 
