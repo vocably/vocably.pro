@@ -184,13 +184,13 @@ module.exports = {
             'https://lh3.googleusercontent.com/a/ACg8ocIJ8h9AvGsRQ3VlPa94GeQIGgjuS6BhgBqr78BEqLgUpOWK1A=s48-w48-h48',
         },
         {
-          name: 'CAIO VICTOR FERREIRA DO NASCIMENTO',
-          date: '13 Sept 2025',
-          text: 'Simply the best Chrome extension to learn any language!',
+          name: 'Mike Kilmer',
+          date: '26 May 2025',
+          text: 'A beautiful gift. Helping us communicate better with one another. Thanks much, Dmytro and team.',
           stars: 5,
-          url: 'https://chromewebstore.google.com/reviews/285462b0-0057-4f1f-ace0-e82dd810275f',
+          url: 'https://chromewebstore.google.com/reviews/567ad343-4a5e-491c-b75d-973700bcc401',
           image:
-            'https://lh3.googleusercontent.com/a/ACg8ocLEP8Y-xzhqXGf9cs27ueKj-cyhaPDM7t3cH4H9XlOBAHa898E=s48-w48-h48',
+            'https://lh3.googleusercontent.com/a-/ALV-UjWpht4bMXndL69JFXpZWyS6PMNxxebYt1oXVxXRSXVBCWPZRCM=s48-w48-h48',
         },
         {
           name: 'Tapsi Mufa',
@@ -319,13 +319,13 @@ module.exports = {
             'https://lh3.googleusercontent.com/a/ACg8ocLoc2rzTe09aI8Tw2zwTndNftTnyjjkdclTB3Jw2aVE2uGr9Q=s48-w48-h48',
         },
         {
-          name: 'Mike Kilmer',
-          date: '26 May 2025',
-          text: 'A beautiful gift. Helping us communicate better with one another. Thanks much, Dmytro and team.',
+          name: 'CAIO VICTOR FERREIRA DO NASCIMENTO',
+          date: '13 Sept 2025',
+          text: 'Simply the best Chrome extension to learn any language!',
           stars: 5,
-          url: 'https://chromewebstore.google.com/reviews/567ad343-4a5e-491c-b75d-973700bcc401',
+          url: 'https://chromewebstore.google.com/reviews/285462b0-0057-4f1f-ace0-e82dd810275f',
           image:
-            'https://lh3.googleusercontent.com/a-/ALV-UjWpht4bMXndL69JFXpZWyS6PMNxxebYt1oXVxXRSXVBCWPZRCM=s48-w48-h48',
+            'https://lh3.googleusercontent.com/a/ACg8ocLEP8Y-xzhqXGf9cs27ueKj-cyhaPDM7t3cH4H9XlOBAHa898E=s48-w48-h48',
         },
         {
           name: 'Ira Rekh',
@@ -996,13 +996,13 @@ module.exports = {
             'https://play-lh.googleusercontent.com/a/ACg8ocLtlfEQIQAUE7Fm3lDjABtUTMKffoHOV2xPJCc5KbFkekdjPQ=s32-rw',
         },
         {
-          name: 'Stanislav Ivankin',
-          date: '20 November 2025',
-          text: 'Very convenient to teach a foreign language.',
+          name: 'Бэла',
+          date: '1 September 2025',
+          text: "One of the most useful vocabulary learning apps I've ever tried. It's finally convenient to read online and immediately translate unfamiliar words—no notepad or copy-pasting required. I add a word to my vocabulary in one or two taps, and then easily return to it and review it using built-in technologies. The interface is simple, everything works quickly and without unnecessary steps. I really feel the progress: my vocabulary grows, reviewing is easy, and my motivation never wanes. I'm thrilled! I highly recommend it! A huge thank you to the author!",
           stars: 5,
-          url: 'https://play.google.com/store/apps/details?id=com.vocablypro&reviewId=491c727d-8e84-4d7b-a05a-442ef974063b',
+          url: 'https://play.google.com/store/apps/details?id=com.vocablypro&reviewId=99fc3447-5c95-4f5e-a85f-a9b61c900481',
           image:
-            'https://play-lh.googleusercontent.com/a-/ALV-UjXt5eWQgEDyP-wzKCE_Cee_RJ4DUw2ocmYI7XMgvRLnSH_Hz8Oq=s32-rw',
+            'https://play-lh.googleusercontent.com/a-/ALV-UjW9tu3DXyWCXyqG1K2nsAzgKOrjmtriGy0CtxMtW6-L0T3SwUM=s32-rw',
         },
         {
           name: 'Mayur Luhadia',
@@ -1023,13 +1023,13 @@ module.exports = {
             'https://play-lh.googleusercontent.com/a/ACg8ocK1E6DCMPJS2n6fWyk4o-S0c3bpkTPVhltRR60sxHp2LY6L5w=s32-rw',
         },
         {
-          name: 'Бэла',
-          date: '1 September 2025',
-          text: "One of the most useful vocabulary learning apps I've ever tried. It's finally convenient to read online and immediately translate unfamiliar words—no notepad or copy-pasting required. I add a word to my vocabulary in one or two taps, and then easily return to it and review it using built-in technologies. The interface is simple, everything works quickly and without unnecessary steps. I really feel the progress: my vocabulary grows, reviewing is easy, and my motivation never wanes. I'm thrilled! I highly recommend it! A huge thank you to the author!",
+          name: 'Stanislav Ivankin',
+          date: '20 November 2025',
+          text: 'Very convenient to teach a foreign language.',
           stars: 5,
-          url: 'https://play.google.com/store/apps/details?id=com.vocablypro&reviewId=99fc3447-5c95-4f5e-a85f-a9b61c900481',
+          url: 'https://play.google.com/store/apps/details?id=com.vocablypro&reviewId=491c727d-8e84-4d7b-a05a-442ef974063b',
           image:
-            'https://play-lh.googleusercontent.com/a-/ALV-UjW9tu3DXyWCXyqG1K2nsAzgKOrjmtriGy0CtxMtW6-L0T3SwUM=s32-rw',
+            'https://play-lh.googleusercontent.com/a-/ALV-UjXt5eWQgEDyP-wzKCE_Cee_RJ4DUw2ocmYI7XMgvRLnSH_Hz8Oq=s32-rw',
         },
         {
           name: 'Gary Malkin',
