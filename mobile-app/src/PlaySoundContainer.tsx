@@ -1,8 +1,7 @@
+import { API_BASE_URL } from '@env';
+import { tts } from '@vocably/api';
 import { GoogleTTSLanguage, Result } from '@vocably/model';
-import {
-  googleTtsLanguageToQueryParam,
-  languageToGoogleTranslateLanguage,
-} from '@vocably/model-operations';
+import { googleTtsLanguageToQueryParam } from '@vocably/model-operations';
 import React, {
   createContext,
   FC,
@@ -14,8 +13,10 @@ import React, {
 } from 'react';
 import { Platform } from 'react-native';
 import RNBlobUtil from 'react-native-blob-util';
+import { getTimeZone } from 'react-native-localize';
 import Sound from 'react-native-sound';
 import { Sentry } from './BetterSentry';
+import { isMainlandChinaTimeZone } from './isMainlandChinaTimeZone';
 
 type PlayingKey = { text: string; language: GoogleTTSLanguage };
 
@@ -44,10 +45,6 @@ const loadAudio = async (
   language: GoogleTTSLanguage
 ): Promise<Result<LoadedAudio>> => {
   return new Promise(async (resolve) => {
-    const soundUrl = `https://translate.google.com/translate_tts?ie=UTF-8&q=${encodeURIComponent(
-      text
-    )}&tl=${googleTtsLanguageToQueryParam(language)}&client=tw-ob`;
-
     const localPath = `${RNBlobUtil.fs.dirs.CacheDir}/vocably_tts_${Date.now()}.mp3`;
 
     RNBlobUtil.fs.ls(RNBlobUtil.fs.dirs.CacheDir).then(async (files) => {
@@ -70,14 +67,42 @@ const loadAudio = async (
 
     let audio: Sound | null = null;
 
-    try {
-      await RNBlobUtil.config({ path: localPath, timeout: 4000 }).fetch(
-        'GET',
-        soundUrl
-      );
-    } catch (downloadError) {
-      resolve({ success: false, reason: 'Unable to download sound resource' });
-      return;
+    if (isMainlandChinaTimeZone(getTimeZone())) {
+      // Google Translate TTS is unreliable from Mainland China, so the audio
+      // comes from the Vocably TTS endpoint instead.
+      const ttsResult = await tts(API_BASE_URL, { text, language });
+      if (ttsResult.success === false) {
+        resolve(ttsResult);
+        return;
+      }
+
+      try {
+        await RNBlobUtil.fs.writeFile(
+          localPath,
+          ttsResult.value.audioContent,
+          'base64'
+        );
+      } catch (writeError) {
+        resolve({ success: false, reason: 'Unable to save sound resource' });
+        return;
+      }
+    } else {
+      const soundUrl = `https://translate.google.com/translate_tts?ie=UTF-8&q=${encodeURIComponent(
+        text
+      )}&tl=${googleTtsLanguageToQueryParam(language)}&client=tw-ob`;
+
+      try {
+        await RNBlobUtil.config({ path: localPath, timeout: 4000 }).fetch(
+          'GET',
+          soundUrl
+        );
+      } catch (downloadError) {
+        resolve({
+          success: false,
+          reason: 'Unable to download sound resource',
+        });
+        return;
+      }
     }
 
     audio = new Sound(localPath, '', (error: any) => {
