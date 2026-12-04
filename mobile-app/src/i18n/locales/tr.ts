@@ -140,6 +140,7 @@ const translations: BaseTranslations = {
     menuTitle: 'Hata ayıklama menüsü',
     languageTransformations: 'Dil dönüşümleri',
     studyStreak: 'Çalışma serisi',
+    studyStreakTransformations: 'Çalışma serisi dönüşümleri',
     clearStorage: 'Depolama verilerini temizle',
   },
   studySettings: {

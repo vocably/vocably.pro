@@ -132,6 +132,7 @@ const translations: BaseTranslations = {
     menuTitle: '偵錯選單',
     languageTransformations: '語言轉換',
     studyStreak: '連續學習紀錄',
+    studyStreakTransformations: '連續學習紀錄轉換',
     clearStorage: '清除儲存資料',
   },
   studySettings: {

@@ -139,6 +139,7 @@ const translations = {
     menuTitle: 'Debug Menu',
     languageTransformations: 'Language Transformations',
     studyStreak: 'Study Streak',
+    studyStreakTransformations: 'Study Streak Transformations',
     clearStorage: 'Clear storage data',
   },
   studySettings: {

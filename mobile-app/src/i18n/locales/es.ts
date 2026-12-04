@@ -140,6 +140,7 @@ const translations: BaseTranslations = {
     menuTitle: 'Menú de depuración',
     languageTransformations: 'Transformaciones de idioma',
     studyStreak: 'Racha de estudio',
+    studyStreakTransformations: 'Transformaciones de la racha de estudio',
     clearStorage: 'Borrar datos almacenados',
   },
   studySettings: {

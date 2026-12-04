@@ -139,6 +139,7 @@ const translations: BaseTranslations = {
     menuTitle: 'Menu gỡ lỗi',
     languageTransformations: 'Biến đổi ngôn ngữ',
     studyStreak: 'Chuỗi học tập',
+    studyStreakTransformations: 'Biến đổi chuỗi học tập',
     clearStorage: 'Xóa dữ liệu lưu trữ',
   },
   studySettings: {

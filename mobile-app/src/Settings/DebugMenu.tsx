@@ -5,18 +5,24 @@ import { Button, IconButton, Text, useTheme } from 'react-native-paper';
 import { clear, getAll } from '../asyncAppStorage';
 import { loadTransformationsFromStorage } from '../languages/useLanguageTransformations';
 import { CustomSurface } from '../ui/CustomSurface';
-import { loadStudyStreakFromStorage } from '../studyStreak/studyStreak';
+import {
+  loadStudyStreakFromStorage,
+  loadStudyStreakTransformations,
+} from '../studyStreak/studyStreak';
 
 type Props = {};
 
 export const DebugMenu: FC<Props> = () => {
   const [transformations, setTransformations] = useState<any>(false);
   const [studyStreak, setStudyStreak] = useState<any>(false);
+  const [studyStreakTransformations, setStudyStreakTransformations] =
+    useState<any>(false);
   const { t } = useTranslation();
 
   const refresh = () => {
     loadTransformationsFromStorage().then(setTransformations);
     loadStudyStreakFromStorage().then(setStudyStreak);
+    loadStudyStreakTransformations().then(setStudyStreakTransformations);
   };
 
   useEffect(() => {
@@ -66,6 +72,17 @@ export const DebugMenu: FC<Props> = () => {
           <Text style={{ fontSize: 18 }}>{t('debug.studyStreak')}</Text>
 
           <Text selectable={true}>{JSON.stringify(studyStreak, null, 4)}</Text>
+        </>
+      )}
+      {studyStreakTransformations && (
+        <>
+          <Text style={{ fontSize: 18 }}>
+            {t('debug.studyStreakTransformations')}
+          </Text>
+
+          <Text selectable={true}>
+            {JSON.stringify(studyStreakTransformations, null, 4)}
+          </Text>
         </>
       )}
       <Button

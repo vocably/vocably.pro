@@ -140,6 +140,7 @@ const translations: BaseTranslations = {
     menuTitle: 'Меню налагодження',
     languageTransformations: 'Мовні перетворення',
     studyStreak: 'Серія занять',
+    studyStreakTransformations: 'Перетворення серії занять',
     clearStorage: 'Очистити дані сховища',
   },
   studySettings: {

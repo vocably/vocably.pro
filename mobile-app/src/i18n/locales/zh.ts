@@ -130,6 +130,7 @@ const translations: BaseTranslations = {
     menuTitle: '调试菜单',
     languageTransformations: '语言转换',
     studyStreak: '连续学习记录',
+    studyStreakTransformations: '连续学习记录转换',
     clearStorage: '清除存储数据',
   },
   studySettings: {

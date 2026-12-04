@@ -141,6 +141,7 @@ const translations: BaseTranslations = {
     menuTitle: 'Меню отладки',
     languageTransformations: 'Языковые преобразования',
     studyStreak: 'Серия занятий',
+    studyStreakTransformations: 'Преобразования серии занятий',
     clearStorage: 'Очистить данные хранилища',
   },
   studySettings: {
