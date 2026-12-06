@@ -32,7 +32,7 @@
               : ''
           "
           matTooltipPosition="below"
-          (click)="onPrevious()"
+          (click)="onPrevious($event)"
         >
           <mat-icon aria-hidden="true">chevron_left</mat-icon>
           @if (previousIsLocked()) {
@@ -54,7 +54,7 @@
           [disabled]="!nextIsPossible()"
           [attr.aria-label]="'decks.study.next_card' | transloco"
           [title]="'decks.study.next_card' | transloco"
-          (click)="onNext()"
+          (click)="onNext($event)"
         >
           <mat-icon aria-hidden="true">chevron_right</mat-icon>
         </button>

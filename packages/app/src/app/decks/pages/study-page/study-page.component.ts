@@ -208,7 +208,21 @@ export class StudyPageComponent implements OnInit, OnDestroy {
     }
   };
 
-  onPrevious() {
+  /**
+   * A clicked button keeps focus, and the first key press of the next card
+   * (e.g. Space to reveal the answer) then shows its focus ring. Release
+   * focus after mouse and touch clicks; keyboard activation (`detail === 0`)
+   * keeps it so keyboard users don't lose their place.
+   */
+  private releasePointerFocus(event: MouseEvent) {
+    if (event.detail > 0 && event.currentTarget instanceof HTMLElement) {
+      event.currentTarget.blur();
+    }
+  }
+
+  onPrevious(event: MouseEvent) {
+    this.releasePointerFocus(event);
+
     if (!this.previousIsPossible()) {
       return;
     }
@@ -222,7 +236,9 @@ export class StudyPageComponent implements OnInit, OnDestroy {
     this.currentIndex.update((index) => index - 1);
   }
 
-  onNext() {
+  onNext(event: MouseEvent) {
+    this.releasePointerFocus(event);
+
     if (!this.nextIsPossible()) {
       return;
     }
