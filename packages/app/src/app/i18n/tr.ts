@@ -220,6 +220,8 @@ export const tr = {
     '27 Ekim 2025 öncesinde oluşturulan kartlar yasal kısıtlamalar nedeniyle dışa aktarılamaz.',
   'decks.lexicala_dialog.close': 'Kapat',
   'decks.no_decks.no_cards': 'Bu koleksiyonda henüz kart yok.',
+  'decks.study.previous_card': 'Önceki kart',
+  'decks.study.next_card': 'Sonraki kart',
   'decks.study.loading': 'Çalışma oturumu...',
   'decks.study.reload': 'Lütfen tekrar denemek için sayfayı yenileyin.',
 

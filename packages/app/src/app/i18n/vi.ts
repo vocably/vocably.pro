@@ -210,6 +210,8 @@ export const vi = {
     'Thẻ được tạo trước ngày 27 tháng 10 năm 2025 không thể xuất do hạn chế pháp lý.',
   'decks.lexicala_dialog.close': 'Đóng',
   'decks.no_decks.no_cards': 'Chưa có thẻ nào trong bộ sưu tập này.',
+  'decks.study.previous_card': 'Thẻ trước',
+  'decks.study.next_card': 'Thẻ tiếp theo',
   'decks.study.loading': 'Phiên học...',
   'decks.study.reload': 'Vui lòng tải lại trang để thử lại.',
 

@@ -217,6 +217,8 @@ export const es = {
     'Las tarjetas creadas antes del 27 de octubre de 2025 no se pueden exportar por restricciones legales.',
   'decks.lexicala_dialog.close': 'Cerrar',
   'decks.no_decks.no_cards': 'Aún no hay tarjetas en esta colección.',
+  'decks.study.previous_card': 'Tarjeta anterior',
+  'decks.study.next_card': 'Tarjeta siguiente',
   'decks.study.loading': 'Sesión de estudio...',
   'decks.study.reload': 'Por favor, recarga la página e inténtalo de nuevo.',
 

@@ -214,6 +214,8 @@ export const pt = {
     'Cartões criados antes de 27 de outubro de 2025 não podem ser exportados devido a restrições legais.',
   'decks.lexicala_dialog.close': 'Fechar',
   'decks.no_decks.no_cards': 'Ainda não há cartões nesta coleção.',
+  'decks.study.previous_card': 'Cartão anterior',
+  'decks.study.next_card': 'Próximo cartão',
   'decks.study.loading': 'Sessão de estudo...',
   'decks.study.reload': 'Por favor, recarregue a página e tente novamente.',
 

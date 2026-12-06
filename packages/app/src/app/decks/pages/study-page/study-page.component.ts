@@ -1,4 +1,12 @@
-import { Component, OnDestroy, OnInit, resource, signal } from '@angular/core';
+import { Location } from '@angular/common';
+import {
+  Component,
+  computed,
+  OnDestroy,
+  OnInit,
+  resource,
+  signal,
+} from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { ActivatedRoute } from '@angular/router';
 import { TranslocoModule } from '@jsverse/transloco';
@@ -34,7 +42,7 @@ import { increaseStudyStreak } from '../../../../increaseStudyStreak';
 import { dateToString, timeout } from '@vocably/sulna';
 import { AuthService } from '../../../auth/auth.service';
 import { getStudySettings } from '../../../../study-settings';
-import { shuffle } from 'lodash-es';
+import { cloneDeep, shuffle } from 'lodash-es';
 import { analysisItemToCardItem } from '../../../../analysisItemToCardItem';
 import { getLanguageTagStorage } from '../../../../tagsStorage';
 import { filterByTags } from '../../../../filterByTags';
@@ -55,7 +63,20 @@ export class StudyPageComponent implements OnInit, OnDestroy {
   public cards: CardItem[] = [];
   public total = 0;
   public pendingSaves = signal(0);
-  public answered = signal(0);
+  /** Index of the card that is currently displayed. */
+  public currentIndex = signal(0);
+  /** The furthest position the user has reached by answering cards. */
+  public cardsStudied = signal(0);
+  public usedPrevious = signal(false);
+  public isPremium = signal(false);
+
+  public previousIsPossible = computed(() => this.currentIndex() > 0);
+  public previousIsAllowed = computed(
+    () => this.isPremium() || !this.usedPrevious()
+  );
+  public nextIsPossible = computed(
+    () => this.currentIndex() < this.cardsStudied()
+  );
   public hasCardsLeftForToday = signal(false);
 
   public studyStreak: StudyStreak | null = null;
@@ -108,10 +129,15 @@ export class StudyPageComponent implements OnInit, OnDestroy {
         }
       }
 
+      const isPremium =
+        (await this.authService.isPaidGroup()) ||
+        userStaticMetadataResult.value.premium;
+
+      this.isPremium.set(isPremium);
+
       const studySteps = filterStudyFlow(
         userMetadataResult.value.studyFlow ?? defaultStudyFlow,
-        (await this.authService.isPaidGroup()) ||
-          userStaticMetadataResult.value.premium
+        isPremium
       );
 
       return {
@@ -130,7 +156,8 @@ export class StudyPageComponent implements OnInit, OnDestroy {
     private deckService: DeckService,
     private dialog: MatDialog,
     private authService: AuthService,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private location: Location
   ) {}
 
   /**
@@ -143,6 +170,58 @@ export class StudyPageComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.reloadCards();
+    document.addEventListener('visibilitychange', this.onVisibilityChange);
+  }
+
+  /**
+   * The subscribe page is opened in a new tab. When the user comes back,
+   * check whether they have subscribed and unlock the previous button.
+   */
+  private onVisibilityChange = async () => {
+    if (document.visibilityState !== 'visible' || this.isPremium()) {
+      return;
+    }
+
+    try {
+      await this.authService.refreshToken();
+    } catch {
+      // The paid group check below falls back to the current token.
+    }
+
+    if (await this.authService.isPaidGroup()) {
+      this.isPremium.set(true);
+      return;
+    }
+
+    const userStaticMetadataResult = await getUserStaticMetadata();
+    if (
+      userStaticMetadataResult.success &&
+      userStaticMetadataResult.value.premium
+    ) {
+      this.isPremium.set(true);
+    }
+  };
+
+  onPrevious() {
+    if (!this.previousIsPossible()) {
+      return;
+    }
+
+    if (!this.previousIsAllowed()) {
+      window.open(this.location.prepareExternalUrl('/subscribe'), '_blank');
+      return;
+    }
+
+    this.usedPrevious.set(true);
+    this.currentIndex.update((index) => index - 1);
+  }
+
+  onNext() {
+    if (!this.nextIsPossible()) {
+      return;
+    }
+
+    this.currentIndex.update((index) => index + 1);
   }
 
   private filteredDeckCards(): CardItem[] {
@@ -188,12 +267,20 @@ export class StudyPageComponent implements OnInit, OnDestroy {
       );
     }
 
+    // Session cards keep the SRS data they had when the session started,
+    // so a revisited card is graded again from its original state.
+    this.cards = cloneDeep(this.cards);
     this.total = this.cards.length;
-    this.answered.set(0);
+    this.currentIndex.set(0);
+    this.cardsStudied.set(0);
+    this.usedPrevious.set(false);
   }
 
   onGrade(gradeResult: GradeResult) {
-    this.answered.update((count) => count + 1);
+    if (this.currentIndex() === this.cardsStudied()) {
+      this.cardsStudied.update((count) => count + 1);
+    }
+    this.currentIndex.update((index) => index + 1);
 
     if (!this.necessaryData.hasValue()) {
       return;
@@ -276,6 +363,7 @@ export class StudyPageComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    document.removeEventListener('visibilitychange', this.onVisibilityChange);
     this.destroy$.next(null);
     this.destroy$.complete();
   }

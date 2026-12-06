@@ -217,6 +217,8 @@ export const uk = {
     'Картки, створені до 27 жовтня 2025 року, не можна експортувати з юридичних причин.',
   'decks.lexicala_dialog.close': 'Закрити',
   'decks.no_decks.no_cards': 'У цій колекції поки що немає карток.',
+  'decks.study.previous_card': 'Попередня картка',
+  'decks.study.next_card': 'Наступна картка',
   'decks.study.loading': 'Навчальна сесія...',
   'decks.study.reload':
     'Будь ласка, перезавантажте сторінку та спробуйте знову.',

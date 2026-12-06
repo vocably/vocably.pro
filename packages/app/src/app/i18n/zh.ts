@@ -197,6 +197,8 @@ export const zh = {
     '由于法律限制，2025 年 10 月 27 日之前创建的卡片无法导出。',
   'decks.lexicala_dialog.close': '关闭',
   'decks.no_decks.no_cards': '此卡组中还没有卡片。',
+  'decks.study.previous_card': '上一张单词卡',
+  'decks.study.next_card': '下一张单词卡',
   'decks.study.loading': '正在准备学习…',
   'decks.study.reload': '请刷新页面后重试。',
 

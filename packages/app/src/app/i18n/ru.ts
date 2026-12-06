@@ -217,6 +217,8 @@ export const ru = {
     'Карточки, созданные до 27 октября 2025 года, нельзя экспортировать по юридическим причинам.',
   'decks.lexicala_dialog.close': 'Закрыть',
   'decks.no_decks.no_cards': 'В этой коллекции пока нет карточек.',
+  'decks.study.previous_card': 'Предыдущая карточка',
+  'decks.study.next_card': 'Следующая карточка',
   'decks.study.loading': 'Учебная сессия...',
   'decks.study.reload':
     'Пожалуйста, перезагрузите страницу и попробуйте снова.',

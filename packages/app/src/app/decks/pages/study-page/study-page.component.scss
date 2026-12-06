@@ -61,10 +61,54 @@ $track: var(--border-color-muted, rgba(128, 128, 128, 0.2));
   transition: width 0.3s ease-out;
 }
 
+.navigation {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.nav-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--primary-color);
+  cursor: pointer;
+  transition: background-color 0.15s ease-in-out;
+
+  &:hover:not(:disabled),
+  &:focus-visible {
+    background: rgba(var(--primary-rgb), 0.08);
+  }
+
+  &:disabled {
+    opacity: 0.3;
+    cursor: default;
+  }
+}
+
+.premium-badge {
+  position: absolute;
+  top: 50%;
+  right: 0.25rem;
+  transform: translateY(-50%);
+  width: 0.75rem;
+  height: 0.75rem;
+  font-size: 0.75rem;
+  pointer-events: none;
+}
+
 .counter {
   flex-shrink: 0;
-  min-width: 3.5rem;
-  text-align: right;
+  min-width: 3rem;
+  text-align: center;
   font-size: 0.875rem;
   font-variant-numeric: tabular-nums;
   color: var(--text-muted);
