@@ -220,6 +220,10 @@ export const tr = {
     '27 Ekim 2025 öncesinde oluşturulan kartlar yasal kısıtlamalar nedeniyle dışa aktarılamaz.',
   'decks.lexicala_dialog.close': 'Kapat',
   'decks.no_decks.no_cards': 'Bu koleksiyonda henüz kart yok.',
+  'decks.study.previous_card': 'Önceki kart',
+  'decks.study.previous_card_locked':
+    'Premium olmadan, her çalışma oturumunda önceki karta bir kez geri dönebilirsiniz. Premium ile böyle bir sınır yoktur.',
+  'decks.study.next_card': 'Sonraki kart',
   'decks.study.loading': 'Çalışma oturumu...',
   'decks.study.reload': 'Lütfen tekrar denemek için sayfayı yenileyin.',
 
@@ -291,6 +295,8 @@ export const tr = {
   'membership_selector.cards_per_day':
     'günde en fazla {{count}} kart ekleyebilirsiniz',
   'membership_selector.unlimited': 'istediğiniz kadar kart ekleyebilirsiniz',
+  'membership_selector.previous_card': 'Çalışırken önceki karta geri dönme',
+  'membership_selector.once_per_session': 'Oturum başına bir kez',
   'membership_selector.frequency_indicator': 'Sıklık göstergesi',
   'membership_selector.limited': 'Sınırlı',
   'membership_selector.unlimited_short': 'Sınırsız',

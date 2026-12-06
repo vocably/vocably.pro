@@ -7,7 +7,7 @@ import {
   transition,
   trigger,
 } from '@angular/animations';
-import { NgFor, NgIf } from '@angular/common';
+import { NgIf } from '@angular/common';
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { CardItem, StudyFlowType, StudyStreak } from '@vocably/model';
 import { IonicModule } from '@ionic/angular';
@@ -36,13 +36,14 @@ export type GradeResult = {
       ]),
     ]),
   ],
-  imports: [NgFor, GradeComponent, NgIf, SuccessComponent, IonicModule],
+  imports: [GradeComponent, NgIf, SuccessComponent, IonicModule],
 })
 export class ListComponent {
   @Input() allCards!: CardItem[];
   @Input() prerenderedCards!: CardItem[];
   @Input() studySteps!: StudyFlowType[];
   @Input() cards!: CardItem[];
+  @Input() currentIndex = 0;
   @Input() total = 0;
   @Input() saving = false;
   @Input() studyStreak!: StudyStreak | null;
@@ -52,9 +53,8 @@ export class ListComponent {
 
   onAnswer(score: SrsScore) {
     this.grade.emit({
-      cardItem: this.cards[0],
+      cardItem: this.cards[this.currentIndex],
       score,
     });
-    this.cards = this.cards.slice(1);
   }
 }

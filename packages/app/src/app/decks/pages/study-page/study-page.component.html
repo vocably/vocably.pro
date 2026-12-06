@@ -7,19 +7,58 @@
         role="progressbar"
         aria-valuemin="0"
         [attr.aria-valuemax]="total"
-        [attr.aria-valuenow]="answered()"
+        [attr.aria-valuenow]="cardsStudied()"
       >
         <div
           class="progress-fill"
-          [style.width.%]="(answered() / total) * 100"
+          [style.width.%]="(cardsStudied() / total) * 100"
         ></div>
       </div>
-      <span class="counter"
-        ><span class="counter-current">{{
-          answered() < total ? answered() + 1 : total
-        }}</span>
-        / {{ total }}</span
-      >
+      <div class="navigation">
+        <button
+          type="button"
+          class="nav-button"
+          data-testid="study-previous"
+          [disabled]="!previousIsPossible()"
+          [attr.aria-label]="'decks.study.previous_card' | transloco"
+          [attr.title]="
+            previousIsLocked()
+              ? null
+              : ('decks.study.previous_card' | transloco)
+          "
+          [matTooltip]="
+            previousIsLocked()
+              ? ('decks.study.previous_card_locked' | transloco)
+              : ''
+          "
+          matTooltipPosition="below"
+          (click)="onPrevious()"
+        >
+          <mat-icon aria-hidden="true">chevron_left</mat-icon>
+          @if (previousIsLocked()) {
+            <mat-icon class="premium-badge" aria-hidden="true"
+              >workspace_premium</mat-icon
+            >
+          }
+        </button>
+        <span class="counter"
+          ><span class="counter-current">{{
+            currentIndex() < total ? currentIndex() + 1 : total
+          }}</span>
+          / {{ total }}</span
+        >
+        <button
+          type="button"
+          class="nav-button"
+          data-testid="study-next"
+          [disabled]="!nextIsPossible()"
+          [attr.aria-label]="'decks.study.next_card' | transloco"
+          [title]="'decks.study.next_card' | transloco"
+          (click)="onNext()"
+        >
+          <mat-icon aria-hidden="true">chevron_right</mat-icon>
+        </button>
+      </div>
     }
   </header>
   <main class="study-body">
@@ -46,6 +85,7 @@
         [studySteps]="necessaryData.value().studySteps"
         [allCards]="allCards"
         [cards]="cards"
+        [currentIndex]="currentIndex()"
         [total]="total"
         [saving]="pendingSaves() > 0"
         [studyStreak]="studyStreak"

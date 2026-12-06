@@ -216,6 +216,10 @@ export const en = {
     "Cards created before October 27, 2025 can't be exported due to legal restrictions.",
   'decks.lexicala_dialog.close': 'Close',
   'decks.no_decks.no_cards': 'There are no cards in this collection yet.',
+  'decks.study.previous_card': 'Previous card',
+  'decks.study.previous_card_locked':
+    'Without Premium, you can go back to a previous card once per study session. With Premium, there is no such limit.',
+  'decks.study.next_card': 'Next card',
   'decks.study.loading': 'Study session...',
   'decks.study.reload': 'Please reload the page to try again.',
 
@@ -286,6 +290,9 @@ export const en = {
   'membership_selector.cards_per_day':
     'you can add no more than {{count}} cards per day',
   'membership_selector.unlimited': 'you can add as many cards as you want',
+  'membership_selector.previous_card':
+    'Go back to a previous card while studying',
+  'membership_selector.once_per_session': 'Once per session',
   'membership_selector.frequency_indicator': 'Frequency indicator',
   'membership_selector.limited': 'Limited',
   'membership_selector.unlimited_short': 'Unlimited',

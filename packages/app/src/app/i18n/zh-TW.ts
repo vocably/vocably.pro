@@ -198,6 +198,10 @@ export const zhTW = {
     '由於法律限制，2025 年 10 月 27 日之前建立的卡片無法匯出。',
   'decks.lexicala_dialog.close': '關閉',
   'decks.no_decks.no_cards': '此卡片集中還沒有卡片。',
+  'decks.study.previous_card': '上一張單字卡',
+  'decks.study.previous_card_locked':
+    '未訂閱 Premium 時，每次學習只能返回上一張單字卡一次。訂閱 Premium 後沒有此限制。',
+  'decks.study.next_card': '下一張單字卡',
   'decks.study.loading': '正在載入學習階段…',
   'decks.study.reload': '請重新載入頁面再試一次。',
 
@@ -259,6 +263,8 @@ export const zhTW = {
   'membership_selector.card_saving': '當卡片集達到 {{count}} 張卡片時，',
   'membership_selector.cards_per_day': '你每天最多只能新增 {{count}} 張卡片',
   'membership_selector.unlimited': '你可以新增任意數量的卡片',
+  'membership_selector.previous_card': '學習時返回上一張單字卡',
+  'membership_selector.once_per_session': '每次學習一次',
   'membership_selector.frequency_indicator': '字詞頻率指標',
   'membership_selector.limited': '有限制',
   'membership_selector.unlimited_short': '無限制',
