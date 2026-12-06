@@ -124,7 +124,7 @@ $track: var(--border-color-muted, rgba(128, 128, 128, 0.2));
   text-align: center;
   font-size: 0.8125rem;
   font-variant-numeric: tabular-nums;
-  color: var(--text-muted);
+  color: color-mix(in srgb, var(--emphasize-color) 65%, transparent);
 }
 
 .counter-current {
