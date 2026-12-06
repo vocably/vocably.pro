@@ -61,11 +61,14 @@ $track: var(--border-color-muted, rgba(128, 128, 128, 0.2));
   transition: width 0.3s ease-out;
 }
 
+// Previous, counter and next read as one "position" control.
 .navigation {
   flex-shrink: 0;
   display: flex;
   align-items: center;
-  gap: 0.25rem;
+  padding: 0.125rem;
+  border-radius: 999px;
+  background: $track;
 }
 
 .nav-button {
@@ -73,43 +76,53 @@ $track: var(--border-color-muted, rgba(128, 128, 128, 0.2));
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 1.75rem;
+  height: 1.75rem;
   padding: 0;
   border: 0;
   border-radius: 50%;
   background: transparent;
-  color: var(--primary-color);
+  color: var(--text-muted);
   cursor: pointer;
-  transition: background-color 0.15s ease-in-out;
+  transition:
+    background-color 0.15s ease-in-out,
+    color 0.15s ease-in-out,
+    opacity 0.15s ease-in-out;
+
+  mat-icon {
+    width: 1.25rem;
+    height: 1.25rem;
+    font-size: 1.25rem;
+  }
 
   &:hover:not(:disabled),
   &:focus-visible {
-    background: rgba(var(--primary-rgb), 0.08);
+    color: var(--emphasize-color);
+    background: color-mix(in srgb, var(--body-bg) 70%, transparent);
   }
 
   &:disabled {
-    opacity: 0.3;
+    opacity: 0.2;
     cursor: default;
+  }
+
+  .premium-badge {
+    position: absolute;
+    top: -0.125rem;
+    right: -0.125rem;
+    width: 0.75rem;
+    height: 0.75rem;
+    font-size: 0.75rem;
+    color: var(--primary-color);
+    pointer-events: none;
   }
 }
 
-.premium-badge {
-  position: absolute;
-  top: 50%;
-  right: 0.25rem;
-  transform: translateY(-50%);
-  width: 0.75rem;
-  height: 0.75rem;
-  font-size: 0.75rem;
-  pointer-events: none;
-}
-
 .counter {
-  flex-shrink: 0;
-  min-width: 3rem;
+  min-width: 2.75rem;
+  padding: 0 0.125rem;
   text-align: center;
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   font-variant-numeric: tabular-nums;
   color: var(--text-muted);
 }
