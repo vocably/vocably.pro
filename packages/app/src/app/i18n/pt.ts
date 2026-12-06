@@ -215,6 +215,8 @@ export const pt = {
   'decks.lexicala_dialog.close': 'Fechar',
   'decks.no_decks.no_cards': 'Ainda não há cartões nesta coleção.',
   'decks.study.previous_card': 'Cartão anterior',
+  'decks.study.previous_card_locked':
+    'Sem o Premium, você pode voltar ao cartão anterior uma vez por sessão de estudo. Com o Premium, não existe esse limite.',
   'decks.study.next_card': 'Próximo cartão',
   'decks.study.loading': 'Sessão de estudo...',
   'decks.study.reload': 'Por favor, recarregue a página e tente novamente.',

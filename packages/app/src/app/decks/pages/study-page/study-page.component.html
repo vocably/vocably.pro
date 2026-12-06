@@ -21,11 +21,21 @@
           data-testid="study-previous"
           [disabled]="!previousIsPossible()"
           [attr.aria-label]="'decks.study.previous_card' | transloco"
-          [title]="'decks.study.previous_card' | transloco"
+          [attr.title]="
+            previousIsLocked()
+              ? null
+              : ('decks.study.previous_card' | transloco)
+          "
+          [matTooltip]="
+            previousIsLocked()
+              ? ('decks.study.previous_card_locked' | transloco)
+              : ''
+          "
+          matTooltipPosition="below"
           (click)="onPrevious()"
         >
           <mat-icon aria-hidden="true">chevron_left</mat-icon>
-          @if (previousIsPossible() && !previousIsAllowed()) {
+          @if (previousIsLocked()) {
             <mat-icon class="premium-badge" aria-hidden="true"
               >workspace_premium</mat-icon
             >

@@ -8,6 +8,7 @@ import {
   signal,
 } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
+import { MatTooltipModule } from '@angular/material/tooltip';
 import { ActivatedRoute } from '@angular/router';
 import { TranslocoModule } from '@jsverse/transloco';
 import { IonicModule } from '@ionic/angular';
@@ -56,6 +57,7 @@ import { filterByTags } from '../../../../filterByTags';
     BackButtonComponent,
     IonicModule,
     MatIconModule,
+    MatTooltipModule,
     TranslocoModule,
   ],
 })
@@ -73,6 +75,10 @@ export class StudyPageComponent implements OnInit, OnDestroy {
   public previousIsPossible = computed(() => this.currentIndex() > 0);
   public previousIsAllowed = computed(
     () => this.isPremium() || !this.usedPrevious()
+  );
+  /** Previous is possible but needs Premium: the button shows the badge. */
+  public previousIsLocked = computed(
+    () => this.previousIsPossible() && !this.previousIsAllowed()
   );
   public nextIsPossible = computed(
     () => this.currentIndex() < this.cardsStudied()

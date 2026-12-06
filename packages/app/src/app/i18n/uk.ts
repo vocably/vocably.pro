@@ -218,6 +218,8 @@ export const uk = {
   'decks.lexicala_dialog.close': 'Закрити',
   'decks.no_decks.no_cards': 'У цій колекції поки що немає карток.',
   'decks.study.previous_card': 'Попередня картка',
+  'decks.study.previous_card_locked':
+    'Без Premium повернутися до попередньої картки можна один раз за навчальну сесію. З Premium такого обмеження немає.',
   'decks.study.next_card': 'Наступна картка',
   'decks.study.loading': 'Навчальна сесія...',
   'decks.study.reload':

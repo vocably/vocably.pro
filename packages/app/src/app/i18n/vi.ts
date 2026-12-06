@@ -211,6 +211,8 @@ export const vi = {
   'decks.lexicala_dialog.close': 'Đóng',
   'decks.no_decks.no_cards': 'Chưa có thẻ nào trong bộ sưu tập này.',
   'decks.study.previous_card': 'Thẻ trước',
+  'decks.study.previous_card_locked':
+    'Khi không có Premium, bạn có thể quay lại thẻ trước một lần trong mỗi phiên học. Với Premium, không có giới hạn này.',
   'decks.study.next_card': 'Thẻ tiếp theo',
   'decks.study.loading': 'Phiên học...',
   'decks.study.reload': 'Vui lòng tải lại trang để thử lại.',
