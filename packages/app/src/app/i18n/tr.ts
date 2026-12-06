@@ -293,6 +293,8 @@ export const tr = {
   'membership_selector.cards_per_day':
     'günde en fazla {{count}} kart ekleyebilirsiniz',
   'membership_selector.unlimited': 'istediğiniz kadar kart ekleyebilirsiniz',
+  'membership_selector.previous_card': 'Çalışırken önceki karta geri dönme',
+  'membership_selector.once_per_session': 'Oturum başına bir kez',
   'membership_selector.frequency_indicator': 'Sıklık göstergesi',
   'membership_selector.limited': 'Sınırlı',
   'membership_selector.unlimited_short': 'Sınırsız',

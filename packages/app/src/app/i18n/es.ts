@@ -295,6 +295,9 @@ export const es = {
     'no puedes agregar más de {{count}} tarjetas por día',
   'membership_selector.unlimited':
     'puedes agregar todas las tarjetas que quieras',
+  'membership_selector.previous_card':
+    'Volver a la tarjeta anterior durante el estudio',
+  'membership_selector.once_per_session': 'Una vez por sesión',
   'membership_selector.frequency_indicator': 'Indicador de frecuencia',
   'membership_selector.limited': 'Limitado',
   'membership_selector.unlimited_short': 'Ilimitado',

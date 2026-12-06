@@ -261,6 +261,8 @@ export const zhTW = {
   'membership_selector.card_saving': '當卡片集達到 {{count}} 張卡片時，',
   'membership_selector.cards_per_day': '你每天最多只能新增 {{count}} 張卡片',
   'membership_selector.unlimited': '你可以新增任意數量的卡片',
+  'membership_selector.previous_card': '學習時返回上一張單字卡',
+  'membership_selector.once_per_session': '每次學習一次',
   'membership_selector.frequency_indicator': '字詞頻率指標',
   'membership_selector.limited': '有限制',
   'membership_selector.unlimited_short': '無限制',

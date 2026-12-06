@@ -288,6 +288,9 @@ export const en = {
   'membership_selector.cards_per_day':
     'you can add no more than {{count}} cards per day',
   'membership_selector.unlimited': 'you can add as many cards as you want',
+  'membership_selector.previous_card':
+    'Go back to a previous card while studying',
+  'membership_selector.once_per_session': 'Once per session',
   'membership_selector.frequency_indicator': 'Frequency indicator',
   'membership_selector.limited': 'Limited',
   'membership_selector.unlimited_short': 'Unlimited',

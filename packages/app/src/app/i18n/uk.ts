@@ -292,6 +292,9 @@ export const uk = {
   'membership_selector.cards_per_day':
     'можна додавати не більше {{count}} карток на день',
   'membership_selector.unlimited': 'можна додавати скільки завгодно карток',
+  'membership_selector.previous_card':
+    'Повернення до попередньої картки під час навчання',
+  'membership_selector.once_per_session': 'Один раз за сесію',
   'membership_selector.frequency_indicator': 'Індикатор частотності',
   'membership_selector.limited': 'Обмежено',
   'membership_selector.unlimited_short': 'Без обмежень',

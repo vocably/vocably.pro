@@ -293,6 +293,9 @@ export const ru = {
   'membership_selector.cards_per_day':
     'можно добавлять не больше {{count}} карточек в день',
   'membership_selector.unlimited': 'можно добавлять сколько угодно карточек',
+  'membership_selector.previous_card':
+    'Возврат к предыдущей карточке во время обучения',
+  'membership_selector.once_per_session': 'Один раз за сессию',
   'membership_selector.frequency_indicator': 'Индикатор частотности',
   'membership_selector.limited': 'Ограничено',
   'membership_selector.unlimited_short': 'Без ограничений',
