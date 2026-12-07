@@ -72,6 +72,9 @@ const localeMap: Record<string, string[]> = {
   vi: ['vi'],
   zh: ['zh-Hans'],
   'zh-TW': ['zh-Hant'],
+  pl: ['pl'],
+  sk: ['sk'],
+  cs: ['cs'],
 };
 
 // Versions whose screenshots can still be edited.

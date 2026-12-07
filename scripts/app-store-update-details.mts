@@ -340,6 +340,105 @@ Thành thạo một ngôn ngữ nghĩa là sử dụng nó và nhớ từng từ
       '葡萄牙文,阿拉伯文,背單字,記單字,外語,學習,發音,音標,例句,記憶卡,單字本,複習,測驗,荷蘭文,越南文,口說,聽力,查單字,辭典,間隔重複,翻譯,字彙',
     promo: '',
   },
+  pl: {
+    name: 'Vocably: słownik i fiszki',
+    subtitle: 'Angielski, niemiecki i inne',
+    description: `Słownik stworzony z myślą o osobach uczących się języków.
+
+Tłumacz dowolne słowa i frazy. Zapisuj tłumaczenia jako dopracowane fiszki. Zapamiętuj je dzięki quizom i pytaniom.
+
+Co możesz robić z Vocably:
+
+- Słyszysz lub widzisz słowo w prawdziwym życiu: przetłumacz je w aplikacji mobilnej → zapisz → ucz się
+- Chcesz coś powiedzieć, ale nie znasz słowa? Wyszukaj je w swoim języku ojczystym → zapisz → ucz się
+- Widzisz nowe słowo na dowolnej stronie w Safari na iOS: zaznacz → przetłumacz → zapisz → ucz się
+- Vocably jest też dostępne jako rozszerzenie przeglądarki na komputer
+
+Większość fiszek utworzonych w Vocably automatycznie zawiera:
+
+- Część mowy
+- Rodzaj (jeśli dotyczy)
+- Transkrypcję IPA
+- Wymowę
+- Tłumaczenia
+- Definicje
+- Przykłady użycia
+
+Ucz się fiszek metodą powtórek w odstępach (SRS) — sprawdzonym sposobem na skuteczne zapamiętywanie dużej ilości informacji.
+
+Znać język to używać go i pamiętać każde słowo. Właśnie po to powstało Vocably.
+
+Warunki korzystania (EULA): ${eula}`,
+    keywords:
+      'tłumacz,hiszpański,francuski,włoski,słówka,nauka,wymowa,tłumaczenie,język,powtórki',
+    promo: '',
+  },
+  sk: {
+    name: 'Vocably: slovník a kartičky',
+    subtitle: 'Angličtina, nemčina a ďalšie',
+    description: `Slovník vytvorený pre tých, ktorí sa učia jazyky.
+
+Prekladajte akékoľvek slová a frázy. Ukladajte si preklady ako kvalitné kartičky. Zapamätajte si ich pomocou kvízov a otázok.
+
+Čo môžete s Vocably robiť:
+
+- Počujete alebo vidíte slovo v skutočnom živote: preložte ho v mobilnej aplikácii → uložte → učte sa
+- Chcete niečo povedať, ale nepoznáte slovo? Vyhľadajte ho vo svojom materinskom jazyku → uložte → učte sa
+- Vidíte nové slovo na akomkoľvek webe v Safari pre iOS: označte → preložte → uložte → učte sa
+- Vocably je dostupné aj ako rozšírenie prehliadača pre počítač
+
+Väčšina kartičiek vytvorených vo Vocably automaticky obsahuje:
+
+- Slovný druh
+- Rod (ak sa uplatňuje)
+- Prepis IPA
+- Výslovnosť
+- Preklady
+- Definície
+- Príklady použitia
+
+Učte sa kartičky metódou rozloženého opakovania (SRS) — overeným spôsobom, ako efektívne zvládnuť a zapamätať si veľa informácií.
+
+Ovládať jazyk znamená používať ho a pamätať si každé slovo. Presne na to vzniklo Vocably.
+
+Podmienky používania (EULA): ${eula}`,
+    keywords:
+      'prekladač,španielčina,francúzština,taliančina,slovíčka,výučba,výslovnosť,preklad,jazyk',
+    promo: '',
+  },
+  cs: {
+    name: 'Vocably: slovník a kartičky',
+    subtitle: 'Angličtina, němčina a další',
+    description: `Slovník vytvořený pro ty, kdo se učí jazyky.
+
+Překládejte jakákoli slova a fráze. Ukládejte si překlady jako kvalitní kartičky. Zapamatujte si je pomocí kvízů a otázek.
+
+Co můžete s Vocably dělat:
+
+- Slyšíte nebo vidíte slovo ve skutečném životě: přeložte ho v mobilní aplikaci → uložte → učte se
+- Chcete něco říct, ale neznáte slovo? Vyhledejte ho ve svém mateřském jazyce → uložte → učte se
+- Vidíte nové slovo na jakémkoli webu v Safari pro iOS: označte → přeložte → uložte → učte se
+- Vocably je dostupné také jako rozšíření prohlížeče pro počítač
+
+Většina kartiček vytvořených ve Vocably automaticky obsahuje:
+
+- Slovní druh
+- Rod (pokud se uplatňuje)
+- Přepis IPA
+- Výslovnost
+- Překlady
+- Definice
+- Příklady použití
+
+Učte se kartičky metodou rozloženého opakování (SRS) — ověřeným způsobem, jak efektivně zvládnout a zapamatovat si velké množství informací.
+
+Ovládat jazyk znamená používat ho a pamatovat si každé slovo. Přesně proto vzniklo Vocably.
+
+Podmínky použití (EULA): ${eula}`,
+    keywords:
+      'překladač,španělština,francouzština,italština,slovíčka,výuka,výslovnost,překlad,jazyk',
+    promo: '',
+  },
 };
 
 // Interface language → App Store localizations it is written to.
@@ -353,6 +452,9 @@ const localeMap: Record<string, string[]> = {
   vi: ['vi'],
   zh: ['zh-Hans'],
   'zh-TW': ['zh-Hant'],
+  pl: ['pl'],
+  sk: ['sk'],
+  cs: ['cs'],
 };
 
 const limits: Record<keyof Details, number> = {

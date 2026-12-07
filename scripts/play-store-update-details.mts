@@ -314,6 +314,95 @@ Thành thạo một ngôn ngữ nghĩa là sử dụng nó và nhớ từng từ
 
 掌握一門語言，代表使用它並記住每一個單字。Vocably 正是為此而生。`,
   },
+  pl: {
+    title: 'Vocably: słownik i fiszki',
+    shortDescription:
+      'Tłumacz dowolne słowa i frazy, zapisuj je jako fiszki i ucz się ich',
+    fullDescription: `Słownik AI, który zamienia każde tłumaczenie w dopracowane fiszki.
+
+Obsługuje angielski, hiszpański, niemiecki, francuski, włoski i 108 innych języków.
+
+Co możesz robić z Vocably:
+
+- Generuj listy fiszek na podstawie polecenia
+- Słyszysz lub widzisz słowo w prawdziwym życiu: przetłumacz je w aplikacji mobilnej → zapisz → ucz się
+- Chcesz coś powiedzieć, ale nie znasz słowa? Wyszukaj je w swoim języku ojczystym → zapisz → ucz się
+- Widzisz nowe słowo na stronie lub w e-mailu: zaznacz je → dotknij ⠇ → „${menuItem}” → zapisz → ucz się
+- Vocably jest też dostępne jako rozszerzenie przeglądarki na komputer
+
+Każda fiszka utworzona w Vocably zawiera:
+
+- Część mowy
+- Rodzaj (jeśli dotyczy)
+- Transkrypcję IPA
+- Wymowę
+- Tłumaczenia
+- Definicje
+- Przykłady użycia
+
+Ucz się fiszek metodą powtórek w odstępach (SRS) — sprawdzonym sposobem na skuteczne zapamiętywanie dużej ilości informacji.
+
+Znać język to używać go i pamiętać każde słowo. Właśnie po to powstało Vocably.`,
+  },
+  sk: {
+    title: 'Vocably: slovník a kartičky',
+    shortDescription:
+      'Prekladajte, ukladajte a učte sa akékoľvek slová a frázy',
+    fullDescription: `Slovník s AI, ktorý z každého prekladu vytvorí kvalitné kartičky.
+
+Podporuje angličtinu, španielčinu, nemčinu, francúzštinu, taliančinu a ďalších 108 jazykov.
+
+Čo môžete s Vocably robiť:
+
+- Generujte zoznamy kartičiek podľa zadania
+- Počujete alebo vidíte slovo v skutočnom živote: preložte ho v mobilnej aplikácii → uložte → učte sa
+- Chcete niečo povedať, ale nepoznáte slovo? Vyhľadajte ho vo svojom materinskom jazyku → uložte → učte sa
+- Vidíte nové slovo na webe alebo v e-maile: označte ho → ťuknite na ⠇ → „${menuItem}“ → uložte → učte sa
+- Vocably je dostupné aj ako rozšírenie prehliadača pre počítač
+
+Každá kartička vytvorená vo Vocably obsahuje:
+
+- Slovný druh
+- Rod (ak sa uplatňuje)
+- Prepis IPA
+- Výslovnosť
+- Preklady
+- Definície
+- Príklady použitia
+
+Učte sa kartičky metódou rozloženého opakovania (SRS) — overeným spôsobom, ako efektívne zvládnuť a zapamätať si veľa informácií.
+
+Ovládať jazyk znamená používať ho a pamätať si každé slovo. Presne na to vzniklo Vocably.`,
+  },
+  cs: {
+    title: 'Vocably: slovník a kartičky',
+    shortDescription: 'Překládejte, ukládejte a učte se jakákoli slova a fráze',
+    fullDescription: `Slovník s AI, který z každého překladu vytvoří kvalitní kartičky.
+
+Podporuje angličtinu, španělštinu, němčinu, francouzštinu, italštinu a dalších 108 jazyků.
+
+Co můžete s Vocably dělat:
+
+- Generujte seznamy kartiček podle zadání
+- Slyšíte nebo vidíte slovo ve skutečném životě: přeložte ho v mobilní aplikaci → uložte → učte se
+- Chcete něco říct, ale neznáte slovo? Vyhledejte ho ve svém mateřském jazyce → uložte → učte se
+- Vidíte nové slovo na webu nebo v e-mailu: označte ho → klepněte na ⠇ → „${menuItem}“ → uložte → učte se
+- Vocably je dostupné také jako rozšíření prohlížeče pro počítač
+
+Každá kartička vytvořená ve Vocably obsahuje:
+
+- Slovní druh
+- Rod (pokud se uplatňuje)
+- Přepis IPA
+- Výslovnost
+- Překlady
+- Definice
+- Příklady použití
+
+Učte se kartičky metodou rozloženého opakování (SRS) — ověřeným způsobem, jak efektivně zvládnout a zapamatovat si velké množství informací.
+
+Ovládat jazyk znamená používat ho a pamatovat si každé slovo. Přesně proto vzniklo Vocably.`,
+  },
 };
 
 // Interface language → Google Play listing languages it is written to.
@@ -327,6 +416,9 @@ const localeMap: Record<string, string[]> = {
   vi: ['vi'],
   zh: ['zh-CN'],
   'zh-TW': ['zh-TW'],
+  pl: ['pl-PL'],
+  sk: ['sk'],
+  cs: ['cs-CZ'],
 };
 
 const limits: Record<keyof Details, number> = {

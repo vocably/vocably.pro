@@ -51,6 +51,15 @@ const whatsNew: Record<string, string> = {
   ].join('\n'),
   zh: ['- 发现有问题的单词卡？告诉作者，它将为所有人改进。'].join('\n'),
   'zh-TW': ['- 發現有問題的單字卡？告訴作者，它將為所有人改進。'].join('\n'),
+  pl: [
+    '- Widzisz słabą fiszkę? Daj znać autorowi, a zostanie poprawiona dla wszystkich.',
+  ].join('\n'),
+  sk: [
+    '- Narazili ste na zlú kartičku? Dajte vedieť autorovi a bude vylepšená pre všetkých.',
+  ].join('\n'),
+  cs: [
+    '- Narazili jste na špatnou kartičku? Dejte vědět autorovi a bude vylepšena pro všechny.',
+  ].join('\n'),
 };
 
 // Appended to every "What's New".
@@ -64,6 +73,9 @@ const whatsNewOutro: Record<string, string> = {
   vi: 'Vocably đang ngày càng tốt hơn, các bạn ơi!',
   zh: 'Vocably 越来越好啦，朋友们！',
   'zh-TW': 'Vocably 越來越好囉，朋友們！',
+  pl: 'Vocably jest coraz lepsze, przyjaciele!',
+  sk: 'Vocably sa zlepšuje, priatelia!',
+  cs: 'Vocably se zlepšuje, přátelé!',
 };
 
 for (const language of Object.keys(whatsNew)) {
@@ -83,6 +95,9 @@ const localeMap: Record<string, string[]> = {
   vi: ['vi'],
   zh: ['zh-Hans'],
   'zh-TW': ['zh-Hant'],
+  pl: ['pl'],
+  sk: ['sk'],
+  cs: ['cs'],
 };
 
 const limit = 4000;

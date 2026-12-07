@@ -59,6 +59,9 @@ const localeMap: Record<string, string[]> = {
   vi: ['vi'],
   zh: ['zh-CN'],
   'zh-TW': ['zh-TW'],
+  pl: ['pl-PL'],
+  sk: ['sk'],
+  cs: ['cs-CZ'],
 };
 
 const args = process.argv.slice(2);
