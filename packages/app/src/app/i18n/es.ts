@@ -219,7 +219,7 @@ export const es = {
   'decks.no_decks.no_cards': 'Aún no hay tarjetas en esta colección.',
   'decks.study.previous_card': 'Tarjeta anterior',
   'decks.study.previous_card_locked':
-    'Sin Premium, puedes volver a la tarjeta anterior una vez por sesión de estudio. Con Premium no existe este límite.',
+    'En la versión gratuita, puedes volver a la tarjeta anterior una vez por sesión. Con Premium, cuantas veces quieras.',
   'decks.study.next_card': 'Tarjeta siguiente',
   'decks.study.loading': 'Sesión de estudio...',
   'decks.study.reload': 'Por favor, recarga la página e inténtalo de nuevo.',

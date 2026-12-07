@@ -219,7 +219,7 @@ export const ru = {
   'decks.no_decks.no_cards': 'В этой коллекции пока нет карточек.',
   'decks.study.previous_card': 'Предыдущая карточка',
   'decks.study.previous_card_locked':
-    'Без Premium вернуться к предыдущей карточке можно один раз за учебную сессию. С Premium такого ограничения нет.',
+    'В бесплатной версии можно вернуться к предыдущей карточке один раз за сессию. С Premium — сколько угодно.',
   'decks.study.next_card': 'Следующая карточка',
   'decks.study.loading': 'Учебная сессия...',
   'decks.study.reload':

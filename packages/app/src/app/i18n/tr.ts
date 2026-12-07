@@ -222,7 +222,7 @@ export const tr = {
   'decks.no_decks.no_cards': 'Bu koleksiyonda henüz kart yok.',
   'decks.study.previous_card': 'Önceki kart',
   'decks.study.previous_card_locked':
-    'Premium olmadan, her çalışma oturumunda önceki karta bir kez geri dönebilirsiniz. Premium ile böyle bir sınır yoktur.',
+    'Ücretsiz sürümde her oturumda önceki karta bir kez dönebilirsiniz. Premium ile istediğiniz kadar.',
   'decks.study.next_card': 'Sonraki kart',
   'decks.study.loading': 'Çalışma oturumu...',
   'decks.study.reload': 'Lütfen tekrar denemek için sayfayı yenileyin.',

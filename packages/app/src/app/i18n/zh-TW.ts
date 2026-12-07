@@ -200,7 +200,7 @@ export const zhTW = {
   'decks.no_decks.no_cards': '此卡片集中還沒有卡片。',
   'decks.study.previous_card': '上一張單字卡',
   'decks.study.previous_card_locked':
-    '未訂閱 Premium 時，每次學習只能返回上一張單字卡一次。訂閱 Premium 後沒有此限制。',
+    '免費版每次學習只能返回上一張單字卡一次。訂閱 Premium 後可隨時返回，不限次數。',
   'decks.study.next_card': '下一張單字卡',
   'decks.study.loading': '正在載入學習階段…',
   'decks.study.reload': '請重新載入頁面再試一次。',

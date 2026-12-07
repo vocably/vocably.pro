@@ -199,7 +199,7 @@ export const zh = {
   'decks.no_decks.no_cards': '此卡组中还没有卡片。',
   'decks.study.previous_card': '上一张单词卡',
   'decks.study.previous_card_locked':
-    '未开通 Premium 时，每次学习只能返回上一张单词卡一次。开通 Premium 后没有此限制。',
+    '免费版每次学习只能返回上一张单词卡一次。开通 Premium 后可随时返回，不限次数。',
   'decks.study.next_card': '下一张单词卡',
   'decks.study.loading': '正在准备学习…',
   'decks.study.reload': '请刷新页面后重试。',
