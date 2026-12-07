@@ -14,12 +14,12 @@ export const AppStoreHeader = () => (
       <>
         <Screenshot>
           <Placeholder format={format}>
-            {/* The block's center sits at a third of the height. The title, flags
+            {/* The block's center sits slightly above the middle. The title, flags
                 and subtitle fit its width. */}
             <div
               style={{
                 position: 'absolute',
-                top: '40%',
+                top: '45%',
                 left: '50%',
                 transform: 'translate(-50%, -50%)',
                 width: '100%',

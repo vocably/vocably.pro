@@ -162,7 +162,10 @@ export const PanoramaBackground = ({ format, index, count }: Props) => {
         width: fullWidth,
         height,
         backgroundColor: base,
-        backgroundImage: `linear-gradient(to top, ${ruleColor} ${line}px, transparent ${line}px)`,
+        backgroundImage:
+          format.ruled === false
+            ? undefined
+            : `linear-gradient(to top, ${ruleColor} ${line}px, transparent ${line}px)`,
         backgroundSize: `100% ${row}px`,
       }}
     >

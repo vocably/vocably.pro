@@ -7,6 +7,8 @@ export type AssetFormat = {
   width: number;
   height: number;
   gap?: number;
+  // Whether the background paper has horizontal rules. Defaults to true.
+  ruled?: boolean;
 };
 
 // https://developer.apple.com/help/app-store-connect/reference/screenshot-specifications
@@ -36,6 +38,7 @@ export const formats: AssetFormat[] = [
     name: 'Header',
     width: 5244,
     height: 2950,
+    ruled: false,
   },
   {
     id: 'ios-search-results',
@@ -43,6 +46,7 @@ export const formats: AssetFormat[] = [
     name: 'Search results',
     width: 5244,
     height: 2950,
+    ruled: false,
   },
   {
     id: 'play-phone',

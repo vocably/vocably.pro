@@ -32,7 +32,7 @@ Validate every change on http://localhost:8060 before calling it done. If the de
 
 ## Structure
 
-- `src/formats/index.ts`: `AssetFormat` list (id, store, name, width, height, optional `gap`), `getFormat(id)` and `panoramaSize(format, count)`. `gap` is the space the store shows between two screenshots, in the format's pixels. Neither store publishes it, so the values are estimates. The pixel sizes follow Apple's and Google's specs, which are linked in the file. `id` becomes the exported ZIP name (`<id>.zip`).
+- `src/formats/index.ts`: `AssetFormat` list (id, store, name, width, height, optional `gap` and `ruled`), `getFormat(id)` and `panoramaSize(format, count)`. `gap` is the space the store shows between two screenshots, in the format's pixels. Neither store publishes it, so the values are estimates. `ruled: false` leaves out the background's horizontal lines (the App Store header and search results). The pixel sizes follow Apple's and Google's specs, which are linked in the file. `id` becomes the exported ZIP name (`<id>.zip`).
 - `src/languages.ts`: the interface languages. The code becomes the folder name in the ZIP.
 - `src/flags.ts`: per interface language, the study-language flags the first screenshot shows (`languages`). Device components spread `flags[language]` into `<Languages>`.
 - `src/devices/`: one component per format (`IPhone65`, `IPad13`, `PlayPhone`, …), mapped by format id in `devices/index.ts`. Each renders `<Device format={format}>{(language) => <Screenshot>…</Screenshot>}</Device>`.
