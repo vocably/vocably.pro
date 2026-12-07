@@ -390,6 +390,9 @@ export const DashboardScreen: FC<Props> = ({ navigation }) => {
 
   const keyExtractor = buildKeyExtractor(JSON.stringify(deck.settings));
 
+  const isSectionList =
+    isRandomEnabledResult.value === false && isStatsViewEnabledResult.value;
+
   return (
     <ScreenLayout
       header={
@@ -620,10 +623,7 @@ export const DashboardScreen: FC<Props> = ({ navigation }) => {
             }}
             sections={sections}
             data={cards}
-            useSectionList={
-              isRandomEnabledResult.value === false &&
-              isStatsViewEnabledResult.value
-            }
+            useSectionList={isSectionList}
             ItemSeparatorComponent={Separator}
             keyExtractor={keyExtractor}
             stickySectionHeadersEnabled={true}
@@ -730,7 +730,7 @@ export const DashboardScreen: FC<Props> = ({ navigation }) => {
                 </>
               );
             }}
-            renderItem={({ item }) => (
+            renderItem={({ item, index }) => (
               <View
                 style={{
                   backgroundColor: theme.colors.background,
@@ -743,7 +743,9 @@ export const DashboardScreen: FC<Props> = ({ navigation }) => {
                   justifyContent: 'center',
                   paddingHorizontal: mainPadding,
                   paddingBottom: 16,
-                  paddingTop: 12,
+                  // The section header already provides the spacing
+                  // above the first card of a group
+                  paddingTop: isSectionList && index === 0 ? 0 : 12,
                 }}
               >
                 <CardListItem
