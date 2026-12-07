@@ -4,9 +4,12 @@ import { get } from 'lodash-es';
 import { send } from './brevo';
 
 const templates = {
+  cs: 49,
   es: 18,
+  pl: 47,
   pt: 36,
   ru: 7,
+  sk: 48,
   tr: 35,
   uk: 9,
   vi: 34,
