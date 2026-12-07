@@ -10,6 +10,9 @@ export const languages = [
   'vi',
   'zh',
   'zh-TW',
+  'pl',
+  'sk',
+  'cs',
 ] as const;
 
 export type Language = (typeof languages)[number];
@@ -24,4 +27,7 @@ export const languageNames: Record<Language, string> = {
   vi: 'Vietnamese',
   zh: 'Simplified Chinese',
   'zh-TW': 'Traditional Chinese',
+  pl: 'Polish',
+  sk: 'Slovak',
+  cs: 'Czech',
 };

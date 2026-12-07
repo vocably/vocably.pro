@@ -32,4 +32,7 @@ export const flags: Record<Language, FlagSet> = {
   vi: { languages: defaultLanguages },
   zh: { languages: defaultLanguages },
   'zh-TW': { languages: defaultLanguages },
+  pl: { languages: defaultLanguages },
+  sk: { languages: defaultLanguages },
+  cs: { languages: defaultLanguages },
 };

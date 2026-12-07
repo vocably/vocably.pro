@@ -7,6 +7,9 @@ import { es } from './es';
 import { pt } from './pt';
 import { zh } from './zh';
 import { zhTW } from './zh-TW';
+import { pl } from './pl';
+import { sk } from './sk';
+import { cs } from './cs';
 import { Translations } from '@vocably/browser-i18n';
 
 export const translations: Translations = {
@@ -19,4 +22,7 @@ export const translations: Translations = {
   pt,
   zh,
   'zh-TW': zhTW,
+  pl,
+  sk,
+  cs,
 };

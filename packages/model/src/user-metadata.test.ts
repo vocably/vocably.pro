@@ -6,6 +6,9 @@ describe('parseLocale', () => {
     expect(parseLocale('pt-BR')).toEqual('pt');
     expect(parseLocale('PT')).toEqual('pt');
     expect(parseLocale('uk_UA')).toEqual('uk');
+    expect(parseLocale('pl-PL')).toEqual('pl');
+    expect(parseLocale('sk-SK')).toEqual('sk');
+    expect(parseLocale('cs-CZ')).toEqual('cs');
   });
 
   it('resolves Traditional Chinese tags', () => {

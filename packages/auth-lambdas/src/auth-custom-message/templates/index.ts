@@ -8,6 +8,9 @@ import { uk } from './uk';
 import { vi } from './vi';
 import { zh } from './zh';
 import { zhTW } from './zh-TW';
+import { pl } from './pl';
+import { sk } from './sk';
+import { cs } from './cs';
 
 export { AuthEmailTranslation } from './en';
 
@@ -21,6 +24,9 @@ const translations: Record<Locale, AuthEmailTranslation> = {
   pt,
   zh,
   'zh-TW': zhTW,
+  pl,
+  sk,
+  cs,
 };
 
 /**

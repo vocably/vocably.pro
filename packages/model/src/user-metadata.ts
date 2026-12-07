@@ -28,7 +28,10 @@ export type Locale =
   | 'es'
   | 'pt'
   | 'zh'
-  | 'zh-TW';
+  | 'zh-TW'
+  | 'pl'
+  | 'sk'
+  | 'cs';
 
 export const locales: Locale[] = [
   'en',
@@ -40,6 +43,9 @@ export const locales: Locale[] = [
   'pt',
   'zh',
   'zh-TW',
+  'pl',
+  'sk',
+  'cs',
 ];
 
 /**

@@ -7,6 +7,9 @@ import { es } from './es';
 import { pt } from './pt';
 import { zh } from './zh';
 import { zhTW } from './zh-TW';
+import { pl } from './pl';
+import { sk } from './sk';
+import { cs } from './cs';
 import {
   languageTranslations,
   messageTranslations,
@@ -79,5 +82,23 @@ export const translations: Translations = {
     ...sharedLanguage('zh-TW'),
     ...languageTranslations['zh-TW'],
     ...messageTranslations['zh-TW'],
+  },
+  pl: {
+    ...pl,
+    ...sharedLanguage('pl'),
+    ...languageTranslations['pl'],
+    ...messageTranslations['pl'],
+  },
+  sk: {
+    ...sk,
+    ...sharedLanguage('sk'),
+    ...languageTranslations['sk'],
+    ...messageTranslations['sk'],
+  },
+  cs: {
+    ...cs,
+    ...sharedLanguage('cs'),
+    ...languageTranslations['cs'],
+    ...messageTranslations['cs'],
   },
 };

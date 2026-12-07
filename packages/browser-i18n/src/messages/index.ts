@@ -8,6 +8,9 @@ import { es } from './es';
 import { pt } from './pt';
 import { zh } from './zh';
 import { zhTW } from './zh-TW';
+import { pl } from './pl';
+import { sk } from './sk';
+import { cs } from './cs';
 
 export const messageTranslations: Translations = {
   en,
@@ -19,4 +22,7 @@ export const messageTranslations: Translations = {
   pt,
   zh,
   'zh-TW': zhTW,
+  pl,
+  sk,
+  cs,
 };

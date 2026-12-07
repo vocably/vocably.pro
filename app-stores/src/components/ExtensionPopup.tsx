@@ -10,6 +10,9 @@ import { uk } from '../../../packages/extension-content-ui/src/i18n/uk';
 import { vi } from '../../../packages/extension-content-ui/src/i18n/vi';
 import { zh } from '../../../packages/extension-content-ui/src/i18n/zh';
 import { zhTW } from '../../../packages/extension-content-ui/src/i18n/zh-TW';
+import { pl } from '../../../packages/extension-content-ui/src/i18n/pl';
+import { sk } from '../../../packages/extension-content-ui/src/i18n/sk';
+import { cs } from '../../../packages/extension-content-ui/src/i18n/cs';
 import type { Language } from '../languages';
 import { Logo } from './Logo';
 
@@ -25,6 +28,9 @@ const popupTranslations: Record<Language, Record<string, string>> = {
   vi,
   zh,
   'zh-TW': zhTW,
+  pl,
+  sk,
+  cs,
 };
 
 // Colors of the extension's light theme (packages/styles/_variables.scss).

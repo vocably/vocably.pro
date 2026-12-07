@@ -8,6 +8,9 @@ import { es } from './es';
 import { pt } from './pt';
 import { zh } from './zh';
 import { zhTW } from './zh-TW';
+import { pl } from './pl';
+import { sk } from './sk';
+import { cs } from './cs';
 
 export type Translations = Record<Locale, Record<string, string>>;
 
@@ -101,4 +104,7 @@ export const languageTranslations: Translations = {
   pt,
   zh,
   'zh-TW': zhTW,
+  pl,
+  sk,
+  cs,
 };

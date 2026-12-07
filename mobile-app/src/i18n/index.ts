@@ -17,6 +17,9 @@ import uk from './locales/uk';
 import vi from './locales/vi';
 import zh from './locales/zh';
 import zhTW from './locales/zh-TW';
+import pl from './locales/pl';
+import sk from './locales/sk';
+import cs from './locales/cs';
 
 void i18n.use(initReactI18next).init({
   resources: {
@@ -29,6 +32,9 @@ void i18n.use(initReactI18next).init({
     vi: { translation: vi },
     zh: { translation: zh },
     'zh-TW': { translation: zhTW },
+    pl: { translation: pl },
+    sk: { translation: sk },
+    cs: { translation: cs },
   },
   lng: detectInitialLocale(),
   fallbackLng: DEFAULT_LOCALE,

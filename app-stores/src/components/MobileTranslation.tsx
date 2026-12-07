@@ -106,6 +106,27 @@ const translations: Record<Language, Copy> = {
     settings: '設定',
     examples: '例句',
   },
+  pl: {
+    myCards: 'Moje fiszki',
+    lookUp: 'Słownik',
+    tools: 'Narzędzia',
+    settings: 'Ustawienia',
+    examples: 'Przykłady',
+  },
+  sk: {
+    myCards: 'Moje kartičky',
+    lookUp: 'Slovník',
+    tools: 'Nástroje',
+    settings: 'Nastavenia',
+    examples: 'Príklady',
+  },
+  cs: {
+    myCards: 'Moje kartičky',
+    lookUp: 'Slovník',
+    tools: 'Nástroje',
+    settings: 'Nastavení',
+    examples: 'Příklady',
+  },
 };
 
 const Icon = ({

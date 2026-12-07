@@ -7,7 +7,10 @@ export type SupportedLocale =
   | 'vi'
   | 'tr'
   | 'zh'
-  | 'zh-TW';
+  | 'zh-TW'
+  | 'pl'
+  | 'sk'
+  | 'cs';
 
 export const SUPPORTED_LOCALES: ReadonlyArray<{
   code: SupportedLocale;
@@ -16,9 +19,12 @@ export const SUPPORTED_LOCALES: ReadonlyArray<{
   { code: 'en', label: 'English' },
   { code: 'zh', label: '简体中文' },
   { code: 'zh-TW', label: '繁體中文' },
+  { code: 'cs', label: 'Čeština' },
   { code: 'es', label: 'Español' },
+  { code: 'pl', label: 'Polski' },
   { code: 'pt', label: 'Português (Brasil)' },
   { code: 'ru', label: 'Русский' },
+  { code: 'sk', label: 'Slovenčina' },
   { code: 'tr', label: 'Türkçe' },
   { code: 'uk', label: 'Українська' },
   { code: 'vi', label: 'Tiếng Việt' },
