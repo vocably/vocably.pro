@@ -252,15 +252,12 @@ export const DashboardFewCards: FC<Props> = ({
               >
                 {t('dashboard.fewCards.title', { count: cardsCount })}
               </Text>
-              <Text
-                style={{ textAlign: 'center', fontSize: 15, opacity: 0.85 }}
-              >
+              <Text style={{ textAlign: 'center', opacity: 0.85 }}>
                 {t('dashboard.fewCards.message')}
               </Text>
               <Text
                 style={{
                   textAlign: 'center',
-                  fontSize: 15,
                   fontWeight: '600',
                   color: theme.colors.primary,
                 }}

@@ -188,7 +188,6 @@ const StepCard: FC<
               style={{
                 color: theme.colors.onPrimary,
                 fontWeight: '700',
-                fontSize: 15,
               }}
             >
               {step}

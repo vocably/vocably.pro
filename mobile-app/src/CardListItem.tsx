@@ -84,7 +84,7 @@ export const CardListItem: FC<Props> = ({
           </Snackbar>
         </Portal>
       )}
-      <View style={{ marginTop: 8 }}>
+      <View style={{ marginTop: 7 }}>
         <CardDefinition
           card={card}
           lookUpDisabled={disabledModalLookup}
@@ -92,7 +92,7 @@ export const CardListItem: FC<Props> = ({
         />
       </View>
       {showExamples && card.example && (
-        <View style={{ marginTop: 8, gap: 6 }}>
+        <View style={{ marginTop: 7, gap: 5 }}>
           <Text style={{ fontWeight: 'bold' }}>{t('common.examples')}</Text>
           <CardExample
             example={card.example}
@@ -104,7 +104,7 @@ export const CardListItem: FC<Props> = ({
       {(card.tags.length > 0 || savingTagsInProgress) && (
         <View
           style={{
-            marginTop: 8,
+            marginTop: 12,
             display: 'flex',
             flexDirection: 'row',
             flexWrap: 'wrap',

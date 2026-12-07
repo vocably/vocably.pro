@@ -73,7 +73,7 @@ export const CardListItemHeaderRtl: FC<Props> = ({
                   : undefined
               }
               style={{
-                transform: [{ translateY: Platform.OS === 'android' ? 6 : 2 }],
+                transform: [{ translateY: Platform.OS === 'android' ? 6 : 1 }],
                 justifyContent: 'center',
               }}
             />

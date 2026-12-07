@@ -418,7 +418,7 @@ export const DashboardEmptyState: FC<Props> = ({
               >
                 {t('dashboard.empty.title')}
               </Text>
-              <Text style={{ textAlign: 'center', fontSize: 15, opacity: 0.8 }}>
+              <Text style={{ textAlign: 'center', opacity: 0.8 }}>
                 {t('dashboard.empty.subtitle')}
               </Text>
             </Animated.View>

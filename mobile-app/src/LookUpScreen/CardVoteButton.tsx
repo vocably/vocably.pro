@@ -162,7 +162,7 @@ export const CardVoteButton: FC<Props> = ({ card, context }) => {
         onPress={() => setVisible(true)}
         accessibilityLabel={t('cardVote.accessibilityLabel')}
         style={{ margin: 0 }}
-        size={24 * fontScale}
+        size={20 * fontScale}
       />
       <Modal
         visible={isModalVisible}

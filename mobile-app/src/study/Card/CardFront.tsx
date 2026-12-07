@@ -112,7 +112,7 @@ export const CardFront: FC<Props> = ({
                     {
                       translateY:
                         Platform.OS === 'ios'
-                          ? -1 * fontScale
+                          ? -2 * fontScale
                           : 3 * 1.2 * fontScale,
                     },
                   ],
@@ -155,7 +155,7 @@ export const CardFront: FC<Props> = ({
       {inflections.length > 0 && (
         <View style={{ marginTop: 10, gap: 2 }}>
           {inflections.map((inflection, index) => (
-            <Text key={index} style={{ fontSize: 15, color: mutedColor }}>
+            <Text key={index} style={{ color: mutedColor }}>
               {inflection}
             </Text>
           ))}

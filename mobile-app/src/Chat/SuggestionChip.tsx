@@ -43,7 +43,6 @@ export const SuggestionChip: FC<Props> = ({
         <Icon name={icon} size={18} color={theme.colors.primary} />
         <Text
           style={{
-            fontSize: 15,
             fontWeight: '500',
             color: theme.colors.primary,
           }}

@@ -25,17 +25,36 @@ export type AppTheme = MD3Theme & {
   };
 };
 
+// Experiment: every font size is 2px bigger than React Native Paper's default.
+const FONT_SIZE_BUMP = 2;
+// React Native renders text with no explicit fontSize at 14.
+const RN_DEFAULT_FONT_SIZE = 14;
+
+const fonts = Object.fromEntries(
+  Object.entries(MD3LightTheme.fonts).map(([variant, font]) => [
+    variant,
+    'fontSize' in font
+      ? {
+          ...font,
+          fontSize: font.fontSize + FONT_SIZE_BUMP,
+          lineHeight: font.lineHeight + FONT_SIZE_BUMP,
+        }
+      : { ...font, fontSize: RN_DEFAULT_FONT_SIZE + FONT_SIZE_BUMP },
+  ])
+) as unknown as MD3Theme['fonts'];
+
 export const lightTheme: AppTheme = {
   ...MD3LightTheme,
+  fonts,
   roundness: 3,
   colors: {
     ...MD3LightTheme.colors,
     background: 'rgb(255, 255, 255)',
     backgroundRgb: '255, 255, 255',
-    onBackground: 'rgb(106, 106, 106)',
+    onBackground: 'rgb(90, 90, 90)',
     surface: 'rgb(255, 255, 255)',
     transparentSurface: 'rgba(255, 255, 255, 0)',
-    onSurface: 'rgb(106, 106, 106)',
+    onSurface: 'rgb(90, 90, 90)',
     inputBg: 'rgba(106, 106, 106, 0.1)',
     inputBgFocused: 'rgba(106, 106, 106, 0.18)',
     inputIconColor: 'rgba(106, 106, 106, 0.6)',
@@ -71,6 +90,7 @@ export const lightTheme: AppTheme = {
 
 const darkTheme: AppTheme = {
   ...MD3DarkTheme,
+  fonts,
   roundness: 3,
   colors: {
     ...MD3DarkTheme.colors,

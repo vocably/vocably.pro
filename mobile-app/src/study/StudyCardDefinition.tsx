@@ -63,7 +63,7 @@ export const StudyCardDefinition: FC<Props> = ({
 
   const definitionStyle: TextStyle = {
     fontSize: 20,
-    lineHeight: 28,
+    lineHeight: 26,
   };
 
   const lines: Line[] = definitions.map((text) => ({
