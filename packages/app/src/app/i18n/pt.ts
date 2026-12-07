@@ -214,6 +214,10 @@ export const pt = {
     'Cartões criados antes de 27 de outubro de 2025 não podem ser exportados devido a restrições legais.',
   'decks.lexicala_dialog.close': 'Fechar',
   'decks.no_decks.no_cards': 'Ainda não há cartões nesta coleção.',
+  'decks.study.previous_card': 'Cartão anterior',
+  'decks.study.previous_card_locked':
+    'Na versão gratuita, você pode voltar ao cartão anterior uma vez por sessão. Com o Premium, quantas vezes quiser.',
+  'decks.study.next_card': 'Próximo cartão',
   'decks.study.loading': 'Sessão de estudo...',
   'decks.study.reload': 'Por favor, recarregue a página e tente novamente.',
 
@@ -287,6 +291,9 @@ export const pt = {
   'membership_selector.cards_per_day':
     'você não pode adicionar mais de {{count}} cartões por dia',
   'membership_selector.unlimited': 'você pode adicionar quantos cartões quiser',
+  'membership_selector.previous_card':
+    'Voltar ao cartão anterior durante o estudo',
+  'membership_selector.once_per_session': 'Uma vez por sessão',
   'membership_selector.frequency_indicator': 'Indicador de frequência',
   'membership_selector.limited': 'Limitado',
   'membership_selector.unlimited_short': 'Ilimitado',

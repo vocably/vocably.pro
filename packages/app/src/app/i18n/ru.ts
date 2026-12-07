@@ -217,6 +217,10 @@ export const ru = {
     'Карточки, созданные до 27 октября 2025 года, нельзя экспортировать по юридическим причинам.',
   'decks.lexicala_dialog.close': 'Закрыть',
   'decks.no_decks.no_cards': 'В этой коллекции пока нет карточек.',
+  'decks.study.previous_card': 'Предыдущая карточка',
+  'decks.study.previous_card_locked':
+    'В бесплатной версии можно вернуться к предыдущей карточке один раз за сессию. С Premium — сколько угодно.',
+  'decks.study.next_card': 'Следующая карточка',
   'decks.study.loading': 'Учебная сессия...',
   'decks.study.reload':
     'Пожалуйста, перезагрузите страницу и попробуйте снова.',
@@ -291,6 +295,9 @@ export const ru = {
   'membership_selector.cards_per_day':
     'можно добавлять не больше {{count}} карточек в день',
   'membership_selector.unlimited': 'можно добавлять сколько угодно карточек',
+  'membership_selector.previous_card':
+    'Возврат к предыдущей карточке во время обучения',
+  'membership_selector.once_per_session': 'Один раз за сессию',
   'membership_selector.frequency_indicator': 'Индикатор частотности',
   'membership_selector.limited': 'Ограничено',
   'membership_selector.unlimited_short': 'Без ограничений',

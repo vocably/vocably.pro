@@ -197,6 +197,10 @@ export const zh = {
     '由于法律限制，2025 年 10 月 27 日之前创建的卡片无法导出。',
   'decks.lexicala_dialog.close': '关闭',
   'decks.no_decks.no_cards': '此卡组中还没有卡片。',
+  'decks.study.previous_card': '上一张单词卡',
+  'decks.study.previous_card_locked':
+    '免费版每次学习只能返回上一张单词卡一次。开通 Premium 后可随时返回，不限次数。',
+  'decks.study.next_card': '下一张单词卡',
   'decks.study.loading': '正在准备学习…',
   'decks.study.reload': '请刷新页面后重试。',
 
@@ -258,6 +262,8 @@ export const zh = {
   'membership_selector.card_saving': '当卡组达到 {{count}} 张卡片时，',
   'membership_selector.cards_per_day': '你每天最多只能添加 {{count}} 张卡片',
   'membership_selector.unlimited': '你可以添加任意数量的卡片',
+  'membership_selector.previous_card': '学习时返回上一张单词卡',
+  'membership_selector.once_per_session': '每次学习一次',
   'membership_selector.frequency_indicator': '词频指示',
   'membership_selector.limited': '有限',
   'membership_selector.unlimited_short': '不限',

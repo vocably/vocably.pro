@@ -217,6 +217,10 @@ export const uk = {
     'Картки, створені до 27 жовтня 2025 року, не можна експортувати з юридичних причин.',
   'decks.lexicala_dialog.close': 'Закрити',
   'decks.no_decks.no_cards': 'У цій колекції поки що немає карток.',
+  'decks.study.previous_card': 'Попередня картка',
+  'decks.study.previous_card_locked':
+    'У безкоштовній версії можна повернутися до попередньої картки один раз за сесію. З Premium — скільки завгодно.',
+  'decks.study.next_card': 'Наступна картка',
   'decks.study.loading': 'Навчальна сесія...',
   'decks.study.reload':
     'Будь ласка, перезавантажте сторінку та спробуйте знову.',
@@ -290,6 +294,9 @@ export const uk = {
   'membership_selector.cards_per_day':
     'можна додавати не більше {{count}} карток на день',
   'membership_selector.unlimited': 'можна додавати скільки завгодно карток',
+  'membership_selector.previous_card':
+    'Повернення до попередньої картки під час навчання',
+  'membership_selector.once_per_session': 'Один раз за сесію',
   'membership_selector.frequency_indicator': 'Індикатор частотності',
   'membership_selector.limited': 'Обмежено',
   'membership_selector.unlimited_short': 'Без обмежень',

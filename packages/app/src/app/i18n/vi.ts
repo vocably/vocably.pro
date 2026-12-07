@@ -210,6 +210,10 @@ export const vi = {
     'Thẻ được tạo trước ngày 27 tháng 10 năm 2025 không thể xuất do hạn chế pháp lý.',
   'decks.lexicala_dialog.close': 'Đóng',
   'decks.no_decks.no_cards': 'Chưa có thẻ nào trong bộ sưu tập này.',
+  'decks.study.previous_card': 'Thẻ trước',
+  'decks.study.previous_card_locked':
+    'Ở bản miễn phí, bạn có thể quay lại thẻ trước một lần mỗi phiên. Với Premium, bạn có thể quay lại bao nhiêu lần tùy thích.',
+  'decks.study.next_card': 'Thẻ tiếp theo',
   'decks.study.loading': 'Phiên học...',
   'decks.study.reload': 'Vui lòng tải lại trang để thử lại.',
 
@@ -281,6 +285,8 @@ export const vi = {
   'membership_selector.cards_per_day':
     'bạn chỉ có thể thêm tối đa {{count}} thẻ mỗi ngày',
   'membership_selector.unlimited': 'bạn có thể thêm bao nhiêu thẻ tùy thích',
+  'membership_selector.previous_card': 'Quay lại thẻ trước khi học',
+  'membership_selector.once_per_session': 'Một lần mỗi phiên',
   'membership_selector.frequency_indicator': 'Chỉ báo tần suất',
   'membership_selector.limited': 'Giới hạn',
   'membership_selector.unlimited_short': 'Không giới hạn',
