@@ -177,7 +177,7 @@ export const ToolsScreen: FC<Props> = () => {
             navigation.navigate('HowToEditCards');
             posthog.capture('tip-edit-card-clicked');
           }}
-          leftIcon="pencil-outline"
+          leftIcon="pencil"
           rightIcon="menu-right"
         ></ListItem>
         <Divider style={{ alignSelf: 'stretch' }} />

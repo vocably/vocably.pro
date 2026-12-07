@@ -435,7 +435,7 @@ export const DashboardScreen: FC<Props> = ({ navigation }) => {
                 <View style={{ flexGrow: 1 }}></View>
                 <Appbar.Action
                   testID="dashboard-edit-deck"
-                  icon={'pencil-outline'}
+                  icon={'pencil'}
                   onPress={() => navigation.navigate('EditDeck')}
                   size={22 * fontScale}
                   style={{ backgroundColor: 'transparent' }}
