@@ -147,7 +147,7 @@ const reliableSubtitle: [string, string, string] = [
 export const localization: Record<Language, Translations> = {
   en: {
     title: 'A language-\nlearning tool.',
-    iosHeaderTitle: 'Translate it once. Remember it forever.',
+    iosHeaderTitle: 'Translate and learn.',
     featureGraphicTitle:
       'A fine combination of a *dictionary* and a *learning system*.',
     languageCount: '100+ languages.',
@@ -293,7 +293,7 @@ export const localization: Record<Language, Translations> = {
   },
   es: {
     title: 'Una herramienta para aprender idiomas.',
-    iosHeaderTitle: 'Tradúcelo una vez. Recuérdalo para siempre.',
+    iosHeaderTitle: 'Traduce y aprende.',
     featureGraphicTitle:
       'Una combinación bastante buena de *diccionario* y *sistema de aprendizaje*.',
     languageCount: 'Más de 100 idiomas.',
@@ -423,7 +423,7 @@ export const localization: Record<Language, Translations> = {
   },
   pt: {
     title: 'Uma ferramenta para aprender idiomas.',
-    iosHeaderTitle: 'Traduza uma vez. Lembre para sempre.',
+    iosHeaderTitle: 'Traduza e aprenda.',
     featureGraphicTitle:
       'Uma combinação bem boa de *dicionário* e *sistema de aprendizado*.',
     languageCount: 'Mais de 100 idiomas.',
@@ -554,7 +554,7 @@ export const localization: Record<Language, Translations> = {
   },
   ru: {
     title: 'Инструмент для изучения языков.',
-    iosHeaderTitle: 'Переведите один раз. Запомните навсегда.',
+    iosHeaderTitle: 'Переводите и учите.',
     featureGraphicTitle:
       'Довольно качественная комбинация *словаря* и *системы обучения*.',
     languageCount: 'Более 100 языков.',
@@ -688,7 +688,7 @@ export const localization: Record<Language, Translations> = {
   },
   uk: {
     title: 'Інструмент для вивчення мов.',
-    iosHeaderTitle: 'Перекладіть один раз. Запам’ятайте назавжди.',
+    iosHeaderTitle: 'Перекладайте та вчіть.',
     featureGraphicTitle:
       'Досить якісне поєднання *словника* та *системи навчання*.',
     languageCount: 'Понад 100 мов.',
@@ -832,7 +832,7 @@ export const localization: Record<Language, Translations> = {
   },
   tr: {
     title: 'Bir dil öğrenme aracı.',
-    iosHeaderTitle: 'Bir kez çevirin. Sonsuza dek hatırlayın.',
+    iosHeaderTitle: 'Çevirin ve öğrenin.',
     featureGraphicTitle:
       '*Sözlük* ve *öğrenme sisteminin* oldukça kaliteli bir birleşimi.',
     languageCount: '100+ dil.',
@@ -978,7 +978,7 @@ export const localization: Record<Language, Translations> = {
   },
   vi: {
     title: 'Công cụ học ngoại ngữ.',
-    iosHeaderTitle: 'Dịch một lần. Nhớ mãi mãi.',
+    iosHeaderTitle: 'Dịch và học.',
     featureGraphicTitle:
       'Sự kết hợp khá chất lượng giữa *từ điển* và *hệ thống học tập*.',
     languageCount: 'Hơn 100 ngôn ngữ.',
@@ -1112,7 +1112,7 @@ export const localization: Record<Language, Translations> = {
   },
   zh: {
     title: '一款语言学习工具。',
-    iosHeaderTitle: '翻译一次，永远记住。',
+    iosHeaderTitle: '翻译并学习。',
     featureGraphicTitle: '*词典*与*学习系统*的出色结合。',
     languageCount: '支持 100 多种语言。',
     search: '可靠',
@@ -1253,7 +1253,7 @@ export const localization: Record<Language, Translations> = {
   },
   'zh-TW': {
     title: '一款語言學習工具。',
-    iosHeaderTitle: '翻譯一次，永遠記住。',
+    iosHeaderTitle: '翻譯並學習。',
     featureGraphicTitle: '*字典*與*學習系統*的絕佳結合。',
     languageCount: '支援 100 多種語言。',
     search: '可靠',
@@ -1374,7 +1374,7 @@ export const localization: Record<Language, Translations> = {
   },
   pl: {
     title: 'Narzędzie do nauki języków.',
-    iosHeaderTitle: 'Przetłumacz raz. Zapamiętaj na zawsze.',
+    iosHeaderTitle: 'Tłumacz i ucz się.',
     featureGraphicTitle: 'Udane połączenie *słownika* i *systemu nauki*.',
     languageCount: 'Ponad 100 języków.',
     search: 'niezawodny',
@@ -1513,7 +1513,7 @@ export const localization: Record<Language, Translations> = {
   },
   sk: {
     title: 'Nástroj na učenie jazykov.',
-    iosHeaderTitle: 'Preložte raz. Zapamätajte si navždy.',
+    iosHeaderTitle: 'Prekladajte a učte sa.',
     featureGraphicTitle: 'Vydarené spojenie *slovníka* a *systému učenia*.',
     languageCount: 'Viac ako 100 jazykov.',
     search: 'spoľahlivý',
@@ -1652,7 +1652,7 @@ export const localization: Record<Language, Translations> = {
   },
   cs: {
     title: 'Nástroj pro učení jazyků.',
-    iosHeaderTitle: 'Přeložte jednou. Pamatujte navždy.',
+    iosHeaderTitle: 'Překládejte a učte se.',
     featureGraphicTitle: 'Povedené spojení *slovníku* a *systému učení*.',
     languageCount: 'Přes 100 jazyků.',
     search: 'spolehlivý',
