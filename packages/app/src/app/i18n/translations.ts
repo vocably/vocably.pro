@@ -7,6 +7,9 @@ import { vi } from './vi';
 import { tr } from './tr';
 import { zh } from './zh';
 import { zhTW } from './zh-TW';
+import { pl } from './pl';
+import { sk } from './sk';
+import { cs } from './cs';
 
 export const translations = {
   en,
@@ -18,4 +21,7 @@ export const translations = {
   tr,
   zh,
   'zh-TW': zhTW,
+  pl,
+  sk,
+  cs,
 };
