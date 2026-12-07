@@ -218,7 +218,7 @@ export const en = {
   'decks.no_decks.no_cards': 'There are no cards in this collection yet.',
   'decks.study.previous_card': 'Previous card',
   'decks.study.previous_card_locked':
-    'Without Premium, you can go back to a previous card once per study session. With Premium, there is no such limit.',
+    'On the free plan, you can go back to a previous card once per session. With Premium, you can go back as often as you like.',
   'decks.study.next_card': 'Next card',
   'decks.study.loading': 'Study session...',
   'decks.study.reload': 'Please reload the page to try again.',
