@@ -9,8 +9,22 @@
   hidePricing=true
   nonStickyNavbar=true
 }}
+  <style>
+    /* The prerendered (SSR) form shows the default values, while the real
+       ones come from the query string or local storage. search.ts removes
+       .pending once the component has rendered those. The SEO pages
+       (packages/seo-backend) replace #search with a form prerendered with
+       their own values, so they are never pending. */
+    #search vocably-search-form {
+      transition: opacity 0.25s ease-in;
+    }
+
+    #search.pending vocably-search-form {
+      opacity: 0;
+    }
+  </style>
   <div class="container-md pb-5 pt-1 pt-md-5">
-    <div id="search"></div>
+    <div id="search" class="pending"><vocably-search-form></vocably-search-form><div class="results-container"></div></div>
   </div>
   <div style="background: #f9f9f9;">
     <div class="container-md py-5" style="font-size: 80%">

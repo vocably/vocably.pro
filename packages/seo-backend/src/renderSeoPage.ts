@@ -18,8 +18,16 @@ import { createHash } from 'node:crypto';
 // X-Robots-Tag header set in CloudFront.
 export const canonicalBaseUrl = 'https://vocably.pro';
 
-/** The page rendered by packages/www that the SEO pages are built from. */
-export const templateFileName = 'search.html';
+/**
+ * The page rendered by packages/www that the SEO pages are built from: the
+ * search page as it was before its web components were prerendered (see
+ * packages/www/ssr-web-components-plugin.js), as they are rendered here with
+ * the data of each page.
+ */
+export const templateFileName = 'search.template.html';
+
+/** The canonical URL the template is built with. */
+const templateCanonicalPath = 'search.html';
 
 const escapeRegExp = (str: string): string =>
   str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -27,11 +35,14 @@ const escapeRegExp = (str: string): string =>
 const replaceExpressions = {
   canonical: new RegExp(
     `<link rel="canonical" href="${escapeRegExp(
-      `${canonicalBaseUrl}/${templateFileName}`
+      `${canonicalBaseUrl}/${templateCanonicalPath}`
     )}".*?>`,
     'mi'
   ),
-  container: new RegExp(escapeRegExp('<div id="search"></div>'), 'mi'),
+  // The search form and the empty results of the template are replaced with
+  // the ones of the page.
+  container:
+    /<div id="search"[^>]*>\s*<vocably-search-form><\/vocably-search-form>\s*<div class="results-container"><\/div>\s*<\/div>/i,
   description: new RegExp(`<meta name="description".*?>`, 'mi'),
   ogDescription: new RegExp(`<meta property="og:description".*?>`, 'mi'),
   ogTitle: new RegExp(`<meta property="og:title".*?>`, 'mi'),

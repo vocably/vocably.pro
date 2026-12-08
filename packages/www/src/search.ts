@@ -133,13 +133,15 @@ const saveSearchValues = (searchValues: SearchValues) => {
 
 const searchContainer = document.getElementById('search');
 
-const existingSearchForm = searchContainer.querySelector('vocably-search-form');
+// Prerendered by the SSR step of the build (see ssr-web-components-plugin.js),
+// or by packages/seo-backend on the SEO pages.
+const searchForm = searchContainer.querySelector<HTMLVocablySearchFormElement>(
+  'vocably-search-form'
+);
 
-const searchForm =
-  existingSearchForm ??
-  (document.createElement(
-    'vocably-search-form'
-  ) as HTMLVocablySearchFormElement);
+// A prerendered SEO page (e.g. `/de-en/exercise-in-german.html`) ships the
+// values of its word in the form's `values` attribute.
+const isSeoPage = searchForm.hasAttribute('values');
 
 const applyValuesToDom = (values: SearchValues) => {
   searchForm.values = values;
@@ -200,23 +202,24 @@ const rememberPrerenderedLanguages = (form: Element) => {
   }
 };
 
-if (existingSearchForm) {
-  rememberPrerenderedLanguages(existingSearchForm);
+if (isSeoPage) {
+  rememberPrerenderedLanguages(searchForm);
 } else {
-  const initialSearchValues = getInitialSearchValues();
-  applyValuesToDom(initialSearchValues);
-  searchContainer.appendChild(searchForm);
+  applyValuesToDom(getInitialSearchValues());
+
+  // Reveals the form, hidden until the component renders the values above
+  // instead of the prerendered defaults. componentOnReady() called before the
+  // element is defined never resolves.
+  customElements
+    .whenDefined('vocably-search-form')
+    .then(() => searchForm.componentOnReady())
+    .then(() => {
+      searchContainer.classList.remove('pending');
+    });
 }
 
-const existingResultsContainer =
-  searchContainer.querySelector('.results-container');
-
-const resultsContainer =
-  existingResultsContainer ?? document.createElement('div');
-if (!existingResultsContainer) {
-  resultsContainer.classList.add('results-container');
-  searchContainer.appendChild(resultsContainer);
-}
+// Part of the page, like the form, so that it doesn't shift the layout.
+const resultsContainer = searchContainer.querySelector('.results-container');
 
 const signInUrl = '/app/hands-free';
 
@@ -504,6 +507,6 @@ searchForm.addEventListener(
   }
 );
 
-if (!existingSearchForm && searchForm.values && searchForm.values.text.length) {
+if (!isSeoPage && searchForm.values.text.length) {
   analyze(searchForm.values).then();
 }

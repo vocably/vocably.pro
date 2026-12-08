@@ -58,11 +58,17 @@ export class VocablySearchForm {
   private textInput: HTMLInputElement | undefined = undefined;
   private unsubLocale: (() => void) | undefined;
 
-  componentDidLoad() {
-    if (isString(this.el.getAttribute('values'))) {
-      this.values = JSON.parse(this.el.getAttribute('values')!);
-    }
+  componentWillLoad() {
+    // The attribute arrives as a JSON string, which has to be parsed before
+    // the first render, as that is the one prerendered (SSR) pages ship.
+    const valuesAttribute = this.el.getAttribute('values');
 
+    if (isString(valuesAttribute)) {
+      this.values = JSON.parse(valuesAttribute);
+    }
+  }
+
+  componentDidLoad() {
     if (this.autoFocus) {
       setTimeout(() => {
         this.textInput?.focus();

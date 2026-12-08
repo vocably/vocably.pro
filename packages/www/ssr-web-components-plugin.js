@@ -10,11 +10,16 @@ const hydrateModule = '@vocably/extension-content-ui/hydrate';
  */
 class SsrWebComponentsPlugin {
   /**
-   * @param {{ exclude?: string[] }} options `exclude` lists output file names
-   * to leave as they are.
+   * @param {{ exclude?: string[], keepTemplates?: Record<string, string> }}
+   * options `exclude` lists output file names to leave as they are.
+   * `keepTemplates` maps an output file name to the name under which the page
+   * is also emitted as it was before the rendering, for renderers that need
+   * to render it once more with their own data (rendering a page twice
+   * duplicates its styles).
    */
-  constructor({ exclude = [] } = {}) {
+  constructor({ exclude = [], keepTemplates = {} } = {}) {
     this.exclude = exclude;
+    this.keepTemplates = keepTemplates;
   }
 
   apply(compiler) {
@@ -27,6 +32,15 @@ class SsrWebComponentsPlugin {
             !/<vocably-/i.test(data.html)
           ) {
             return data;
+          }
+
+          const templateName = this.keepTemplates[data.outputName];
+
+          if (templateName) {
+            compilation.emitAsset(
+              templateName,
+              new compiler.webpack.sources.RawSource(data.html)
+            );
           }
 
           // Picks up rebuilds of the hydrate script in watch mode.

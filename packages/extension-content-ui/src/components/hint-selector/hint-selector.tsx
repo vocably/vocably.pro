@@ -26,41 +26,16 @@ export class VocablyLanguageSelector {
 
   @Event() choose: EventEmitter<string>;
 
-  private hintElement: HTMLElement | undefined;
-  private hintMutationObserver: MutationObserver;
+  private selectedLabel(): string {
+    for (const [, options] of this.optionGroups) {
+      const option = options.find(([value]) => value === this.value);
 
-  componentDidLoad() {
-    this.observeMutations();
-    this.updateHintWidth();
-  }
-
-  disconnectedCallback() {
-    this.hintMutationObserver?.disconnect();
-  }
-
-  private observeMutations() {
-    this.hintMutationObserver = new MutationObserver(() => {
-      this.updateHintWidth();
-    });
-
-    if (!this.hintElement) {
-      throw new Error(`Can't find hint element`);
+      if (option) {
+        return option[1];
+      }
     }
 
-    this.hintMutationObserver.observe(this.hintElement, {
-      childList: true,
-      characterData: true,
-      subtree: true,
-    });
-  }
-
-  private updateHintWidth() {
-    if (this.hintElement) {
-      this.el.style.setProperty(
-        '--hint-width',
-        `${this.hintElement.offsetWidth}px`
-      );
-    }
+    return '';
   }
 
   render() {
@@ -73,6 +48,7 @@ export class VocablyLanguageSelector {
       >
         <select
           class="vocably-input-select"
+          aria-label={this.hint}
           disabled={this.disabled}
           onChange={(event) =>
             this.choose.emit((event.target as HTMLSelectElement).value)
@@ -101,8 +77,13 @@ export class VocablyLanguageSelector {
             </Fragment>
           ))}
         </select>
-        <span class={'hint'} ref={(el) => (this.hintElement = el)}>
-          {this.hint}
+        {/* The select's own text is transparent: the hint and the selected
+            option are shown by this label instead. Laid out by CSS alone, so
+            it's already right when prerendered (SSR), with nothing to
+            measure in the browser. */}
+        <span class="label" aria-hidden="true">
+          <span class="hint">{this.hint}</span>
+          <span class="value">{this.selectedLabel()}</span>
         </span>
       </div>
     );

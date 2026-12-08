@@ -121,7 +121,7 @@ resource "aws_iam_role_policy" "seo_render_lambda" {
         Sid      = "ReadTemplate"
         Effect   = "Allow"
         Action   = ["s3:GetObject"]
-        Resource = ["${aws_s3_bucket.www.arn}/search.html"]
+        Resource = ["${aws_s3_bucket.www.arn}/search.template.html"]
       },
     ]
   })

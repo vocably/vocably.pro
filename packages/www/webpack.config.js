@@ -110,8 +110,8 @@ module.exports = (env) => {
       }),
       new SsrWebComponentsPlugin({
         // The template of the SEO search pages: packages/seo-backend renders
-        // its components per page, and rendering them twice duplicates styles.
-        exclude: ['search.html'],
+        // its components per page, so it reads the page before the rendering.
+        keepTemplates: { 'search.html': 'search.template.html' },
       }),
       new MiniCssExtractPlugin({
         filename: env.production ? '[name].[contenthash].css' : '[name].css',

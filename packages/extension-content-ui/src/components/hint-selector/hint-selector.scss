@@ -8,29 +8,48 @@ $hint-screen-max-width: 500px;
   display: block;
   // Reddit sets visibility: hidden for custom elements
   visibility: visible !important;
-
-  --hint-width: 0px;
 }
 
 .wrapper {
   position: relative;
 }
 
-.hint {
+.label {
   position: absolute;
   top: 0;
   bottom: 0;
   left: $input-padding-x;
-  display: inline-flex;
+  // Keeps clear of the arrow of the select.
+  right: $input-padding-x + 19px;
+  display: flex;
   align-items: center;
   font-size: var(--font-size, #{$base-font-size * 0.9}) !important;
+  white-space: nowrap;
+  overflow: hidden;
   pointer-events: none;
+}
+
+.hint {
+  flex: none;
   padding-right: 4px;
 }
 
+.value {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: bold;
+}
+
 @media screen and (max-width: $hint-screen-max-width) {
-  .shrink-small .hint {
-    display: none;
+  .shrink-small {
+    .hint {
+      display: none;
+    }
+
+    .value {
+      font-weight: normal;
+    }
   }
 }
 
@@ -38,12 +57,11 @@ $hint-screen-max-width: 500px;
   width: 100%;
   @include select($input-padding-x, $input-padding-y);
 
-  padding-left: calc(var(--hint-width) + #{$input-padding-x}) !important;
-  font-weight: bold;
-}
+  // Shown by .label instead.
+  color: transparent !important;
 
-@media screen and (max-width: $hint-screen-max-width) {
-  .shrink-small .vocably-input-select {
-    font-weight: normal;
+  option,
+  optgroup {
+    color: $v-light-color-body;
   }
 }
