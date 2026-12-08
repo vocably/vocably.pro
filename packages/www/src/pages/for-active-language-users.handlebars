@@ -2,65 +2,147 @@
   title="For Active Language Users"
   url='/for-active-language-users.html'
 }}
-  <div class="container-md">
-    <h1 class="h3">Made for Active Language&nbsp;Users</h1>
-    <p>Vocably is designed for people who regularly need to look up new words and phrases in a translation dictionary.</p>
+  {{> essay-styles }}
+  <style>
+    /* Page-specific additions to the essay layout for for-active-language-users.html. */
 
-    <p>That’s usually:</p>
+    .afu-steps {
+      margin: 0.5rem 0 2rem;
+      padding: 0;
+      list-style: none;
+      counter-reset: afu-step;
 
-    <ul>
-      <li>Students learning a foreign language with a teacher.</li>
-      <li>People who use a foreign language in their daily lives.</li>
-    </ul>
+      & li {
+        counter-increment: afu-step;
+        display: flex;
+        align-items: baseline;
+        gap: 1rem;
+        padding: 0.9rem 0;
+        border-bottom: 1px solid var(--v-color-border-muted);
+        font-size: 1.05rem;
+        line-height: 1.45;
 
-    <p>
-      If that sounds like you, Vocably can make a real difference. It helps you translate words and phrases and learn them as you go — so you're not just translating, you're building up your vocabulary.
-    </p>
+        &:first-child {
+          border-top: 1px solid var(--v-color-border-muted);
+        }
 
-    <p>
-      If you don’t regularly need to translate or learn new words, Vocably might not be for you. But whenever that need arises — Vocably’s here to help.
-    </p>
+        &::before {
+          content: counter(afu-step);
+          flex-shrink: 0;
+          color: var(--v-color-primary);
+          font-family: var(--v-headings-font-family);
+          font-size: 0.95rem;
+          font-weight: 600;
+          font-variant-numeric: tabular-nums;
+          letter-spacing: 0.05em;
+        }
+      }
+    }
 
-    <h2 class="h4">Vocably browser extension and mobile app will help you to:</h2>
+    .afu-figure {
+      margin: 0.5rem 0 2.5rem;
 
-    <ol>
-      <li>Quickly translate any unfamiliar word or phrase</li>
-      <li>Save that word or phrase as a flashcard</li>
-      <li>Remember the saved flashcard</li>
-    </ol>
+      & img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 1.5rem;
+      }
 
-    <p class="mb-3">
-      Flashcards created with Vocably include the translation, part of speech, transcription, gender, definition, and an example of use.
-    </p>
+      & figcaption {
+        margin-top: 1rem;
+        font-size: 1rem;
+        line-height: 1.5;
+        color: var(--v-color-body);
+      }
+    }
 
-    <div class="mb-4">
-      <img style="border-radius: 2rem;" src="assets/card-explained.png" width="100%" alt="How regular translation looks like" />
-    </div>
+    .afu-phone {
+      overflow: hidden;
+      margin: 0.5rem 0 2rem;
+      text-align: center;
 
-    <p>Translate with Vocably in the following situations:</p>
+      & iphone-16-max {
+        display: block;
+        width: 320px;
+        max-width: 100%;
+        height: 420px;
+        margin: 0 auto;
+      }
+    }
+  </style>
 
-    <ul>
-      <li>You see an unfamiliar word in the browser or on your mobile screen</li>
-      <li>You hear a word or see it on the street</li>
-      <li>You want to say something in a foreign language but don’t know the right word</li>
-    </ul>
+  {{#> text-container }}
+    <article class="essay">
+      <header>
+        <p class="essay-kicker">Active language usage</p>
+        <h1 class="essay-title">Made for Active Language&nbsp;Users</h1>
+        <p class="essay-intro">Vocably is designed for people who regularly need to look up new words and phrases in a translation dictionary.</p>
+      </header>
 
-    <h2 class="h4">Language learning is mostly about memorizing words and phrases</h2>
+      <section class="essay-point">
+        <span class="essay-point-number" aria-hidden="true">01</span>
+        <h2 class="essay-point-title">People who look up new words all the time.</h2>
 
-    <div class="text-center mb-4" style="overflow: hidden">
-      <iphone-16-max mode="dark" style="width: 320px; height: 420px; display: block;">
-        <img src="assets/vragen-quiz.png" width="100%" alt="Quiz example" />
-      </iphone-16-max>
-    </div>
+        <p>That's usually:</p>
 
-    <p style="margin-bottom: 4rem;">
-      To study saved flashcards, Vocably uses the spaced repetition method (also known as Spaced Repetition System, or SRS). This technique, developed over a century ago, is designed to help you memorize large volumes of information. It forms the basis of popular programs like Anki, Quizlet, and Memrise.
-    </p>
+        <ul class="essay-habits">
+          <li><i class="bi bi-mortarboard" aria-hidden="true"></i>Students learning a foreign language with a teacher</li>
+          <li><i class="bi bi-globe2" aria-hidden="true"></i>People who use a foreign language in their daily lives</li>
+        </ul>
 
-    <div class="text-center" style="margin-bottom: 5rem;">
-      {{> cta }}
-    </div>
-  </div>
+        <p>If that sounds like you, Vocably can make a real difference. It helps you translate words and phrases and learn them as you go &ndash; so you're not just translating, you're building up your vocabulary.</p>
+
+        <p>If you don't regularly need to translate or learn new words, Vocably might not be for you. But whenever that need arises &ndash; Vocably's here to help.</p>
+      </section>
+
+      <section class="essay-point">
+        <span class="essay-point-number" aria-hidden="true">02</span>
+        <h2 class="essay-point-title">Translate it, save it, remember it.</h2>
+
+        <p>The Vocably browser extension and mobile app help you to:</p>
+
+        <ol class="afu-steps">
+          <li>Quickly translate any unfamiliar word or phrase</li>
+          <li>Save that word or phrase as a flashcard</li>
+          <li>Remember the saved flashcard</li>
+        </ol>
+
+        <figure class="afu-figure">
+          <img src="assets/card-explained.png" alt="A Vocably flashcard with its translation, part of speech, transcription, gender, definition, and example of use" />
+          <figcaption>Flashcards created with Vocably include the translation, part of speech, transcription, gender, definition, and an example of use.</figcaption>
+        </figure>
+
+        <p>Translate with Vocably whenever:</p>
+
+        <ul class="essay-habits essay-habits-single">
+          <li><i class="bi bi-phone" aria-hidden="true"></i>You see an unfamiliar word in the browser or on your mobile screen</li>
+          <li><i class="bi bi-ear" aria-hidden="true"></i>You hear a word or see it on the street</li>
+          <li><i class="bi bi-chat-dots" aria-hidden="true"></i>You want to say something in a foreign language but don't know the right word</li>
+        </ul>
+      </section>
+
+      <section class="essay-point">
+        <span class="essay-point-number" aria-hidden="true">03</span>
+        <h2 class="essay-point-title">Language learning is mostly about memorizing words and phrases.</h2>
+
+        <div class="afu-phone">
+          <iphone-16-max mode="dark">
+            <img src="assets/vragen-quiz.png" width="100%" alt="Quiz example" />
+          </iphone-16-max>
+        </div>
+
+        <p>To study saved flashcards, Vocably uses the spaced repetition method (also known as Spaced Repetition System, or SRS). This technique, developed over a century ago, is designed to help you memorize large volumes of information. It forms the basis of popular programs like Anki, Quizlet, and Memrise.</p>
+      </section>
+
+      <footer class="essay-closing">
+        <p>Vocably is designed for active language users &ndash; for those who translate words and want to remember them.</p>
+
+        <div class="essay-cta">
+          {{> cta }}
+        </div>
+      </footer>
+    </article>
+  {{/text-container}}
 
 {{/layout}}
-
