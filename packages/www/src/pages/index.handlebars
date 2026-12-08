@@ -15,7 +15,7 @@
       "@id": "https://vocably.pro",
       "name": "Vocably",
       "url": "https://vocably.pro",
-      "description": "A combination of smart dictionary and learning system",
+      "description": "A dictionary that helps you remember the words you translate: look up words and phrases in context and learn them with spaced-repetition flashcards.",
       "sameAs": [
         "https://www.wikidata.org/wiki/Q140247238"
       ]
@@ -86,8 +86,9 @@
     .headline {
       & .headline-text {
         margin: 5rem 0;
-        font-size: 2.5rem;
-        line-height: 3rem;
+        font-size: clamp(1.75rem, 8vw, 2.5rem);
+        line-height: 1.2;
+        text-wrap: balance;
       }
     }
 
@@ -241,11 +242,13 @@
     <div class="headline d-flex flex-column align-items-md-end justify-content-center z-1 ps-md-0">
       <div class="p-4 py-md-0 me-md-5" style="pointer-events: all">
         <h1 class="headline-text gradient-headline mb-2">
-          A language-<span style="white-space: nowrap;">learning tool</span>
+          The dictionary that helps you remember words
         </h1>
-        <div class="mb-2 small">
-          for <a href="/language-learning-is-hard.html">active language users</a>.
-        </div>
+        <p class="mb-2 small">
+          Vocably translates words and phrases in context and turns every lookup into a flashcard
+          with spaced repetition, so the words you translate stay in your memory.
+          Built for <a href="/for-active-language-users.html">active language users</a> on Chrome, Safari, iOS, and Android.
+        </p>
         <style>
           .word-carousel {
             --height: calc(var(--bs-body-line-height) * 1.4rem);
