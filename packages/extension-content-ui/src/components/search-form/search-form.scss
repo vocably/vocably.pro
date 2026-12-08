@@ -13,7 +13,7 @@ $input-padding: 12px;
 .form {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 8px;
 }
 
 .preset {
@@ -180,7 +180,7 @@ $input-padding: 12px;
 }
 
 .hint {
-  margin: -4px 0 0 $input-padding + 2px;
+  margin: 0 0 0 $input-padding + 2px;
   font-size: calc(var(--font-size) * 0.8);
   line-height: 1.4;
   color: $v-light-color-muted;
