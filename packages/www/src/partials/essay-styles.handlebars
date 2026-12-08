@@ -1,0 +1,217 @@
+{{!-- Long-form essay layout (essay-* classes) shared by language-learning-is-hard and for-active-language-users. --}}
+  <style>
+    .essay {
+      max-width: 40rem;
+      margin: 0 auto;
+      padding-top: 2rem;
+      font-size: 1.2rem;
+      line-height: 1.75;
+      color: var(--v-color-emphasize);
+
+      & p {
+        margin-bottom: 1.4rem;
+      }
+
+      & p a {
+        color: inherit;
+        text-decoration-color: rgba(var(--v-color-primary-rgb), 0.4);
+        text-underline-offset: 0.2em;
+
+        &:hover {
+          text-decoration-color: var(--v-color-primary);
+        }
+      }
+    }
+
+    .essay-kicker {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+      color: var(--v-color-primary);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+
+      &::before {
+        content: '';
+        width: 2rem;
+        height: 2px;
+        background: currentColor;
+      }
+    }
+
+    .essay-title {
+      text-wrap: balance;
+      margin: 0 0 1.75rem;
+      font-size: clamp(2.25rem, 6vw, 3.25rem);
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+    }
+
+    .essay-intro {
+      margin-bottom: 0;
+      font-size: 1.4rem;
+      line-height: 1.6;
+      color: var(--v-color-body);
+    }
+
+    .essay-point {
+      margin-top: 4.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--v-color-border-muted);
+    }
+
+    .essay-point-number {
+      display: block;
+      margin-bottom: 0.75rem;
+      color: var(--v-color-primary);
+      font-family: var(--v-headings-font-family);
+      font-size: 0.95rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.05em;
+    }
+
+    .essay-point-title {
+      text-wrap: balance;
+      margin: 0 0 1.5rem;
+      font-size: clamp(1.5rem, 3.5vw, 1.9rem);
+      font-weight: 600;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+
+    .essay-figures {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      margin: 0.5rem 0 2rem;
+      border-top: 1px solid var(--v-color-border-muted);
+      border-bottom: 1px solid var(--v-color-border-muted);
+
+      & > div {
+        padding: 1.5rem 0;
+
+        & + div {
+          padding-left: 2rem;
+          border-left: 1px solid var(--v-color-border-muted);
+        }
+      }
+
+      & dt {
+        font-family: var(--v-headings-font-family);
+        font-size: clamp(1.75rem, 5vw, 2.4rem);
+        font-weight: 600;
+        line-height: 1.1;
+        letter-spacing: -0.03em;
+        font-variant-numeric: tabular-nums;
+        color: var(--v-color-primary);
+      }
+
+      & dd {
+        margin: 0.4rem 0 0;
+        font-size: 1rem;
+        line-height: 1.4;
+        color: var(--v-color-body);
+      }
+    }
+
+    .essay-habits {
+      display: grid;
+      grid-template-columns: 1fr;
+      column-gap: 2rem;
+      margin: 0.5rem 0 2rem;
+      padding: 0;
+      list-style: none;
+
+      @media (width >= 576px) {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      & li {
+        display: flex;
+        align-items: baseline;
+        gap: 0.75rem;
+        padding: 0.8rem 0;
+        border-bottom: 1px solid var(--v-color-border-muted);
+        font-size: 1.05rem;
+        line-height: 1.45;
+
+        &:last-child {
+          border-bottom: 0;
+        }
+
+        /* In two columns, the first item of the last row is at the bottom too. */
+        @media (width >= 576px) {
+          &:nth-child(odd):nth-last-child(-n + 2) {
+            border-bottom: 0;
+          }
+        }
+      }
+
+      & i {
+        flex-shrink: 0;
+        color: var(--v-color-primary);
+        font-size: 1rem;
+      }
+    }
+
+    /* One column for items too long to sit side by side. */
+    .essay-habits.essay-habits-single {
+      grid-template-columns: 1fr;
+
+      & li:nth-child(odd):nth-last-child(2) {
+        border-bottom: 1px solid var(--v-color-border-muted);
+      }
+    }
+
+    .essay-closing {
+      margin-top: 5rem;
+      padding-top: 3rem;
+      border-top: 1px solid var(--v-color-border-muted);
+      text-align: center;
+
+      & > p {
+        max-width: 32rem;
+        margin: 0 auto 2rem;
+        text-wrap: balance;
+        font-family: var(--v-headings-font-family);
+        font-size: clamp(1.35rem, 3.5vw, 1.75rem);
+        font-weight: 600;
+        line-height: 1.3;
+        letter-spacing: -0.02em;
+      }
+    }
+
+    .essay-cta {
+      max-width: 22rem;
+      margin: 0 auto;
+    }
+
+    @media (width < 576px) {
+      .essay {
+        padding-top: 1rem;
+        font-size: 1.1rem;
+      }
+
+      .essay-intro {
+        font-size: 1.2rem;
+      }
+
+      .essay-point {
+        margin-top: 3.5rem;
+      }
+
+      .essay-figures {
+        grid-template-columns: 1fr;
+
+        & > div + div {
+          padding-left: 0;
+          border-left: 0;
+          border-top: 1px solid var(--v-color-border-muted);
+        }
+      }
+    }
+  </style>
