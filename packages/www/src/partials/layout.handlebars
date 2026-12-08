@@ -260,40 +260,48 @@
       </div>
     </footer>
 
+    <style>
+      .footer-platform-icon {
+        display: inline-block;
+        width: 1.25em;
+        margin-right: 0.4rem;
+        text-align: center;
+      }
+    </style>
     <footer class="bg-gray mt-auto text-white-50" style="font-size: 1rem;">
       <div class="container-md py-5">
         <div class="row g-3 justify-content-start justify-content-lg-center">
           <div class="col-6 col-md-4 mb-4 mb-lg-0">
             <ul class="list-unstyled mb-0">
-              {{#unless hidePricing}}<li class="mb-2"><a href="/pricing.html">Pricing</a></li>{{/unless}}
-              <li class="mb-2"><a href="https://chrome.google.com/webstore/detail/vocably/baocigmmhhdemijfjnjdidbkfgpgogmb?utm_source=vocably.pro&utm_medium=website&utm_campaign=footer" target="_blank"
-                data-umami-event='Footer CTA Click'
-                data-umami-event-label='Chrome Extension'
-              >Chrome Extension</a></li>
-              <li class="mb-2"><a href="https://microsoftedge.microsoft.com/addons/detail/dahphaiflimmafjchchidjmgidlkajho" target="_blank"
-                data-umami-event='Footer CTA Click'
-                data-umami-event-label='Edge Extension'
-              >Edge Extension</a></li>
-              <li class="mb-2"><a href="https://apps.apple.com/app/id6464076425" target="_blank"
-                data-umami-event='Footer CTA Click'
-                data-umami-event-label='Desktoop Safari Extension'>Desktop Safari Extension</a></li>
-              <li class="mb-2"><a href="/ios-safari-extension.html" target="_blank"
-                data-umami-event='Footer CTA Click'
-                data-umami-event-label='iOS Safari Extension'
-              >iOS Safari Extension</a></li>
-              <li class="mb-2"><a href="https://play.google.com/store/apps/details?id=com.vocablypro" target="_blank"
-                data-umami-event='Footer CTA Click'
-                data-umami-event-label='Android App'
-              >Android App</a></li>
               <li class="mb-2"><a href="https://apps.apple.com/app/vocably-pro-language-cards/id1641258757" target="_blank"
                 data-umami-event='Footer CTA Click'
                 data-umami-event-label='iOS App'
-              >iOS App</a></li>
+              ><i class="bi bi-apple footer-platform-icon" aria-hidden="true"></i>iOS App</a></li>
+              <li class="mb-2"><a href="https://play.google.com/store/apps/details?id=com.vocablypro" target="_blank"
+                data-umami-event='Footer CTA Click'
+                data-umami-event-label='Android App'
+              ><i class="bi bi-android footer-platform-icon" aria-hidden="true"></i>Android App</a></li>
+              <li class="mb-2"><a href="https://chrome.google.com/webstore/detail/vocably/baocigmmhhdemijfjnjdidbkfgpgogmb?utm_source=vocably.pro&utm_medium=website&utm_campaign=footer" target="_blank"
+                data-umami-event='Footer CTA Click'
+                data-umami-event-label='Chrome Extension'
+              ><i class="bi bi-browser-chrome footer-platform-icon" aria-hidden="true"></i>Chrome Extension</a></li>
+              <li class="mb-2"><a href="https://microsoftedge.microsoft.com/addons/detail/dahphaiflimmafjchchidjmgidlkajho" target="_blank"
+                data-umami-event='Footer CTA Click'
+                data-umami-event-label='Edge Extension'
+              ><i class="bi bi-browser-edge footer-platform-icon" aria-hidden="true"></i>Edge Extension</a></li>
+              <li class="mb-2"><a href="https://apps.apple.com/app/id6464076425" target="_blank"
+                data-umami-event='Footer CTA Click'
+                data-umami-event-label='Desktoop Safari Extension'><i class="bi bi-browser-safari footer-platform-icon" aria-hidden="true"></i>Desktop Safari Extension</a></li>
+              <li class="mb-2"><a href="/ios-safari-extension.html" target="_blank"
+                data-umami-event='Footer CTA Click'
+                data-umami-event-label='iOS Safari Extension'
+              ><i class="bi bi-browser-safari footer-platform-icon" aria-hidden="true"></i>iOS Safari Extension</a></li>
             </ul>
           </div>
           <div class="col-6 col-md-4 mb-4 mb-md-0">
             <ul class="list-unstyled mb-0">
               <li class="mb-2"><a href="/about.html">About</a></li>
+              {{#unless hidePricing}}<li class="mb-2"><a href="/pricing.html">Pricing</a></li>{{/unless}}
               <li class="mb-2"><a href="/app.html"
                 data-umami-event='Footer CTA Click'
                 data-umami-event-label='Mobile App'
