@@ -1,5 +1,7 @@
+import { TextSelection } from './selection';
+
 export const isSelection = (
-  anchor: Selection | HTMLElement
-): anchor is Selection => {
-  return anchor instanceof Selection;
+  anchor: TextSelection | HTMLElement
+): anchor is TextSelection => {
+  return typeof (anchor as TextSelection).getRangeAt === 'function';
 };

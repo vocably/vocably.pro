@@ -1,3 +1,4 @@
+import { TextSelection } from './selection';
 import { applyButtonPosition } from './button/applyButtonPosition';
 import { contextLanguages } from './contextLanguages';
 import { detectLanguage } from './detectLanguage';
@@ -34,7 +35,7 @@ const considerGoogleTranslate = async (button: HTMLElement): Promise<void> => {
 };
 
 const getPosition = (
-  selection: Selection,
+  selection: TextSelection,
   event: MouseEvent
 ): Promise<Position | null> => {
   return new Promise<Position | null>((resolve) => {
@@ -73,7 +74,7 @@ const show = (button: HTMLElement) => {
 };
 
 export const createButton = async (
-  selection: Selection,
+  selection: TextSelection,
   event: MouseEvent | null = null
 ) => {
   const isTouchscreen = event === null;

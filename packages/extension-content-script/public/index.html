@@ -283,6 +283,47 @@
         redden.
       </p>
 
+      <h2>Shadow DOM</h2>
+
+      <shadow-text-test></shadow-text-test>
+      <script>
+        customElements.define(
+          'shadow-text-test',
+          class extends HTMLElement {
+            connectedCallback() {
+              if (this.shadowRoot) {
+                return;
+              }
+              const root = this.attachShadow({ mode: 'open' });
+              root.innerHTML = `
+                <p lang="nl" id="shadow-paragraph">
+                  Deze tekst staat in een open shadow root. De wolf rent snel
+                  door het bos.
+                </p>
+                <nested-shadow-text-test></nested-shadow-text-test>
+              `;
+            }
+          }
+        );
+        customElements.define(
+          'nested-shadow-text-test',
+          class extends HTMLElement {
+            connectedCallback() {
+              if (this.shadowRoot) {
+                return;
+              }
+              const root = this.attachShadow({ mode: 'open' });
+              root.innerHTML = `
+                <p lang="nl" id="nested-shadow-paragraph">
+                  Deze tekst staat in een geneste shadow root. De kat slaapt
+                  op de bank.
+                </p>
+              `;
+            }
+          }
+        );
+      </script>
+
       <h2>You Tube</h2>
 
       <div class="mb-2">

@@ -16,7 +16,7 @@ import { getContext } from './getContext';
 import { getText } from './getText';
 import { createPopup, destroyAllOverlays, popupAlreadyExists } from './popup';
 import { getGlobalRect } from './position';
-import { getSelection, isValidSelection } from './selection';
+import { getSelection, isValidSelection, TextSelection } from './selection';
 import { initYoutube, InitYouTubeOptions } from './youtube';
 
 type RegisterContentScriptOptions = {
@@ -75,7 +75,7 @@ const enableSelectionChangeDetection = () => {
   }, 1000);
 };
 
-const isInSelection = (element: HTMLElement, selection: Selection) => {
+const isInSelection = (element: HTMLElement, selection: TextSelection) => {
   if (!selection || selection.rangeCount === 0) {
     return false;
   }
@@ -99,12 +99,22 @@ const isClickableElement = (element: HTMLElement): boolean => {
     return true;
   }
 
-  if (element.parentElement) {
-    return isClickableElement(element.parentElement);
+  const root = element.getRootNode();
+  const parent =
+    element.parentElement ??
+    (root instanceof ShadowRoot ? (root.host as HTMLElement) : null);
+
+  if (parent) {
+    return isClickableElement(parent);
   }
 
   return false;
 };
+
+// Events from inside a shadow root are retargeted to its host,
+// so use the original target to recognize clickable elements there.
+const getEventTarget = (event: Event): HTMLElement =>
+  (event.composedPath()[0] ?? event.target) as HTMLElement;
 
 const doubleClick$ = new Subject<void>();
 
@@ -116,8 +126,8 @@ const onMouseUp = async (event: MouseEvent) => {
   }
 
   if (
-    isClickableElement(event.target as HTMLElement) &&
-    !isInSelection(event.target as HTMLElement, selection)
+    isClickableElement(getEventTarget(event)) &&
+    !isInSelection(getEventTarget(event), selection)
   ) {
     return;
   }
@@ -212,7 +222,7 @@ const showPopup = async (options: AutoShowOptions) => {
 };
 
 const onMouseDown = async (event: MouseEvent) => {
-  if (isClickableElement(event.target as HTMLElement)) {
+  if (isClickableElement(getEventTarget(event))) {
     return;
   }
 
@@ -224,6 +234,31 @@ const onMouseDown = async (event: MouseEvent) => {
 
   destroyButton();
 };
+
+// Any mousedown inside the popup starts a new interaction there,
+// so the button left from a previous selection is no longer relevant.
+const onPopupMouseDown = () => {
+  destroyButton();
+};
+
+const isInsidePopup = (event: Event) =>
+  event
+    .composedPath()
+    .some((node) => (node as Element).tagName === 'VOCABLY-POPUP');
+
+const onPageEvent =
+  (handler: (event: MouseEvent) => unknown) => (event: MouseEvent) => {
+    if (!isInsidePopup(event)) {
+      handler(event);
+    }
+  };
+
+const onPopupEvent =
+  (handler: (event: MouseEvent) => unknown) => (event: MouseEvent) => {
+    if (isInsidePopup(event)) {
+      handler(event);
+    }
+  };
 
 let lastShiftPressed: number = 0;
 const showOnHotKey = async (event: KeyboardEvent) => {
@@ -266,8 +301,12 @@ export const registerContentScript = async (
   defineCustomElements();
   initYoutube(youTubeOptions);
   configureContentScript(contentScript);
-  document.addEventListener('mouseup', onMouseUp);
-  document.addEventListener('mousedown', onMouseDown);
+  document.addEventListener('mouseup', onPageEvent(onMouseUp));
+  document.addEventListener('mousedown', onPageEvent(onMouseDown));
+  // The popup overlay stops mouse events from propagating past the body,
+  // so events inside the popup are caught on the way down instead.
+  window.addEventListener('mouseup', onPopupEvent(onMouseUp), true);
+  window.addEventListener('mousedown', onPopupEvent(onPopupMouseDown), true);
   document.addEventListener('keyup', showOnHotKey);
 
   document.addEventListener(

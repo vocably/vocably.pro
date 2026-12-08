@@ -1,3 +1,4 @@
+import { TextSelection } from './selection';
 import { GoogleLanguage, isGoogleLanguage } from '@vocably/model';
 import { api } from './api';
 import { isSelection } from './isSelection';
@@ -16,11 +17,14 @@ const getNodeLanguage = (
     return nodeLang;
   }
 
-  return getNodeLanguage(node.parentNode);
+  // Continue from a shadow root to its host.
+  return getNodeLanguage(
+    node.parentNode ?? (node instanceof ShadowRoot ? node.host : null)
+  );
 };
 
 export const detectLanguage = async (
-  anchor: Selection | HTMLElement
+  anchor: TextSelection | HTMLElement
 ): Promise<GoogleLanguage | undefined> => {
   const locationLanguage = await api.getLocationLanguage(
     window.location.toString()

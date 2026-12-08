@@ -1,3 +1,4 @@
+import { TextSelection } from '../selection';
 const isHtmlElement = (node: Node): node is HTMLElement => {
   return node.nodeType === Node.ELEMENT_NODE;
 };
@@ -112,7 +113,7 @@ const parseForward = (
   return newContext;
 };
 
-export const getContextFromSelection = (selection: Selection): string => {
+export const getContextFromSelection = (selection: TextSelection): string => {
   if (selection.rangeCount === 0) {
     return '';
   }
