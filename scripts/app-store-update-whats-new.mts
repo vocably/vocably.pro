@@ -29,36 +29,36 @@ dotenv.config({ path: `${scriptsDir}/.env`, quiet: true });
 // version.
 const whatsNew: Record<string, string> = {
   en: [
-    '- Spotted a bad card? Let the author know, and it will be improved for everyone.',
+    '- The text is now slightly larger and darker, making the app easier to navigate.',
   ].join('\n'),
   ru: [
-    '- Заметили неудачную карточку? Сообщите автору, и она станет лучше для всех.',
+    '- Текст стал немного крупнее и темнее, и в приложении стало проще ориентироваться.',
   ].join('\n'),
   uk: [
-    '- Помітили невдалу картку? Повідомте автора, і вона стане кращою для всіх.',
+    '- Текст став трохи більшим і темнішим, тож у застосунку тепер легше орієнтуватися.',
   ].join('\n'),
   es: [
-    '- ¿Encontraste una tarjeta mala? Avísale al autor y se mejorará para todos.',
+    '- El texto ahora es un poco más grande y oscuro, para que moverse por la app sea más fácil.',
   ].join('\n'),
   pt: [
-    '- Encontrou um cartão ruim? Avise o autor e ele será melhorado para todos.',
+    '- O texto ficou um pouco maior e mais escuro, facilitando a navegação pelo app.',
   ].join('\n'),
   tr: [
-    '- Kötü bir kart mı fark ettiniz? Geliştiriciye bildirin, herkes için iyileştirilsin.',
+    '- Metinler biraz büyütüldü ve koyulaştırıldı, böylece uygulamada gezinmek daha kolay.',
   ].join('\n'),
   vi: [
-    '- Thấy thẻ chưa tốt? Hãy báo cho tác giả, thẻ sẽ được cải thiện cho mọi người.',
+    '- Chữ được làm lớn hơn và đậm hơn một chút, giúp điều hướng trong ứng dụng dễ dàng hơn.',
   ].join('\n'),
-  zh: ['- 发现有问题的单词卡？告诉作者，它将为所有人改进。'].join('\n'),
-  'zh-TW': ['- 發現有問題的單字卡？告訴作者，它將為所有人改進。'].join('\n'),
+  zh: ['- 文字略微放大并加深，在应用中浏览更轻松。'].join('\n'),
+  'zh-TW': ['- 文字略為放大並加深，在 App 中瀏覽更輕鬆。'].join('\n'),
   pl: [
-    '- Widzisz słabą fiszkę? Daj znać autorowi, a zostanie poprawiona dla wszystkich.',
+    '- Tekst jest nieco większy i ciemniejszy, więc łatwiej poruszać się po aplikacji.',
   ].join('\n'),
   sk: [
-    '- Narazili ste na zlú kartičku? Dajte vedieť autorovi a bude vylepšená pre všetkých.',
+    '- Text je o niečo väčší a tmavší, takže sa v aplikácii ľahšie zorientujete.',
   ].join('\n'),
   cs: [
-    '- Narazili jste na špatnou kartičku? Dejte vědět autorovi a bude vylepšena pro všechny.',
+    '- Text je o něco větší a tmavší, takže se v aplikaci snáze zorientujete.',
   ].join('\n'),
 };
 
