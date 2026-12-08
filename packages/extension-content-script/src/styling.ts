@@ -1,3 +1,5 @@
+import { getFullViewport, VisibleViewport } from './visibleViewport';
+
 type PositionAbove = {
   left: number;
   bottom: number;
@@ -34,24 +36,30 @@ export const setupTransform = (element: HTMLElement) => {
 
 const calculateDisplacement = (
   element: HTMLElement,
-  position: Position
+  position: Position,
+  viewport: VisibleViewport
 ): number => {
   const rect = element.getBoundingClientRect();
-  if (position.left - rect.width / 2 < window.scrollX) {
-    return window.scrollX + (rect.width / 2 - position.left);
+  const minLeft = window.scrollX + viewport.left;
+  const maxRight = window.scrollX + viewport.right;
+
+  if (position.left - rect.width / 2 < minLeft) {
+    return minLeft + rect.width / 2 - position.left;
   }
 
-  if (position.left + rect.width / 2 > window.innerWidth + window.scrollX) {
-    return (
-      window.innerWidth + window.scrollX - (position.left + rect.width / 2)
-    );
+  if (position.left + rect.width / 2 > maxRight) {
+    return maxRight - (position.left + rect.width / 2);
   }
 
   return 0;
 };
 
-export const applyTransform = (element: HTMLElement, position: Position) => {
-  const displacement = calculateDisplacement(element, position);
+export const applyTransform = (
+  element: HTMLElement,
+  position: Position,
+  viewport: VisibleViewport = getFullViewport()
+) => {
+  const displacement = calculateDisplacement(element, position, viewport);
 
   if (displacement !== 0) {
     const animationDuration = 200;

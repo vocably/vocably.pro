@@ -13,6 +13,7 @@ import {
   setHorizontalDisplacement,
   setupTransform,
 } from './styling';
+import { getVisibleViewport } from './visibleViewport';
 
 const buttonId = 'translation-extension-button';
 
@@ -116,11 +117,12 @@ export const createButton = async (
     event.stopPropagation();
   });
 
+  const viewport = await getVisibleViewport();
   const position: Position | null = event
     ? await getPosition(selection, event)
     : {
-        left: window.scrollX + window.innerWidth / 2,
-        bottom: window.scrollY + window.innerHeight - 96,
+        left: window.scrollX + viewport.left + viewport.width / 2,
+        bottom: window.scrollY + viewport.bottom - 96,
       };
 
   if (position === null) {
@@ -128,9 +130,9 @@ export const createButton = async (
     return;
   }
 
-  applyButtonPosition({ element: button, position, isTouchscreen });
+  applyButtonPosition({ element: button, position, isTouchscreen, viewport });
   setupTransform(button);
-  applyTransform(button, position);
+  applyTransform(button, position, viewport);
   await considerGoogleTranslate(button);
   show(button);
 };

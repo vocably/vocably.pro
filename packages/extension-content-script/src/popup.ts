@@ -12,6 +12,7 @@ import {
   setupTransform,
 } from './styling';
 import { detectLocale } from '@vocably/browser-i18n';
+import { clamp, getVisibleViewport, VisibleViewport } from './visibleViewport';
 
 type PopupStackItem = {
   overlay: HTMLVocablyOverlayElement;
@@ -23,20 +24,36 @@ const popupStack: PopupStackItem[] = [];
 
 const calculatePosition = (
   globalRect: GlobalRect,
-  isTouchscreen: boolean
+  isTouchscreen: boolean,
+  viewport: VisibleViewport
 ): Position => {
   const left =
-    window.innerWidth < 640
-      ? window.scrollX + window.innerWidth / 2
-      : globalRect.left + globalRect.width / 2;
+    viewport.width < 640
+      ? window.scrollX + viewport.left + viewport.width / 2
+      : clamp(
+          globalRect.left + globalRect.width / 2,
+          window.scrollX + viewport.left,
+          window.scrollX + viewport.right
+        );
 
-  const top = globalRect.top - window.scrollY;
-  const bottom = top + globalRect.height;
+  // Selection edges in client coordinates, limited to the visible area so the
+  // popup never gets anchored to a part of the page (or iframe) that is
+  // scrolled out of view.
+  const top = clamp(
+    globalRect.top - window.scrollY,
+    viewport.top,
+    viewport.bottom
+  );
+  const bottom = clamp(
+    globalRect.top - window.scrollY + globalRect.height,
+    viewport.top,
+    viewport.bottom
+  );
   const selectionContextMenuHeight = Math.ceil(
     50 / (window?.visualViewport?.scale ?? 1)
   );
 
-  if (bottom < window.innerHeight / 2) {
+  if (bottom < viewport.top + viewport.height / 2) {
     return {
       left,
       top:
@@ -53,11 +70,14 @@ const calculatePosition = (
   }
 };
 
-const calculateMaxHeight = (position: Position): string => {
+const calculateMaxHeight = (
+  position: Position,
+  viewport: VisibleViewport
+): string => {
   if (isTop(position)) {
-    return `${window.scrollY - position.top + window.innerHeight}px`;
+    return `${Math.max(viewport.bottom - (position.top - window.scrollY), 0)}px`;
   } else {
-    return `${position.bottom - window.scrollY}px`;
+    return `${Math.max(position.bottom - window.scrollY - viewport.top, 0)}px`;
   }
 };
 
@@ -105,19 +125,27 @@ export const createPopup = async (options: PopupOptions) => {
     initiator: options.initiator,
   });
 
-  const position = calculatePosition(options.globalRect, options.isTouchscreen);
+  const viewport = await getVisibleViewport();
+  const position = calculatePosition(
+    options.globalRect,
+    options.isTouchscreen,
+    viewport
+  );
 
-  popup.style.setProperty('--max-height', calculateMaxHeight(position));
+  popup.style.setProperty(
+    '--max-height',
+    calculateMaxHeight(position, viewport)
+  );
   popup.style.setProperty(
     '--max-width',
-    `${window?.visualViewport?.width ?? 200}px`
+    `${Math.min(viewport.width, window?.visualViewport?.width ?? viewport.width)}px`
   );
   applyPosition(popup, position);
   setupTransform(popup);
   show(popup);
 
   const resizeObserver = new ResizeObserver(() => {
-    requestAnimationFrame(() => applyTransform(popup, position));
+    requestAnimationFrame(() => applyTransform(popup, position, viewport));
   });
   resizeObserver.observe(popup);
 

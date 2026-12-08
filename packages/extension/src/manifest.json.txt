@@ -27,7 +27,9 @@
       "matches": ["*://*/*"],
       "js": ["content-script.js", "play-audio.js"],
       "exclude_matches": [{{ process.env.CONTENT_SCRIPT_EXCLUDED_MATCHES }}],
-      "all_frames": true
+      "all_frames": true,
+      "match_about_blank": true,
+      "match_origin_as_fallback": true
     }
   ],
 
