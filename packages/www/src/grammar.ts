@@ -10,9 +10,10 @@ import { searchConfig } from './constants';
 
 defineCustomElements();
 
-const grammarFixer = document.createElement(
-  'vocably-grammar-fixer'
-) as HTMLVocablyGrammarFixerElement;
+// Prerendered by the SSR step of the build (see ssr-web-components-plugin.js).
+const grammarFixer = document.querySelector<HTMLVocablyGrammarFixerElement>(
+  '#grammar-checker vocably-grammar-fixer'
+);
 
 const getInitialValues = (): FixGrammarPayload => {
   const params = new URLSearchParams(window.location.search);
@@ -128,8 +129,15 @@ grammarFixer.addEventListener(
 
 applyValuesToDom(getInitialValues());
 
+// Shows the language, hidden until the component renders the values above.
+// componentOnReady() called before the element is defined never resolves.
+customElements
+  .whenDefined('vocably-grammar-fixer')
+  .then(() => grammarFixer.componentOnReady())
+  .then(() => {
+    document.getElementById('grammar-checker').classList.add('ready');
+  });
+
 if (grammarFixer.values.text.trim().length) {
   fixGrammar(grammarFixer.values).then();
 }
-
-document.getElementById('grammar-checker').appendChild(grammarFixer);

@@ -18,6 +18,7 @@ import {
 } from '@vocably/model';
 import showdown from 'showdown';
 import { subscribeToLocale } from '../../i18n';
+import { TinySelectOption } from '../tiny-select/tiny-select';
 
 const mdConverter = new showdown.Converter();
 
@@ -55,10 +56,10 @@ export class VocablyFixGrammar {
     this.formSubmit.emit(this.values);
   }
 
-  private languageOptions() {
+  private languageOptions(): TinySelectOption[] {
     return Object.entries(languageList)
-      .map(([code, name]) => ({ code, name }))
-      .sort((a, b) => a.name.localeCompare(b.name));
+      .map(([value, label]) => ({ value, label }))
+      .sort((a, b) => a.label.localeCompare(b.label));
   }
 
   render() {
@@ -72,6 +73,8 @@ export class VocablyFixGrammar {
             <div class="label">
               <vocably-tiny-select
                 class="language"
+                options={languages}
+                value={this.values.language}
                 onChange={(e) => {
                   const val = (e.target as HTMLSelectElement).value;
                   if (!isGoogleLanguage(val)) {
@@ -91,13 +94,7 @@ export class VocablyFixGrammar {
                     this.formSubmit.emit(values);
                   }
                 }}
-              >
-                {languages.map(({ code, name }) => (
-                  <option value={code} selected={this.values.language === code}>
-                    {name}
-                  </option>
-                ))}
-              </vocably-tiny-select>
+              ></vocably-tiny-select>
             </div>
             <div class="label-action">
               <button
@@ -212,6 +209,8 @@ export class VocablyFixGrammar {
                   <div class="explanation">
                     <div class="explanation-language">
                       <vocably-tiny-select
+                        options={languages}
+                        value={this.values.explanationLanguage}
                         onChange={(e) => {
                           const val = (e.target as HTMLSelectElement).value;
                           if (!isGoogleLanguage(val)) {
@@ -229,16 +228,7 @@ export class VocablyFixGrammar {
                             this.formSubmit.emit(values);
                           }
                         }}
-                      >
-                        {languages.map(({ code, name }) => (
-                          <option
-                            value={code}
-                            selected={this.values.explanationLanguage === code}
-                          >
-                            {name}
-                          </option>
-                        ))}
-                      </vocably-tiny-select>
+                      ></vocably-tiny-select>
                     </div>
 
                     <div

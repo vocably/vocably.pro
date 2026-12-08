@@ -6,6 +6,7 @@ const { environment } = require('./environment');
 const glob = require('glob');
 const { templateOptions } = require('./template-options');
 const { indexNowKey } = require('./seo/indexNow');
+const { SsrWebComponentsPlugin } = require('./ssr-web-components-plugin');
 
 const pagesDir = `./src/pages`;
 const handlebarsExtension = `handlebars`;
@@ -106,6 +107,11 @@ module.exports = (env) => {
             ...templateOptions,
           },
         });
+      }),
+      new SsrWebComponentsPlugin({
+        // The template of the SEO search pages: packages/seo-backend renders
+        // its components per page, and rendering them twice duplicates styles.
+        exclude: ['search.html'],
       }),
       new MiniCssExtractPlugin({
         filename: env.production ? '[name].[contenthash].css' : '[name].css',

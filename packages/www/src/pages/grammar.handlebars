@@ -16,8 +16,16 @@
   nonStickyNavbar=true
   disabledAutoTrack=true
 }}
+  <style>
+    /* The prerendered (SSR) form shows the default language, while the real
+       one comes from the query string or local storage. grammar.ts adds
+       .ready once the component has rendered those. */
+    #grammar-checker:not(.ready) {
+      --vocably-grammar-fixer-language-opacity: 0;
+    }
+  </style>
   <div class="container-md">
-    <div id="grammar-checker" class="pt-3 pb-5"></div>
+    <div id="grammar-checker" class="pt-3 pb-5"><vocably-grammar-fixer></vocably-grammar-fixer></div>
   </div>
   <div style="background: #f9f9f9;">
     <div class="container-md py-5" style="font-size: 80%">

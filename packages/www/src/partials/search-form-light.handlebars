@@ -271,7 +271,9 @@
   aria-label='Translate a word or phrase'
 >
   <div class='search-form-panel'>
-    <p class='search-form-languages'>
+    {{! A div, not a p: the prerendered (SSR) vocably-filter-select contains
+        a div, which would close a p early when the page is parsed. }}
+    <div class='search-form-languages'>
       <span class='clause'>I study
         <span class='language-selector'><span
             class='label-text'
@@ -298,7 +300,7 @@
             type='hidden'
             name='targetLanguage'
           /></span></span>
-    </p>
+    </div>
     <div class='search-input'>
       <input
         type='text'

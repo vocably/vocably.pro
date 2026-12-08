@@ -72,6 +72,9 @@ $disabled-opacity: 0.4;
 .language {
   --padding: 6px;
   margin-left: -4px;
+  // Lets a page hide the language until it applies its own values, e.g. while
+  // a prerendered (SSR) form still shows the default one.
+  opacity: var(--vocably-grammar-fixer-language-opacity, 1);
 }
 
 .submit-button {
@@ -194,3 +197,8 @@ vocably-button-copy {
     }
   }
 }
+
+// vocably-tiny-select has no shadow root, so its styles only reach this
+// component's shadow root once the select itself loads. Prerendered (SSR)
+// markup is shown before that, which made the select blink unstyled.
+@import '../tiny-select/tiny-select';
