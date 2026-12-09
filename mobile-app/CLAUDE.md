@@ -202,6 +202,24 @@ External packages (must be built in parent):
 - PostHog: `src/PostHogProvider.tsx`
 - Sentry: initialized in `index.js`
 
+## iOS Translation Extension (`ios/VocablyTranslate`)
+
+A native Swift (SwiftUI) extension that makes Vocably the system translation app (Settings → Apps → Default Apps → Translation, iOS 18.4+). The extension point is `com.apple.public.translation-ui-provider`. It is an ExtensionKit extension, embedded by the `VocablyPro` target's "Embed ExtensionKit Extensions" phase. The `com.apple.developer.translation-app` entitlement is required on the app (iOS doesn't list it in Settings without it); the extension carries it too.
+
+- **Shared storage**: it opens the app's MMKV instance (`vocably`, multi-process mode) in the root of the `group.vocably.app` container, through the `MMKVAppExtension` pod. That pod is pinned to the MMKV core react-native-mmkv uses, so check `NitroMmkv.podspec` when upgrading react-native-mmkv. `src/mmkvStorage.ts` must stay in `multi-process` mode.
+- **Ported logic**: `Core/` holds Swift ports of the app's logic. Each type points to its TypeScript source; keep both sides in sync when changing either.
+  - `DeckStore`: `LanguagesContainer` operations, the transformation queue and `syncDecks`
+  - `DeckTransformations`: `deckTransformations.ts` and the deck serializer
+  - `PresetStore`: `TranslationPresetContainer`, language pairs
+  - `Cards`: `makeCards`, `associateCards`
+  - `LookUpModel`: `LookUpScreen`, `UnitsOfSpeechAnalyze`
+- **Plain JSON**: decks, cards and transformations stay as `JSONValue`, so fields the extension doesn't know survive a round trip.
+- **API**: look ups use the public API (`/analyze`, `/explain`, `/analyze-units-of-speech`). Deck sync uses the authenticated API with the Cognito ID token from the shared `auth` key; `AuthTokenProvider` refreshes it the way Amplify does and writes it back. `src/auth/AuthStorage.ts` therefore re-reads storage on every call. If the refresh token is rejected, the user is asked to open the app to sign in.
+- **App side**: the app finishes the sync when it becomes active (`LanguagesContainer` reloads the queued transformations). `src/PersistCardsLimit.tsx` saves the cards limit under the `cardsLimit` key for the extension.
+- **Dev/prod**: the "Generate Env" build phase turns `mobile-app/.env` (switched by `npm run setup-dev-env` / `setup-prod-env`) into the gitignored `Generated/Env.generated.swift`.
+- **Strings**: `Resources/resources.json` holds the UI strings and language names, generated from `src/i18n/locales` and `@vocably/model`. Run `node scripts/generate-translate-extension-resources.mjs` after changing strings the extension uses (the `translateExtension` namespace and the others listed in the script).
+- **Tests**: `cd ios/VocablyTranslate && swift test` runs the `Core/` tests on the Mac (`Package.swift`). The `VocablyTranslate` scheme builds the extension together with the app.
+
 ## Platform-Specific Code
 
 Files with `.ios.tsx` or `.android.tsx` extensions for platform-specific implementations:

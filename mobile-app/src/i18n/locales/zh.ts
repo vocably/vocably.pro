@@ -720,6 +720,10 @@ const translations: BaseTranslations = {
     voteDown: '单词卡不好',
     accessibilityLabel: '为单词卡评分',
   },
+  translateExtension: {
+    nothingSelected: '选择一个单词或短语进行查询。',
+    replaceWithTranslation: '替换为译文',
+  },
   language: languageTranslations['zh'],
 };
 

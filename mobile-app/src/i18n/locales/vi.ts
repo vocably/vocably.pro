@@ -763,6 +763,10 @@ const translations: BaseTranslations = {
     voteDown: 'Thẻ chưa tốt',
     accessibilityLabel: 'Đánh giá thẻ',
   },
+  translateExtension: {
+    nothingSelected: 'Chọn một từ hoặc cụm từ để tra cứu.',
+    replaceWithTranslation: 'Thay bằng bản dịch',
+  },
   language: languageTranslations.vi,
 };
 

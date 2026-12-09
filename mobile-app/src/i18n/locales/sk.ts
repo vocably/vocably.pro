@@ -801,6 +801,10 @@ const translations: BaseTranslations = {
     voteDown: 'Zlá kartička',
     accessibilityLabel: 'Ohodnotiť kartičku',
   },
+  translateExtension: {
+    nothingSelected: 'Vyberte slovo alebo frázu, ktorú chcete vyhľadať.',
+    replaceWithTranslation: 'Nahradiť prekladom',
+  },
   language: languageTranslations.sk,
 };
 

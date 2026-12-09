@@ -779,6 +779,10 @@ const translations = {
     voteDown: 'Bad card',
     accessibilityLabel: 'Rate the card',
   },
+  translateExtension: {
+    nothingSelected: 'Select a word or a phrase to look it up.',
+    replaceWithTranslation: 'Replace with translation',
+  },
   language: languageTranslations.en,
 };
 

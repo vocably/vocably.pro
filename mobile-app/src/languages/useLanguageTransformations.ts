@@ -45,6 +45,9 @@ type Return = {
   getTransformations: (language: string) => LanguageDeckTransformation[];
   saveTransformations: () => Promise<void>;
   deleteTransformations: (language: string) => Promise<void>;
+  // Replaces the in-memory queue with the stored one. The iOS translation
+  // extension queues transformations in the same storage.
+  reloadTransformations: () => Promise<void>;
 };
 
 export const useLanguageTransformations = (): Return => {
@@ -88,6 +91,13 @@ export const useLanguageTransformations = (): Return => {
       }
 
       return saveTransformationsToStorage(transformationsRef.current);
+    },
+    reloadTransformations: async () => {
+      if (transformationsResult.status !== 'loaded') {
+        return;
+      }
+
+      transformationsRef.current = await loadTransformationsFromStorage();
     },
   };
 };

@@ -14,6 +14,7 @@ import { CustomerInfoContainer } from './CustomerInfoContainer';
 import { LanguagesContainer } from './languages/LanguagesContainer';
 import { NavigationContainer } from './NavigationContainer';
 import { NotificationsContainer } from './NotificationsContainer';
+import { PersistCardsLimit } from './PersistCardsLimit';
 import { PlaySoundContainer } from './PlaySoundContainer';
 import { PostHogProvider } from './PostHogProvider';
 import { RootModalStack } from './RootModalStack';
@@ -60,6 +61,7 @@ const App = () => {
                       <UserMetadataContainer>
                         <LanguagesContainer refreshLanguagesOnActive={true}>
                           <TranslationPresetContainer>
+                            <PersistCardsLimit />
                             <SafeAreaProvider>
                               <RootModalStack />
                             </SafeAreaProvider>

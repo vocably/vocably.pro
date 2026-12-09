@@ -799,6 +799,10 @@ const translations: BaseTranslations = {
     voteDown: 'Плохая карточка',
     accessibilityLabel: 'Оценить карточку',
   },
+  translateExtension: {
+    nothingSelected: 'Выделите слово или фразу, чтобы найти перевод.',
+    replaceWithTranslation: 'Заменить переводом',
+  },
   language: languageTranslations.ru,
 };
 

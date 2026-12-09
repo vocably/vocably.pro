@@ -778,6 +778,10 @@ const translations: BaseTranslations = {
     voteDown: 'Cartão ruim',
     accessibilityLabel: 'Avaliar o cartão',
   },
+  translateExtension: {
+    nothingSelected: 'Selecione uma palavra ou frase para pesquisá-la.',
+    replaceWithTranslation: 'Substituir pela tradução',
+  },
   language: languageTranslations.pt,
 };
 

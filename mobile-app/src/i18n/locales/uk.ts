@@ -796,6 +796,10 @@ const translations: BaseTranslations = {
     voteDown: 'Погана картка',
     accessibilityLabel: 'Оцінити картку',
   },
+  translateExtension: {
+    nothingSelected: 'Виділіть слово або фразу, щоб знайти переклад.',
+    replaceWithTranslation: 'Замінити перекладом',
+  },
   language: languageTranslations.uk,
 };
 

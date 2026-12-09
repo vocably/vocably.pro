@@ -726,6 +726,10 @@ const translations: BaseTranslations = {
     voteDown: '單字卡不好',
     accessibilityLabel: '為單字卡評分',
   },
+  translateExtension: {
+    nothingSelected: '選取一個單字或片語來查詢。',
+    replaceWithTranslation: '以譯文取代',
+  },
   language: languageTranslations['zh-TW'],
 };
 

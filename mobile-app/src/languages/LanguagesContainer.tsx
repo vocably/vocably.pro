@@ -205,6 +205,7 @@ export const LanguagesContainer: FC<Props> = ({
     getTransformations,
     saveTransformations,
     deleteTransformations,
+    reloadTransformations,
   } = useLanguageTransformations();
 
   const storeDeck = async (
@@ -464,17 +465,34 @@ export const LanguagesContainer: FC<Props> = ({
     refreshLanguages().then();
   }, [decks.status]);
 
+  // The iOS translation extension changes the decks and queues
+  // transformations in the shared storage while the app is in the background.
+  const onActive = async () => {
+    if (isSyncing.current) {
+      await refreshDeckStorage();
+      return;
+    }
+
+    await reloadTransformations();
+    await refreshDeckStorage();
+    await syncDecks();
+  };
+  const onActiveRef = useRef(onActive);
+  onActiveRef.current = onActive;
+
   useEffect(() => {
     const subscription = AppState.addEventListener('change', (nextAppState) => {
       if (nextAppState === 'active' && refreshLanguagesOnActive) {
-        refreshDeckStorage().then();
+        onActiveRef.current().catch(() => {
+          console.error('Refreshing on active failed');
+        });
       }
     });
 
     return () => {
       subscription.remove();
     };
-  }, [refreshDeckStorage, refreshLanguagesOnActive]);
+  }, [refreshLanguagesOnActive]);
 
   useEffect(() => {
     if (

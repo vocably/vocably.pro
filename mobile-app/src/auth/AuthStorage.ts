@@ -5,45 +5,34 @@ type AuthCollection = Record<string, string>;
 
 const storageKey = 'auth';
 
+// The collection is read from storage on every call rather than cached: the
+// iOS translation extension refreshes the tokens in the same storage, and a
+// cached copy would overwrite them on the next write.
+const load = async (): Promise<AuthCollection> =>
+  JSON.parse((await asyncAppStorage.getItem(storageKey)) ?? '{}');
+
+const persist = (collection: AuthCollection) =>
+  asyncAppStorage.setItem(storageKey, JSON.stringify(collection));
+
 export class AuthStorage implements KeyValueStorageInterface {
-  private collection: AuthCollection | null = null;
-  private loaded: Promise<void> | null = null;
-
-  private load = (): Promise<void> => {
-    if (!this.loaded) {
-      this.loaded = asyncAppStorage.getItem(storageKey).then((raw) => {
-        this.collection = JSON.parse(raw ?? '{}');
-      });
-    }
-    return this.loaded;
-  };
-
-  private persist = async () => {
-    await asyncAppStorage.setItem(
-      storageKey,
-      JSON.stringify(this.collection ?? {})
-    );
-  };
-
   async setItem(key: string, value: string) {
-    await this.load();
-    this.collection![key] = value;
-    await this.persist();
+    const collection = await load();
+    collection[key] = value;
+    await persist(collection);
   }
 
   async getItem(key: string) {
-    await this.load();
-    return this.collection![key] ?? null;
+    const collection = await load();
+    return collection[key] ?? null;
   }
 
   async removeItem(key: string) {
-    await this.load();
-    delete this.collection![key];
-    await this.persist();
+    const collection = await load();
+    delete collection[key];
+    await persist(collection);
   }
 
   async clear() {
     await asyncAppStorage.removeItem(storageKey);
-    this.collection = {};
   }
 }

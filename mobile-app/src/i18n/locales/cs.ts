@@ -800,6 +800,10 @@ const translations: BaseTranslations = {
     voteDown: 'Špatná kartička',
     accessibilityLabel: 'Ohodnotit kartičku',
   },
+  translateExtension: {
+    nothingSelected: 'Vyberte slovo nebo frázi, kterou chcete vyhledat.',
+    replaceWithTranslation: 'Nahradit překladem',
+  },
   language: languageTranslations.cs,
 };
 

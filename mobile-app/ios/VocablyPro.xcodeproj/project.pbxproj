@@ -7,8 +7,14 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		00EA0222D3BA0FB709B433C5 /* LanguagePickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AA4601E8C1DE3CA1DAAFF1F /* LanguagePickerView.swift */; };
 		0C80B921A6F3F58F76C31292 /* libPods-VocablyPro.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 5DCACB8F33CDC322A6C60F78 /* libPods-VocablyPro.a */; };
+		13A8F9D8812F38922742BC8C /* DeckTransformations.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25DFFBCBE927566946C76729 /* DeckTransformations.swift */; };
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
+		1C60D4E31F4C8B8A243AE828 /* VocablyTranslate.appex in Embed ExtensionKit Extensions */ = {isa = PBXBuildFile; fileRef = E2D8D0745F087C8DDC91CD38 /* VocablyTranslate.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		220AA7AB13E4DB5E5E0AF87B /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79DA6481E999E4D6DB9D3B58 /* Theme.swift */; };
+		280E49BDA936386AE76815D6 /* KeyValueStorage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38681DBDA7F2610D259FDE09 /* KeyValueStorage.swift */; };
+		2D9872B09E7D2DF1B7585EDB /* ExtensionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8490712F0F705D780059B77 /* ExtensionView.swift */; };
 		3231777E2BDD2A4D00F1CEB6 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 3231777D2BDD2A4D00F1CEB6 /* PrivacyInfo.xcprivacy */; };
 		323ABBD12E900D1500E86E85 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 323ABBD02E900D1500E86E85 /* AppDelegate.swift */; };
 		3282EC552BA1A1D100B37D07 /* SafariWebExtensionHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3282EC542BA1A1D100B37D07 /* SafariWebExtensionHandler.swift */; };
@@ -19,7 +25,25 @@
 		32AEC3AE2DDF169F0028CB88 /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 32AEC3AD2DDF169F0028CB88 /* StoreKit.framework */; };
 		32C3B8372BA65FB5009AC5D1 /* service-worker.js in Resources */ = {isa = PBXBuildFile; fileRef = 32C3B8352BA65FB5009AC5D1 /* service-worker.js */; };
 		32C3B8382BA65FB5009AC5D1 /* content-script.js in Resources */ = {isa = PBXBuildFile; fileRef = 32C3B8362BA65FB5009AC5D1 /* content-script.js */; };
+		41FD3A687D3686449EFEE7E4 /* Preset.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92EAE5F23E1849F7F9A02B2D /* Preset.swift */; };
+		4292AC95CC799A29454CD553 /* resources.json in Resources */ = {isa = PBXBuildFile; fileRef = F0F752819E653A1B396669A8 /* resources.json */; };
+		537DCFAFE94D457774BF7FFC /* ExplanationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D6B910A82F77C2E67ACA788 /* ExplanationView.swift */; };
+		5CCF99DC9A4C6874C2889239 /* libPods-VocablyTranslate.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 3B79E22EE277FE468C48ECA1 /* libPods-VocablyTranslate.a */; };
+		73B04A9829ECAD20BA385301 /* JSONValue.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8A952B80427235A6FCE792A /* JSONValue.swift */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
+		8A11F467ACEB712D7E4EEBD7 /* SharedMMKVStorage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5865EF34A515889913E7CBD7 /* SharedMMKVStorage.swift */; };
+		8A6C74B0C261D0D3392F5614 /* TranslationProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59FB50C830C7928972EEE83F /* TranslationProvider.swift */; };
+		97A3D1FD2853D0B1BF56BA74 /* Env.generated.swift in Sources */ = {isa = PBXBuildFile; fileRef = 17BB6F106467B8CAC5B9D5DF /* Env.generated.swift */; };
+		9C864F59300A9688DAEF0644 /* LookUpModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDFDA8A0593F89238EDBE35E /* LookUpModel.swift */; };
+		A4EEEB5425671E14CDB10152 /* AuthTokenProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D51D28160713DB165652D11 /* AuthTokenProvider.swift */; };
+		A8BA6905B480A781A0A5F511 /* DeckStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55D350252EAB78173785CE84 /* DeckStore.swift */; };
+		B268C12C9B8B537271F60796 /* VocablyAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B9008A7A7E8B0E2E0EB9811 /* VocablyAPI.swift */; };
+		CFF68553C9BB6CAA226FA976 /* Resources.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4179F9859A51E45DB6E53777 /* Resources.swift */; };
+		D7C4EDF82F57CF11D8EAE951 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84D8E5C3FB5D7116CA18B624 /* Models.swift */; };
+		DEEBCCD2CB9FDD60EE261CA0 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = CC4FBC81FFD7D34492DA0B00 /* Foundation.framework */; };
+		E13D51C59719B8C106ABC21C /* LookUpView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01726E11038092C44C932591 /* LookUpView.swift */; };
+		F603D43903EBF5ACBD1A0463 /* Cards.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE2FD4F26AB771845548E4A3 /* Cards.swift */; };
+		F7FA08A8BEFC90C75CAB87A3 /* ResultItemView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE972A59F083B9579A4FE692 /* ResultItemView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -29,6 +53,13 @@
 			proxyType = 1;
 			remoteGlobalIDString = 3282EC512BA1A1D100B37D07;
 			remoteInfo = "Vocably for Safari";
+		};
+		A2C150DCD0094107E49F08A9 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 83CBB9F71A601CBA00E9B192 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 4EF490D6A60F2A173AD292E4;
+			remoteInfo = VocablyTranslate;
 		};
 /* End PBXContainerItemProxy section */
 
@@ -44,12 +75,28 @@
 			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		ECA2A25DADE00AE1B60FFFEB /* Embed ExtensionKit Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(EXTENSIONS_FOLDER_PATH)";
+			dstSubfolderSpec = 16;
+			files = (
+				1C60D4E31F4C8B8A243AE828 /* VocablyTranslate.appex in Embed ExtensionKit Extensions */,
+			);
+			name = "Embed ExtensionKit Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		01726E11038092C44C932591 /* LookUpView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LookUpView.swift; sourceTree = "<group>"; };
 		13B07F961A680F5B00A75B9A /* VocablyPro.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = VocablyPro.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		13B07FB51A68108700A75B9A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = VocablyPro/Images.xcassets; sourceTree = "<group>"; };
 		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = VocablyPro/Info.plist; sourceTree = "<group>"; };
+		17BB6F106467B8CAC5B9D5DF /* Env.generated.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Env.generated.swift; sourceTree = "<group>"; };
+		1B9008A7A7E8B0E2E0EB9811 /* VocablyAPI.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = VocablyAPI.swift; sourceTree = "<group>"; };
+		201F55814E684A954DA2118F /* DeckStoreTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DeckStoreTests.swift; sourceTree = "<group>"; };
+		25DFFBCBE927566946C76729 /* DeckTransformations.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DeckTransformations.swift; sourceTree = "<group>"; };
 		3231777D2BDD2A4D00F1CEB6 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		323ABBD02E900D1500E86E85 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		323ABBD22E900D2700E86E85 /* VocablyPro-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "VocablyPro-Bridging-Header.h"; sourceTree = "<group>"; };
@@ -64,12 +111,29 @@
 		32AEC3AD2DDF169F0028CB88 /* StoreKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = StoreKit.framework; path = System/Library/Frameworks/StoreKit.framework; sourceTree = SDKROOT; };
 		32C3B8352BA65FB5009AC5D1 /* service-worker.js */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.javascript; path = "service-worker.js"; sourceTree = "<group>"; };
 		32C3B8362BA65FB5009AC5D1 /* content-script.js */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.javascript; path = "content-script.js"; sourceTree = "<group>"; };
+		38681DBDA7F2610D259FDE09 /* KeyValueStorage.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = KeyValueStorage.swift; sourceTree = "<group>"; };
 		3B4392A12AC88292D35C810B /* Pods-VocablyPro.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-VocablyPro.debug.xcconfig"; path = "Target Support Files/Pods-VocablyPro/Pods-VocablyPro.debug.xcconfig"; sourceTree = "<group>"; };
+		3B79E22EE277FE468C48ECA1 /* libPods-VocablyTranslate.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-VocablyTranslate.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		4179F9859A51E45DB6E53777 /* Resources.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Resources.swift; sourceTree = "<group>"; };
+		55D350252EAB78173785CE84 /* DeckStore.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DeckStore.swift; sourceTree = "<group>"; };
 		5709B34CF0A7D63546082F79 /* Pods-VocablyPro.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-VocablyPro.release.xcconfig"; path = "Target Support Files/Pods-VocablyPro/Pods-VocablyPro.release.xcconfig"; sourceTree = "<group>"; };
+		5865EF34A515889913E7CBD7 /* SharedMMKVStorage.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SharedMMKVStorage.swift; sourceTree = "<group>"; };
+		59FB50C830C7928972EEE83F /* TranslationProvider.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TranslationProvider.swift; sourceTree = "<group>"; };
 		5DCACB8F33CDC322A6C60F78 /* libPods-VocablyPro.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-VocablyPro.a"; sourceTree = BUILT_PRODUCTS_DIR; };
-		64F5115E573F08A5888A3442 /* Pods-VocablyProShare.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-VocablyProShare.release.xcconfig"; path = "Target Support Files/Pods-VocablyProShare/Pods-VocablyProShare.release.xcconfig"; sourceTree = "<group>"; };
-		6FAD930B4CD0DDA75665E76B /* Pods-VocablyProShare.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-VocablyProShare.debug.xcconfig"; path = "Target Support Files/Pods-VocablyProShare/Pods-VocablyProShare.debug.xcconfig"; sourceTree = "<group>"; };
+		5F5D3D9577764ED0CDE0480D /* Package.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Package.swift; sourceTree = "<group>"; };
+		7980A0C12000925313AA2E6D /* TestSupport.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TestSupport.swift; sourceTree = "<group>"; };
+		79DA6481E999E4D6DB9D3B58 /* Theme.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		7D51D28160713DB165652D11 /* AuthTokenProvider.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AuthTokenProvider.swift; sourceTree = "<group>"; };
+		7D6B910A82F77C2E67ACA788 /* ExplanationView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ExplanationView.swift; sourceTree = "<group>"; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = VocablyPro/LaunchScreen.storyboard; sourceTree = "<group>"; };
+		84D8E5C3FB5D7116CA18B624 /* Models.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		8AA4601E8C1DE3CA1DAAFF1F /* LanguagePickerView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LanguagePickerView.swift; sourceTree = "<group>"; };
+		8DF5F585E26E204C6C5668F7 /* Pods-VocablyTranslate.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-VocablyTranslate.release.xcconfig"; path = "Target Support Files/Pods-VocablyTranslate/Pods-VocablyTranslate.release.xcconfig"; sourceTree = "<group>"; };
+		92EAE5F23E1849F7F9A02B2D /* Preset.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Preset.swift; sourceTree = "<group>"; };
+		A68C6FDE2976F511FBA63055 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A8490712F0F705D780059B77 /* ExtensionView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ExtensionView.swift; sourceTree = "<group>"; };
+		AE972A59F083B9579A4FE692 /* ResultItemView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ResultItemView.swift; sourceTree = "<group>"; };
+		B0ACAAB2E000C8C805EF3A51 /* Pods-VocablyTranslate.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-VocablyTranslate.debug.xcconfig"; path = "Target Support Files/Pods-VocablyTranslate/Pods-VocablyTranslate.debug.xcconfig"; sourceTree = "<group>"; };
 		BF7172582BE4D8F10096F153 /* AntDesign.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = AntDesign.ttf; sourceTree = "<group>"; };
 		BF7172592BE4D8F10096F153 /* Entypo.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = Entypo.ttf; sourceTree = "<group>"; };
 		BF71725A2BE4D8F10096F153 /* EvilIcons.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = EvilIcons.ttf; sourceTree = "<group>"; };
@@ -89,8 +153,17 @@
 		BF7172682BE4D8F10096F153 /* Octicons.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = Octicons.ttf; sourceTree = "<group>"; };
 		BF7172692BE4D8F10096F153 /* SimpleLineIcons.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = SimpleLineIcons.ttf; sourceTree = "<group>"; };
 		BF71726A2BE4D8F10096F153 /* Zocial.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = Zocial.ttf; sourceTree = "<group>"; };
+		C4920D9F562209E0CC875CBE /* LookUpModelTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LookUpModelTests.swift; sourceTree = "<group>"; };
+		CC4FBC81FFD7D34492DA0B00 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		CE2CCFFD195F611E3967B8B3 /* VocablyTranslate.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = VocablyTranslate.entitlements; sourceTree = "<group>"; };
+		CE2FD4F26AB771845548E4A3 /* Cards.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Cards.swift; sourceTree = "<group>"; };
+		D7A92C44D10BA23766F576C9 /* CoreTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CoreTests.swift; sourceTree = "<group>"; };
+		DDFDA8A0593F89238EDBE35E /* LookUpModel.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LookUpModel.swift; sourceTree = "<group>"; };
+		E2D8D0745F087C8DDC91CD38 /* VocablyTranslate.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.extensionkit-extension"; includeInIndex = 0; path = VocablyTranslate.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
-		EE6502FE66FD4E7EA2BA7FF0 /* libPods-VocablyProShare.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-VocablyProShare.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		F0F752819E653A1B396669A8 /* resources.json */ = {isa = PBXFileReference; includeInIndex = 1; path = resources.json; sourceTree = "<group>"; };
+		F8A952B80427235A6FCE792A /* JSONValue.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = JSONValue.swift; sourceTree = "<group>"; };
+		FFFD00C42EDDE10058FF8D07 /* generate-env.sh */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.script.sh; path = "generate-env.sh"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -110,9 +183,37 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		48C6E8812A47D325242755ED /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DEEBCCD2CB9FDD60EE261CA0 /* Foundation.framework in Frameworks */,
+				5CCF99DC9A4C6874C2889239 /* libPods-VocablyTranslate.a in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		0A2E5EA60F65FE8EDB720F30 /* VocablyTranslate */ = {
+			isa = PBXGroup;
+			children = (
+				59FB50C830C7928972EEE83F /* TranslationProvider.swift */,
+				D27DF9327E1A65CE15EB2E8A /* Core */,
+				2D09D1CF9B75F8665D910C57 /* Storage */,
+				238E29C3653E84ED142A883D /* Views */,
+				A68C6FDE2976F511FBA63055 /* Info.plist */,
+				CE2CCFFD195F611E3967B8B3 /* VocablyTranslate.entitlements */,
+				5F5D3D9577764ED0CDE0480D /* Package.swift */,
+				47CEECC1C446A7FED8166E32 /* Resources */,
+				DDD7520F2B77D38F886C3DC6 /* Scripts */,
+				E9DB27F1ACDD057EECAA0884 /* Tests */,
+				87AF6297E220E385AED225C2 /* Generated */,
+			);
+			name = VocablyTranslate;
+			path = VocablyTranslate;
+			sourceTree = "<group>";
+		};
 		13B07FAE1A68108700A75B9A /* VocablyPro */ = {
 			isa = PBXGroup;
 			children = (
@@ -127,13 +228,37 @@
 			name = VocablyPro;
 			sourceTree = "<group>";
 		};
+		238E29C3653E84ED142A883D /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				7D6B910A82F77C2E67ACA788 /* ExplanationView.swift */,
+				A8490712F0F705D780059B77 /* ExtensionView.swift */,
+				8AA4601E8C1DE3CA1DAAFF1F /* LanguagePickerView.swift */,
+				01726E11038092C44C932591 /* LookUpView.swift */,
+				AE972A59F083B9579A4FE692 /* ResultItemView.swift */,
+				79DA6481E999E4D6DB9D3B58 /* Theme.swift */,
+			);
+			name = Views;
+			path = Views;
+			sourceTree = "<group>";
+		};
+		2D09D1CF9B75F8665D910C57 /* Storage */ = {
+			isa = PBXGroup;
+			children = (
+				5865EF34A515889913E7CBD7 /* SharedMMKVStorage.swift */,
+			);
+			name = Storage;
+			path = Storage;
+			sourceTree = "<group>";
+		};
 		2D16E6871FA4F8E400B85C8A /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
 				32AEC3AD2DDF169F0028CB88 /* StoreKit.framework */,
 				ED297162215061F000B7C4FE /* JavaScriptCore.framework */,
 				5DCACB8F33CDC322A6C60F78 /* libPods-VocablyPro.a */,
-				EE6502FE66FD4E7EA2BA7FF0 /* libPods-VocablyProShare.a */,
+				5829E132509F0BCB69F99E09 /* iOS */,
+				3B79E22EE277FE468C48ECA1 /* libPods-VocablyTranslate.a */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -161,6 +286,23 @@
 			path = Resources;
 			sourceTree = "<group>";
 		};
+		47CEECC1C446A7FED8166E32 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				F0F752819E653A1B396669A8 /* resources.json */,
+			);
+			name = Resources;
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		5829E132509F0BCB69F99E09 /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				CC4FBC81FFD7D34492DA0B00 /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
 		832341AE1AAA6A7D00B99B32 /* Libraries */ = {
 			isa = PBXGroup;
 			children = (
@@ -178,6 +320,7 @@
 				83CBBA001A601CBA00E9B192 /* Products */,
 				2D16E6871FA4F8E400B85C8A /* Frameworks */,
 				BBD78D7AC51CEA395F1C20DB /* Pods */,
+				0A2E5EA60F65FE8EDB720F30 /* VocablyTranslate */,
 			);
 			indentWidth = 2;
 			sourceTree = "<group>";
@@ -189,8 +332,18 @@
 			children = (
 				13B07F961A680F5B00A75B9A /* VocablyPro.app */,
 				3282EC522BA1A1D100B37D07 /* Vocably for Safari.appex */,
+				E2D8D0745F087C8DDC91CD38 /* VocablyTranslate.appex */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		87AF6297E220E385AED225C2 /* Generated */ = {
+			isa = PBXGroup;
+			children = (
+				17BB6F106467B8CAC5B9D5DF /* Env.generated.swift */,
+			);
+			name = Generated;
+			path = Generated;
 			sourceTree = "<group>";
 		};
 		BBD78D7AC51CEA395F1C20DB /* Pods */ = {
@@ -198,8 +351,8 @@
 			children = (
 				3B4392A12AC88292D35C810B /* Pods-VocablyPro.debug.xcconfig */,
 				5709B34CF0A7D63546082F79 /* Pods-VocablyPro.release.xcconfig */,
-				6FAD930B4CD0DDA75665E76B /* Pods-VocablyProShare.debug.xcconfig */,
-				64F5115E573F08A5888A3442 /* Pods-VocablyProShare.release.xcconfig */,
+				8DF5F585E26E204C6C5668F7 /* Pods-VocablyTranslate.release.xcconfig */,
+				B0ACAAB2E000C8C805EF3A51 /* Pods-VocablyTranslate.debug.xcconfig */,
 			);
 			path = Pods;
 			sourceTree = "<group>";
@@ -231,6 +384,46 @@
 			path = "../node_modules/react-native-vector-icons/Fonts";
 			sourceTree = "<group>";
 		};
+		D27DF9327E1A65CE15EB2E8A /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				7D51D28160713DB165652D11 /* AuthTokenProvider.swift */,
+				CE2FD4F26AB771845548E4A3 /* Cards.swift */,
+				55D350252EAB78173785CE84 /* DeckStore.swift */,
+				25DFFBCBE927566946C76729 /* DeckTransformations.swift */,
+				F8A952B80427235A6FCE792A /* JSONValue.swift */,
+				38681DBDA7F2610D259FDE09 /* KeyValueStorage.swift */,
+				DDFDA8A0593F89238EDBE35E /* LookUpModel.swift */,
+				84D8E5C3FB5D7116CA18B624 /* Models.swift */,
+				92EAE5F23E1849F7F9A02B2D /* Preset.swift */,
+				4179F9859A51E45DB6E53777 /* Resources.swift */,
+				1B9008A7A7E8B0E2E0EB9811 /* VocablyAPI.swift */,
+			);
+			name = Core;
+			path = Core;
+			sourceTree = "<group>";
+		};
+		DDD7520F2B77D38F886C3DC6 /* Scripts */ = {
+			isa = PBXGroup;
+			children = (
+				FFFD00C42EDDE10058FF8D07 /* generate-env.sh */,
+			);
+			name = Scripts;
+			path = Scripts;
+			sourceTree = "<group>";
+		};
+		E9DB27F1ACDD057EECAA0884 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				D7A92C44D10BA23766F576C9 /* CoreTests.swift */,
+				201F55814E684A954DA2118F /* DeckStoreTests.swift */,
+				C4920D9F562209E0CC875CBE /* LookUpModelTests.swift */,
+				7980A0C12000925313AA2E6D /* TestSupport.swift */,
+			);
+			name = Tests;
+			path = Tests;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -247,11 +440,13 @@
 				3282EC6B2BA1A1D100B37D07 /* Embed Foundation Extensions */,
 				A155509DA89B4AC7B823DFDD /* Upload Debug Symbols to Sentry */,
 				33F299A4CB9982BA7460643C /* [CP] Embed Pods Frameworks */,
+				ECA2A25DADE00AE1B60FFFEB /* Embed ExtensionKit Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 				3282EC692BA1A1D100B37D07 /* PBXTargetDependency */,
+				A84D59D4FF1C86C7BC4A1076 /* PBXTargetDependency */,
 			);
 			name = VocablyPro;
 			productName = VocablyPro;
@@ -274,6 +469,26 @@
 			productName = "Vocably for Safari";
 			productReference = 3282EC522BA1A1D100B37D07 /* Vocably for Safari.appex */;
 			productType = "com.apple.product-type.app-extension";
+		};
+		4EF490D6A60F2A173AD292E4 /* VocablyTranslate */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 102EDDE55AC8CE334448FB49 /* Build configuration list for PBXNativeTarget "VocablyTranslate" */;
+			buildPhases = (
+				5E2B3AA469054AB165EDF0A6 /* [CP] Check Pods Manifest.lock */,
+				E4599092514E7EF60BA54692 /* Generate Env */,
+				2A6C40A08098584AEA1122F5 /* Sources */,
+				48C6E8812A47D325242755ED /* Frameworks */,
+				541B0A4F1BE431D5CAB9C140 /* Resources */,
+				CCBF6DC38D364BC769BCED45 /* [CP] Copy Pods Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = VocablyTranslate;
+			productName = VocablyTranslate;
+			productReference = E2D8D0745F087C8DDC91CD38 /* VocablyTranslate.appex */;
+			productType = "com.apple.product-type.extensionkit-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -318,6 +533,7 @@
 			targets = (
 				13B07F861A680F5B00A75B9A /* VocablyPro */,
 				3282EC512BA1A1D100B37D07 /* Vocably for Safari */,
+				4EF490D6A60F2A173AD292E4 /* VocablyTranslate */,
 			);
 		};
 /* End PBXProject section */
@@ -342,6 +558,14 @@
 				3282EC5A2BA1A1D100B37D07 /* images in Resources */,
 				3282EC5C2BA1A1D100B37D07 /* manifest.json in Resources */,
 				3282EC582BA1A1D100B37D07 /* _locales in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		541B0A4F1BE431D5CAB9C140 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4292AC95CC799A29454CD553 /* resources.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -381,6 +605,28 @@
 			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-VocablyPro/Pods-VocablyPro-frameworks.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
+		5E2B3AA469054AB165EDF0A6 /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-VocablyTranslate-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
 		A155509DA89B4AC7B823DFDD /* Upload Debug Symbols to Sentry */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
@@ -417,6 +663,23 @@
 			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
 			showEnvVarsInLog = 0;
 		};
+		CCBF6DC38D364BC769BCED45 /* [CP] Copy Pods Resources */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-VocablyTranslate/Pods-VocablyTranslate-resources-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			name = "[CP] Copy Pods Resources";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-VocablyTranslate/Pods-VocablyTranslate-resources-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-VocablyTranslate/Pods-VocablyTranslate-resources.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
 		E235C05ADACE081382539298 /* [CP] Copy Pods Resources */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
@@ -434,6 +697,27 @@
 			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-VocablyPro/Pods-VocablyPro-resources.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
+		E4599092514E7EF60BA54692 /* Generate Env */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"$(SRCROOT)/../.env",
+				"$(SRCROOT)/VocablyTranslate/Scripts/generate-env.sh",
+			);
+			name = "Generate Env";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(SRCROOT)/VocablyTranslate/Generated/Env.generated.swift",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${SRCROOT}/VocablyTranslate/Scripts/generate-env.sh\" \"${SRCROOT}/../.env\" \"${SRCROOT}/VocablyTranslate/Generated/Env.generated.swift\"\n";
+		};
 /* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -442,6 +726,33 @@
 			buildActionMask = 2147483647;
 			files = (
 				323ABBD12E900D1500E86E85 /* AppDelegate.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		2A6C40A08098584AEA1122F5 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8A6C74B0C261D0D3392F5614 /* TranslationProvider.swift in Sources */,
+				A4EEEB5425671E14CDB10152 /* AuthTokenProvider.swift in Sources */,
+				F603D43903EBF5ACBD1A0463 /* Cards.swift in Sources */,
+				A8BA6905B480A781A0A5F511 /* DeckStore.swift in Sources */,
+				13A8F9D8812F38922742BC8C /* DeckTransformations.swift in Sources */,
+				73B04A9829ECAD20BA385301 /* JSONValue.swift in Sources */,
+				280E49BDA936386AE76815D6 /* KeyValueStorage.swift in Sources */,
+				9C864F59300A9688DAEF0644 /* LookUpModel.swift in Sources */,
+				D7C4EDF82F57CF11D8EAE951 /* Models.swift in Sources */,
+				41FD3A687D3686449EFEE7E4 /* Preset.swift in Sources */,
+				CFF68553C9BB6CAA226FA976 /* Resources.swift in Sources */,
+				B268C12C9B8B537271F60796 /* VocablyAPI.swift in Sources */,
+				8A11F467ACEB712D7E4EEBD7 /* SharedMMKVStorage.swift in Sources */,
+				537DCFAFE94D457774BF7FFC /* ExplanationView.swift in Sources */,
+				2D9872B09E7D2DF1B7585EDB /* ExtensionView.swift in Sources */,
+				00EA0222D3BA0FB709B433C5 /* LanguagePickerView.swift in Sources */,
+				E13D51C59719B8C106ABC21C /* LookUpView.swift in Sources */,
+				F7FA08A8BEFC90C75CAB87A3 /* ResultItemView.swift in Sources */,
+				220AA7AB13E4DB5E5E0AF87B /* Theme.swift in Sources */,
+				97A3D1FD2853D0B1BF56BA74 /* Env.generated.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -461,9 +772,51 @@
 			target = 3282EC512BA1A1D100B37D07 /* Vocably for Safari */;
 			targetProxy = 3282EC682BA1A1D100B37D07 /* PBXContainerItemProxy */;
 		};
+		A84D59D4FF1C86C7BC4A1076 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = VocablyTranslate;
+			target = 4EF490D6A60F2A173AD292E4 /* VocablyTranslate */;
+			targetProxy = A2C150DCD0094107E49F08A9 /* PBXContainerItemProxy */;
+		};
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
+		0580F64BF4A3A17EE6CFB3FD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = B0ACAAB2E000C8C805EF3A51 /* Pods-VocablyTranslate.debug.xcconfig */;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = VocablyTranslate/VocablyTranslate.entitlements;
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 420;
+				DEVELOPMENT_TEAM = "";
+				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = 789D8NRAM6;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = VocablyTranslate/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Vocably;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.4;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 128;
+				PRODUCT_BUNDLE_IDENTIFIER = pro.vocably.app.translate;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "match AppStore pro.vocably.app.translate";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
 		13B07F941A680F5B00A75B9A /* Debug */ = {
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 3B4392A12AC88292D35C810B /* Pods-VocablyPro.debug.xcconfig */;
@@ -636,6 +989,42 @@
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		6F115CC2BC9004701078CB0C /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 8DF5F585E26E204C6C5668F7 /* Pods-VocablyTranslate.release.xcconfig */;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = VocablyTranslate/VocablyTranslate.entitlements;
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 420;
+				DEVELOPMENT_TEAM = "";
+				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = 789D8NRAM6;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = VocablyTranslate/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Vocably;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.4;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 128;
+				PRODUCT_BUNDLE_IDENTIFIER = pro.vocably.app.translate;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "match AppStore pro.vocably.app.translate";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
 			};
 			name = Release;
 		};
@@ -814,6 +1203,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		102EDDE55AC8CE334448FB49 /* Build configuration list for PBXNativeTarget "VocablyTranslate" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6F115CC2BC9004701078CB0C /* Release */,
+				0580F64BF4A3A17EE6CFB3FD /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		13B07F931A680F5B00A75B9A /* Build configuration list for PBXNativeTarget "VocablyPro" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
