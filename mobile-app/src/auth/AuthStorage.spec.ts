@@ -41,6 +41,39 @@ describe('AuthStorage', () => {
     });
   });
 
+  it('applies concurrent removals, as Amplify does when signing out', async () => {
+    const storage = new AuthStorage();
+    await storage.setItem('idToken', 'id');
+    await storage.setItem('accessToken', 'access');
+    await storage.setItem('refreshToken', 'refresh');
+    await storage.setItem('LastAuthUser', 'user');
+
+    // `TokenStore.clearTokens` removes the keys with Promise.all
+    await Promise.all([
+      storage.removeItem('idToken'),
+      storage.removeItem('accessToken'),
+      storage.removeItem('refreshToken'),
+      storage.removeItem('LastAuthUser'),
+    ]);
+
+    expect(JSON.parse((await asyncAppStorage.getItem('auth'))!)).toEqual({});
+  });
+
+  it('applies concurrent writes', async () => {
+    const storage = new AuthStorage();
+    await Promise.all([
+      storage.setItem('a', '1'),
+      storage.setItem('b', '2'),
+      storage.setItem('c', '3'),
+    ]);
+
+    expect(JSON.parse((await asyncAppStorage.getItem('auth'))!)).toEqual({
+      a: '1',
+      b: '2',
+      c: '3',
+    });
+  });
+
   it('clears everything', async () => {
     const storage = new AuthStorage();
     await storage.setItem('a', '1');
