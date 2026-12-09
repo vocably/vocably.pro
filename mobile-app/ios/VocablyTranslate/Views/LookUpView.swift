@@ -98,7 +98,9 @@ struct LookUpView: View {
       case .analyzing:
         SkeletonView()
           .padding(.horizontal, Theme.padding)
-          .padding(.top, 28)
+          // Lines up with the source word of the card that replaces it
+          // (12pt card padding in ResultItemView + the 24pt font's top bearing)
+          .padding(.top, 16)
       case .failed(let diagnostic):
         VStack(spacing: 12) {
           message(i18n.t("lookUp.lookUpFailedMessage"))
@@ -222,10 +224,8 @@ struct SkeletonView: View {
 
   var body: some View {
     VStack(alignment: .leading, spacing: 6) {
-      HStack(spacing: 6) {
-        bar(width: 22, height: 22)
-        bar(width: 140, height: 22)
-      }
+      // The source word; the extension has no play button to mock
+      bar(width: 140, height: 22)
       bar(width: 220, height: 18)
       bar(width: nil, height: 18)
         .padding(.trailing, 40)
