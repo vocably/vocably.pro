@@ -4,8 +4,22 @@ enum APIError: Error, Equatable {
   case cancelled
   case unauthorized
   case notOk(status: Int)
-  case network
-  case invalidResponse
+  /// `URLError` code and domain, e.g. -1009 for no connection
+  case network(code: Int, description: String)
+  /// The response body couldn't be decoded
+  case invalidResponse(String)
+
+  /// A short technical description shown under the error message and logged,
+  /// so a failure on a device can be told apart without a debugger
+  var diagnostic: String {
+    switch self {
+    case .cancelled: return "cancelled"
+    case .unauthorized: return "HTTP 401"
+    case .notOk(let status): return "HTTP \(status)"
+    case .network(let code, let description): return "network \(code): \(description)"
+    case .invalidResponse(let detail): return "invalid response: \(detail)"
+    }
+  }
 }
 
 /// Swift counterpart of the `@vocably/api` functions the extension needs.
@@ -103,11 +117,12 @@ struct VocablyAPI {
       if error is CancellationError || (error as? URLError)?.code == .cancelled {
         throw APIError.cancelled
       }
-      throw APIError.network
+      let nsError = error as NSError
+      throw APIError.network(code: nsError.code, description: "\(nsError.domain) \(nsError.localizedDescription)")
     }
 
     guard let http = response as? HTTPURLResponse else {
-      throw APIError.invalidResponse
+      throw APIError.invalidResponse("not an HTTP response")
     }
 
     guard (200..<300).contains(http.statusCode) else {
@@ -121,7 +136,7 @@ struct VocablyAPI {
     do {
       return try JSONDecoder().decode(type, from: data)
     } catch {
-      throw APIError.invalidResponse
+      throw APIError.invalidResponse(String(describing: error).prefix(300).description)
     }
   }
 }

@@ -1,5 +1,11 @@
 import Foundation
 import Observation
+import os
+
+enum Log {
+  /// Shows in Console.app with the subsystem `pro.vocably.app.translate`
+  static let api = Logger(subsystem: "pro.vocably.app.translate", category: "api")
+}
 
 /// `CardsLimit` from packages/model, as the app stores it in MMKV
 /// (mobile-app/src/PersistCardsLimit.tsx)
@@ -37,7 +43,8 @@ final class LookUpModel {
     case idle
     case analyzing
     case loaded(Analysis)
-    case failed
+    /// With a technical description of the error, see `APIError.diagnostic`
+    case failed(String)
   }
 
   enum ExplainState: Equatable {
@@ -132,7 +139,9 @@ final class LookUpModel {
         result = try await api.analyze(payload)
       } catch {
         if !Task.isCancelled {
-          self.analysis = .failed
+          let diagnostic = (error as? APIError)?.diagnostic ?? String(describing: error)
+          Log.api.error("Analyze failed: \(diagnostic, privacy: .public)")
+          self.analysis = .failed(diagnostic)
         }
         return
       }

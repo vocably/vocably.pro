@@ -109,9 +109,17 @@ struct LookUpView: View {
         SkeletonView()
           .padding(.horizontal, Theme.padding)
           .padding(.top, 28)
-      case .failed:
+      case .failed(let diagnostic):
         VStack(spacing: 12) {
           message(i18n.t("lookUp.lookUpFailedMessage"))
+          // Technical detail for bug reports
+          Text(diagnostic)
+            .font(.caption2.monospaced())
+            .foregroundStyle(Theme.onSurface.opacity(0.7))
+            .multilineTextAlignment(.center)
+            .textSelection(.enabled)
+            .padding(.horizontal, Theme.padding)
+            .accessibilityIdentifier("translate-error-detail")
           Button(i18n.t("error.tryAgain")) { model.lookUp() }
             .foregroundStyle(Theme.primary)
             .accessibilityIdentifier("translate-retry")

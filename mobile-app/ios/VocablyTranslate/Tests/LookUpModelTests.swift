@@ -102,7 +102,7 @@ final class LookUpModelTests: XCTestCase {
     let model = makeModel(text: "Haus", storage: storage)
     model.lookUp()
     await waitUntil { model.analysis != .analyzing }
-    XCTAssertEqual(model.analysis, .failed)
+    XCTAssertEqual(model.analysis, .failed("HTTP 500"))
   }
 
   func testToggleRespectsTheCardsLimit() {

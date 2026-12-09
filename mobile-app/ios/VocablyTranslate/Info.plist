@@ -11,5 +11,7 @@
 	</dict>
 	<key>RCTNewArchEnabled</key>
 	<true/>
+	<key>com.apple.developer.translation-ui-provider.network-access</key>
+	<true/>
 </dict>
 </plist>
