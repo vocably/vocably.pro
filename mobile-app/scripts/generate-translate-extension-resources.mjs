@@ -14,6 +14,7 @@ import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import * as prettier from 'prettier';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const output = join(root, 'ios/VocablyTranslate/Resources/resources.json');
@@ -117,7 +118,13 @@ try {
     strings,
   };
 
-  writeFileSync(output, JSON.stringify(resources, null, 1) + '\n');
+  // Formatted the way the pre-commit hook would, so regenerating doesn't
+  // produce a diff
+  const formatted = await prettier.format(JSON.stringify(resources, null, 2), {
+    ...(await prettier.resolveConfig(output)),
+    filepath: output,
+  });
+  writeFileSync(output, formatted);
   console.log(`Written ${output}`);
 } finally {
   rmSync(tempDir, { recursive: true, force: true });
