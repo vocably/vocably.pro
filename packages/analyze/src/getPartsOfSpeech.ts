@@ -2,6 +2,7 @@ import { ChatGPTLanguage, Result } from '@vocably/model';
 import { fallback } from './fallback';
 import { getPartsOfSpeechGemini } from './getPartsOfSpeechGemini';
 import { getPartsOfSpeechGpt } from './getPartsOfSpeechGpt';
+import { getPredefinedPartsOfSpeech } from './predefinedPartsOfSpeech';
 import { sanitizePartOfSpeech } from './sanitizePartOfSpeech';
 
 export type GetPartsOfSpeechPayload = {
@@ -30,6 +31,11 @@ export const isPartOfSpeech = (v: any): v is PartOfSpeech => {
 export const getPartsOfSpeech = async (
   payload: GetPartsOfSpeechPayload
 ): Promise<Result<PartOfSpeech[]>> => {
+  const predefined = getPredefinedPartsOfSpeech(payload.source);
+  if (predefined) {
+    return { success: true, value: predefined };
+  }
+
   const partsOfSpeechResult = await fallback(
     getPartsOfSpeechGemini(payload),
     () => getPartsOfSpeechGpt(payload)

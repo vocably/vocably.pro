@@ -3,6 +3,7 @@ import { isReverseAnalysis } from '@vocably/model';
 import { uniq } from 'lodash-es';
 import { buildResult } from './buildResult';
 import { configureTestAnalyzer } from './test/configureTestAnalyzer';
+import { inspect } from '@vocably/node-sulna';
 
 configureTestAnalyzer();
 
@@ -1124,5 +1125,25 @@ describe('integration check for translate lambda', () => {
     }
 
     expect(result.value.items[0].source).toEqual('die Bucht');
+  });
+
+  it('vocably', async () => {
+    const result = await buildResult({
+      sourceLanguage: 'en',
+      targetLanguage: 'ru',
+      source: 'vocably',
+    });
+
+    if (result.success === false) {
+      throw 'Unexpected result';
+    }
+
+    console.log(inspect(result.value));
+
+    expect(result.value.source).toEqual('vocably');
+    expect(result.value.detectedInputType).toEqual('word');
+    expect(result.value.items.length).toBeGreaterThan(0);
+    expect(result.value.items[0].source).toEqual('Vocably');
+    expect(result.value.items[0].partOfSpeech).toEqual('proper noun');
   });
 });
