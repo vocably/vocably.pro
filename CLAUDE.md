@@ -305,6 +305,7 @@ Lambda functions:
 ### Git Workflow
 
 - Main branch: `main`
+- Commit directly to the current branch (usually `main`). Never create a new branch before committing unless explicitly asked to.
 - CI/CD on every push to `main` (deploys to dev)
 - Version tags (`v*.*.*`) trigger production deployment with manual approval
 - Semantic release manages versioning automatically
