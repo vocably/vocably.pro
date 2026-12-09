@@ -63,7 +63,7 @@ export { languageList, localLanguages, popularLanguages, RTL_LANGUAGES };
 // The extension shows language names and parts of speech only, not the
 // declined language forms used in sentences.
 const isUnusedLanguageForm = (key) =>
-  /^language\.(objective|in|for|nominative_short)_/.test(key);
+  /^language\.(objective|in|for)_/.test(key);
 
 const tempDir = mkdtempSync(join(tmpdir(), 'vocably-translate-'));
 const bundle = join(tempDir, 'bundle.cjs');

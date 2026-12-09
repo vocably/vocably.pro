@@ -9,9 +9,10 @@ struct LookUpView: View {
   @State private var picker: LanguagePickerKind?
 
   var body: some View {
-    VStack(spacing: 0) {
-      header
-      ScrollView {
+    // The header scrolls away with the results
+    ScrollView {
+      VStack(spacing: 0) {
+        header
         content
           .padding(.bottom, Theme.padding)
       }
@@ -25,61 +26,50 @@ struct LookUpView: View {
   // MARK: Header
 
   private var header: some View {
-    // The system sheet shows the app name and a close button above this view
-    VStack(spacing: 12) {
+    // The system sheet shows the app name and a close button above this
+    // view. Below it: the replace action when the host allows it, then the
+    // language selectors across the full width (TranslationPresetFormCompact.tsx)
+    VStack(spacing: 10) {
       if host.allowsReplacement, let replacement {
-        HStack {
-          Spacer()
-          Button(i18n.t("translateExtension.replaceWithTranslation")) {
-            host.finish(replacement)
-          }
-          .foregroundStyle(Theme.primary)
-          .accessibilityIdentifier("translate-replace")
+        Button(i18n.t("translateExtension.replaceWithTranslation")) {
+          host.finish(replacement)
         }
+        .font(.subheadline)
+        .foregroundStyle(Theme.primary)
+        .frame(maxWidth: .infinity, alignment: .trailing)
+        .accessibilityIdentifier("translate-replace")
       }
 
-      languageBar
+      HStack(spacing: 4) {
+        Button {
+          picker = .source
+        } label: {
+          Text(languageLabel(model.preset.sourceLanguage))
+            .modifier(LanguagePill(filled: true))
+        }
+        .accessibilityIdentifier("source-language-button")
+
+        Image(systemName: "arrow.right")
+          .foregroundStyle(Theme.onSurface)
+          .padding(.horizontal, 4)
+          .accessibilityHidden(true)
+
+        Button {
+          picker = .translation
+        } label: {
+          Text(languageLabel(model.preset.translationLanguage))
+            .modifier(LanguagePill(filled: false))
+        }
+        .accessibilityIdentifier("target-language-button")
+      }
     }
     .padding(.horizontal, 16)
-    .padding(.top, 16)
-    .padding(.bottom, 20)
+    .padding(.vertical, 10)
     .background(Theme.level1)
   }
 
-  /// TranslationPresetFormCompact.tsx, without the reverse direction
-  private var languageBar: some View {
-    HStack(spacing: 8) {
-      languageButton(
-        model.preset.sourceLanguage,
-        placeholder: i18n.t("languageSelector.select"),
-        id: "source-language-button"
-      ) {
-        picker = .source
-      }
-      Image(systemName: "arrow.right")
-        .foregroundStyle(Theme.onSurface)
-        .accessibilityHidden(true)
-      languageButton(
-        model.preset.translationLanguage,
-        placeholder: i18n.t("languageSelector.select"),
-        id: "target-language-button"
-      ) {
-        picker = .translation
-      }
-    }
-  }
-
-  private func languageButton(_ code: String, placeholder: String, id: String, action: @escaping () -> Void) -> some View {
-    Button(action: action) {
-      Text(code.isEmpty ? placeholder : Languages.name(code, i18n: i18n))
-        .lineLimit(1)
-        .minimumScaleFactor(0.8)
-        .frame(maxWidth: .infinity)
-        .padding(.vertical, 8)
-        .foregroundStyle(Theme.primary)
-        .background(Theme.inputBackground, in: Capsule())
-    }
-    .accessibilityIdentifier(id)
+  private func languageLabel(_ code: String) -> String {
+    code.isEmpty ? i18n.t("languageSelector.select") : Languages.shortName(code, i18n: i18n)
   }
 
   /// The translation of the first card, offered to replace the selected text
@@ -255,5 +245,28 @@ struct SkeletonView: View {
       .fill(Theme.onBackground)
       .frame(maxWidth: width ?? .infinity, minHeight: height, maxHeight: height)
       .frame(width: width)
+  }
+}
+
+/// The compact language buttons of SourceLanguageButton.tsx (contained) and
+/// TargetLanguageButton.tsx (outlined)
+private struct LanguagePill: ViewModifier {
+  let filled: Bool
+
+  func body(content: Content) -> some View {
+    content
+      .font(.subheadline.weight(.medium))
+      .lineLimit(1)
+      .minimumScaleFactor(0.8)
+      .padding(.horizontal, 12)
+      .padding(.vertical, 6)
+      .frame(maxWidth: .infinity)
+      .foregroundStyle(filled ? Color.white : Theme.primary)
+      .background(filled ? Theme.primary : Color.clear, in: Capsule())
+      .overlay {
+        if !filled {
+          Capsule().strokeBorder(Theme.primary, lineWidth: 1)
+        }
+      }
   }
 }

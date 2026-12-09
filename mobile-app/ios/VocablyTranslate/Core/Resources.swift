@@ -44,6 +44,13 @@ enum Languages {
     let name = i18n.t("language.nominative_\(code)", fallback: code)
     return name.prefix(1).uppercased() + name.dropFirst()
   }
+
+  /// `upperFirst(t('language.nominative_short_<code>'))`, the label of the
+  /// compact language buttons (SourceLanguageButton.tsx)
+  static func shortName(_ code: String, i18n: I18n) -> String {
+    let name = i18n.t("language.nominative_short_\(code)", fallback: i18n.t("language.nominative_\(code)", fallback: code))
+    return name.prefix(1).uppercased() + name.dropFirst()
+  }
 }
 
 /// A minimal i18next-compatible lookup over the strings of
