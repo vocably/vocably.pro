@@ -99,8 +99,9 @@ export const IosTranslator = ({ screenWidth }: Props) => {
     whiteSpace: 'nowrap',
     fontFamily: systemFont,
     fontSize: pt(16),
-    color: '#000',
-    background: 'rgba(255, 255, 255, 0.97)',
+    color: '#fff',
+    // The dark edit menu, which stands out on the white page.
+    background: 'rgba(28, 28, 30, 0.96)',
     borderRadius: pt(14),
     overflow: 'hidden',
     boxShadow: `0 ${pt(4)}px ${pt(24)}px rgba(0, 0, 0, 0.18), 0 0 0 ${pt(0.5)}px rgba(0, 0, 0, 0.08)`,
@@ -176,9 +177,11 @@ export const IosTranslator = ({ screenWidth }: Props) => {
                   borderLeft:
                     index === 0
                       ? undefined
-                      : `${pt(0.5)}px solid rgba(0, 0, 0, 0.15)`,
+                      : `${pt(0.5)}px solid rgba(255, 255, 255, 0.2)`,
                   background:
-                    item === 'Translate' ? 'rgba(0, 0, 0, 0.1)' : undefined,
+                    item === 'Translate'
+                      ? 'rgba(255, 255, 255, 0.2)'
+                      : undefined,
                 }}
               >
                 {item}

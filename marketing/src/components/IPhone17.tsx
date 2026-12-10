@@ -1,31 +1,33 @@
 import type { ReactNode } from 'react';
 import iphone17 from './iphone-17.png';
 
-// iphone-17.png: a 1080×1440 render of an iPhone 17 turned 18° around its
-// vertical axis, with a white screen and its shadow cast down and to the
-// right. All the numbers below are measured in its pixels.
+// iphone-17.png: a 1080×1440 render of an iPhone 17 facing the viewer, with
+// a white screen and its shadow cast down and to the right. All the numbers
+// below are measured in its pixels.
 const image = { width: 1080, height: 1440 };
 
 // The phone itself, without the shadow. The component is sized to it, so
 // layouts place the phone and the shadow spills out of the box.
-const body = { left: 292, top: 37, width: 509, height: 1118 };
+const body = { left: 276, top: 98, width: 529, height: 1095 };
 
 // How much of the shadow, in phone widths, is kept to the right of it by
 // default.
 const defaultShadowRoom = 0.3;
 
 // The corners the screen's straight edges would meet at without rounding.
+// Any quad works, so a render of a turned phone only needs new corners.
 type Point = [number, number];
 const screen: Record<'tl' | 'tr' | 'br' | 'bl', Point> = {
-  tl: [305, 85.5],
-  tr: [769, 46.5],
-  br: [769.3, 1142.2],
-  bl: [305, 1117.8],
+  tl: [295, 113],
+  tr: [785, 113],
+  br: [785, 1177],
+  bl: [295, 1177],
 };
 
-// The iPhone 17 screen is 402×874pt with corners of about 55pt.
+// The iPhone 17 screen is 402×874pt. Its corners, measured in the render,
+// are about 66pt.
 const screenAspect = 402 / 874;
-const cornerRadius = 55 / 402;
+const cornerRadius = 66 / 402;
 
 const screenHeightInImage =
   (screen.bl[1] - screen.tl[1] + screen.br[1] - screen.tr[1]) / 2;
@@ -186,14 +188,14 @@ type Props = {
   height: number;
   // Renders the screen content for a flat screen `screenWidth` pixels wide.
   // It goes under the status bar and the Dynamic Island, and the whole
-  // screen is then projected onto the turned one.
+  // screen is then projected onto the one in the image.
   children: (screenWidth: number) => ReactNode;
   // How much of the shadow, in phone widths, to keep to the right of the
   // phone. Less moves the phone closer to the edge and crops more shadow.
   shadowRoom?: number;
 };
 
-// Renders children on the screen of an iPhone 17 turned 18°, with its
+// Renders children on the screen of an iPhone 17, with its
 // shadow.
 export const IPhone17 = ({
   height,

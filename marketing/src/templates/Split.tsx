@@ -5,7 +5,8 @@ type Props = {
   platform: Platform;
   // The headline block, vertically centered on the left.
   text: ReactNode;
-  // Usually a device on the right, vertically centered.
+  // Usually a device on the right, starting a little below the top edge.
+  // A tall one bleeds off the bottom.
   visual: ReactNode;
 };
 
@@ -47,7 +48,7 @@ export const Split = ({ platform, text, visual }: Props) => {
         >
           {text}
         </div>
-        <div style={{ flexShrink: 0, display: 'flex', alignItems: 'center' }}>
+        <div style={{ flexShrink: 0, paddingTop: platform.height * 0.07 }}>
           {visual}
         </div>
       </div>

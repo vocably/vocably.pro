@@ -33,8 +33,8 @@ Validate every change on http://localhost:8070 before calling it done. If 8070 i
 
 - `src/platforms.ts`: the `Platform` list (id, name, width, height) and `isLandscape(platform)`. `id` becomes the PNG name. None of the platforms requires one size; the values are common recommendations, explained next to each.
 - `src/messages/`: one component per message, receiving `platform`. Register it in `messages/index.ts` with an `id` (the ZIP name), a sidebar `name` and the post `text` that goes with the images, the same on every platform.
-- `src/templates/Split.tsx`: the shared layout: a plain white background, the text on the left and a visual on the right (usually a phone, vertically centered). Square platforms get tighter spacing.
-- `src/components/IPhone17.tsx`: `iphone-17.png`, an iPhone 17 turned 18° with its shadow baked in. The component's box is the phone without the shadow, plus room on the right for the shadow. Its children render on a flat screen that a `matrix3d` projects onto the turned screen; the screen corners are measured in the PNG's pixels, so re-measure them if the image changes.
+- `src/templates/Split.tsx`: the shared layout: a plain white background, the text on the left and a visual on the right (usually a phone that may bleed off the bottom). Square platforms get tighter spacing.
+- `src/components/IPhone17.tsx`: `iphone-17.png`, an iPhone 17 facing the viewer with its shadow baked in. The component's box is the phone without the shadow, plus room on the right for the shadow. Its children render on a flat screen that a `matrix3d` projects onto the screen in the image, which also fits a turned phone; the screen corners are measured in the PNG's pixels, so re-measure them if the image changes.
 - `src/components/`: mocks and building blocks. `IosTranslator` mimics `mobile-app/ios/VocablyTranslate/Views` (LookUpView, ResultItemView, Theme).
 - `src/Canvas.tsx`: renders its children at the platform's full size in a `data-canvas` node (with `data-platform` naming the PNG), scaled down for the preview.
 - `src/exportZip.ts`: captures every `[data-canvas]` with `html-to-image` at `pixelRatio: 1` and zips them with `fflate`.

@@ -7,8 +7,9 @@ import { Split } from '../templates/Split';
 // Announces that Vocably can be the default translation app on iOS.
 export const IosTranslations = ({ platform }: { platform: Platform }) => {
   const landscape = isLandscape(platform);
-  // The whole phone fits the canvas, with a margin above and below.
-  const phoneHeight = platform.height * 0.86;
+  // Taller than the canvas, so the screen is large enough to read in a
+  // feed; the bottom of the phone bleeds off the canvas.
+  const phoneHeight = platform.height * (landscape ? 1.35 : 1.1);
 
   return (
     <Split
@@ -29,7 +30,7 @@ export const IosTranslations = ({ platform }: { platform: Platform }) => {
             className="subtitle"
             style={{
               marginTop: landscape ? '4cqmin' : '3cqmin',
-              fontSize: landscape ? '5.2cqmin' : '4.2cqmin',
+              fontSize: landscape ? '6.2cqmin' : '4.8cqmin',
             }}
           >
             Translate any text on your screen and save it as flashcards.
@@ -39,9 +40,9 @@ export const IosTranslations = ({ platform }: { platform: Platform }) => {
       visual={
         <IPhone17
           height={phoneHeight}
-          // Square images are narrow: closer to the edge, the phone leaves
-          // the text more room.
-          shadowRoom={landscape ? undefined : 0.12}
+          // Close to the right edge, the phone leaves the text more room,
+          // especially on narrow square images.
+          shadowRoom={landscape ? 0.18 : 0.12}
         >
           {(screenWidth) => <IosTranslator screenWidth={screenWidth} />}
         </IPhone17>
