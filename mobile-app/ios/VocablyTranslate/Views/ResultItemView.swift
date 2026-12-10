@@ -1,5 +1,4 @@
 import SwiftUI
-import UIKit
 
 /// AnalyzeResultItem.tsx + CardListItem.tsx: the card on the left, the
 /// add/remove and tags buttons on the right.
@@ -112,14 +111,6 @@ struct ResultItemView: View {
         if model.cardsLimit == .unlimited, let frequency = data["frequency"]?.numberValue {
           FrequencyView(frequency: frequency, i18n: i18n)
         }
-        Button {
-          UIPasteboard.general.string = source
-        } label: {
-          Image(systemName: "doc.on.doc")
-            .font(.system(size: 15))
-            .foregroundStyle(Theme.onSurface)
-        }
-        .accessibilityIdentifier("card-copy-\(source)")
       }
 
       let details = headerDetails(data)
