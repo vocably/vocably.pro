@@ -52,10 +52,13 @@ h6,
 h1,
 .h1,
 h2,
-.h2,
+.h2 {
+  letter-spacing: -2px;
+}
+
 h3,
 .h3 {
-  letter-spacing: -2px;
+  letter-spacing: -1px;
 }
 
 h4,

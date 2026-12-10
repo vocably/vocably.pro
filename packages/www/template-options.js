@@ -1,7 +1,149 @@
 const { defaultUserStaticMetadata } = require('@vocably/model');
 
+const maxCards = defaultUserStaticMetadata.max_cards;
+const cardsPerDay = defaultUserStaticMetadata.cards_per_day;
+
+// Store pages, also used in the home page structured data and llms.txt.
+const storeLinks = {
+  chrome:
+    'https://chromewebstore.google.com/detail/vocably/baocigmmhhdemijfjnjdidbkfgpgogmb',
+  edge: 'https://microsoftedge.microsoft.com/addons/detail/dahphaiflimmafjchchidjmgidlkajho',
+  safari: 'https://apps.apple.com/app/id6464076425',
+  ios: 'https://apps.apple.com/app/vocably-pro-language-cards/id1641258757',
+  android: 'https://play.google.com/store/apps/details?id=com.vocablypro',
+  github: 'https://github.com/vocably/language-learning-tool',
+};
+
+// Home page FAQ: rendered as visible text and as FAQPage structured data.
+// Answers may contain simple HTML (links).
+const homeFaq = [
+  {
+    question: 'What is Vocably?',
+    answer:
+      'Vocably is a dictionary that helps you remember the words you translate. You look up a word or phrase where you meet it (a website, a YouTube video, any app on your phone), and Vocably saves it as a flashcard that you then learn with spaced repetition.',
+  },
+  {
+    question: 'Is Vocably free?',
+    answer: `With the free plan, you can save ${maxCards} words as flashcards and then ${cardsPerDay} more every day. Translations are free and unlimited on every platform. Studying has no limits, and you can learn several languages at once. Premium adds unlimited flashcards, the unlimited word frequency indicator and an extra practice question; see <a href="/pricing.html">pricing</a>.`,
+  },
+  {
+    question: 'Which languages does Vocably support?',
+    answer:
+      'Vocably translates between more than 100 languages, including English, Spanish, German, French, Italian, Portuguese, Dutch, Polish, Ukrainian, Russian, Turkish, Japanese, Korean and Chinese (Simplified and Traditional).',
+  },
+  {
+    question: 'Which platforms does Vocably work on?',
+    answer:
+      'Vocably has browser extensions for Chrome, Edge and Safari (macOS and iOS), and apps for iPhone, iPad and Android. Your flashcards sync between the extension and the mobile app through your Vocably account.',
+  },
+  {
+    question: 'How is Vocably different from Google Translate?',
+    answer:
+      'Google Translate gives you a translation and forgets it. Vocably translates the word in its context and keeps it as a flashcard with the translation, part of speech, transcription, gender, definition and an example of use, so you can learn it later.',
+  },
+  {
+    question: 'How is Vocably different from Anki?',
+    answer:
+      'Adding a word to Anki takes about 12 steps of copying and pasting. In Vocably it takes 3: select the word, check the translation, and it is already a flashcard. Read <a href="/anki.html">Why not Anki?</a> for the full comparison.',
+  },
+  {
+    question: 'Does Vocably work with YouTube subtitles and PDFs?',
+    answer:
+      'Yes. With the browser extension you can translate words directly in YouTube subtitles, and the <a href="/pdf.html">PDF reader</a> lets you open a PDF in your browser and translate words while you read.',
+  },
+  {
+    question: 'How does Vocably decide which flashcards to review?',
+    answer:
+      'Vocably uses spaced repetition. Each study session shows only the cards that are due: new cards and cards you are about to forget. Every answer moves the card: the better you know it, the later it comes back, so you can keep thousands of cards without reviewing them all. <a href="/srs.html">How Vocably decides which cards to show</a>.',
+  },
+  {
+    question: 'Who makes Vocably?',
+    answer:
+      'Vocably is built and maintained by one independent developer, Dima Sneas, a Ukrainian programmer living in the Netherlands. The code is <a href="https://github.com/vocably/language-learning-tool">open source on GitHub</a>. More on the <a href="/about.html">about page</a>.',
+  },
+];
+
+const baseUrl = 'https://vocably.pro';
+
+// Home page JSON-LD graph. No aggregateRating: the ratings come from the app
+// stores, and ratings collected on other sites aren't eligible for review markup.
+const homeStructuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${baseUrl}/#organization`,
+      name: 'Vocably',
+      legalName: 'Vocably BV',
+      url: baseUrl,
+      logo: `${baseUrl}/assets/logo.svg`,
+      founder: { '@id': `${baseUrl}/#founder` },
+      sameAs: ['https://www.wikidata.org/wiki/Q140247238', storeLinks.github],
+    },
+    {
+      '@type': 'Person',
+      '@id': `${baseUrl}/#founder`,
+      name: 'Dima Sneas',
+      url: `${baseUrl}/about.html`,
+      jobTitle: 'Creator of Vocably',
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${baseUrl}/#website`,
+      name: 'Vocably',
+      url: baseUrl,
+      publisher: { '@id': `${baseUrl}/#organization` },
+    },
+    {
+      '@type': 'SoftwareApplication',
+      '@id': baseUrl,
+      name: 'Vocably',
+      url: baseUrl,
+      description:
+        'A dictionary that helps you remember the words you translate: look up words and phrases in context and learn them with spaced-repetition flashcards.',
+      applicationCategory: 'EducationalApplication',
+      operatingSystem: 'Chrome, Edge, Safari, macOS, iOS, iPadOS, Android',
+      image: `${baseUrl}/assets/og-images/main.png`,
+      downloadUrl: [storeLinks.ios, storeLinks.android],
+      installUrl: [storeLinks.chrome, storeLinks.edge, storeLinks.safari],
+      isAccessibleForFree: true,
+      offers: {
+        '@type': 'Offer',
+        name: 'Free',
+        price: '0',
+        priceCurrency: 'USD',
+        description: `Unlimited translations. Save ${maxCards} words as flashcards and then ${cardsPerDay} more every day.`,
+        url: `${baseUrl}/pricing.html`,
+      },
+      author: { '@id': `${baseUrl}/#founder` },
+      publisher: { '@id': `${baseUrl}/#organization` },
+      sameAs: [
+        'https://www.wikidata.org/wiki/Q140247238',
+        storeLinks.chrome,
+        storeLinks.edge,
+        storeLinks.safari,
+        storeLinks.ios,
+        storeLinks.android,
+        storeLinks.github,
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${baseUrl}/#faq`,
+      mainEntity: homeFaq.map(({ question, answer }) => ({
+        '@type': 'Question',
+        name: question,
+        acceptedAnswer: { '@type': 'Answer', text: answer },
+      })),
+    },
+  ],
+};
+
 module.exports = {
   templateOptions: {
+    storeLinks,
+    homeFaq,
+    homeStructuredData,
     usageLimit: {
       maxCollectionLength: defaultUserStaticMetadata.max_cards,
       cardsPerDay: defaultUserStaticMetadata.cards_per_day,
@@ -191,15 +333,6 @@ module.exports = {
           url: 'https://chromewebstore.google.com/reviews/567ad343-4a5e-491c-b75d-973700bcc401',
           image:
             'https://lh3.googleusercontent.com/a-/ALV-UjWpht4bMXndL69JFXpZWyS6PMNxxebYt1oXVxXRSXVBCWPZRCM=s48-w48-h48',
-        },
-        {
-          name: 'Tapsi Mufa',
-          date: '9 Sept 2025',
-          text: 'bingle bangle bingle bongla veryy nicceee',
-          stars: 5,
-          url: 'https://chromewebstore.google.com/reviews/b330d3f1-3ba9-4c7b-8ddd-c53f9012aef8',
-          image:
-            'https://lh3.googleusercontent.com/a-/ALV-UjW4-AMJziyl3aA5huRWcioC29C8beMK7rXaarOturRkjV6_J1c=s48-w48-h48',
         },
         {
           name: 'Konstantin MK',
@@ -767,24 +900,6 @@ module.exports = {
           url: 'https://chromewebstore.google.com/reviews/18a0b3cb-eb07-4e68-8fcf-73d6eb7ce6df',
           image:
             'https://lh3.googleusercontent.com/a-/ALV-UjUDAdYpHmB6y9dG15lThAnfMonhxEigajNnhbhoP0WltpfftF_F=s48-w48-h48',
-        },
-        {
-          name: 'Lia Nelson',
-          date: '29 Aug 2023',
-          text: 'Using it already for a month, works nicely in tandem with phone app',
-          stars: 5,
-          url: 'https://chromewebstore.google.com/reviews/\\351\\004)\\335\\370\\263@\\303\\257\\030\\313D\\246\\244\\027\\n\\202F[\\227\\203p8F1\\336\\034\\352RZ6\\277',
-          image:
-            'https://lh3.googleusercontent.com/a-/ALV-UjUzjmy63jSoocpVOReE8NsJ1Sh2TrpVKrlEqAw41HmoGQRSWCW6=s48-w48-h48',
-        },
-        {
-          name: 'Mary Grigoryeva',
-          date: '29 Aug 2023',
-          text: 'Great app for intermediate and upper-intermediate level of language. Love the slick design!',
-          stars: 5,
-          url: 'https://chromewebstore.google.com/reviews/\\213\\021c\\331g\\344\\303\\035`\\024\\022\\345\\027\\246A\\311\\271\\03011\\241D\\274\\203\\2429he\\325w\\005\\004',
-          image:
-            'https://lh3.googleusercontent.com/a-/ALV-UjV1Oj7y1oU-gPQgWER4TDtg01feaL6SX2SyS5VFwhC1H46noVg=s48-w48-h48',
         },
       ],
       playStore: [

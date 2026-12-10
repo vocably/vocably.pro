@@ -1,0 +1,42 @@
+# Vocably
+
+> Vocably is a dictionary that helps you remember the words you translate. Look up words and phrases in context on any website, in YouTube subtitles, in PDFs or in any app on your phone; every lookup can become a spaced-repetition flashcard, synced between the browser extensions and the iOS and Android apps.
+
+- Translations between more than 100 languages, free and unlimited.
+- Free plan: save 50 words as flashcards and then 5 more every day; translations and studying have no limits. Premium removes the flashcard limits.
+- Flashcards include the translation, part of speech, transcription, gender, definition, an example of use and audio pronunciation.
+- Study sessions use spaced repetition: only the cards that are due are shown, and every answer decides when a card comes back. Swipe cards and quiz questions.
+- Platforms: Chrome, Edge and Safari extensions (macOS and iOS), apps for iPhone, iPad and Android.
+- Built by one independent developer, Dima Sneas, in the Netherlands. Open source.
+
+## Product
+
+- [Home](https://vocably.pro/): what Vocably does, FAQ and user reviews
+- [Made for active language users](https://vocably.pro/for-active-language-users.html): who Vocably is for and how it works
+- [Pricing](https://vocably.pro/pricing.html): Free and Premium plans
+- [Mobile app](https://vocably.pro/app.html): iOS and Android
+- [Safari extension for iPhone and iPad](https://vocably.pro/ios-safari-extension.html)
+- [Spaced repetition](https://vocably.pro/srs.html): how Vocably decides which cards to show
+- [Why not Anki?](https://vocably.pro/anki.html): comparison with Anki, Quizlet and Memrise
+- [About](https://vocably.pro/about.html): the author and the project
+
+## Free tools
+
+- [Online dictionary](https://vocably.pro/search.html): translate a word and save it as a flashcard
+- [PDF reader](https://vocably.pro/pdf.html): read a PDF in the browser and translate as you read
+- [Grammar checker](https://vocably.pro/grammar.html): AI grammar corrections with explanations
+- [AI prompt for language learners](https://vocably.pro/ai.html): practise with ChatGPT, Gemini or Claude
+
+## Dictionary pages
+
+- [German–English word pages](https://vocably.pro/de-en/sitemap.xml)
+- [Spanish–English word pages](https://vocably.pro/es-en/sitemap.xml)
+
+## Download
+
+- [Chrome Web Store](https://chromewebstore.google.com/detail/vocably/baocigmmhhdemijfjnjdidbkfgpgogmb)
+- [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/dahphaiflimmafjchchidjmgidlkajho)
+- [Safari extension (App Store)](https://apps.apple.com/app/id6464076425)
+- [iOS app (App Store)](https://apps.apple.com/app/vocably-pro-language-cards/id1641258757)
+- [Android app (Google Play)](https://play.google.com/store/apps/details?id=com.vocablypro)
+- [Source code (GitHub)](https://github.com/vocably/language-learning-tool)

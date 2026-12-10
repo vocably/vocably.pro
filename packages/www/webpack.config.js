@@ -123,6 +123,9 @@ module.exports = (env) => {
         patterns: [{ from: 'src/robots.txt', to: 'robots.txt' }],
       }),
       new CopyPlugin({
+        patterns: [{ from: 'src/llms.txt', to: 'llms.txt' }],
+      }),
+      new CopyPlugin({
         patterns: [
           { from: `src/${indexNowKey}.txt`, to: `${indexNowKey}.txt` },
         ],

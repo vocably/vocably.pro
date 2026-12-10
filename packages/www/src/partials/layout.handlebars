@@ -16,10 +16,10 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600&display=swap" rel="stylesheet">
-    <title>{{#if title}}{{title}} | {{/if}}Vocably</title>
+    <title>{{#if fullTitle}}{{fullTitle}}{{else}}{{#if title}}{{title}} | {{/if}}Vocably{{/if}}</title>
     <meta name="description" content="{{#if metaDescription}}{{metaDescription}}{{else}}Vocably is a dictionary that helps you remember the words you translate. Look up words and phrases in context and learn them with spaced-repetition flashcards. Chrome, Safari, iOS, Android.{{/if}}" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="{{#if title}}{{title}} | {{/if}}Vocably" />
+    <meta property="og:title" content="{{#if fullTitle}}{{fullTitle}}{{else}}{{#if title}}{{title}} | {{/if}}Vocably{{/if}}" />
     <meta property="og:description" content="{{#if ogDescription}}{{ogDescription}}{{else}}A dictionary that helps you remember the words you translate. Look up words in context and learn them with spaced-repetition flashcards.{{/if}}" />
     <meta property="og:url" content="{{htmlWebpackPlugin.options.environment.baseUrl}}{{url}}" />
     <meta property="og:image" content="{{htmlWebpackPlugin.options.environment.baseUrl}}/assets/og-images/{{#if ogImage}}{{ogImage}}{{else}}main.png{{/if}}" />
