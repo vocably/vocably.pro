@@ -49,7 +49,7 @@ struct ResultItemView: View {
             .accessibilityIdentifier("analyze-result-tags-\(card.source)")
           }
         }
-        .padding(.top, 4)
+        .padding(.top, 8)
       }
       .padding(.leading, Theme.padding)
       .padding(.trailing, 12)
