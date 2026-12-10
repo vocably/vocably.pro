@@ -610,6 +610,8 @@ const translations: BaseTranslations = {
   },
   tips: {
     menu: {
+      iosTranslator:
+        '將 Vocably 設為 iOS 翻譯 App，在任何 App 中翻譯所選文字。',
       aiCardGenerator: 'AI 卡片產生器',
       tipsHeader: '小技巧',
       editCards: '編輯卡片',
@@ -648,6 +650,26 @@ const translations: BaseTranslations = {
       importNote:
         '<alertIcon/> 只有已註冊的使用者才能匯入。你將被重新導向至網站。',
       exportCards: '匯出你的{{languageName}}卡片',
+    },
+    iosTranslator: {
+      title: 'iOS 翻譯',
+      intro:
+        '將 Vocably 設為 iOS 的翻譯 App，就能在任何 App 中查單字：Safari、書籍、郵件、通訊軟體等。',
+      howItWorks: '使用方式',
+      step1:
+        '在任何 App 中選取單字或片語，然後點一下「<bold>{{translate}}</bold>」。',
+      step2:
+        'Vocably 會在目前的 App 上方開啟並顯示翻譯。不必離開 App 就能將單字儲存為單字卡。',
+      setUp: '設定',
+      step3:
+        '在 iOS「設定」中開啟「<bold>{{path}}</bold>」，然後選擇 <bold>Vocably</bold>。',
+      openSettings: '開啟設定',
+      copy: '拷貝',
+      lookUp: '查詢',
+      translate: '翻譯',
+      apps: 'App',
+      defaultApps: '預設App',
+      translation: '翻譯',
     },
     howToViewStudyStatistics: {
       title: '學習計畫',

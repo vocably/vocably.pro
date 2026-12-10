@@ -15,6 +15,17 @@ import { mobileStoreName, mobileStoreUrl } from '../mobilePlatform';
 
 type Props = {};
 
+// Choosing the system translation app arrived in iOS 18.4
+const supportsIosTranslator = (() => {
+  if (Platform.OS !== 'ios') {
+    return false;
+  }
+  const [major = 0, minor = 0] = String(Platform.Version)
+    .split('.')
+    .map(Number);
+  return major > 18 || (major === 18 && minor >= 4);
+})();
+
 const grammarCheckerExamples: Partial<Record<GoogleLanguage, string>> = {
   en: 'She is doing a coffee.',
   'en-GB': 'She is doing a coffee.',
@@ -132,10 +143,26 @@ export const ToolsScreen: FC<Props> = () => {
             rightIcon="menu-right"
           ></ListItem>
         )}
+        {supportsIosTranslator && (
+          <>
+            <ListItem
+              testID="tools-ios-translator"
+              order="first"
+              title={t('tips.menu.iosTranslator')}
+              onPress={() => {
+                posthog.capture('tip-ios-translator-clicked');
+                navigation.navigate('HowToSetUpIosTranslator');
+              }}
+              leftIcon="translate"
+              rightIcon="menu-right"
+            ></ListItem>
+            <Divider style={{ alignSelf: 'stretch' }} />
+          </>
+        )}
         {Platform.OS === 'ios' && (
           <ListItem
             testID="tools-ios-translate"
-            order="first"
+            order={supportsIosTranslator ? 'middle' : 'first'}
             title={t('tips.menu.iosTranslate')}
             onPress={() => {
               {

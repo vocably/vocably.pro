@@ -654,6 +654,8 @@ const translations: BaseTranslations = {
   },
   tips: {
     menu: {
+      iosTranslator:
+        "Vocably'yi iOS çevirmeni olarak kullan ve herhangi bir uygulamada seçtiğin metni çevir.",
       aiCardGenerator: 'AI kart oluşturucu',
       tipsHeader: 'İpuçları',
       editCards: 'Kartları düzenle',
@@ -693,6 +695,26 @@ const translations: BaseTranslations = {
       importNote:
         '<alertIcon/> İçe aktarma yalnızca kayıtlı kullanıcılar için kullanılabilir. Web sitesine yönlendirileceksin.',
       exportCards: '{{languageName}} kartlarını dışa aktar',
+    },
+    iosTranslator: {
+      title: 'iOS çevirmeni',
+      intro:
+        "Vocably'yi iOS'un çeviri uygulaması yap ve kelimeleri her uygulamada çevir: Safari, Kitaplar, Mail, mesajlaşma uygulamaları ve daha fazlası.",
+      howItWorks: 'Nasıl çalışır',
+      step1:
+        'Herhangi bir uygulamada bir kelime veya ifade seç ve <bold>{{translate}}</bold> seçeneğine dokun.',
+      step2:
+        'Vocably, çeviriyle birlikte uygulamanın üzerinde açılır. Kelimeyi uygulamadan çıkmadan kart olarak kaydet.',
+      setUp: 'Kurulum',
+      step3:
+        "iOS Ayarlar'da <bold>{{path}}</bold> bölümünü aç ve <bold>Vocably</bold> seçeneğini seç.",
+      openSettings: 'Ayarları aç',
+      copy: 'Kopyala',
+      lookUp: 'Araştır',
+      translate: 'Çevir',
+      apps: 'Uygulamalar',
+      defaultApps: 'Varsayılan Uygulamalar',
+      translation: 'Çeviri',
     },
     howToViewStudyStatistics: {
       title: 'Çalışma planı',

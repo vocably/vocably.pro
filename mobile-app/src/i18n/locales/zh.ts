@@ -606,6 +606,7 @@ const translations: BaseTranslations = {
   },
   tips: {
     menu: {
+      iosTranslator: '将 Vocably 设为 iOS 翻译应用，在任意应用中翻译所选文字。',
       aiCardGenerator: 'AI 卡片生成器',
       tipsHeader: '小技巧',
       editCards: '编辑卡片',
@@ -642,6 +643,26 @@ const translations: BaseTranslations = {
       importCards: '导入卡片',
       importNote: '<alertIcon/> 只有注册用户才能导入。你将被跳转到网站。',
       exportCards: '导出你的{{languageName}}卡片',
+    },
+    iosTranslator: {
+      title: 'iOS 翻译',
+      intro:
+        '将 Vocably 设为 iOS 的翻译应用，即可在任意应用中查词：Safari 浏览器、图书、邮件、聊天应用等。',
+      howItWorks: '使用方法',
+      step1:
+        '在任意应用中选中单词或短语，然后轻点“<bold>{{translate}}</bold>”。',
+      step2:
+        'Vocably 会在当前应用上方打开并显示翻译。无需离开应用即可将单词保存为单词卡。',
+      setUp: '设置',
+      step3:
+        '在 iOS“设置”中打开“<bold>{{path}}</bold>”，然后选择 <bold>Vocably</bold>。',
+      openSettings: '打开设置',
+      copy: '拷贝',
+      lookUp: '查询',
+      translate: '翻译',
+      apps: 'App',
+      defaultApps: '默认App',
+      translation: '翻译',
     },
     howToViewStudyStatistics: {
       title: '学习计划',

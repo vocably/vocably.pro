@@ -88,7 +88,7 @@ export const lightTheme: AppTheme = {
   },
 };
 
-const darkTheme: AppTheme = {
+export const darkTheme: AppTheme = {
   ...MD3DarkTheme,
   fonts,
   roundness: 3,

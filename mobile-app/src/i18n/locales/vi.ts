@@ -642,6 +642,8 @@ const translations: BaseTranslations = {
   },
   tips: {
     menu: {
+      iosTranslator:
+        'Dùng Vocably làm trình dịch của iOS và dịch văn bản đã chọn trong mọi ứng dụng.',
       aiCardGenerator: 'Trình tạo thẻ bằng AI',
       tipsHeader: 'Mẹo',
       editCards: 'Chỉnh sửa thẻ',
@@ -681,6 +683,26 @@ const translations: BaseTranslations = {
       importNote:
         '<alertIcon/> Tính năng nhập chỉ khả dụng cho người dùng đã đăng ký. Bạn sẽ được chuyển hướng đến trang web.',
       exportCards: 'Xuất các thẻ {{languageName}} của bạn',
+    },
+    iosTranslator: {
+      title: 'Trình dịch iOS',
+      intro:
+        'Đặt Vocably làm ứng dụng dịch của iOS và tra từ trong mọi ứng dụng: Safari, Sách, Mail, ứng dụng nhắn tin và nhiều hơn nữa.',
+      howItWorks: 'Cách hoạt động',
+      step1:
+        'Chọn một từ hoặc cụm từ trong bất kỳ ứng dụng nào rồi chạm vào <bold>{{translate}}</bold>.',
+      step2:
+        'Vocably mở ngay trên ứng dụng cùng bản dịch. Lưu từ dưới dạng thẻ mà không cần rời ứng dụng.',
+      setUp: 'Thiết lập',
+      step3:
+        'Trong Cài đặt iOS, mở <bold>{{path}}</bold> và chọn <bold>Vocably</bold>.',
+      openSettings: 'Mở Cài đặt',
+      copy: 'Sao chép',
+      lookUp: 'Tra cứu',
+      translate: 'Dịch',
+      apps: 'Ứng dụng',
+      defaultApps: 'Ứng dụng mặc định',
+      translation: 'Dịch thuật',
     },
     howToViewStudyStatistics: {
       title: 'Kế hoạch học',

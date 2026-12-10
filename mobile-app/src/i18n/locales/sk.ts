@@ -677,6 +677,8 @@ const translations: BaseTranslations = {
   },
   tips: {
     menu: {
+      iosTranslator:
+        'Používajte Vocably ako prekladač iOS a prekladajte vybraný text v akejkoľvek aplikácii.',
       aiCardGenerator: 'AI generátor kartičiek',
       tipsHeader: 'Tipy',
       editCards: 'Úprava kartičiek',
@@ -716,6 +718,26 @@ const translations: BaseTranslations = {
       importNote:
         '<alertIcon/> Import je dostupný iba pre registrovaných používateľov. Budete presmerovaní na web.',
       exportCards: 'Exportovať kartičky: {{languageName}}',
+    },
+    iosTranslator: {
+      title: 'Prekladač iOS',
+      intro:
+        'Nastavte Vocably ako aplikáciu na preklad v iOS a vyhľadávajte slová v akejkoľvek aplikácii: Safari, Knihách, Maili, messengeroch a ďalších.',
+      howItWorks: 'Ako to funguje',
+      step1:
+        'Vyberte slovo alebo frázu v akejkoľvek aplikácii a klepnite na <bold>{{translate}}</bold>.',
+      step2:
+        'Vocably sa otvorí nad aplikáciou s prekladom. Slovo si uložte ako kartičku bez toho, aby ste aplikáciu opustili.',
+      setUp: 'Nastavenie',
+      step3:
+        'V Nastaveniach iOS otvorte <bold>{{path}}</bold> a vyberte <bold>Vocably</bold>.',
+      openSettings: 'Otvoriť Nastavenia',
+      copy: 'Kopírovať',
+      lookUp: 'Vyhľadať',
+      translate: 'Preložiť',
+      apps: 'Aplikácie',
+      defaultApps: 'Predvolené aplikácie',
+      translation: 'Preklad',
     },
     howToViewStudyStatistics: {
       title: 'Plán učenia',

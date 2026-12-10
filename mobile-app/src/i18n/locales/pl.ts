@@ -673,6 +673,8 @@ const translations: BaseTranslations = {
   },
   tips: {
     menu: {
+      iosTranslator:
+        'Używaj Vocably jako tłumacza iOS i tłumacz zaznaczony tekst w dowolnej aplikacji.',
       aiCardGenerator: 'Generator fiszek AI',
       tipsHeader: 'Wskazówki',
       editCards: 'Edytowanie fiszek',
@@ -712,6 +714,26 @@ const translations: BaseTranslations = {
       importNote:
         '<alertIcon/> Import jest dostępny tylko dla zarejestrowanych użytkowników. Nastąpi przekierowanie na stronę internetową.',
       exportCards: 'Eksportuj fiszki: {{languageName}}',
+    },
+    iosTranslator: {
+      title: 'Tłumacz iOS',
+      intro:
+        'Ustaw Vocably jako aplikację do tłumaczenia w iOS i sprawdzaj słowa w dowolnej aplikacji: Safari, Książkach, Mailu, komunikatorach i nie tylko.',
+      howItWorks: 'Jak to działa',
+      step1:
+        'Zaznacz słowo lub frazę w dowolnej aplikacji i stuknij <bold>{{translate}}</bold>.',
+      step2:
+        'Vocably otworzy się nad aplikacją z tłumaczeniem. Zapisz słowo jako fiszkę bez wychodzenia z aplikacji.',
+      setUp: 'Konfiguracja',
+      step3:
+        'W Ustawieniach iOS otwórz <bold>{{path}}</bold> i wybierz <bold>Vocably</bold>.',
+      openSettings: 'Otwórz Ustawienia',
+      copy: 'Kopiuj',
+      lookUp: 'Sprawdź',
+      translate: 'Przetłumacz',
+      apps: 'Aplikacje',
+      defaultApps: 'Aplikacje domyślne',
+      translation: 'Tłumaczenie',
     },
     howToViewStudyStatistics: {
       title: 'Plan nauki',

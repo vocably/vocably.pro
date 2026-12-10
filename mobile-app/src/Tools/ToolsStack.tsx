@@ -5,6 +5,7 @@ import { Header } from '../Header';
 import { HowToEditCardsScreen } from './HowToEditCardsScreen';
 import { HowToGroupCardsScreen } from './HowToGroupCardsScreen';
 import { HowToImportAndExportScreen } from './HowToImportAndExportScreen';
+import { HowToSetUpIosTranslatorScreen } from './HowToSetUpIosTranslatorScreen';
 import { HowToViewStudyStatisticsScreen } from './HowToViewStudyStatisticsScreen';
 import { ToolsScreen } from './ToolsScreen';
 import { useTranslation } from 'react-i18next';
@@ -42,6 +43,11 @@ export const ToolsStack: FC = () => {
         name="HowToImportAndExport"
         options={{}}
         component={HowToImportAndExportScreen}
+      />
+      <Stack.Screen
+        name="HowToSetUpIosTranslator"
+        options={{}}
+        component={HowToSetUpIosTranslatorScreen}
       />
       <Stack.Screen
         name="HowToViewStudyStatistics"

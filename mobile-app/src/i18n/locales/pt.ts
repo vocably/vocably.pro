@@ -656,6 +656,8 @@ const translations: BaseTranslations = {
   },
   tips: {
     menu: {
+      iosTranslator:
+        'Use o Vocably como tradutor do iOS e traduza o texto selecionado em qualquer app.',
       aiCardGenerator: 'Gerador de cartões com IA',
       tipsHeader: 'Dicas',
       editCards: 'Editar cartões',
@@ -695,6 +697,26 @@ const translations: BaseTranslations = {
       importNote:
         '<alertIcon/> A importação está disponível apenas para usuários cadastrados. Você será redirecionado para o site.',
       exportCards: 'Exportar seus cartões de {{languageName}}',
+    },
+    iosTranslator: {
+      title: 'Tradutor do iOS',
+      intro:
+        'Torne o Vocably o app de tradução do iOS e traduza palavras em qualquer app: Safari, Livros, Mail, mensageiros e muito mais.',
+      howItWorks: 'Como funciona',
+      step1:
+        'Selecione uma palavra ou frase em qualquer app e toque em <bold>{{translate}}</bold>.',
+      step2:
+        'O Vocably abre por cima do app com a tradução. Salve a palavra como cartão sem sair do app.',
+      setUp: 'Configuração',
+      step3:
+        'Nos Ajustes do iOS, abra <bold>{{path}}</bold> e escolha <bold>Vocably</bold>.',
+      openSettings: 'Abrir Ajustes',
+      copy: 'Copiar',
+      lookUp: 'Pesquisar',
+      translate: 'Traduzir',
+      apps: 'Apps',
+      defaultApps: 'Apps Padrão',
+      translation: 'Tradução',
     },
     howToViewStudyStatistics: {
       title: 'Plano de estudo',

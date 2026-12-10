@@ -673,6 +673,8 @@ const translations: BaseTranslations = {
   },
   tips: {
     menu: {
+      iosTranslator:
+        'Використовуйте Вокеблі як перекладач iOS і перекладайте виділений текст у будь-якому застосунку.',
       aiCardGenerator: 'AI-генератор карток',
       tipsHeader: 'Підказки',
       editCards: 'Редагувати картки',
@@ -712,6 +714,26 @@ const translations: BaseTranslations = {
       importNote:
         '<alertIcon/> Імпорт доступний лише для зареєстрованих користувачів. Вас буде перенаправлено на сайт.',
       exportCards: 'Експортувати ваші картки {{languageName}}',
+    },
+    iosTranslator: {
+      title: 'Перекладач iOS',
+      intro:
+        'Зробіть Вокеблі застосунком для перекладу в iOS і перекладайте слова в будь-якому застосунку: Safari, Книгах, Пошті, месенджерах тощо.',
+      howItWorks: 'Як це працює',
+      step1:
+        'Виділіть слово або фразу в будь-якому застосунку й торкніться <bold>{{translate}}</bold>.',
+      step2:
+        'Вокеблі відкриється поверх застосунку з перекладом. Збережіть слово як картку, не виходячи із застосунку.',
+      setUp: 'Налаштування',
+      step3:
+        'У налаштуваннях iOS відкрийте <bold>{{path}}</bold> і виберіть <bold>Vocably</bold>.',
+      openSettings: 'Відкрити налаштування',
+      copy: 'Скопіювати',
+      lookUp: 'Пошук',
+      translate: 'Перекласти',
+      apps: 'Програми',
+      defaultApps: 'Типові програми',
+      translation: 'Переклад',
     },
     howToViewStudyStatistics: {
       title: 'План навчання',
