@@ -19,9 +19,9 @@ const systemFont =
   "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Roboto', sans-serif";
 
 type Props = {
-  // The width of the phone frame, in the canvas' pixels. Everything on the
-  // screen is sized from it.
-  phoneWidth: number;
+  // The width of the phone's screen, in the canvas' pixels. Everything on
+  // the screen is sized from it.
+  screenWidth: number;
 };
 
 // The page text around the selected word.
@@ -51,9 +51,9 @@ const editMenu = ['Copy', 'Look Up', 'Translate'];
 // A Safari page with a word selected and the iOS edit menu over it, and
 // Vocably's translation sheet (VocablyTranslate/Views/LookUpView.swift)
 // open below.
-export const IosTranslator = ({ phoneWidth }: Props) => {
-  // The screen is about 430pt wide and fills ~92% of the frame.
-  const unit = (phoneWidth * 0.92) / 430;
+export const IosTranslator = ({ screenWidth }: Props) => {
+  // Laid out in the points of a 430pt wide screen.
+  const unit = screenWidth / 430;
   const pt = (n: number) => n * unit;
 
   const bullet = (text: string, color: string, key: number) => (

@@ -1,5 +1,5 @@
 import { IosTranslator } from '../components/IosTranslator';
-import { IPhone16Max } from '../components/IPhone16Max';
+import { IPhone17 } from '../components/IPhone17';
 import { Logo } from '../components/Logo';
 import { isLandscape, type Platform } from '../platforms';
 import { Split } from '../templates/Split';
@@ -7,9 +7,8 @@ import { Split } from '../templates/Split';
 // Announces that Vocably can be the default translation app on iOS.
 export const IosTranslations = ({ platform }: { platform: Platform }) => {
   const landscape = isLandscape(platform);
-  const phoneWidth = landscape
-    ? Math.min(platform.height * 0.62, platform.width * 0.4)
-    : platform.width * 0.44;
+  // The whole phone fits the canvas, with a margin above and below.
+  const phoneHeight = platform.height * 0.86;
 
   return (
     <Split
@@ -30,18 +29,23 @@ export const IosTranslations = ({ platform }: { platform: Platform }) => {
             className="subtitle"
             style={{
               marginTop: landscape ? '4cqmin' : '3cqmin',
-              fontSize: landscape ? '4cqmin' : '3.2cqmin',
+              fontSize: landscape ? '4.6cqmin' : '3.7cqmin',
             }}
           >
-            Select any text, translate it with Vocably and turn it into
-            flashcards right away.
+            Select any text on your screen, translate it with Vocably and turn
+            it into flashcards right away.
           </div>
         </>
       }
       visual={
-        <IPhone16Max width={phoneWidth}>
-          <IosTranslator phoneWidth={phoneWidth} />
-        </IPhone16Max>
+        <IPhone17
+          height={phoneHeight}
+          // Square images are narrow: closer to the edge, the phone leaves
+          // the text more room.
+          shadowRoom={landscape ? undefined : 0.12}
+        >
+          {(screenWidth) => <IosTranslator screenWidth={screenWidth} />}
+        </IPhone17>
       }
     />
   );

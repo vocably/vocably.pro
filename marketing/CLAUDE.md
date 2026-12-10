@@ -10,7 +10,7 @@ An internal, local-only tool for making Vocably's social media images. It follow
 - Every sidebar item is a marketing message (e.g. "iOS Translations"). Selecting it renders the message's image once per platform: Telegram, Discord, LinkedIn and Reddit. The images look almost identical and differ only in size.
 - **Download ZIP** downloads `<message-id>.zip` with one PNG per platform (`telegram.png`, `discord.png`, `linkedin.png`, `reddit.png`). **Download all** downloads `marketing.zip` with one folder per message.
 
-It is a standalone Vite + React 19 + TypeScript app, not an npm workspace of the monorepo: it has its own `package-lock.json` and `node_modules`, does not depend on any `@vocably/*` package, and CI does not build it. Components it shares with app-stores (`Logo`, `IPhone16Max`, `deviceShadow`) are copies, not imports, so the two projects don't share a React instance or `node_modules`.
+It is a standalone Vite + React 19 + TypeScript app, not an npm workspace of the monorepo: it has its own `package-lock.json` and `node_modules`, does not depend on any `@vocably/*` package, and CI does not build it. Components it shares with app-stores (`Logo`) are copies, not imports, so the two projects don't share a React instance or `node_modules`.
 
 ## Commands
 
@@ -33,8 +33,8 @@ Validate every change on http://localhost:8070 before calling it done. If 8070 i
 
 - `src/platforms.ts`: the `Platform` list (id, name, width, height) and `isLandscape(platform)`. `id` becomes the PNG name. None of the platforms requires one size; the values are common recommendations, explained next to each.
 - `src/messages/`: one component per message, receiving `platform`. Register it in `messages/index.ts` with an `id` (the ZIP name) and a sidebar `name`.
-- `src/templates/Split.tsx`: the shared layout: the paper background, the text on the left and a visual on the right (usually a phone bleeding off the bottom). Square platforms get tighter spacing.
-- `src/templates/Background.tsx`: white copybook paper with ruled lines, a margin rule and watercolor ribbons, the same look as the app-stores screenshots, for a single image.
+- `src/templates/Split.tsx`: the shared layout: a plain white background, the text on the left and a visual on the right (usually a phone, vertically centered). Square platforms get tighter spacing.
+- `src/components/IPhone17.tsx`: `iphone-17.png`, an iPhone 17 turned 18° with its shadow baked in. The component's box is the phone without the shadow, plus room on the right for the shadow. Its children render on a flat screen that a `matrix3d` projects onto the turned screen; the screen corners are measured in the PNG's pixels, so re-measure them if the image changes.
 - `src/components/`: mocks and building blocks. `IosTranslator` mimics `mobile-app/ios/VocablyTranslate/Views` (LookUpView, ResultItemView, Theme).
 - `src/Canvas.tsx`: renders its children at the platform's full size in a `data-canvas` node (with `data-platform` naming the PNG), scaled down for the preview.
 - `src/exportZip.ts`: captures every `[data-canvas]` with `html-to-image` at `pixelRatio: 1` and zips them with `fflate`.
