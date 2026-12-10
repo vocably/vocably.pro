@@ -647,7 +647,7 @@ const translations: BaseTranslations = {
     iosTranslator: {
       title: 'iOS 翻译',
       intro:
-        '将 Vocably 设为 iOS 的翻译应用，即可在任意应用中查词：Safari 浏览器、图书、邮件、聊天应用等。',
+        '将 Vocably 设为 iOS 的翻译应用，即可在浏览器、图书、邮件等应用中查词。',
       howItWorks: '使用方法',
       step1:
         '在任意应用中选中单词或短语，然后轻点“<bold>{{translate}}</bold>”。',

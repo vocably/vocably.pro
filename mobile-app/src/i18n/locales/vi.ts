@@ -687,7 +687,7 @@ const translations: BaseTranslations = {
     iosTranslator: {
       title: 'Trình dịch iOS',
       intro:
-        'Đặt Vocably làm ứng dụng dịch của iOS và tra từ trong mọi ứng dụng: Safari, Sách, Mail, ứng dụng nhắn tin và nhiều hơn nữa.',
+        'Đặt Vocably làm ứng dụng dịch của iOS và tra từ trong trình duyệt, Sách, Mail và nhiều ứng dụng khác.',
       howItWorks: 'Cách hoạt động',
       step1:
         'Chọn một từ hoặc cụm từ trong bất kỳ ứng dụng nào rồi chạm vào <bold>{{translate}}</bold>.',

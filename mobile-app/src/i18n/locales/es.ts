@@ -705,7 +705,7 @@ const translations: BaseTranslations = {
     iosTranslator: {
       title: 'Traductor de iOS',
       intro:
-        'Convierte Vocably en la app de traducción de iOS y busca palabras en cualquier app: Safari, Libros, Mail, mensajería y más.',
+        'Convierte Vocably en la app de traducción de iOS y busca palabras en el navegador, Libros, Mail y más.',
       howItWorks: 'Cómo funciona',
       step1:
         'Selecciona una palabra o una frase en cualquier app y toca <bold>{{translate}}</bold>.',

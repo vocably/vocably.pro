@@ -701,7 +701,7 @@ const translations = {
     iosTranslator: {
       title: 'iOS translator',
       intro:
-        'Make Vocably the translation app of iOS and look up words in any app: Safari, Books, Mail, messengers and more.',
+        'Make Vocably the translation app of iOS and look up words in your browser, Books, Mail and more.',
       howItWorks: 'How it works',
       step1:
         'Select a word or a phrase in any app and tap <bold>{{translate}}</bold>.',

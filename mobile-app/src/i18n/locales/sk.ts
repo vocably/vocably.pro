@@ -722,7 +722,7 @@ const translations: BaseTranslations = {
     iosTranslator: {
       title: 'Prekladač iOS',
       intro:
-        'Nastavte Vocably ako aplikáciu na preklad v iOS a vyhľadávajte slová v akejkoľvek aplikácii: Safari, Knihách, Maili, messengeroch a ďalších.',
+        'Nastavte Vocably ako aplikáciu na preklad v iOS a vyhľadávajte slová v prehliadači, Knihách, Maili a ďalších aplikáciách.',
       howItWorks: 'Ako to funguje',
       step1:
         'Vyberte slovo alebo frázu v akejkoľvek aplikácii a klepnite na <bold>{{translate}}</bold>.',

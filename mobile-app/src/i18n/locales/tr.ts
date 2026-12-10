@@ -699,7 +699,7 @@ const translations: BaseTranslations = {
     iosTranslator: {
       title: 'iOS çevirmeni',
       intro:
-        "Vocably'yi iOS'un çeviri uygulaması yap ve kelimeleri her uygulamada çevir: Safari, Kitaplar, Mail, mesajlaşma uygulamaları ve daha fazlası.",
+        "Vocably'yi iOS'un çeviri uygulaması yap ve kelimeleri tarayıcıda, Kitaplar'da, Mail'de ve daha fazlasında çevir.",
       howItWorks: 'Nasıl çalışır',
       step1:
         'Herhangi bir uygulamada bir kelime veya ifade seç ve <bold>{{translate}}</bold> seçeneğine dokun.',
