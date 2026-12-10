@@ -37,6 +37,7 @@
 		9C864F59300A9688DAEF0644 /* LookUpModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDFDA8A0593F89238EDBE35E /* LookUpModel.swift */; };
 		A4EEEB5425671E14CDB10152 /* AuthTokenProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D51D28160713DB165652D11 /* AuthTokenProvider.swift */; };
 		A8BA6905B480A781A0A5F511 /* DeckStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55D350252EAB78173785CE84 /* DeckStore.swift */; };
+		5A0D7E3C1F2B4A6C8E9D0F11 /* SoundPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A0D7E3C1F2B4A6C8E9D0F12 /* SoundPlayer.swift */; };
 		B268C12C9B8B537271F60796 /* VocablyAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B9008A7A7E8B0E2E0EB9811 /* VocablyAPI.swift */; };
 		CFF68553C9BB6CAA226FA976 /* Resources.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4179F9859A51E45DB6E53777 /* Resources.swift */; };
 		D7C4EDF82F57CF11D8EAE951 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84D8E5C3FB5D7116CA18B624 /* Models.swift */; };
@@ -94,6 +95,7 @@
 		13B07FB51A68108700A75B9A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = VocablyPro/Images.xcassets; sourceTree = "<group>"; };
 		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = VocablyPro/Info.plist; sourceTree = "<group>"; };
 		17BB6F106467B8CAC5B9D5DF /* Env.generated.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Env.generated.swift; sourceTree = "<group>"; };
+		5A0D7E3C1F2B4A6C8E9D0F12 /* SoundPlayer.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SoundPlayer.swift; sourceTree = "<group>"; };
 		1B9008A7A7E8B0E2E0EB9811 /* VocablyAPI.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = VocablyAPI.swift; sourceTree = "<group>"; };
 		201F55814E684A954DA2118F /* DeckStoreTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DeckStoreTests.swift; sourceTree = "<group>"; };
 		25DFFBCBE927566946C76729 /* DeckTransformations.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DeckTransformations.swift; sourceTree = "<group>"; };
@@ -397,6 +399,7 @@
 				84D8E5C3FB5D7116CA18B624 /* Models.swift */,
 				92EAE5F23E1849F7F9A02B2D /* Preset.swift */,
 				4179F9859A51E45DB6E53777 /* Resources.swift */,
+				5A0D7E3C1F2B4A6C8E9D0F12 /* SoundPlayer.swift */,
 				1B9008A7A7E8B0E2E0EB9811 /* VocablyAPI.swift */,
 			);
 			name = Core;
@@ -744,6 +747,7 @@
 				D7C4EDF82F57CF11D8EAE951 /* Models.swift in Sources */,
 				41FD3A687D3686449EFEE7E4 /* Preset.swift in Sources */,
 				CFF68553C9BB6CAA226FA976 /* Resources.swift in Sources */,
+				5A0D7E3C1F2B4A6C8E9D0F11 /* SoundPlayer.swift in Sources */,
 				B268C12C9B8B537271F60796 /* VocablyAPI.swift in Sources */,
 				8A11F467ACEB712D7E4EEBD7 /* SharedMMKVStorage.swift in Sources */,
 				537DCFAFE94D457774BF7FFC /* ExplanationView.swift in Sources */,

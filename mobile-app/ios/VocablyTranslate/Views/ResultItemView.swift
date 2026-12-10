@@ -96,11 +96,19 @@ struct ResultItemView: View {
 
     return VStack(alignment: .leading, spacing: 4) {
       HStack(alignment: .firstTextBaseline, spacing: 10) {
-        Text(source)
-          .font(.system(size: 24))
-          .foregroundStyle(Theme.secondary)
-          .textSelection(.enabled)
-          .environment(\.layoutDirection, isRtl ? .rightToLeft : .leftToRight)
+        HStack(alignment: .firstTextBaseline, spacing: 6) {
+          if Languages.isTTSLanguage(card.language) {
+            PlaySoundButton(text: source, language: card.language, player: model.soundPlayer)
+              // Above the selectable text, so the extended tap area reaches over it
+              // (`zIndex: 1` in PlaySound.tsx)
+              .zIndex(1)
+          }
+          Text(source)
+            .font(.system(size: 24))
+            .foregroundStyle(Theme.secondary)
+            .textSelection(.enabled)
+            .environment(\.layoutDirection, isRtl ? .rightToLeft : .leftToRight)
+        }
         if model.cardsLimit == .unlimited, let frequency = data["frequency"]?.numberValue {
           FrequencyView(frequency: frequency, i18n: i18n)
         }
@@ -180,6 +188,45 @@ struct ResultItemView: View {
         .foregroundStyle(color)
       }
     }
+  }
+}
+
+/// PlaySound.tsx: plays the pronunciation, tap again to stop
+struct PlaySoundButton: View {
+  let text: String
+  let language: String
+  let player: SoundPlayer
+
+  var body: some View {
+    let isPlaying = player.isPlaying(text, language: language)
+    let hasFailed = player.hasFailed(text, language: language)
+
+    Button {
+      player.toggle(text, language: language)
+    } label: {
+      // A fixed width, so switching icons doesn't move the text. The speaker
+      // is wider than the circles, hence the smaller size.
+      Image(systemName: isPlaying ? "speaker.wave.2.fill" : hasFailed ? "exclamationmark.circle" : "play.circle.fill")
+        .font(.system(size: isPlaying ? 15 : 19))
+        .frame(width: 20)
+        .foregroundStyle(hasFailed ? Theme.error : Theme.onBackground)
+        .contentTransition(.symbolEffect(.replace))
+        .offset(y: isPlaying ? -2 : 0)
+        // `hitSlop={20}` from PlaySound.tsx: a larger tap area without moving the icon
+        .padding(14)
+        .contentShape(Rectangle())
+        .padding(-14)
+    }
+    .buttonStyle(IconButtonStyle())
+    .accessibilityIdentifier("play-sound")
+  }
+}
+
+/// `iconButtonOpacity` and `pressedIconButtonOpacity` from stupidConstants.ts
+private struct IconButtonStyle: ButtonStyle {
+  func makeBody(configuration: Configuration) -> some View {
+    configuration.label
+      .opacity(configuration.isPressed ? 0.25 : 0.5)
   }
 }
 

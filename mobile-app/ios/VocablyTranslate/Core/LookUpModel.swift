@@ -70,6 +70,8 @@ final class LookUpModel {
   let cardsLimit: CardsLimit
   /// The storage shared with the app, for view settings like the collapsed explanation
   @ObservationIgnored let storage: KeyValueStorage
+  /// Pronunciation of the card sources
+  @ObservationIgnored let soundPlayer: SoundPlayer
 
   @ObservationIgnored private let api: VocablyAPI
   @ObservationIgnored private let deckStore: DeckStore
@@ -90,6 +92,7 @@ final class LookUpModel {
     self.deckStore = deckStore
     self.presetStore = presetStore
     self.cardsLimit = cardsLimit
+    soundPlayer = SoundPlayer(api: api)
     preset = presetStore.initialPreset()
     reloadDeck()
   }

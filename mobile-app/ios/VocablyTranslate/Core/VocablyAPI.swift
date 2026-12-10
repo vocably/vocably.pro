@@ -50,6 +50,15 @@ struct VocablyAPI {
     try await decode(BatchUnitOfSpeechAnalysis.self, from: publicRequest("/analyze-units-of-speech", body: payload))
   }
 
+  /// `tts` from packages/api/src/tts.ts: POST /tts on the main API, which
+  /// doesn't require a token
+  func tts(_ payload: TTSPayload) async throws -> TTSResponse {
+    var request = URLRequest(url: URL(string: baseUrl + "/tts")!)
+    request.httpMethod = "POST"
+    request.httpBody = try JSONEncoder().encode(payload)
+    return try await decode(TTSResponse.self, from: perform(request))
+  }
+
   // MARK: Authenticated API (packages/api/src/languageDecks.ts)
 
   /// `loadLanguageDeck`: GET /languages/{language}, deserialized

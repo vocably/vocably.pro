@@ -14,6 +14,8 @@ struct SharedResources: Decodable {
   var languages: [Language]
   var popularLanguages: [String]
   var rtlLanguages: [String]
+  /// `GoogleTTSLanguages` from packages/model/src/text-to-speech.ts
+  var ttsLanguages: [String]
   var strings: [String: [String: String]]
 
   static let shared: SharedResources = {
@@ -21,7 +23,7 @@ struct SharedResources: Decodable {
           let data = try? Data(contentsOf: url),
           let resources = try? JSONDecoder().decode(SharedResources.self, from: data)
     else {
-      return SharedResources(languages: [], popularLanguages: [], rtlLanguages: [], strings: [:])
+      return SharedResources(languages: [], popularLanguages: [], rtlLanguages: [], ttsLanguages: [], strings: [:])
     }
     return resources
   }()
@@ -33,6 +35,11 @@ enum Languages {
   /// `isGoogleLanguage` from packages/model/src/language.ts
   static func isGoogleLanguage(_ code: String) -> Bool {
     resources.languages.contains { $0.code == code }
+  }
+
+  /// `isGoogleTTSLanguage` from packages/model/src/text-to-speech.ts
+  static func isTTSLanguage(_ code: String) -> Bool {
+    resources.ttsLanguages.contains(code)
   }
 
   static func isRtl(_ code: String) -> Bool {

@@ -61,6 +61,18 @@ struct Explanation: Codable, Equatable {
 }
 
 /// `BatchUnitOfSpeechAnalyzePayload`
+/// `TTSPayload` from packages/model/src/tts.ts
+struct TTSPayload: Codable, Equatable {
+  var text: String
+  var language: String
+}
+
+/// `TTSResponse` from packages/model/src/tts.ts
+struct TTSResponse: Codable, Equatable {
+  /// Base64-encoded MP3
+  var audioContent: String
+}
+
 struct BatchUnitOfSpeechAnalyzePayload: Codable, Equatable {
   var sourceLanguage: String
   var targetLanguage: String

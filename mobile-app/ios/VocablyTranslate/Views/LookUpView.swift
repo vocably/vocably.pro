@@ -224,8 +224,13 @@ struct SkeletonView: View {
 
   var body: some View {
     VStack(alignment: .leading, spacing: 6) {
-      // The source word; the extension has no play button to mock
-      bar(width: 140, height: 22)
+      // The play button and the source word, spaced like ResultItemView
+      HStack(spacing: 6) {
+        Circle()
+          .fill(Theme.onBackground)
+          .frame(width: 20, height: 20)
+        bar(width: 140, height: 22)
+      }
       bar(width: 220, height: 18)
       bar(width: nil, height: 18)
         .padding(.trailing, 40)

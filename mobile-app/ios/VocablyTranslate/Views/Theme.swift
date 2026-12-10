@@ -28,6 +28,7 @@ enum Theme {
   static let level1 = dynamic(light: (252, 252, 252), dark: (50, 50, 50))
   /// `elevation.level2`, surfaces inside the content
   static let level2 = dynamic(light: (245, 245, 245), dark: (62, 62, 62))
+  static let error = dynamic(light: (221, 34, 34), dark: (255, 94, 94))
   static let divider = dynamic(light: (230, 230, 230), dark: (70, 70, 70))
 
   /// The horizontal padding of the look up content (`padding + 8` in LookUpScreen.tsx)

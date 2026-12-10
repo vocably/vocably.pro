@@ -51,13 +51,13 @@ import zhTW from './src/i18n/locales/zh-TW';
 import pl from './src/i18n/locales/pl';
 import sk from './src/i18n/locales/sk';
 import cs from './src/i18n/locales/cs';
-import { languageList } from '@vocably/model';
+import { GoogleTTSLanguages, languageList } from '@vocably/model';
 import { localLanguages } from './src/LanguageSelectorModal/localLanguages';
 import { popularLanguages } from './src/TranslationPreset/popularLanguages';
 import { RTL_LANGUAGES } from './src/isRtlLanguage';
 
 export const locales = { en, es, pt, ru, uk, tr, vi, zh, 'zh-TW': zhTW, pl, sk, cs };
-export { languageList, localLanguages, popularLanguages, RTL_LANGUAGES };
+export { GoogleTTSLanguages, languageList, localLanguages, popularLanguages, RTL_LANGUAGES };
 `;
 
 // The extension shows language names and parts of speech only, not the
@@ -115,6 +115,7 @@ try {
     })),
     popularLanguages: data.popularLanguages,
     rtlLanguages: data.RTL_LANGUAGES,
+    ttsLanguages: data.GoogleTTSLanguages,
     strings,
   };
 
