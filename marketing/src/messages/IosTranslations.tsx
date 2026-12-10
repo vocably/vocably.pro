@@ -23,17 +23,16 @@ export const IosTranslations = ({ platform }: { platform: Platform }) => {
               fontSize: landscape ? '8.5cqmin' : '6cqmin',
             }}
           >
-            Your default translation app on iOS.
+            Make Vocably your iOS's default translator.
           </div>
           <div
             className="subtitle"
             style={{
               marginTop: landscape ? '4cqmin' : '3cqmin',
-              fontSize: landscape ? '4.6cqmin' : '3.7cqmin',
+              fontSize: landscape ? '5.2cqmin' : '4.2cqmin',
             }}
           >
-            Select any text on your screen, translate it with Vocably and turn
-            it into flashcards right away.
+            Translate any text on your screen and save it as flashcards.
           </div>
         </>
       }
