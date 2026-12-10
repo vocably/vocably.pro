@@ -21,13 +21,19 @@
     #search.pending vocably-search-form {
       opacity: 0;
     }
+
+    /* The heading starts with a .language-replacer span: "dictionary" without
+       a study language, "English dictionary" with one. */
+    .learners-heading::first-letter {
+      text-transform: uppercase;
+    }
   </style>
   <div class="container-md pb-5 pt-1 pt-md-5">
     <div id="search" class="pending"><vocably-search-form></vocably-search-form><div class="results-container"></div></div>
   </div>
   <div style="background: #f9f9f9;">
     <div class="container-md py-5" style="font-size: 80%">
-      <h2 class="h5" style="color: var(--bs-body-color); font-size: 140%">A <span class="language-replacer prepend">dictionary</span> for language learners</h2>
+      <h2 class="h5 learners-heading" style="color: var(--bs-body-color); font-size: 140%"><span class="language-replacer prepend">dictionary</span> for language learners</h2>
       <div class="mb-2">
         To understand everyday <span class="language-replacer replace">language</span>, you need to know about <a class="link-secondary" href="https://openaccess.wgtn.ac.nz/articles/journal_contribution/How_large_a_vocabulary_is_needed_for_reading_and_listening_/12552221/1?file=23375270" target="_blank">6,000–9,000 words</a>. Do you see a new <span class="language-replacer prepend">word</span>? Or do you not know the right word to use? Look it up in Vocably's dictionary. You get a clear translation and real examples. Then save the word and practise it until you remember it.
       </div>
