@@ -12,7 +12,7 @@ const theme = {
 };
 
 // iOS text selection.
-const selection = 'rgba(0, 122, 255, 0.25)';
+const selection = 'rgba(0, 122, 255, 0.3)';
 const handleColor = '#007aff';
 
 const systemFont =
@@ -22,6 +22,9 @@ type Props = {
   // The width of the phone's screen, in the canvas' pixels. Everything on
   // the screen is sized from it.
   screenWidth: number;
+  // Where the translation sheet starts, in points from the top of the
+  // screen.
+  sheetTop?: number;
 };
 
 // The page text around the selected word.
@@ -51,7 +54,7 @@ const editMenu = ['Copy', 'Look Up', 'Translate'];
 // A Safari page with a word selected and the iOS edit menu over it, and
 // Vocably's translation sheet (VocablyTranslate/Views/LookUpView.swift)
 // open below.
-export const IosTranslator = ({ screenWidth }: Props) => {
+export const IosTranslator = ({ screenWidth, sheetTop = 250 }: Props) => {
   // Laid out in the points of a 430pt wide screen.
   const unit = screenWidth / 430;
   const pt = (n: number) => n * unit;
@@ -69,8 +72,8 @@ export const IosTranslator = ({ screenWidth }: Props) => {
         position: 'absolute',
         top: pt(-2),
         bottom: pt(-2),
-        [side === 'start' ? 'left' : 'right']: pt(-1),
-        width: pt(2),
+        [side === 'start' ? 'left' : 'right']: pt(-1.5),
+        width: pt(3),
         background: handleColor,
       }}
     >
@@ -78,10 +81,10 @@ export const IosTranslator = ({ screenWidth }: Props) => {
         style={{
           position: 'absolute',
           left: '50%',
-          [side === 'start' ? 'top' : 'bottom']: pt(-8),
-          width: pt(9),
-          height: pt(9),
-          marginLeft: pt(-4.5),
+          [side === 'start' ? 'top' : 'bottom']: pt(-11),
+          width: pt(13),
+          height: pt(13),
+          marginLeft: pt(-6.5),
           borderRadius: '50%',
           background: handleColor,
         }}
@@ -91,18 +94,19 @@ export const IosTranslator = ({ screenWidth }: Props) => {
 
   const menu: CSSProperties = {
     position: 'absolute',
-    bottom: `calc(100% + ${pt(10)}px)`,
+    // Clear of the selection handle's knob.
+    bottom: `calc(100% + ${pt(16)}px)`,
     left: '50%',
     transform: 'translateX(-50%)',
     display: 'flex',
     alignItems: 'stretch',
     whiteSpace: 'nowrap',
     fontFamily: systemFont,
-    fontSize: pt(16),
+    fontSize: pt(19),
     color: '#fff',
     // The dark edit menu, which stands out on the white page.
     background: 'rgba(28, 28, 30, 0.96)',
-    borderRadius: pt(14),
+    borderRadius: pt(16),
     overflow: 'hidden',
     boxShadow: `0 ${pt(4)}px ${pt(24)}px rgba(0, 0, 0, 0.18), 0 0 0 ${pt(0.5)}px rgba(0, 0, 0, 0.08)`,
   };
@@ -137,7 +141,7 @@ export const IosTranslator = ({ screenWidth }: Props) => {
     >
       {/* The Safari page */}
       <div style={{ padding: `${pt(70)}px ${pt(24)}px 0` }}>
-        <div style={{ fontSize: pt(13), color: theme.onSurface }}>
+        <div style={{ fontSize: pt(15), color: theme.onSurface }}>
           {page.site}
         </div>
         <div
@@ -145,8 +149,8 @@ export const IosTranslator = ({ screenWidth }: Props) => {
             marginTop: pt(6),
             fontFamily: "'Merriweather', serif",
             fontWeight: 700,
-            fontSize: pt(26),
-            lineHeight: 1.25,
+            fontSize: pt(32),
+            lineHeight: 1.2,
           }}
         >
           {page.heading}
@@ -154,10 +158,10 @@ export const IosTranslator = ({ screenWidth }: Props) => {
         <div
           style={{
             position: 'relative',
-            marginTop: pt(64),
+            marginTop: pt(70),
             fontFamily: "Georgia, 'Merriweather', serif",
-            fontSize: pt(19),
-            lineHeight: 1.65,
+            fontSize: pt(25),
+            lineHeight: 1.55,
             color: '#1a1a1a',
           }}
         >
@@ -173,7 +177,7 @@ export const IosTranslator = ({ screenWidth }: Props) => {
               <span
                 key={item}
                 style={{
-                  padding: `${pt(11)}px ${pt(13)}px`,
+                  padding: `${pt(12)}px ${pt(15)}px`,
                   borderLeft:
                     index === 0
                       ? undefined
@@ -195,7 +199,7 @@ export const IosTranslator = ({ screenWidth }: Props) => {
       <div
         style={{
           position: 'absolute',
-          top: pt(320),
+          top: pt(sheetTop),
           left: pt(8),
           right: pt(8),
           bottom: 0,

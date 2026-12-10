@@ -44,7 +44,14 @@ export const IosTranslations = ({ platform }: { platform: Platform }) => {
           // especially on narrow square images.
           shadowRoom={landscape ? 0.18 : 0.12}
         >
-          {(screenWidth) => <IosTranslator screenWidth={screenWidth} />}
+          {(screenWidth) => (
+            <IosTranslator
+              screenWidth={screenWidth}
+              // The square phone is shorter, so its sheet can start lower
+              // and leave more of the page in view.
+              sheetTop={landscape ? 250 : 320}
+            />
+          )}
         </IPhone17>
       }
     />
