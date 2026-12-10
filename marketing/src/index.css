@@ -108,6 +108,50 @@ body {
   opacity: 0.6;
 }
 
+.post-text {
+  max-width: 640px;
+  padding: 12px 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #f9fafb;
+}
+
+.post-text header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.post-text h3 {
+  margin: 0;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #6b7280;
+}
+
+.post-text button {
+  padding: 2px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  font: inherit;
+  font-size: 12px;
+  color: #4f46e5;
+  cursor: pointer;
+}
+
+.post-text button:hover {
+  background: #eef2ff;
+}
+
+.post-text p {
+  margin: 8px 0 0;
+  line-height: 1.5;
+  white-space: pre-line;
+}
+
 .images {
   display: flex;
   flex-wrap: wrap;

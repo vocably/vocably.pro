@@ -18,6 +18,7 @@ export const App = () => {
   const [messageId, setMessageId] = useState(messageIdFromUrl);
   const [progress, setProgress] = useState<string | null>(null);
   const [exportingAll, setExportingAll] = useState(false);
+  const [copied, setCopied] = useState(false);
   const imagesRef = useRef<HTMLDivElement>(null);
 
   const message = messages.find((m) => m.id === messageId) ?? messages[0];
@@ -35,12 +36,21 @@ export const App = () => {
     setMessageId(id);
   };
 
+  const onCopy = async () => {
+    await navigator.clipboard.writeText(message.text);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1500);
+  };
+
   const onExport = async () => {
     if (!imagesRef.current) return;
     setProgress('Exporting…');
     try {
-      await exportZip(imagesRef.current, message.id, (done, total) =>
-        setProgress(`Exporting ${done}/${total}…`)
+      await exportZip(
+        imagesRef.current,
+        message.id,
+        message.text,
+        (done, total) => setProgress(`Exporting ${done}/${total}…`)
       );
     } finally {
       setProgress(null);
@@ -54,7 +64,7 @@ export const App = () => {
     try {
       await exportAllZip(
         'marketing',
-        messages.map((m) => m.id),
+        messages,
         async (id) => {
           // Render the message synchronously, then give the browser a frame
           // to lay it out before it is captured.
@@ -102,6 +112,13 @@ export const App = () => {
             {!exportingAll && progress !== null ? progress : 'Download ZIP'}
           </button>
         </div>
+        <section className="post-text">
+          <header>
+            <h3>Post text</h3>
+            <button onClick={onCopy}>{copied ? 'Copied' : 'Copy'}</button>
+          </header>
+          <p>{message.text}</p>
+        </section>
         <div ref={imagesRef} className="images">
           {platforms.map((platform) => (
             <figure key={platform.id}>

@@ -58,28 +58,33 @@ const renderFiles = async (
   }
 };
 
+const encodeText = (text: string) => new TextEncoder().encode(`${text}\n`);
+
 // Exports every image inside `root` into `<name>.zip`: `telegram.png`,
-// `discord.png`, …
+// `discord.png`, … and the post text as `text.txt`.
 export const exportZip = async (
   root: HTMLElement,
   name: string,
+  text: string,
   onProgress?: OnProgress
 ) => {
-  const files: Files = {};
+  const files: Files = { 'text.txt': encodeText(text) };
   await renderFiles(root, '', files, onProgress);
   download(await createZip(files), `${name}.zip`);
 };
 
-// Exports `ids` into `<name>.zip`, with one folder per id. `show(id)` must
-// render that id's images into the returned node before it resolves.
+// Exports `items` into `<name>.zip`, with one folder per id holding its
+// images and its `text.txt`. `show(id)` must render that id's images into
+// the returned node before it resolves.
 export const exportAllZip = async (
   name: string,
-  ids: string[],
+  items: { id: string; text: string }[],
   show: (id: string) => Promise<HTMLElement>,
   onProgress?: (id: string, done: number, total: number) => void
 ) => {
   const files: Files = {};
-  for (const id of ids) {
+  for (const { id, text } of items) {
+    files[`${id}/text.txt`] = encodeText(text);
     await renderFiles(await show(id), `${id}/`, files, (done, total) =>
       onProgress?.(id, done, total)
     );
