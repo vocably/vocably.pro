@@ -14,6 +14,14 @@ if linkage != nil
   use_frameworks! :linkage => linkage.to_sym
 end
 
+# The iOS translation extension (ios/VocablyTranslate) reads and writes the
+# app's MMKV storage. Keep MMKVAppExtension on the MMKV core version
+# react-native-mmkv depends on (node_modules/react-native-mmkv/NitroMmkv.podspec),
+# so both processes use the same file format.
+target 'VocablyTranslate' do
+  pod 'MMKVAppExtension', '2.4.0', :modular_headers => true
+end
+
 target 'VocablyPro' do
   config = use_native_modules!
 

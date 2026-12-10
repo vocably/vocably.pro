@@ -6,6 +6,7 @@ import { Button } from 'react-native-paper';
 import { Preset } from './LookUpScreen/TranslationPresetForm';
 import { LanguagePairs } from './TranslationPreset/useLanguagePairs';
 import { upperFirst } from 'lodash-es';
+import { popularLanguages } from './TranslationPreset/popularLanguages';
 
 type Props = {
   navigation: NavigationProp<any>;
@@ -18,19 +19,7 @@ type Props = {
   compact?: boolean;
 };
 
-export const popularLanguages = [
-  'en',
-  'en-GB',
-  'de',
-  'pt',
-  'es',
-  'nl',
-  'fr',
-  'it',
-  'ja',
-  'no',
-  'da',
-];
+export { popularLanguages };
 
 export const setSourceLanguage = (
   sourceLanguage: string,

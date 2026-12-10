@@ -78,3 +78,10 @@ yarn-error.log
 .env
 .env.production
 .envrc
+
+# iOS translation extension: Swift package build output (swift test)
+ios/VocablyTranslate/.build/
+ios/VocablyTranslate/.swiftpm/
+
+# Generated from .env by ios/VocablyTranslate/Scripts/generate-env.sh
+ios/VocablyTranslate/Generated/

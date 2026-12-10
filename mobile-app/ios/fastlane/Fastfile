@@ -23,7 +23,7 @@ platform :ios do
   APP_IDENTIFIERS = [
     "pro.vocably.app",
     "pro.vocably.app.Vocably-for-Safari",
-    "pro.vocably.app.VocablyProShare"
+    "pro.vocably.app.translate"
   ]
 
   desc 'Fetch certificates and provisioning profiles'

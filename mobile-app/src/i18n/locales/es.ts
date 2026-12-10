@@ -781,6 +781,10 @@ const translations: BaseTranslations = {
     voteDown: 'Mala tarjeta',
     accessibilityLabel: 'Calificar la tarjeta',
   },
+  translateExtension: {
+    nothingSelected: 'Selecciona una palabra o una frase para buscarla.',
+    replaceWithTranslation: 'Reemplazar con la traducción',
+  },
   language: languageTranslations.es,
 };
 

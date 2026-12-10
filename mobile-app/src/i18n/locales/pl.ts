@@ -796,6 +796,10 @@ const translations: BaseTranslations = {
     voteDown: 'Zła fiszka',
     accessibilityLabel: 'Oceń fiszkę',
   },
+  translateExtension: {
+    nothingSelected: 'Zaznacz słowo lub wyrażenie, aby je wyszukać.',
+    replaceWithTranslation: 'Zastąp tłumaczeniem',
+  },
   language: languageTranslations.pl,
 };
 

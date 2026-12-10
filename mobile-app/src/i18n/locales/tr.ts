@@ -775,6 +775,10 @@ const translations: BaseTranslations = {
     voteDown: 'Kötü kart',
     accessibilityLabel: 'Kartı değerlendir',
   },
+  translateExtension: {
+    nothingSelected: 'Aramak için bir kelime veya ifade seçin.',
+    replaceWithTranslation: 'Çeviriyle değiştir',
+  },
   language: languageTranslations.tr,
 };
 

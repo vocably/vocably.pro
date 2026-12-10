@@ -12,7 +12,7 @@ import { createSrsItem } from '@vocably/srs';
 import { createServer } from 'http';
 import { AddressInfo } from 'net';
 import { ContextType, FC, useContext } from 'react';
-import { Text, View } from 'react-native';
+import { AppState, AppStateStatus, Text, View } from 'react-native';
 import * as asyncAppStorage from '../asyncAppStorage';
 import { AuthStatus, saveAuthStatusToStorage } from '../auth/authStatusStorage';
 import {
@@ -297,6 +297,54 @@ describe('LanguagesContainer', () => {
     expect(backend.requests).toContain('PUT /languages/en');
 
     // Every transformation was synced, so none is left in the queue.
+    await waitFor(async () =>
+      expect(
+        JSON.parse(
+          (await asyncAppStorage.getItem('user-1.languageTransformations'))!
+        )
+      ).toEqual({ en: [] })
+    );
+  });
+
+  it('syncs the changes the iOS translation extension made while the app was in the background', async () => {
+    backend.decks.en = serializeDeck(makeDeck('en', ['hello']));
+    render(
+      <LanguagesContainer refreshLanguagesOnActive={true}>
+        <Probe />
+      </LanguagesContainer>
+    );
+    await waitFor(() => expect(textOf('cards-en')).toBe('hello'));
+
+    // The extension writes the deck and queues the transformation in the
+    // shared storage (ios/VocablyTranslate/Core/DeckStore.swift)
+    const card = { id: 'ext-1', created: 2, data: makeCard('en', 'goodbye') };
+    const decks: DecksCollection = JSON.parse(
+      (await asyncAppStorage.getItem('user-1.languageDecks'))!
+    );
+    decks.en.deck.cards.push(card);
+    await saveDecksToStorage(decks);
+    await asyncAppStorage.setItem(
+      'user-1.languageTransformations',
+      JSON.stringify({ en: [{ type: 'addCard', card }] })
+    );
+
+    // The app comes to the foreground. The listener is the one the container
+    // registered with the AppState of the React Native Jest preset.
+    const listeners = (
+      AppState.addEventListener as unknown as {
+        mock: { calls: [string, (state: AppStateStatus) => void][] };
+      }
+    ).mock.calls
+      .filter(([type]) => type === 'change')
+      .map(([, listener]) => listener);
+    await act(async () => {
+      listeners[listeners.length - 1]('active');
+    });
+
+    await waitFor(() => expect(textOf('cards-en')).toBe('hello,goodbye'));
+    await waitFor(() =>
+      expect(serverSources(backend, 'en')).toEqual(['hello', 'goodbye'])
+    );
     await waitFor(async () =>
       expect(
         JSON.parse(
