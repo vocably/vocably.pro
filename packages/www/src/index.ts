@@ -20,6 +20,10 @@ const isChrome = browser.is('chrome') && !isAndroid && !isIos;
 const isSafari = browser.is('safari') && !isAndroid && !isIos;
 const isEdge = browser.is('microsoft edge') && !isAndroid && !isIos;
 
+if (isSafari) {
+  document.documentElement.classList.add('is-safari');
+}
+
 const applyCssVariables = async ({ isLoggedIn }: { isLoggedIn: boolean }) => {
   if (isLoggedIn) {
     document.documentElement.style.setProperty('--anonymous-display', 'block');

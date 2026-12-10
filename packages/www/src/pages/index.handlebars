@@ -1335,6 +1335,14 @@
       }
     }
 
+    /* Safari repaints the whole multi-column grid on every frame of the
+       hover lift, which makes it lag; the card is only highlighted there. */
+    .is-safari .review-card,
+    .is-safari .review-card:has(a.review-name):hover {
+      transition: none;
+      transform: none;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .review-card,
       .review-card:hover {
