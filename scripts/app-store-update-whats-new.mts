@@ -29,36 +29,40 @@ dotenv.config({ path: `${scriptsDir}/.env`, quiet: true });
 // version.
 const whatsNew: Record<string, string> = {
   en: [
-    '- The text is now slightly larger and darker, making the app easier to navigate.',
+    'Vocably can now be your default translation app on iOS. Select any text on your screen, translate it with Vocably and turn it into high-quality flashcards right away.',
   ].join('\n'),
   ru: [
-    '- Текст стал немного крупнее и темнее, и в приложении стало проще ориентироваться.',
+    'Vocably теперь можно сделать приложением для перевода по умолчанию в iOS. Выделите любой текст на экране, переведите его с Vocably и сразу превратите в качественные карточки.',
   ].join('\n'),
   uk: [
-    '- Текст став трохи більшим і темнішим, тож у застосунку тепер легше орієнтуватися.',
+    'Vocably тепер можна зробити застосунком для перекладу за замовчуванням в iOS. Виділіть будь-який текст на екрані, перекладіть його з Vocably й одразу перетворіть на якісні картки.',
   ].join('\n'),
   es: [
-    '- El texto ahora es un poco más grande y oscuro, para que moverse por la app sea más fácil.',
+    'Ahora Vocably puede ser tu app de traducción predeterminada en iOS. Selecciona cualquier texto en la pantalla, tradúcelo con Vocably y conviértelo al instante en tarjetas de alta calidad.',
   ].join('\n'),
   pt: [
-    '- O texto ficou um pouco maior e mais escuro, facilitando a navegação pelo app.',
+    'Agora o Vocably pode ser seu app de tradução padrão no iOS. Selecione qualquer texto na tela, traduza com o Vocably e transforme-o na hora em flashcards de alta qualidade.',
   ].join('\n'),
   tr: [
-    '- Metinler biraz büyütüldü ve koyulaştırıldı, böylece uygulamada gezinmek daha kolay.',
+    "Vocably artık iOS'ta varsayılan çeviri uygulamanız olabilir. Ekrandaki herhangi bir metni seçin, Vocably ile çevirin ve anında kaliteli kartlara dönüştürün.",
   ].join('\n'),
   vi: [
-    '- Chữ được làm lớn hơn và đậm hơn một chút, giúp điều hướng trong ứng dụng dễ dàng hơn.',
+    'Giờ đây Vocably có thể trở thành ứng dụng dịch mặc định trên iOS của bạn. Chọn bất kỳ đoạn văn bản nào trên màn hình, dịch bằng Vocably và biến nó ngay thành những thẻ ghi nhớ chất lượng cao.',
   ].join('\n'),
-  zh: ['- 文字略微放大并加深，在应用中浏览更轻松。'].join('\n'),
-  'zh-TW': ['- 文字略為放大並加深，在 App 中瀏覽更輕鬆。'].join('\n'),
+  zh: [
+    '现在可以将 Vocably 设为 iOS 的默认翻译应用。选中屏幕上的任意文字，用 Vocably 翻译，并立即制作成高质量的单词卡。',
+  ].join('\n'),
+  'zh-TW': [
+    '現在可以將 Vocably 設為 iOS 的預設翻譯 App。選取螢幕上的任何文字，用 Vocably 翻譯，並立即製作成高品質的單字卡。',
+  ].join('\n'),
   pl: [
-    '- Tekst jest nieco większy i ciemniejszy, więc łatwiej poruszać się po aplikacji.',
+    'Vocably może teraz być Twoją domyślną aplikacją do tłumaczenia w iOS. Zaznacz dowolny tekst na ekranie, przetłumacz go w Vocably i od razu zamień w wysokiej jakości fiszki.',
   ].join('\n'),
   sk: [
-    '- Text je o niečo väčší a tmavší, takže sa v aplikácii ľahšie zorientujete.',
+    'Vocably si teraz môžete nastaviť ako predvolenú aplikáciu na preklad v iOS. Označte ľubovoľný text na obrazovke, preložte ho pomocou Vocably a hneď z neho vytvorte kvalitné kartičky.',
   ].join('\n'),
   cs: [
-    '- Text je o něco větší a tmavší, takže se v aplikaci snáze zorientujete.',
+    'Vocably si nyní můžete nastavit jako výchozí aplikaci pro překlad v iOS. Označte libovolný text na obrazovce, přeložte ho pomocí Vocably a hned z něj vytvořte kvalitní kartičky.',
   ].join('\n'),
 };
 
