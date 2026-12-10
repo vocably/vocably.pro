@@ -7,9 +7,15 @@ import { Split } from '../templates/Split';
 // Announces that Vocably can be the default translation app on iOS.
 export const IosTranslations = ({ platform }: { platform: Platform }) => {
   const landscape = isLandscape(platform);
-  // Taller than the canvas, so the screen is large enough to read in a
-  // feed; the bottom of the phone bleeds off the canvas.
-  const phoneHeight = platform.height * (landscape ? 1.35 : 1.1);
+  // On landscape images the phone is taller than the canvas, so the screen
+  // is large enough to read in a feed, and bleeds off the bottom. On the
+  // square one it fits, leaving the text room.
+  const phoneHeight = platform.height * (landscape ? 1.35 : 0.8);
+  // Split starts the visual 7% below the top edge. The square phone is
+  // centered instead, in line with the text.
+  const phoneOffset = landscape
+    ? 0
+    : (platform.height - phoneHeight) / 2 - platform.height * 0.07;
 
   return (
     <Split
@@ -24,7 +30,7 @@ export const IosTranslations = ({ platform }: { platform: Platform }) => {
               fontSize: landscape ? '8.5cqmin' : '6cqmin',
             }}
           >
-            Make Vocably your iOS's default translator.
+            Make Vocably your default translator on iOS.
           </div>
           <div
             className="subtitle"
@@ -38,21 +44,23 @@ export const IosTranslations = ({ platform }: { platform: Platform }) => {
         </>
       }
       visual={
-        <IPhone17
-          height={phoneHeight}
-          // Close to the right edge, the phone leaves the text more room,
-          // especially on narrow square images.
-          shadowRoom={landscape ? 0.18 : 0.12}
-        >
-          {(screenWidth) => (
-            <IosTranslator
-              screenWidth={screenWidth}
-              // The square phone is shorter, so its sheet can start lower
-              // and leave more of the page in view.
-              sheetTop={landscape ? 250 : 320}
-            />
-          )}
-        </IPhone17>
+        <div style={{ marginTop: phoneOffset }}>
+          <IPhone17
+            height={phoneHeight}
+            // Close to the right edge, the phone leaves the text more room,
+            // especially on narrow square images.
+            shadowRoom={landscape ? 0.06 : 0.12}
+          >
+            {(screenWidth) => (
+              <IosTranslator
+                screenWidth={screenWidth}
+                // The square phone is shorter, so its sheet can start lower
+                // and leave more of the page in view.
+                sheetTop={landscape ? 250 : 320}
+              />
+            )}
+          </IPhone17>
+        </div>
       }
     />
   );
