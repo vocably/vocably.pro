@@ -1,3 +1,5 @@
+import { Icon } from '../components/Icon';
+import { icons } from '../components/icons';
 import { IosTranslator } from '../components/IosTranslator';
 import { IPhone17 } from '../components/IPhone17';
 import { Logo } from '../components/Logo';
@@ -22,7 +24,31 @@ export const IosTranslations = ({ platform }: { platform: Platform }) => {
       platform={platform}
       text={
         <>
-          <Logo style={{ height: '6cqmin', width: 'auto' }} />
+          <div
+            style={{ display: 'flex', alignItems: 'center', gap: '1.6cqmin' }}
+          >
+            <Logo style={{ height: '6cqmin', width: 'auto' }} />
+            <span
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '0.8cqmin',
+                fontSize: '4.4cqmin',
+                letterSpacing: '-0.03em',
+                color: '#1a1a1a',
+                whiteSpace: 'nowrap',
+              }}
+            >
+              for iOS
+              <Icon
+                path={icons.apple}
+                size="4.8cqmin"
+                color="#8e8e93"
+                // The glyph sits low in its box; lift it to the text.
+                style={{ marginTop: '-1cqmin' }}
+              />
+            </span>
+          </div>
           <div
             className="title"
             style={{
@@ -30,7 +56,7 @@ export const IosTranslations = ({ platform }: { platform: Platform }) => {
               fontSize: landscape ? '8.5cqmin' : '6cqmin',
             }}
           >
-            Make Vocably your default translator on iOS.
+            Translate anything you read.
           </div>
           <div
             className="subtitle"
@@ -39,7 +65,8 @@ export const IosTranslations = ({ platform }: { platform: Platform }) => {
               fontSize: landscape ? '6.2cqmin' : '4.8cqmin',
             }}
           >
-            Translate any text on your screen and save it as flashcards.
+            Make Vocably your default translator on iOS. Translate and create
+            flashcards right in browsers, emails, AI chats and more.
           </div>
         </>
       }

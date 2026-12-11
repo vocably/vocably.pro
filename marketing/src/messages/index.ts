@@ -18,7 +18,7 @@ export const messages: Message[] = [
   {
     id: 'ios-translations',
     name: 'iOS Translations',
-    text: `Android users of Vocably have enjoyed this feature for a long time. Now it's available on iOS too: set Vocably as the default translation app on your iPhone or iPad, select any text in any app, tap Translate and see the translation right there.
+    text: `Android users of Vocably have enjoyed this feature for a long time. Now it's available on iOS too: set Vocably as the default translation app on your iPhone or iPad, select any text in any app, tap "Translate," and see the translation right there.
 
 Save the translated words as flashcards, so you can learn them later.`,
     Image: IosTranslations,
