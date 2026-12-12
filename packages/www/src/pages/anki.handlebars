@@ -1,71 +1,172 @@
 {{#> layout
   title='Why not Anki?'
+  metaDescription="Adding a new word to Anki, Quizlet or Memrise takes 12 steps and constant app switching. With Vocably it takes 3, without leaving the page you're reading."
+  ogDescription="It takes 12 steps to add a new word to Anki. Adding one to Vocably takes 3."
   url='/anki.html'
 }}
-  <div class="container-md mb-5">
-    <h1>Why not Anki?</h1>
+  {{> essay-styles }}
+  <style>
+    /* Page-specific additions to the essay layout for anki.html. */
 
-    <div class="mb-5 small bg-light rounded p-4 fst-italic">
-      <p class="mb-2">Disclaimer: I’m not trying to change the minds of Anki users — they are some of the most dedicated learners I’ve ever encountered.</p>
-      <p class="mb-0">This article explains why Anki doesn’t meet <i class="fst-normal">my</i> language-learning needs.</p>
-    </div>
+    .anki-disclaimer {
+      margin: 2.5rem 0 0;
+      padding: 1.25rem 1.5rem;
+      border-left: 3px solid var(--v-color-primary);
+      border-radius: 0 0.75rem 0.75rem 0;
+      background: rgba(var(--v-color-primary-rgb), 0.05);
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--v-color-body);
 
-    <p>People sometimes ask me why I don’t just use Anki (or Quizlet, or Memrise).</p>
+      & p {
+        margin-bottom: 0.5rem;
 
-    <p>I created Vocably because none of the existing solutions let me create flashcards quickly enough.</p>
+        &:last-child {
+          margin-bottom: 0;
+        }
+      }
+    }
 
-    <blockquote class="call-out">
-      It takes 12 steps to add a new word to Anki.
-    </blockquote>
+    .anki-steps {
+      margin: 0.5rem 0 2rem;
+      padding: 0;
+      list-style: none;
+      counter-reset: anki-step var(--anki-start, 0);
 
-    <p>Here they are:</p>
+      & li {
+        counter-increment: anki-step;
+        display: flex;
+        align-items: baseline;
+        gap: 1rem;
+        padding: 0.8rem 0;
+        border-bottom: 1px solid var(--v-color-border-muted);
+        font-size: 1.05rem;
+        line-height: 1.45;
 
-    <ol>
-      <li>See a new word on any website.</li>
-      <li>Select and translate it with Google Translate (or another tool).</li>
-      <li>Copy the word.</li>
-      <li>Open Anki/Quizlet/Memrise.</li>
-      <li>Click “Add new card.”</li>
-      <li>Paste the word.</li>
-      <li>Return to the website.</li>
-      <li>Copy the translation.</li>
-      <li>Go back to Anki/Quizlet/Memrise.</li>
-      <li>Paste the translation.</li>
-      <li>Click “Save.”</li>
-      <li>Switch back to the website.</li>
-    </ol>
+        &:first-child {
+          border-top: 1px solid var(--v-color-border-muted);
+        }
 
-    <p>If you’re watching a YouTube video, there are even more steps, because you also have to:</p>
+        &::before {
+          content: counter(anki-step, decimal-leading-zero);
+          flex-shrink: 0;
+          min-width: 1.6rem;
+          color: var(--v-color-primary);
+          font-family: var(--v-headings-font-family);
+          font-size: 0.95rem;
+          font-weight: 600;
+          font-variant-numeric: tabular-nums;
+          letter-spacing: 0.05em;
+        }
+      }
+    }
 
-    <ol>
-      <li>Open Google Translate.</li>
-      <li>Type the new word manually.</li>
-    </ol>
+    /* Steps where the learner leaves what they were reading or watching. */
+    .anki-switch {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      margin-left: auto;
+      padding: 0.1rem 0.6rem;
+      border-radius: 1rem;
+      background: rgba(var(--v-color-primary-rgb), 0.08);
+      color: var(--v-color-primary);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
 
-    <p>And if you want to store words in their base form instead of as plurals or past-tense verbs (“acquire” rather than “acquired”), you have to edit them by hand — which means even more typing and looking things up.</p>
+    @media (width < 576px) {
+      .anki-switch-label {
+        display: none;
+      }
+    }
+  </style>
 
-    <blockquote class="call-out">
-      Adding a new word to Vocably is just 3 steps.
-    </blockquote>
+  {{#> text-container }}
+    <article class="essay">
+      <header>
+        <p class="essay-kicker">Why I built Vocably</p>
+        <h1 class="essay-title">Why not Anki?</h1>
+        <p class="essay-intro">People sometimes ask me why I don’t just use Anki (or Quizlet, or Memrise). I created Vocably because none of the existing solutions let me create flashcards quickly enough.</p>
 
-    <ol>
-      <li>See a new word on a website or in a YouTube video.</li>
-      <li>Select it and translate with Vocably.</li>
-      <li>Save the card — it already includes definitions, parts of speech, translations, usage examples, and the word in its base form.</li>
-    </ol>
+        <aside class="anki-disclaimer">
+          <p>I’m not trying to change the minds of Anki users — they are some of the most dedicated learners I’ve ever encountered.</p>
+          <p>This article explains why Anki doesn’t meet <i>my</i> language-learning needs.</p>
+        </aside>
+      </header>
 
-    <p>3 steps versus 12.</p>
+      <section class="essay-point">
+        <h2 class="essay-point-title">It takes 12 steps to add a new word to Anki.</h2>
 
-    <p>So, to answer the question <i>Why not Anki?</i>:</p>
+        <p>Here they are:</p>
 
-    <ul>
-      <li>Fewer steps to add a new word.</li>
-      <li>No app switching — no losing focus while reading or watching.</li>
-    </ul>
+        <ol class="anki-steps">
+          <li>See a new word on any website.</li>
+          <li>Select and translate it with Google Translate (or another tool).</li>
+          <li>Copy the word.</li>
+          <li>Open Anki/Quizlet/Memrise.<span class="anki-switch"><i class="bi bi-arrow-left-right" aria-hidden="true"></i><span class="anki-switch-label">Switch</span></span></li>
+          <li>Click “Add new card.”</li>
+          <li>Paste the word.</li>
+          <li>Return to the website.<span class="anki-switch"><i class="bi bi-arrow-left-right" aria-hidden="true"></i><span class="anki-switch-label">Switch</span></span></li>
+          <li>Copy the translation.</li>
+          <li>Go back to Anki/Quizlet/Memrise.<span class="anki-switch"><i class="bi bi-arrow-left-right" aria-hidden="true"></i><span class="anki-switch-label">Switch</span></span></li>
+          <li>Paste the translation.</li>
+          <li>Click “Save.”</li>
+          <li>Switch back to the website.<span class="anki-switch"><i class="bi bi-arrow-left-right" aria-hidden="true"></i><span class="anki-switch-label">Switch</span></span></li>
+        </ol>
 
-    <div class="text-center" style="margin: 5rem 0;">
-      {{> cta }}
-    </div>
-  </div>
+        <p>If you’re watching a YouTube video, there are even more steps, because you also have to:</p>
+
+        <ol class="anki-steps" start="13" style="--anki-start: 12">
+          <li>Open Google Translate.<span class="anki-switch"><i class="bi bi-arrow-left-right" aria-hidden="true"></i><span class="anki-switch-label">Switch</span></span></li>
+          <li>Type the new word manually.</li>
+        </ol>
+
+        <p>And if you want to store words in their base form instead of as plurals or past-tense verbs (“acquire” rather than “acquired”), you have to edit them by hand — which means even more typing and looking things up.</p>
+      </section>
+
+      <section class="essay-point">
+        <h2 class="essay-point-title">Adding a new word to Vocably is just 3 steps.</h2>
+
+        <ol class="anki-steps">
+          <li>See a new word on a website, in a YouTube video, or in any app on your phone.</li>
+          <li>Select it and translate with Vocably.</li>
+          <li>Save the card — it already includes definitions, parts of speech, translations, usage examples, and the word in its base form.</li>
+        </ol>
+
+        <dl class="essay-figures">
+          <div>
+            <dt>12+</dt>
+            <dd>steps to add a word to Anki</dd>
+          </div>
+          <div>
+            <dt>3</dt>
+            <dd>steps to add a word to Vocably</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="essay-point">
+        <h2 class="essay-point-title">So, why not Anki?</h2>
+
+        <ul class="essay-habits essay-habits-single">
+          <li><i class="bi bi-lightning" aria-hidden="true"></i>Fewer steps to add a new word.</li>
+          <li><i class="bi bi-bullseye" aria-hidden="true"></i>No app switching — no losing focus while reading or watching.</li>
+        </ul>
+      </section>
+
+      <footer class="essay-closing">
+        <p>3 steps versus 12.</p>
+
+        <div class="essay-cta">
+          {{> cta }}
+        </div>
+      </footer>
+    </article>
+  {{/text-container}}
 
 {{/layout}}
