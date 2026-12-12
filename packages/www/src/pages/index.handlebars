@@ -1100,7 +1100,7 @@
       {{#each htmlWebpackPlugin.options.environment.homeFaq}}
         <details>
           <summary><h3>{{question}}</h3></summary>
-          <p>{{{answer}}}</p>
+          {{#each paragraphs}}<p>{{{this}}}</p>{{/each}}
         </details>
       {{/each}}
     </div>

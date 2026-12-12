@@ -15,12 +15,14 @@ const storeLinks = {
 };
 
 // Home page FAQ: rendered as visible text and as FAQPage structured data.
-// Answers may contain simple HTML (links).
-const homeFaq = [
+// Answers may contain simple HTML (links); an array answer is several paragraphs.
+const homeFaqEntries = [
   {
     question: 'What is Vocably?',
-    answer:
+    answer: [
       'Vocably is a dictionary that helps you remember the words you translate. You look up a word or phrase where you meet it (a website, a YouTube video, any app on your phone), and Vocably saves it as a flashcard that you then learn with spaced repetition.',
+      'Reaching a conversational level in a foreign level (B2) takes 800–1,500 hours of study and practice, and understanding speech and written text requires knowing 6,000–9,000 word families. Vocably lets you spend those hours with real books, news, videos and podcasts, and turns the words you meet there into flashcards so they stay with you. Read more on <a href="/language-learning-is-hard.html">why language learning is hard</a>.',
+    ],
   },
   {
     question: 'Is Vocably free?',
@@ -62,6 +64,11 @@ const homeFaq = [
       'Vocably is built and maintained by one independent developer, Dima Sneas, a Ukrainian programmer living in the Netherlands. The code is <a href="https://github.com/vocably/language-learning-tool">open source on GitHub</a>. More on the <a href="/about.html">about page</a>.',
   },
 ];
+
+const homeFaq = homeFaqEntries.map(({ question, answer }) => ({
+  question,
+  paragraphs: Array.isArray(answer) ? answer : [answer],
+}));
 
 const baseUrl = 'https://vocably.pro';
 
@@ -130,10 +137,16 @@ const homeStructuredData = {
     {
       '@type': 'FAQPage',
       '@id': `${baseUrl}/#faq`,
-      mainEntity: homeFaq.map(({ question, answer }) => ({
+      mainEntity: homeFaq.map(({ question, paragraphs }) => ({
         '@type': 'Question',
         name: question,
-        acceptedAnswer: { '@type': 'Answer', text: answer },
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text:
+            paragraphs.length > 1
+              ? paragraphs.map((p) => `<p>${p}</p>`).join('')
+              : paragraphs[0],
+        },
       })),
     },
   ],
