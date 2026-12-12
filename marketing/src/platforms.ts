@@ -31,10 +31,12 @@ export const platforms: Platform[] = [
     height: 627,
   },
   {
-    // Square, so the feed shows it uncropped on desktop and mobile.
+    // Reddit fits a post image into a box about 1.3 times wider than tall
+    // and fills the rest with gray. A wider image fills the box, which then
+    // shrinks to the image's height, so 16:9 shows without the gray sides.
     id: 'reddit',
     name: 'Reddit',
-    width: 1080,
+    width: 1920,
     height: 1080,
   },
 ];
