@@ -109,7 +109,8 @@ export const buildMainSitemap = (baseUrl = 'https://vocably.pro') => {
     baseUrl,
     pages: [
       {
-        path: 'index.html',
+        // The homepage is listed at the root, matching its canonical URL.
+        path: '',
         priority: '1.0',
         filesToValidateLastMod: ['./src/pages/index.handlebars'],
       },
