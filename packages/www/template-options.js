@@ -52,6 +52,16 @@ const homeFaqEntries = [
       'Adding a word to Anki takes about 12 steps of copying and pasting. In Vocably it takes 3: select the word, check the translation, and it is already a flashcard. Read <a href="/anki.html">Why not Anki?</a> for the full comparison.',
   },
   {
+    question: 'Can I read books with Vocably?',
+    answer: [
+      'Yes, in the reading apps you already use.',
+      '<i class="bi bi-laptop" aria-hidden="true"></i> On a computer, the browser extension translates words in any web-based book reader, such as Google Play Books.',
+      '<i class="bi bi-apple" aria-hidden="true"></i> On iPhone and iPad, set Vocably as the default translation app, and the Translate button in Apple Books opens Vocably.',
+      '<i class="bi bi-android2" aria-hidden="true"></i> On Android, Vocably works with most e-book readers, such as ReadEra.',
+      'Wherever you read, every word you save becomes a flashcard to learn later. See the <a href="/books.html">step-by-step reading guide</a> to set it up on your device.',
+    ],
+  },
+  {
     question: 'Does Vocably work with YouTube subtitles and PDFs?',
     answer:
       'Yes. With the browser extension you can translate words directly in YouTube subtitles, and the <a href="/pdf.html">PDF reader</a> lets you open a PDF in your browser and translate words while you read.',
@@ -67,6 +77,10 @@ const homeFaqEntries = [
       'Vocably is built and maintained by one independent developer, Dima Sneas, a Ukrainian programmer living in the Netherlands. The code is <a href="https://github.com/vocably/language-learning-tool">open source on GitHub</a>. More on the <a href="/about.html">about page</a>.',
   },
 ];
+
+// Icons are decoration: they stay out of the FAQ structured data.
+const stripIcons = (html) =>
+  html.replace(/<i class="bi [^"]*"[^>]*><\/i>\s*/g, '');
 
 const homeFaq = homeFaqEntries.map(({ question, answer }) => ({
   question,
@@ -147,8 +161,8 @@ const homeStructuredData = {
           '@type': 'Answer',
           text:
             paragraphs.length > 1
-              ? paragraphs.map((p) => `<p>${p}</p>`).join('')
-              : paragraphs[0],
+              ? paragraphs.map((p) => `<p>${stripIcons(p)}</p>`).join('')
+              : stripIcons(paragraphs[0]),
         },
       })),
     },
