@@ -1,0 +1,1465 @@
+{{#> layout
+  title='How to Read Books in a Foreign Language with Vocably'
+  metaDescription='Read e-books in the language you are learning and translate any word with one tap: in Google Play Books on your computer, Apple Books on iPhone and ReadEra on Android.'
+  url='/books.html'
+  ogDescription='Translate words in the books you read, in the reading apps you already use.'
+  navbarAlwaysMurky=true
+  navbarSpacing="mb-0"
+  navbarContainerClass="container-lg"
+  nonStickyNavbar=true
+}}
+  <style>
+    :root {
+      --bk-radius: 1rem;
+      --bk-padding: 1.25rem;
+      --bk-surface: #fff;
+      --bk-muted-surface: #f5f6f8;
+      --bk-border: var(--v-color-border);
+      --bk-shadow: 0 1px 2px rgba(var(--v-color-body-rgb), 0.04), 0 8px 24px rgba(var(--v-color-body-rgb), 0.06);
+      --bk-accent: var(--v-color-primary);
+      --bk-accent-soft: rgba(var(--v-color-primary-rgb), 0.08);
+    }
+
+    /* Hero */
+    .bk-hero {
+      padding: 2.5rem 0 2rem;
+    }
+
+    .bk-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.75rem;
+      margin-bottom: 1.25rem;
+      border-radius: 999px;
+      background: var(--bk-accent-soft);
+      color: var(--bk-accent);
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    .bk-hero h1 {
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.25rem;
+      max-width: 40rem;
+    }
+
+    .bk-lede {
+      font-size: 1.1rem;
+      max-width: 44rem;
+      margin-bottom: 1rem;
+    }
+
+    /* Tabs */
+    .bk-tabs-nav {
+      display: flex;
+      gap: 0.25rem;
+      padding: 0.3rem;
+      margin-bottom: 1rem;
+      background: rgba(var(--v-color-body-rgb), 0.06);
+      border-radius: var(--bk-radius);
+      max-width: 32rem;
+    }
+
+    .bk-tab {
+      flex: 1 1 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.6rem 0.5rem;
+      border: 0;
+      background: transparent;
+      color: var(--v-color-muted);
+      border-radius: calc(var(--bk-radius) - 0.3rem);
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .bk-tab:hover {
+      color: var(--v-color-body);
+    }
+
+    .bk-tab[aria-selected='true'] {
+      background: var(--bk-surface);
+      color: var(--v-color-emphasize);
+      box-shadow: 0 1px 3px rgba(var(--v-color-body-rgb), 0.12);
+    }
+
+    .bk-tab .bi {
+      font-size: 1.05em;
+      opacity: 0.6;
+    }
+
+    .bk-tab[aria-selected='true'] .bi {
+      opacity: 1;
+    }
+
+    .bk-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      overflow: hidden;
+      background: var(--bk-surface);
+      border: 1px solid var(--bk-border);
+      border-radius: var(--bk-radius);
+      box-shadow: var(--bk-shadow);
+    }
+
+    .bk-panel[hidden] {
+      display: none;
+    }
+
+    .bk-panel-text {
+      padding: 1.75rem var(--bk-padding) 2rem;
+      font-size: 1rem;
+    }
+
+    .bk-panel-title {
+      font-size: 1.35rem;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.6rem;
+    }
+
+    .bk-panel-intro {
+      font-size: 1rem;
+      color: rgba(var(--v-color-body-rgb), 0.75);
+      margin-bottom: 1.5rem;
+    }
+
+    .bk-steps {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      counter-reset: bk-step;
+      font-size: 0.95rem;
+    }
+
+    .bk-steps > li {
+      position: relative;
+      padding-left: 2.6rem;
+      counter-increment: bk-step;
+    }
+
+    .bk-steps > li + li {
+      margin-top: 1.25rem;
+    }
+
+    .bk-steps > li::before {
+      content: counter(bk-step);
+      position: absolute;
+      left: 0;
+      top: -0.1rem;
+      width: 1.8rem;
+      height: 1.8rem;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--bk-accent);
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .bk-step-title {
+      display: block;
+      color: var(--v-color-emphasize);
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .bk-steps p {
+      margin-bottom: 0.75rem;
+    }
+
+    .bk-steps p:last-child {
+      margin-bottom: 0;
+    }
+
+    .bk-store-badge img {
+      height: 2.75rem;
+      width: auto;
+    }
+
+    .bk-play-books-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      border-radius: 0.75rem;
+      font-size: 0.95rem;
+      font-weight: 500;
+      padding: 0.6rem 1rem;
+    }
+
+    .bk-note {
+      font-size: 0.85rem;
+      color: rgba(var(--v-color-body-rgb), 0.65);
+    }
+
+    /* The advertising visual of every panel */
+    .bk-visual {
+      position: relative;
+      overflow: hidden;
+      min-height: 22rem;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+    }
+
+    .bk-visual-desktop {
+      background:
+        radial-gradient(circle at 12% 15%, rgba(0, 80, 255, 0.32), transparent 45%),
+        radial-gradient(circle at 90% 85%, rgba(255, 86, 140, 0.3), transparent 50%),
+        linear-gradient(135deg, #eaf0ff, #fdeef5);
+    }
+
+    .bk-visual-ios {
+      background:
+        radial-gradient(circle at 85% 12%, rgba(124, 77, 255, 0.35), transparent 45%),
+        radial-gradient(circle at 10% 90%, rgba(0, 80, 255, 0.3), transparent 50%),
+        linear-gradient(160deg, #efeaff, #e6efff);
+    }
+
+    .bk-visual-android {
+      background:
+        radial-gradient(circle at 15% 15%, rgba(52, 199, 89, 0.32), transparent 45%),
+        radial-gradient(circle at 88% 88%, rgba(0, 80, 255, 0.3), transparent 50%),
+        linear-gradient(160deg, #e9f8ee, #e6efff);
+    }
+
+    .bk-visual-chip {
+      position: absolute;
+      z-index: 2;
+      left: 1rem;
+      top: 1rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(6px);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+      color: var(--v-color-emphasize);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .bk-visual-chip .bi {
+      color: var(--bk-accent);
+    }
+
+    @media (min-width: 992px) {
+      .bk-panel {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      }
+
+      .bk-panel-text {
+        padding: 2.25rem 2rem 2.5rem;
+      }
+
+      .bk-visual {
+        order: 1;
+        min-height: 34rem;
+      }
+    }
+
+    /* Desktop: a Chrome window with Google Play Books and the extension popup.
+       Sized in cqw of .bk-desktop-stage so it scales as one picture. */
+    .bk-desktop-stage {
+      container-type: inline-size;
+      width: 100%;
+      padding: 4.5rem 1rem 1rem;
+    }
+
+    .bk-browser {
+      font-family: Roboto, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 2.1cqw;
+      line-height: 1.25;
+      color: #1f1f1f;
+      background: #fff;
+      border-radius: 0.75em;
+      box-shadow: 0 1.5em 4em rgba(15, 23, 42, 0.25), 0 0 0 0.06em rgba(15, 23, 42, 0.12);
+    }
+
+    .bk-browser-tabs {
+      display: flex;
+      align-items: flex-end;
+      gap: 1.5em;
+      padding: 0.6em 0.9em 0;
+      border-radius: 0.75em 0.75em 0 0;
+      background: #dee1e6;
+    }
+
+    .bk-browser-dots {
+      display: flex;
+      gap: 0.5em;
+      align-self: center;
+      padding-bottom: 0.3em;
+    }
+
+    .bk-browser-dots span {
+      width: 0.75em;
+      height: 0.75em;
+      border-radius: 50%;
+    }
+
+    .bk-browser-tab {
+      display: flex;
+      align-items: center;
+      gap: 0.6em;
+      width: 18em;
+      padding: 0.55em 0.9em;
+      border-radius: 0.6em 0.6em 0 0;
+      background: #fff;
+      font-size: 0.9em;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    .bk-browser-tab span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .bk-play-books-icon {
+      flex: none;
+      width: 1.1em;
+      height: 1.1em;
+      display: block;
+    }
+
+    .bk-browser-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 1em;
+      padding: 0.5em 0.9em;
+      border-bottom: 0.06em solid #dee1e6;
+    }
+
+    .bk-browser-toolbar svg {
+      display: block;
+      width: 1.3em;
+      height: 1.3em;
+      fill: #5f6368;
+    }
+
+    .bk-omnibox {
+      flex: 1;
+      padding: 0.45em 1em;
+      border-radius: 1em;
+      background: #f1f3f4;
+      font-size: 0.9em;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    .bk-omnibox span {
+      color: #5f6368;
+    }
+
+    /* The extension's toolbar icon: the logo cropped to its mark */
+    .bk-logo-mark {
+      width: 1.3em;
+      height: 1.3em;
+      overflow: hidden;
+    }
+
+    .bk-logo-mark img {
+      display: block;
+      height: 100%;
+      width: auto;
+      max-width: none;
+    }
+
+    .bk-reader-bar {
+      display: flex;
+      align-items: center;
+      gap: 1.2em;
+      padding: 0.7em 1.2em;
+      color: #444746;
+    }
+
+    .bk-reader-bar svg {
+      display: block;
+      width: 1.4em;
+      height: 1.4em;
+      fill: #444746;
+    }
+
+    .bk-reader-title {
+      flex: 1;
+      font-size: 1.05em;
+      color: #1f1f1f;
+    }
+
+    .bk-reader-page {
+      padding: 1.5em 10% 3.5em;
+      border-radius: 0 0 0.75em 0.75em;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 1.85em;
+      line-height: 1.65;
+      color: #3c3c3c;
+    }
+
+    .bk-reader-chapter {
+      font-size: 0.75em;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #80868b;
+      text-align: center;
+      margin-bottom: 0.9em;
+    }
+
+    .bk-reader-page .bk-line {
+      white-space: nowrap;
+    }
+
+    .bk-selected {
+      position: relative;
+      background: rgba(26, 115, 232, 0.25);
+      border-radius: 0.1em;
+      color: #1a1a1a;
+    }
+
+    /* The extension popup, anchored to the selected word */
+    .bk-popup {
+      position: absolute;
+      z-index: 1;
+      top: calc(100% + 0.7em);
+      left: 50%;
+      width: 31em;
+      transform: translateX(-38%);
+      display: flex;
+      flex-direction: column;
+      gap: 1em;
+      padding: 1.3em 1.4em 1.4em;
+      border-radius: 1em;
+      background: #fff;
+      filter: drop-shadow(0 1.2em 2em rgba(15, 23, 42, 0.2)) drop-shadow(0 0 0.06em rgba(15, 23, 42, 0.3));
+      font-family: Roboto, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 0.5em;
+      line-height: 1.3;
+      color: #1f1f1f;
+      white-space: normal;
+      text-align: start;
+    }
+
+    /* Readable on narrow screens, where the whole picture is small */
+    @container (max-width: 480px) {
+      .bk-popup {
+        width: 25em;
+        font-size: 0.62em;
+      }
+    }
+
+    .bk-popup-tail {
+      position: absolute;
+      bottom: 100%;
+      left: 38%;
+      width: 2.4em;
+      height: 1.2em;
+      margin-left: -1.2em;
+      margin-bottom: -0.05em;
+      fill: #fff;
+    }
+
+    .bk-popup-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .bk-popup-header img {
+      display: block;
+      height: 1.5em;
+      width: auto;
+    }
+
+    .bk-popup-header svg {
+      width: 1.6em;
+      height: 1.6em;
+      fill: #bababa;
+    }
+
+    .bk-popup-body {
+      display: block;
+      padding-top: 1em;
+      border-top: 0.06em solid #f2f2f2;
+    }
+
+    .bk-analysis-head {
+      margin-bottom: 0.6em;
+    }
+
+    .bk-learn {
+      position: relative;
+      float: right;
+      display: flex;
+      align-items: center;
+      height: 2em;
+      margin: -0.3em 0 -0.75em 0.5em;
+      padding: 0 0.6em 0 0.15em;
+      border: 0.094em solid #0050ff;
+      border-radius: 1em;
+      box-shadow: 0 0 0.75em rgba(0, 80, 255, 0.35);
+      color: #0050ff;
+    }
+
+    .bk-learn svg {
+      width: 1.5em;
+      height: 1.5em;
+      fill: currentColor;
+    }
+
+    .bk-play {
+      width: 1.15em;
+      height: 1.15em;
+      margin-right: 0.25em;
+      vertical-align: -0.2em;
+      fill: #5c5c5c;
+      opacity: 0.8;
+    }
+
+    .bk-source {
+      color: #000;
+      font-weight: 700;
+    }
+
+    .bk-muted {
+      color: #5c5c5c;
+      margin-left: 0.4em;
+    }
+
+    .bk-small {
+      font-size: 0.9em;
+    }
+
+    .bk-bullets {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .bk-bullets li {
+      position: relative;
+      padding-left: 1.1em;
+    }
+
+    .bk-bullets li::before {
+      content: '•';
+      position: absolute;
+      left: 0.3em;
+    }
+
+    /* Phones */
+    .bk-phone-stage {
+      padding-top: 4.25rem;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+    }
+
+    .bk-phone-stage iphone-16-max,
+    .bk-phone-stage pixel-9-pro {
+      display: block;
+      width: 17rem;
+      margin-bottom: -9rem;
+      filter: drop-shadow(0 1.5rem 2.5rem rgba(15, 23, 42, 0.25));
+    }
+
+    @media (min-width: 992px) {
+      .bk-phone-stage iphone-16-max,
+      .bk-phone-stage pixel-9-pro {
+        width: 19rem;
+        margin-bottom: -5rem;
+      }
+    }
+
+    /* The phone screen; 1pt of a 430pt wide screen is 0.2326cqw */
+    .bk-screen {
+      container-type: inline-size;
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .bk-screen-inner {
+      position: absolute;
+      inset: 0;
+    }
+
+    /* iOS: Apple Books with the edit menu and Vocably's translation sheet */
+    .bk-ios {
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Roboto, sans-serif;
+      font-size: 3.95cqw;
+      line-height: 1.3;
+      color: #000;
+      background: #fbf8f1;
+    }
+
+    .bk-ios-book {
+      padding: 15cqw 6.5cqw 0;
+      font-family: Georgia, 'Times New Roman', serif;
+      color: #1a1a1a;
+    }
+
+    .bk-ios-book-title {
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Roboto, sans-serif;
+      text-align: center;
+      font-size: 3.2cqw;
+      color: #8e8e93;
+    }
+
+    .bk-ios-chapter {
+      margin-top: 8cqw;
+      text-align: center;
+      font-size: 6.6cqw;
+      font-weight: 700;
+    }
+
+    .bk-ios-text {
+      position: relative;
+      margin-top: 16cqw;
+      font-size: 5.6cqw;
+      line-height: 1.55;
+    }
+
+    .bk-ios .bk-selected {
+      background: rgba(0, 122, 255, 0.3);
+      border-radius: 0;
+    }
+
+    .bk-ios-handle {
+      position: absolute;
+      top: -0.5cqw;
+      bottom: -0.5cqw;
+      width: 0.7cqw;
+      background: #007aff;
+    }
+
+    .bk-ios-handle::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      width: 3cqw;
+      height: 3cqw;
+      margin-left: -1.5cqw;
+      border-radius: 50%;
+      background: #007aff;
+    }
+
+    .bk-ios-handle-start {
+      left: -0.35cqw;
+    }
+
+    .bk-ios-handle-start::after {
+      top: -2.6cqw;
+    }
+
+    .bk-ios-handle-end {
+      right: -0.35cqw;
+    }
+
+    .bk-ios-handle-end::after {
+      bottom: -2.6cqw;
+    }
+
+    .bk-ios-menu {
+      position: absolute;
+      bottom: calc(100% + 3.7cqw);
+      left: 50%;
+      transform: translateX(-30%);
+      display: flex;
+      white-space: nowrap;
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Roboto, sans-serif;
+      font-size: 4cqw;
+      line-height: 1.3;
+      color: #fff;
+      background: rgba(28, 28, 30, 0.96);
+      border-radius: 3.7cqw;
+      overflow: hidden;
+      box-shadow: 0 1cqw 5.5cqw rgba(0, 0, 0, 0.18);
+    }
+
+    .bk-ios-menu span {
+      padding: 2.8cqw 3.5cqw;
+    }
+
+    .bk-ios-menu span + span {
+      border-left: 0.12cqw solid rgba(255, 255, 255, 0.2);
+    }
+
+    .bk-ios-menu .is-pressed {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .bk-ios-sheet {
+      position: absolute;
+      top: 98cqw;
+      left: 1.9cqw;
+      right: 1.9cqw;
+      bottom: 0;
+      background: #fff;
+      border-radius: 8.8cqw 8.8cqw 0 0;
+      box-shadow: 0 -0.5cqw 7cqw rgba(0, 0, 0, 0.16);
+      overflow: hidden;
+    }
+
+    .bk-ios-sheet-header {
+      position: relative;
+      height: 14cqw;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.95cqw;
+      font-weight: 600;
+    }
+
+    .bk-ios-close {
+      position: absolute;
+      right: 3.7cqw;
+      width: 7.9cqw;
+      height: 7.9cqw;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: rgba(120, 120, 128, 0.14);
+    }
+
+    .bk-ios-close svg {
+      width: 4.2cqw;
+      height: 4.2cqw;
+      fill: rgb(90, 90, 90);
+    }
+
+    .bk-ios-languages {
+      display: flex;
+      align-items: center;
+      gap: 1.9cqw;
+      padding: 2.3cqw 3.7cqw;
+      background: rgb(252, 252, 252);
+      border-bottom: 0.23cqw solid rgb(230, 230, 230);
+    }
+
+    .bk-ios-languages svg {
+      width: 4.6cqw;
+      height: 4.6cqw;
+      fill: rgb(90, 90, 90);
+    }
+
+    .bk-ios-pill {
+      flex: 1 1 0;
+      text-align: center;
+      font-size: 3.5cqw;
+      font-weight: 500;
+      padding: 1.4cqw 2.8cqw;
+      border-radius: 99cqw;
+      border: 0.23cqw solid rgb(0, 80, 255);
+      color: rgb(0, 80, 255);
+    }
+
+    .bk-ios-pill.is-filled {
+      background: rgb(0, 80, 255);
+      color: #fff;
+    }
+
+    .bk-ios-card {
+      display: flex;
+      gap: 1.9cqw;
+      padding: 0 2.8cqw 0 5.6cqw;
+    }
+
+    .bk-ios-card-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 1.6cqw;
+      padding-top: 4.6cqw;
+    }
+
+    .bk-ios-word {
+      display: flex;
+      align-items: center;
+      gap: 1.6cqw;
+      font-size: 5.1cqw;
+    }
+
+    .bk-ios-word svg {
+      width: 4.6cqw;
+      height: 4.6cqw;
+      fill: rgb(150, 150, 150);
+    }
+
+    .bk-ios-details {
+      font-size: 3.5cqw;
+      color: rgb(90, 90, 90);
+    }
+
+    .bk-ios-card .bk-bullets {
+      font-size: 3.5cqw;
+      color: rgb(90, 90, 90);
+    }
+
+    .bk-ios-card .bk-bullets li:first-child {
+      color: #000;
+      font-weight: 600;
+    }
+
+    .bk-ios-examples {
+      margin-top: 1.2cqw;
+      font-size: 3.5cqw;
+      color: rgb(90, 90, 90);
+    }
+
+    .bk-ios-card .bk-ios-examples li:first-child {
+      color: inherit;
+      font-weight: 400;
+    }
+
+    .bk-ios-add {
+      padding-top: 5cqw;
+    }
+
+    .bk-ios-add svg {
+      display: block;
+      width: 6.5cqw;
+      height: 6.5cqw;
+      fill: rgb(0, 80, 255);
+    }
+
+    /* Android: ReadEra with Vocably's translation sheet */
+    .bk-android {
+      font-family: Roboto, -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 3.95cqw;
+      line-height: 1.3;
+      color: rgb(60, 60, 60);
+      background: #fff;
+    }
+
+    .bk-android-book {
+      padding: 16cqw 7cqw 0;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 5.4cqw;
+      line-height: 1.6;
+      color: #222;
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    .bk-android-book p {
+      margin: 0 0 0 0;
+      text-indent: 1.5em;
+    }
+
+    .bk-android .bk-selected {
+      background: rgba(26, 115, 232, 0.3);
+      border-radius: 0;
+    }
+
+    .bk-android-handle {
+      position: absolute;
+      top: 100%;
+      width: 5.2cqw;
+      height: 5.2cqw;
+      background: #1a73e8;
+    }
+
+    .bk-android-handle-start {
+      right: 100%;
+      border-radius: 50% 0 50% 50%;
+    }
+
+    .bk-android-handle-end {
+      left: 100%;
+      border-radius: 0 50% 50% 50%;
+    }
+
+    .bk-android-sheet {
+      position: absolute;
+      top: 92cqw;
+      left: 2cqw;
+      right: 2cqw;
+      bottom: 0;
+      overflow: hidden;
+      background: #fff;
+      border-radius: 4.2cqw 4.2cqw 0 0;
+      box-shadow: 0 0 9cqw rgba(0, 0, 0, 0.22);
+    }
+
+    .bk-android-header {
+      padding-bottom: 5.5cqw;
+      background: rgb(252, 252, 252);
+      box-shadow: 0 0.25cqw 0.8cqw rgba(0, 0, 0, 0.15);
+    }
+
+    .bk-android-title {
+      display: flex;
+      align-items: center;
+      padding: 3.7cqw 1.9cqw 0 5.6cqw;
+    }
+
+    .bk-android-title > :first-child {
+      font-size: 4.2cqw;
+    }
+
+    .bk-android-done {
+      margin-left: auto;
+      padding: 2.3cqw 2.8cqw;
+      color: rgb(0, 80, 255);
+      font-size: 3.3cqw;
+      font-weight: 500;
+    }
+
+    .bk-android-languages {
+      display: flex;
+      align-items: center;
+      padding: 0.9cqw 3.7cqw 2.8cqw;
+    }
+
+    .bk-android-language {
+      flex: 1;
+      height: 9.3cqw;
+      display: grid;
+      place-items: center;
+      border-radius: 4.65cqw;
+      background: rgb(0, 80, 255);
+      color: #fff;
+      font-size: 3.3cqw;
+      font-weight: 500;
+    }
+
+    .bk-android-language.is-outlined {
+      background: transparent;
+      border: 0.23cqw solid rgb(0, 80, 255);
+      color: rgb(0, 80, 255);
+    }
+
+    .bk-android-swap {
+      width: 15cqw;
+      display: flex;
+      justify-content: center;
+    }
+
+    .bk-android svg {
+      display: block;
+    }
+
+    .bk-android-swap svg {
+      width: 5.6cqw;
+      height: 5.6cqw;
+      fill: rgb(60, 60, 60);
+    }
+
+    .bk-android-search {
+      display: flex;
+      align-items: center;
+      margin: 0 3.7cqw;
+      padding-left: 2.8cqw;
+      border-radius: 3.7cqw;
+      background: rgba(106, 106, 106, 0.05);
+    }
+
+    .bk-android-search > span {
+      flex: 1;
+      padding: 2.8cqw 0 2.3cqw;
+      font-size: 4.2cqw;
+      color: #000;
+    }
+
+    .bk-android-search i {
+      padding: 2.8cqw;
+    }
+
+    .bk-android-search svg {
+      width: 5.6cqw;
+      height: 5.6cqw;
+      fill: rgba(106, 106, 106, 0.6);
+    }
+
+    .bk-android-search i:first-of-type svg {
+      width: 4.2cqw;
+      height: 4.2cqw;
+    }
+
+    .bk-android-card {
+      position: relative;
+      margin: 6.5cqw 5cqw 0;
+      padding-right: 8cqw;
+      font-size: 4cqw;
+      line-height: 1.3;
+      color: #1f1f1f;
+    }
+
+    .bk-android-card .bk-android-add {
+      position: absolute;
+      right: 0;
+      top: -0.5cqw;
+      width: 6cqw;
+      height: 6cqw;
+      fill: rgb(0, 80, 255);
+    }
+
+    .bk-android-card .bk-play {
+      fill: #5c5c5c;
+    }
+
+    .bk-android-card .bk-analysis-head {
+      margin-bottom: 2.3cqw;
+    }
+
+    .bk-android-examples {
+      margin-top: 2.3cqw;
+    }
+
+    .bk-android-examples .bk-small {
+      margin-bottom: 1cqw;
+    }
+
+    /* Bottom section */
+    .bk-flashcards {
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+      padding: var(--bk-padding);
+      font-size: 0.95rem;
+      background: var(--bk-surface);
+      border: 1px solid var(--bk-border);
+      border-radius: var(--bk-radius);
+      box-shadow: var(--bk-shadow);
+    }
+
+    .bk-flashcards .bi {
+      color: var(--bk-accent);
+      font-size: 1.2rem;
+      line-height: 1.4;
+    }
+
+    @media (max-width: 575.98px) {
+      :root {
+        --bk-padding: 1rem;
+      }
+
+      .bk-hero {
+        padding: 1.5rem 0 1.5rem;
+      }
+
+      .bk-tab {
+        font-size: 0.85rem;
+      }
+
+      .bk-desktop-stage {
+        padding: 3.75rem 0.75rem 0.75rem;
+      }
+
+      .bk-visual {
+        min-height: 0;
+      }
+    }
+  </style>
+
+  <div class="bk-page">
+    <div class="container-lg">
+      <div class="bk-hero">
+        <span class="bk-eyebrow"><i class="bi bi-book" aria-hidden="true"></i>Reading guide</span>
+
+        <h1>How to Read Books in a Foreign Language with Vocably</h1>
+
+        <p class="bk-lede">Vocably is an ecosystem of browser extensions and mobile apps that lets you translate words right where you meet them, and save them as flashcards to learn later.</p>
+
+        <p class="bk-lede mb-0">Most language apps want you to read inside their own app. Vocably works the other way around: it encourages you to engage with the language in the apps you already prefer, like your browser, your e-book reader or your phone. Pick your device to see how it works with books.</p>
+      </div>
+
+      <div id="bk-tabs" class="pb-5">
+        <div class="bk-tabs-nav" role="tablist" aria-label="Device">
+          <button
+            type="button"
+            role="tab"
+            class="bk-tab"
+            id="bk-tab-desktop"
+            data-bk-tab="desktop"
+            aria-controls="bk-panel-desktop"
+            aria-selected="true"
+          ><i class="bi bi-laptop" aria-hidden="true"></i>Desktop</button>
+          <button
+            type="button"
+            role="tab"
+            class="bk-tab"
+            id="bk-tab-ios"
+            data-bk-tab="ios"
+            aria-controls="bk-panel-ios"
+            aria-selected="false"
+            tabindex="-1"
+            translate="no"
+          ><i class="bi bi-apple" aria-hidden="true"></i>iOS</button>
+          <button
+            type="button"
+            role="tab"
+            class="bk-tab"
+            id="bk-tab-android"
+            data-bk-tab="android"
+            aria-controls="bk-panel-android"
+            aria-selected="false"
+            tabindex="-1"
+            translate="no"
+          ><i class="bi bi-android2" aria-hidden="true"></i>Android</button>
+        </div>
+
+        {{!-- Desktop --}}
+        <div
+          class="bk-panel"
+          role="tabpanel"
+          id="bk-panel-desktop"
+          data-bk-panel="desktop"
+          aria-labelledby="bk-tab-desktop"
+        >
+          <div
+            class="bk-visual bk-visual-desktop"
+            role="img"
+            aria-label="A German book open in Google Play Books in Chrome. The word Magie is selected, and the Vocably popup below it translates it as magic, with a Learn button to save it as a flashcard."
+          >
+            <span class="bk-visual-chip" aria-hidden="true"><i class="bi bi-book-half"></i>Google Play Books + Vocably</span>
+            <div class="bk-desktop-stage" aria-hidden="true" data-nosnippet>
+              <div class="bk-browser">
+                <div class="bk-browser-tabs">
+                  <div class="bk-browser-dots"><span style="background: #ff5f57"></span><span style="background: #febc2e"></span><span style="background: #28c840"></span></div>
+                  <div class="bk-browser-tab">
+                    <svg class="bk-play-books-icon" viewBox="0 0 24 24"><path fill="#1a73e8" d="M3 3.5C3 2.67 3.67 2 4.5 2H14l7 10-7 10H4.5C3.67 22 3 21.33 3 20.5z"/><path fill="#fff" d="M8 7.5l7 4.5-7 4.5z"/></svg>
+                    <span>Der alte Zauberer - Google Play Books</span>
+                  </div>
+                </div>
+                <div class="bk-browser-toolbar">
+                  <svg viewBox="0 0 24 24"><path d="M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M4,11V13H16L10.5,18.5L11.92,19.92L19.84,12L11.92,4.08L10.5,5.5L16,11H4Z"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M17.65,6.35C16.2,4.9 14.21,4 12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20C15.73,20 18.84,17.45 19.73,14H17.65C16.83,16.33 14.61,18 12,18A6,6 0 0,1 6,12A6,6 0 0,1 12,6C13.66,6 15.14,6.69 16.22,7.78L13,11H20V4L17.65,6.35Z"/></svg>
+                  <div class="bk-omnibox">play.google.com<span>/books/reader</span></div>
+                  <div class="bk-logo-mark"><img src="assets/logo.svg" alt="" /></div>
+                </div>
+                <div class="bk-reader-bar">
+                  <svg viewBox="0 0 24 24"><path d="M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z"/></svg>
+                  <span class="bk-reader-title">Der alte Zauberer</span>
+                  <svg viewBox="0 0 24 24"><path d="M9.5,3A6.5,6.5 0 0,1 16,9.5C16,11.11 15.41,12.59 14.44,13.73L14.71,14H15.5L20.5,19L19,20.5L14,15.5V14.71L13.73,14.44C12.59,15.41 11.11,16 9.5,16A6.5,6.5 0 0,1 3,9.5A6.5,6.5 0 0,1 9.5,3M9.5,5C7,5 5,7 5,9.5C5,12 7,14 9.5,14C12,14 14,12 14,9.5C14,7 12,5 9.5,5Z"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M17,3H7A2,2 0 0,0 5,5V21L12,18L19,21V5C19,3.89 18.1,3 17,3Z"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M3,6H21V8H3V6M3,11H21V13H3V11M3,16H21V18H3V16Z"/></svg>
+                </div>
+                <div class="bk-reader-page" lang="de">
+                  <div class="bk-reader-chapter">Kapitel 1</div>
+                  <div class="bk-line">Der alte Zauberer lebte am Rande des</div>
+                  <div class="bk-line">Dorfes. Mit seiner <span class="bk-selected">Magie<span class="bk-popup" lang="en">
+                    <svg class="bk-popup-tail" viewBox="0 0 24 12"><path d="M0,12H24L12,0Z"/></svg>
+                    <span class="bk-popup-header">
+                      <img src="assets/logo.svg" alt="" />
+                      <svg viewBox="0 0 24 24"><path d="M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z"/></svg>
+                    </span>
+                    <span class="bk-popup-body">
+                      <span class="bk-analysis-head" style="display: block">
+                        <span class="bk-learn"><svg viewBox="0 0 24 24"><path d="M19,13H13V19H11V13H5V11H11V5H13V11H19V13Z"/></svg>Learn</span>
+                        <svg class="bk-play" viewBox="0 0 24 24"><path d="M10,16.5V7.5L16,12M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z"/></svg><span class="bk-source" lang="de">die Magie</span>
+                        <span class="bk-muted">/maˈɡiː/</span><span class="bk-muted bk-small">(feminine)</span><span class="bk-muted bk-small">noun</span><br />
+                        <span class="bk-muted bk-small" style="margin-left: 0">(plural: <span lang="de">die Magien</span>)</span>
+                      </span>
+                      <span class="bk-bullets" style="display: block">
+                        <span style="display: block; position: relative; padding-left: 1.1em"><span style="position: absolute; left: 0.3em">•</span><em>magic</em></span>
+                        <span lang="de" style="display: block; position: relative; padding-left: 1.1em"><span style="position: absolute; left: 0.3em">•</span>Die Kunst, übernatürliche Kräfte zu beeinflussen oder zu nutzen.</span>
+                        <span lang="de" style="display: block; position: relative; padding-left: 1.1em"><span style="position: absolute; left: 0.3em">•</span>Eine geheimnisvolle, faszinierende Wirkung oder Ausstrahlung.</span>
+                      </span>
+                    </span>
+                  </span></span> ließ er jeden</div>
+                  <div class="bk-line">Abend kleine Lichter über dem Marktplatz</div>
+                  <div class="bk-line">tanzen. Niemand wusste, woher seine</div>
+                  <div class="bk-line">Kunst kam, und niemand wagte zu fragen.</div>
+                  <div class="bk-line">Nur die Kinder folgten ihm manchmal</div>
+                  <div class="bk-line">bis an den Waldrand und lauschten.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bk-panel-text">
+            <h2 class="bk-panel-title">Read on your computer with Google Play Books</h2>
+            <p class="bk-panel-intro">Upload your e-books to Google Play Books and read them in your browser. The Vocably extension translates any word you select, right on the page.</p>
+
+            <ol class="bk-steps">
+              <li>
+                <span class="bk-step-title">Install the Vocably extension</span>
+                <p>It's available for Chrome, Edge and Safari.</p>
+                {{> extension-buttons}}
+              </li>
+              <li>
+                <span class="bk-step-title">Upload your books to Google Play Books</span>
+                <p>Open your library on Google Play Books and upload your EPUB or PDF files. They stay in your Google account, so you can continue reading on any device.</p>
+                <a
+                  href="https://play.google.com/books"
+                  target="_blank"
+                  rel="noopener"
+                  class="btn btn-dark bk-play-books-link"
+                  translate="no"
+                  data-umami-event="Books Click"
+                  data-umami-event-label="Google Play Books"
+                ><i class="bi bi-book-half" aria-hidden="true"></i>Open Google Play Books<i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>
+              </li>
+              <li>
+                <span class="bk-step-title">Select a word to translate it</span>
+                <p>Open a book and select any word or phrase. Vocably shows its translation, transcription and definitions. Click <strong>Learn</strong> to save it as a flashcard.</p>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        {{!-- iOS --}}
+        <div
+          class="bk-panel"
+          role="tabpanel"
+          id="bk-panel-ios"
+          data-bk-panel="ios"
+          aria-labelledby="bk-tab-ios"
+          hidden
+        >
+          <div
+            class="bk-visual bk-visual-ios"
+            role="img"
+            aria-label="An iPhone with a German book open. The word Magie is selected, Translate is tapped in the menu, and the Vocably sheet shows its translation: magic, charm."
+          >
+            <span class="bk-visual-chip" aria-hidden="true"><i class="bi bi-apple"></i>Default translation app</span>
+            <div class="bk-phone-stage" aria-hidden="true" data-nosnippet>
+              <iphone-16-max mode="light">
+                <div class="bk-screen bk-ios">
+                  <div class="bk-ios-book" lang="de">
+                    <div class="bk-ios-book-title">Der alte Zauberer</div>
+                    <div class="bk-ios-chapter">Kapitel 1</div>
+                    <div class="bk-ios-text">
+                      Mit seiner <span class="bk-selected"><span class="bk-ios-handle bk-ios-handle-start"></span>Magie<span class="bk-ios-handle bk-ios-handle-end"></span><span class="bk-ios-menu" lang="en"><span>Copy</span><span>Look Up</span><span class="is-pressed">Translate</span></span></span> ließ er jeden Abend kleine Lichter über dem Marktplatz tanzen. Niemand wusste, woher seine Kunst kam.
+                    </div>
+                  </div>
+                  <div class="bk-ios-sheet">
+                    <div class="bk-ios-sheet-header">
+                      Vocably
+                      <span class="bk-ios-close"><svg viewBox="0 0 24 24"><path d="M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z"/></svg></span>
+                    </div>
+                    <div class="bk-ios-languages">
+                      <span class="bk-ios-pill is-filled">German</span>
+                      <svg viewBox="0 0 24 24"><path d="M4,11V13H16L10.5,18.5L11.92,19.92L19.84,12L11.92,4.08L10.5,5.5L16,11H4Z"/></svg>
+                      <span class="bk-ios-pill">English</span>
+                    </div>
+                    <div class="bk-ios-card">
+                      <div class="bk-ios-card-body">
+                        <div class="bk-ios-word">
+                          <svg viewBox="0 0 24 24"><path d="M10,16.5V7.5L16,12M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z"/></svg>
+                          <span lang="de">die Magie</span>
+                        </div>
+                        <div class="bk-ios-details">/maˈɡiː/ (feminine) noun (plural: <span lang="de">die Magien</span>)</div>
+                        <ul class="bk-bullets">
+                          <li>magic, charm</li>
+                          <li lang="de">Die Kunst, übernatürliche Kräfte zu beeinflussen oder zu nutzen.</li>
+                          <li lang="de">Eine geheimnisvolle, faszinierende Wirkung oder Ausstrahlung.</li>
+                        </ul>
+                        <div class="bk-ios-examples">
+                          <b>Examples</b>
+                          <ul class="bk-bullets" lang="de">
+                            <li>Die Magie des Augenblicks.</li>
+                            <li>Er glaubt an Magie.</li>
+                          </ul>
+                        </div>
+                      </div>
+                      <div class="bk-ios-add"><svg viewBox="0 0 24 24"><path d="M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,16.41 16.41,20 12,20M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M13,7H11V11H7V13H11V17H13V13H17V11H13V7Z"/></svg></div>
+                    </div>
+                  </div>
+                </div>
+              </iphone-16-max>
+            </div>
+          </div>
+
+          <div class="bk-panel-text">
+            <h2 class="bk-panel-title">Make Vocably the translation app of your iPhone</h2>
+            <p class="bk-panel-intro">Vocably can be the default translation app of iOS. Then the <strong>Translate</strong> button in Apple Books, and in every other app, opens Vocably right over the page you're reading.</p>
+
+            <ol class="bk-steps">
+              <li>
+                <span class="bk-step-title">Install the Vocably app</span>
+                <p>It's free on the App Store, for iPhone and iPad.</p>
+                <a
+                  class="bk-store-badge d-inline-block"
+                  href="https://apps.apple.com/app/vocably-pro-language-cards/id1641258757"
+                  target="_blank"
+                  rel="noopener"
+                  data-umami-event="Books Click"
+                  data-umami-event-label="App Store"
+                ><img src="assets/download-on-app-store.svg" alt="Download Vocably on the App Store" /></a>
+              </li>
+              <li>
+                <span class="bk-step-title">Set Vocably as the default translation app</span>
+                <p>In iOS Settings, open <strong translate="no">Apps › Default Apps › Translation</strong> and choose <strong>Vocably</strong>.</p>
+              </li>
+              <li>
+                <span class="bk-step-title">Select a word and tap Translate</span>
+                <p>Open a book in Apple Books, or in any reading app, select a word and tap <strong translate="no">Translate</strong>. Vocably shows the translation without leaving the book, and saves the word as a flashcard with one tap.</p>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        {{!-- Android --}}
+        <div
+          class="bk-panel"
+          role="tabpanel"
+          id="bk-panel-android"
+          data-bk-panel="android"
+          aria-labelledby="bk-tab-android"
+          hidden
+        >
+          <div
+            class="bk-visual bk-visual-android"
+            role="img"
+            aria-label="A Pixel phone with a German book open in an e-book reader. The word Magie is selected, and the Vocably sheet over the book translates it as magic, with a button to save it as a flashcard."
+          >
+            <span class="bk-visual-chip" aria-hidden="true"><i class="bi bi-android2"></i>Works with your e-book reader</span>
+            <div class="bk-phone-stage" aria-hidden="true" data-nosnippet>
+              <pixel-9-pro mode="light">
+                <div class="bk-screen bk-android">
+                  <div class="bk-android-book" lang="de">
+                    <p>Der alte Zauberer lebte am Rande des Dorfes. Mit seiner <span class="bk-selected"><span class="bk-android-handle bk-android-handle-start"></span>Magie<span class="bk-android-handle bk-android-handle-end"></span></span> ließ er jeden Abend kleine Lichter über dem Marktplatz tanzen.</p>
+                    <p>Niemand wusste, woher seine Kunst kam, und niemand wagte zu fragen.</p>
+                  </div>
+                  <div class="bk-android-sheet">
+                    <div class="bk-android-header">
+                      <div class="bk-android-title">
+                        <span>Vocably</span>
+                        <span class="bk-android-done">Done</span>
+                      </div>
+                      <div class="bk-android-languages">
+                        <span class="bk-android-language">German</span>
+                        <span class="bk-android-swap"><svg viewBox="0 0 24 24"><path d="M21,9L17,5V8H10V10H17V13M7,11L3,15L7,19V16H14V14H7V11Z"/></svg></span>
+                        <span class="bk-android-language is-outlined">English</span>
+                      </div>
+                      <div class="bk-android-search">
+                        <span lang="de">Magie</span>
+                        <i><svg viewBox="0 0 24 24"><path d="M12,2C17.53,2 22,6.47 22,12C22,17.53 17.53,22 12,22C6.47,22 2,17.53 2,12C2,6.47 6.47,2 12,2M15.59,7L12,10.59L8.41,7L7,8.41L10.59,12L7,15.59L8.41,17L12,13.41L15.59,17L17,15.59L13.41,12L17,8.41L15.59,7Z"/></svg></i>
+                        <i><svg viewBox="0 0 24 24"><path d="M9.5,3A6.5,6.5 0 0,1 16,9.5C16,11.11 15.41,12.59 14.44,13.73L14.71,14H15.5L20.5,19L19,20.5L14,15.5V14.71L13.73,14.44C12.59,15.41 11.11,16 9.5,16A6.5,6.5 0 0,1 3,9.5A6.5,6.5 0 0,1 9.5,3M9.5,5C7,5 5,7 5,9.5C5,12 7,14 9.5,14C12,14 14,12 14,9.5C14,7 12,5 9.5,5Z"/></svg></i>
+                      </div>
+                    </div>
+                    <div class="bk-android-card">
+                      <svg class="bk-android-add" viewBox="0 0 24 24"><path d="M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,16.41 16.41,20 12,20M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M13,7H11V11H7V13H11V17H13V13H17V11H13V7Z"/></svg>
+                      <div class="bk-analysis-head">
+                        <svg class="bk-play" style="display: inline-block" viewBox="0 0 24 24"><path d="M10,16.5V7.5L16,12M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z"/></svg><span class="bk-source" lang="de">die Magie</span>
+                        <span class="bk-muted">/maˈɡiː/</span><span class="bk-muted bk-small">(feminine)</span><span class="bk-muted bk-small">noun</span>
+                        <span class="bk-muted bk-small" style="margin-left: 0; display: block">(plural: <span lang="de">die Magien</span>)</span>
+                      </div>
+                      <ul class="bk-bullets">
+                        <li><em>magic</em></li>
+                        <li lang="de">Die Kunst, übernatürliche Kräfte zu beeinflussen oder zu nutzen.</li>
+                        <li lang="de">Eine geheimnisvolle, faszinierende Wirkung oder Ausstrahlung.</li>
+                      </ul>
+                      <div class="bk-android-examples">
+                        <div class="bk-small">Examples</div>
+                        <ul class="bk-bullets" lang="de">
+                          <li>Die Magie des Augenblicks.</li>
+                          <li>Er glaubt an Magie.</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </pixel-9-pro>
+            </div>
+          </div>
+
+          <div class="bk-panel-text">
+            <h2 class="bk-panel-title">Translate words in your favorite Android reader</h2>
+            <p class="bk-panel-intro">Vocably is compatible with most Android e-book readers: select a word, and look for <strong>Vocably</strong> in the text selection menu or among the dictionary apps. Here is how to set it up in ReadEra.</p>
+
+            <ol class="bk-steps">
+              <li>
+                <span class="bk-step-title">Install the Vocably app</span>
+                <p>It's free on Google Play.</p>
+                <a
+                  class="bk-store-badge d-inline-block"
+                  href="https://play.google.com/store/apps/details?id=com.vocablypro"
+                  target="_blank"
+                  rel="noopener"
+                  data-umami-event="Books Click"
+                  data-umami-event-label="Google Play"
+                ><img src="assets/get-it-on-google-play.svg" alt="Get Vocably on Google Play" /></a>
+              </li>
+              <li>
+                <span class="bk-step-title">Select a word in ReadEra</span>
+                <p>Open a book in <span translate="no">ReadEra</span> and long-press a word to select it.</p>
+              </li>
+              <li>
+                <span class="bk-step-title">Choose Vocably as the dictionary</span>
+                <p>In the selection popup, tap the dictionary button and pick <strong>Vocably</strong> from the list of apps. <span translate="no">ReadEra</span> remembers your choice, so from then on every word you look up opens straight in Vocably, right over the book.</p>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="bg-light border-top">
+      <div class="container-lg py-5">
+        <div class="bk-flashcards mb-4">
+          <i class="bi bi-collection" aria-hidden="true"></i>
+          <div>
+            <strong>Every word becomes a flashcard.</strong> Words you save while reading sync to your Vocably account, so you can study them later with spaced repetition on any device: in the mobile app or on <a href="/srs.html">the schedule that fits your memory</a>.
+          </div>
+        </div>
+
+        <div class="mt-5">
+          {{> social-share
+            page="books.html"
+            cta="Share this guide with your friends"
+          }}
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      var root = document.getElementById('bk-tabs');
+      var tabs = Array.prototype.slice.call(root.querySelectorAll('[data-bk-tab]'));
+      var panels = Array.prototype.slice.call(root.querySelectorAll('[data-bk-panel]'));
+
+      function selectTab(name, focus) {
+        tabs.forEach(function (tab) {
+          var isSelected = tab.dataset.bkTab === name;
+          tab.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+          tab.tabIndex = isSelected ? 0 : -1;
+          if (isSelected && focus) tab.focus();
+        });
+        panels.forEach(function (panel) {
+          panel.hidden = panel.dataset.bkPanel !== name;
+        });
+      }
+
+      tabs.forEach(function (tab, index) {
+        tab.addEventListener('click', function () {
+          selectTab(tab.dataset.bkTab);
+        });
+        tab.addEventListener('keydown', function (e) {
+          var offset = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+          if (!offset) return;
+          e.preventDefault();
+          var next = tabs[(index + offset + tabs.length) % tabs.length];
+          selectTab(next.dataset.bkTab, true);
+        });
+      });
+
+      // ?device=ios|android|desktop, otherwise the visitor's own platform.
+      var requested = (new URLSearchParams(window.location.search).get('device') || '').toLowerCase();
+      var ua = navigator.userAgent;
+      var detected = /Android/i.test(ua)
+        ? 'android'
+        : /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)
+          ? 'ios'
+          : 'desktop';
+      var names = tabs.map(function (tab) { return tab.dataset.bkTab; });
+      selectTab(names.indexOf(requested) !== -1 ? requested : detected);
+    })();
+  </script>
+{{/layout}}
