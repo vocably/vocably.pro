@@ -40,8 +40,11 @@ const homeFaqEntries = [
   },
   {
     question: 'How is Vocably different from Google Translate?',
-    answer:
-      'Google Translate gives you a translation and forgets it. Vocably translates the word in its context and keeps it as a flashcard with the translation, part of speech, transcription, gender, definition and an example of use, so you can learn it later.',
+    answer: [
+      'Google Translate is amazing at translating sentences, but it falls short on individual words. That is why Google Translate users usually end up translating entire sentences, and learn very little from them.',
+      'Vocably is built for individual words, and its extension translates them extraordinarily well: in context, with the part of speech, transcription, gender, definition and an example of use.',
+      'When you do translate a whole sentence with Vocably, it explains the grammatical structure of the sentence and creates a separate flashcard for each word in it.',
+    ],
   },
   {
     question: 'How is Vocably different from Anki?',
