@@ -2,17 +2,27 @@ const HtmlWebpackPlugin = require('html-webpack-plugin');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 const CopyPlugin = require('copy-webpack-plugin');
 const WebpackWatchPlugin = require('webpack-watch-files-plugin').default;
-const { environment } = require('./environment');
 const glob = require('glob');
-const { templateOptions } = require('./template-options');
 const { indexNowKey } = require('./seo/indexNow');
 const { SsrWebComponentsPlugin } = require('./ssr-web-components-plugin');
+const { TemplateDataReloadPlugin } = require('./template-data-reload-plugin');
 
 const pagesDir = `./src/pages`;
 const handlebarsExtension = `handlebars`;
 const pagesPattern = `**/*${handlebarsExtension}`;
 
 const basePath = 'https://vocably.pro';
+
+// The data the pages read as htmlWebpackPlugin.options.environment.
+// TemplateDataReloadPlugin reloads it when one of these files changes.
+const templateDataFiles = [
+  `${__dirname}/environment.js`,
+  `${__dirname}/template-options.js`,
+];
+const loadTemplateData = () => ({
+  ...require('./environment').environment,
+  ...require('./template-options').templateOptions,
+});
 
 // The SEO search pages (/de-en/<word>-in-german.html) are rendered by
 // packages/seo-backend from seo/search-data/<pair>.json. Run `npm run serve`
@@ -22,6 +32,8 @@ const seoLanguagePairs = glob
   .map((file) => file.replace(/\.json$/, ''));
 
 module.exports = (env) => {
+  const templateData = loadTemplateData();
+
   return {
     mode: env.production ? 'production' : 'development',
     entry: {
@@ -102,10 +114,7 @@ module.exports = (env) => {
           canonicalHref: canonicalHref,
           inject: true,
           favicon: './src/favicon.ico',
-          environment: {
-            ...environment,
-            ...templateOptions,
-          },
+          environment: templateData,
         });
       }),
       new SsrWebComponentsPlugin({
@@ -134,8 +143,13 @@ module.exports = (env) => {
       new CopyPlugin({
         patterns: [{ from: 'src/.well-known', to: '.well-known' }],
       }),
+      new TemplateDataReloadPlugin({
+        data: templateData,
+        files: templateDataFiles,
+        load: loadTemplateData,
+      }),
       new WebpackWatchPlugin({
-        files: [`${pagesDir}/${pagesPattern}`, './environment.js'],
+        files: [`${pagesDir}/${pagesPattern}`],
       }),
     ],
     devServer: {
