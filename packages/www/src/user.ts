@@ -1,4 +1,5 @@
 import type { ResourcesConfig } from '@aws-amplify/core';
+import type { DecksIdentity } from '@vocably/decks';
 import type { Result } from '@vocably/model';
 
 /**
@@ -112,6 +113,27 @@ export const isLoggedIn = async (): Promise<Result<boolean>> => {
       reason: 'Unable to find out whether the user is signed in.',
       extra: e,
     };
+  }
+};
+
+/**
+ * Who the local decks belong to: the Cognito `sub` of the signed in visitor,
+ * the same id the mobile app keys its decks by. A signed out visitor, or one
+ * whose session could not be read, has no decks on this device.
+ */
+export const getDecksIdentity = async (): Promise<DecksIdentity> => {
+  try {
+    const auth = await getAuth();
+
+    if (auth === null) {
+      return { type: 'none' };
+    }
+
+    const { userId } = await auth.getCurrentUser();
+
+    return { type: 'user', id: userId };
+  } catch (e) {
+    return { type: 'none' };
   }
 };
 

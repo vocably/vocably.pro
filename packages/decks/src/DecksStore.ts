@@ -66,6 +66,12 @@ export type DecksStore = {
   // Applies the queued transformations to the server decks. Signed-in users
   // only. Calls made while a sync is running are folded into one more pass.
   sync: () => Promise<void>;
+  // `refresh` for one language: pushes the queued transformations, then
+  // replaces the local deck of the language with the server one, unless it
+  // has changes the server doesn't have yet. A language the user has no cards
+  // or tags in is not added. Resolves with the local deck. Anonymous users
+  // never reach the server.
+  refreshLanguage: (language: string) => Promise<Result<LanguageDeck>>;
 
   addLanguage: (language: string) => Promise<Result<unknown>>;
   deleteLanguage: (language: string) => Promise<Result<unknown>>;
@@ -440,6 +446,67 @@ export const createDecksStore = ({
     return refreshing;
   };
 
+  const localDeck = (language: string): LanguageDeck =>
+    snapshot.decks[language]?.deck ?? createDefaultLanguageDeck(language);
+
+  const refreshLanguage = async (
+    language: string
+  ): Promise<Result<LanguageDeck>> => {
+    const identity = await exclusive(currentIdentity);
+
+    if (identity.type !== 'user') {
+      return ok(localDeck(language));
+    }
+
+    await sync();
+
+    const changesBefore = localChanges[language];
+
+    const loadResult = await loadLanguageDeck(language);
+    if (!loadResult.success) {
+      return loadResult;
+    }
+    const serverDeck = loadResult.value;
+
+    return exclusive(async () => {
+      if (loadedFor !== identity.id) {
+        return ok(localDeck(language));
+      }
+
+      const container = snapshot.decks[language];
+      const hasQueue = (queue[language] ?? []).length > 0;
+      const changedMeanwhile = localChanges[language] !== changesBefore;
+
+      // The server doesn't have these changes yet: the local deck wins.
+      if (container && (hasQueue || changedMeanwhile)) {
+        return ok(container.deck);
+      }
+
+      const isUnknown =
+        !container &&
+        serverDeck.cards.length === 0 &&
+        serverDeck.tags.length === 0;
+      if (isUnknown) {
+        return ok(serverDeck);
+      }
+
+      const commitResult = await commitDecks(identity, {
+        ...snapshot.decks,
+        [language]: {
+          status: 'loaded',
+          deck: serverDeck,
+          selectedTags: container?.selectedTags ?? [],
+          noTags: container?.noTags ?? false,
+        },
+      });
+      if (!commitResult.success) {
+        return commitResult;
+      }
+
+      return ok(serverDeck);
+    });
+  };
+
   // Applies a transformation to the local deck and, for signed-in users,
   // queues it for the server.
   const transform = async (
@@ -657,6 +724,7 @@ export const createDecksStore = ({
     reload,
     refresh,
     sync,
+    refreshLanguage,
     addLanguage,
     deleteLanguage,
     selectLanguage,

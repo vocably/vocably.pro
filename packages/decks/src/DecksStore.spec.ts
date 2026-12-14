@@ -577,6 +577,150 @@ describe('createDecksStore', () => {
     expect(Object.keys(stored('anonymous.languageDecks'))).toEqual(['en']);
   });
 
+  describe('refreshLanguage', () => {
+    it('replaces the local deck of the language with the server one', async () => {
+      backend.decks.en = serializeDeck(makeDeck('en', ['hello']));
+      await store.load();
+
+      const result = await store.refreshLanguage('en');
+
+      expect(result).toMatchObject({ success: true });
+      expect(sources('en')).toEqual(['hello']);
+      expect(Object.keys(stored('user-1.languageDecks'))).toEqual(['en']);
+      expect(backend.requests).toEqual(['GET /languages/en']);
+    });
+
+    it('leaves the other languages alone', async () => {
+      storeDecks('user-1.languageDecks', {
+        en: makeDeck('en', ['old']),
+        fr: makeDeck('fr', ['local']),
+      });
+      backend.decks.en = serializeDeck(makeDeck('en', ['new']));
+      backend.decks.fr = serializeDeck(makeDeck('fr', ['server']));
+      await store.load();
+
+      await store.refreshLanguage('en');
+
+      expect(sources('en')).toEqual(['new']);
+      expect(sources('fr')).toEqual(['local']);
+      expect(backend.requests).toEqual(['GET /languages/en']);
+    });
+
+    it('pushes the queued changes before loading', async () => {
+      backend.decks.en = serializeDeck(makeDeck('en', ['hello']));
+      await store.load();
+      await store.refreshLanguage('en');
+
+      backend.isDown = true;
+      await store.addCard('en', makeCard('en', 'offline'));
+      await store.sync();
+      backend.isDown = false;
+
+      await store.refreshLanguage('en');
+
+      expect(serverSources('en')).toEqual(['hello', 'offline']);
+      expect(sources('en')).toEqual(['hello', 'offline']);
+      expect(store.getTransformations('en')).toEqual([]);
+    });
+
+    it('keeps the local deck when its changes could not be pushed', async () => {
+      backend.decks.en = serializeDeck(makeDeck('en', ['hello']));
+      await store.load();
+      await store.refreshLanguage('en');
+
+      backend.failingMethods = ['PUT'];
+      await store.addCard('en', makeCard('en', 'unsaved'));
+
+      const result = await store.refreshLanguage('en');
+
+      expect(result).toMatchObject({ success: true });
+      expect(sources('en')).toEqual(['hello', 'unsaved']);
+      expect(store.getTransformations('en')).toHaveLength(1);
+    });
+
+    it('keeps a change made while the deck is being loaded', async () => {
+      backend.decks.en = serializeDeck(makeDeck('en', ['hello']));
+      await store.load();
+      await store.refreshLanguage('en');
+
+      backend.heldMethods = ['GET'];
+      const refreshing = store.refreshLanguage('en');
+      await waitFor(() =>
+        expect(
+          backend.requests.filter((r) => r === 'GET /languages/en')
+        ).toHaveLength(2)
+      );
+
+      backend.heldMethods = [];
+      await store.addCard('en', makeCard('en', 'meanwhile'));
+      await store.sync();
+
+      // The deck the server is about to return doesn't have the new card.
+      backend.decks.en = serializeDeck(makeDeck('en', ['hello']));
+      backend.release();
+      await refreshing;
+
+      expect(sources('en')).toEqual(['hello', 'meanwhile']);
+    });
+
+    it('keeps the selected tags of the deck', async () => {
+      backend.decks.en = serializeDeck(makeDeck('en', ['hello'], [travel]));
+      await store.load();
+      await store.refreshLanguage('en');
+      await store.storeDeck({
+        ...store.getSnapshot().decks.en,
+        selectedTags: [travel],
+        noTags: true,
+      });
+
+      await store.refreshLanguage('en');
+
+      expect(store.getSnapshot().decks.en).toMatchObject({
+        selectedTags: [travel],
+        noTags: true,
+      });
+    });
+
+    it('does not add a language the user has nothing in', async () => {
+      await store.load();
+
+      const result = await store.refreshLanguage('de');
+
+      expect(result).toMatchObject({
+        success: true,
+        value: { language: 'de', cards: [], tags: [] },
+      });
+      expect(store.getSnapshot().decks.de).toBeUndefined();
+      expect(storage.items['user-1.languageDecks']).toBeUndefined();
+    });
+
+    it('fails and keeps the local deck when the server is down', async () => {
+      storeDecks('user-1.languageDecks', { en: makeDeck('en', ['cached']) });
+      backend.isDown = true;
+      await store.load();
+
+      const result = await store.refreshLanguage('en');
+
+      expect(result.success).toBe(false);
+      expect(sources('en')).toEqual(['cached']);
+    });
+
+    it('never reaches the server for anonymous users', async () => {
+      identity = anonymous;
+      storeDecks('anonymous.languageDecks', { en: makeDeck('en', ['local']) });
+      await store.load();
+
+      const result = await store.refreshLanguage('en');
+
+      expect(result).toMatchObject({
+        success: true,
+        value: { language: 'en' },
+      });
+      expect(sources('en')).toEqual(['local']);
+      expect(backend.requests).toEqual([]);
+    });
+  });
+
   describe('anonymous users', () => {
     beforeEach(() => {
       identity = anonymous;
