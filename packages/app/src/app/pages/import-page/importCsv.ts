@@ -1,5 +1,4 @@
-import { loadLanguageDeck, saveLanguageDeck } from '@vocably/api';
-import { makeCreate } from '@vocably/crud';
+import { DecksStore } from '@vocably/decks';
 import {
   Card,
   GoogleLanguage,
@@ -12,44 +11,53 @@ import {
 import { createSrsItem } from '@vocably/srs';
 
 type Options = {
+  store: DecksStore;
   language: GoogleLanguage;
   csvCards: Array<Pick<Card, 'source' | 'translation' | 'partOfSpeech'>>;
   tags: Array<TagItem | NewTag>;
 };
 
+/**
+ * Adds the cards to the deck on the device. The deck store syncs them to the
+ * server in the background.
+ */
 export const importCsv = async ({
+  store,
   language,
   csvCards,
   tags,
 }: Options): Promise<Result<LanguageDeck>> => {
-  const loadResult = await loadLanguageDeck(language);
-  if (loadResult.success === false) {
-    return loadResult;
+  const tagItems: TagItem[] = [];
+
+  for (const tag of tags) {
+    if (isTagItem(tag)) {
+      tagItems.push(tag);
+      continue;
+    }
+
+    const addTagResult = await store.addTag(language, tag.data);
+    if (addTagResult.success === false) {
+      return addTagResult;
+    }
+    tagItems.push(addTagResult.value);
   }
 
-  const languageDeck = loadResult.value;
-  const addTag = makeCreate(languageDeck.tags);
-  const addCard = makeCreate(languageDeck.cards);
-
-  const tagItems = tags.map((tag) => (isTagItem(tag) ? tag : addTag(tag.data)));
-
-  csvCards.forEach((csvCard) =>
-    addCard({
+  const addCardsResult = await store.addCards(
+    language,
+    csvCards.map((csvCard) => ({
       language,
       definition: '',
       tags: tagItems,
       ...csvCard,
       ...createSrsItem(),
-    })
+    }))
   );
-
-  const saveResult = await saveLanguageDeck(languageDeck);
-  if (!saveResult.success) {
-    return saveResult;
+  if (addCardsResult.success === false) {
+    return addCardsResult;
   }
 
   return {
     success: true,
-    value: languageDeck,
+    value: store.getSnapshot().decks[language].deck,
   };
 };

@@ -9,12 +9,6 @@ import { MatIcon } from '@angular/material/icon';
 import { TranslocoModule } from '@jsverse/transloco';
 import { IonicModule } from '@ionic/angular';
 import * as Sentry from '@sentry/browser';
-import {
-  deleteTag,
-  listLanguages,
-  loadLanguageDeck,
-  updateTag,
-} from '@vocably/api';
 import { getSourceLanguage } from '@vocably/extension-messages';
 import {
   GoogleLanguage,
@@ -39,6 +33,7 @@ import {
 import { filter } from 'rxjs/operators';
 import { getExtensionId } from '../../../extension';
 import { DeckSelectorComponent } from '../../components/deck-selector/deck-selector.component';
+import { DecksStoreService } from '../../decks/decks-store.service';
 import { LanguageInputComponent } from '../../components/language-input/language-input.component';
 import { HeaderComponent } from '../../header/header.component';
 import { columnLabels } from '@vocably/model-operations';
@@ -55,7 +50,9 @@ import {
 } from './import-success-dialog/import-success-dialog.component';
 import { importCsv } from './importCsv';
 
-const detectImportDeck = async (): Promise<GoogleLanguage | ''> => {
+const detectImportDeck = async (
+  decksStore: DecksStoreService
+): Promise<GoogleLanguage | ''> => {
   const isExtensionInstalled = await firstValueFrom(
     isExtensionInstalled$.pipe()
   );
@@ -69,14 +66,11 @@ const detectImportDeck = async (): Promise<GoogleLanguage | ''> => {
     }
   }
 
-  const result = await listLanguages();
+  await decksStore.ready();
+  const languages = decksStore.languages;
 
-  if (result.success === false) {
-    return '';
-  }
-
-  if (result.value.length === 1) {
-    return result.value[0] as GoogleLanguage;
+  if (languages.length === 1) {
+    return languages[0] as GoogleLanguage;
   }
 
   return '';
@@ -116,14 +110,14 @@ export class ImportPageComponent implements OnInit, OnDestroy {
       this.loadingSelectedDeck = true;
     }),
     switchMap(async (selectedDeck) => {
-      if (!selectedDeck) {
+      if (!selectedDeck || selectedDeck === 'none') {
         return null;
       }
 
-      const deckResult = await loadLanguageDeck(selectedDeck);
+      const deckResult = await this.decksStore.refreshLanguage(selectedDeck);
 
       if (deckResult.success === false) {
-        return null;
+        return this.decksStore.container(selectedDeck)?.deck ?? null;
       }
 
       return deckResult.value;
@@ -151,11 +145,16 @@ export class ImportPageComponent implements OnInit, OnDestroy {
 
   public isImporting = false;
 
-  constructor(public dialog: MatDialog) {}
+  constructor(
+    public dialog: MatDialog,
+    private decksStore: DecksStoreService
+  ) {}
 
   async ngOnInit() {
     this.loadingDecks = true;
-    this.selectedDeck$.next((await detectImportDeck()) || 'none');
+    this.selectedDeck$.next(
+      (await detectImportDeck(this.decksStore)) || 'none'
+    );
     this.loadingDecks = false;
 
     this.deck$.pipe(takeUntil(this.destroy$)).subscribe((deck) => {
@@ -294,20 +293,27 @@ export class ImportPageComponent implements OnInit, OnDestroy {
       return;
     }
 
-    const updateResult = await updateTag(language, tag);
+    const updateResult = await this.decksStore.store.updateTag(
+      language,
+      tag.id,
+      tag.data
+    );
 
     if (!updateResult.success) {
       return;
     }
 
-    this.deckTags = updateResult.value.tags;
+    this.deckTags = this.decksStore.container(language)?.deck.tags ?? [];
   }
 
   async deleteTag(language: string, tag: TagItem | NewTag) {
     if (isTagItem(tag)) {
-      const deleteResult = await deleteTag(language, tag.id);
+      const deleteResult = await this.decksStore.store.removeTag(
+        language,
+        tag.id
+      );
       if (deleteResult.success) {
-        this.deckTags = deleteResult.value.tags;
+        this.deckTags = this.decksStore.container(language)?.deck.tags ?? [];
         this.selectedTags = this.selectedTags.filter(
           (t) => !isTagItem(t) || t.id !== tag.id
         );
@@ -327,6 +333,7 @@ export class ImportPageComponent implements OnInit, OnDestroy {
     this.isImporting = true;
 
     const importResult = await importCsv({
+      store: this.decksStore.store,
       language,
       csvCards: csvData
         .map((csvData, index) => ({

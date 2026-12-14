@@ -5,15 +5,14 @@ import { MatIcon } from '@angular/material/icon';
 import { RouterLink } from '@angular/router';
 import { TranslocoModule } from '@jsverse/transloco';
 import { IonicModule } from '@ionic/angular';
-import { deleteLanguageDeck } from '@vocably/api';
 import { byDate, CardItem, getFullLanguageName } from '@vocably/model';
 import { omit } from 'lodash-es';
 import { Subject, takeUntil } from 'rxjs';
 import { BackButtonComponent } from '../../../components/back-button/back-button.component';
 import { LoaderService } from '../../../components/loader.service';
-import { DeckListStoreService } from '../../deck-list-store.service';
 import { DeckStoreService } from '../../deck-store.service';
 import { DeckService } from '../../deck.service';
+import { DecksStoreService } from '../../decks-store.service';
 import { DeleteConfirmationDialogComponent } from './delete-confirmation-dialog/delete-confirmation-dialog.component';
 import { EditCardComponent } from './edit-card/edit-card.component';
 
@@ -43,7 +42,7 @@ export class EditPageComponent implements OnInit, OnDestroy {
   constructor(
     public deckStore: DeckStoreService,
     public loader: LoaderService,
-    public deckListStore: DeckListStoreService,
+    private decksStore: DecksStoreService,
     public deckService: DeckService,
     public dialog: MatDialog
   ) {
@@ -101,8 +100,10 @@ export class EditPageComponent implements OnInit, OnDestroy {
       const loaderRef = this.loader.show({
         message: 'Deleting the deck...',
       });
-      await deleteLanguageDeck(this.deckStore.deck$.value.language);
-      this.deckListStore.reload$.next(null);
+      // The deck disappears from the list, which leaves the deck page.
+      await this.decksStore.store.deleteLanguage(
+        this.deckStore.deck$.value.language
+      );
       loaderRef.close();
     });
   }

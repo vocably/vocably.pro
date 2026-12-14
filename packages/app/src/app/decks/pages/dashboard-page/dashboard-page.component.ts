@@ -9,15 +9,11 @@ import { BehaviorSubject, combineLatest, Subject, takeUntil } from 'rxjs';
 import { isDesktop } from '../../../../browser';
 import { CardComponent } from '../../card/card.component';
 import { DeckStoreService } from '../../deck-store.service';
-import {
-  getLanguageTagStorage,
-  setLanguageTagStorage,
-} from '../../../../tagsStorage';
-import { setLastLanguage } from '../../../../deckStorage';
+import { DecksStoreService } from '../../decks-store.service';
 import { MatIcon } from '@angular/material/icon';
 import { MatChip, MatChipRemove, MatChipSet } from '@angular/material/chips';
 import { TagsDropdownComponent } from '../../../tags/tags-dropdown/tags-dropdown.component';
-import { filterByTags } from '../../../../filterByTags';
+import { filterByTags, getTagFilter } from '../../../../filterByTags';
 import { getStudySettings } from '../../../../study-settings';
 
 @Component({
@@ -55,19 +51,21 @@ export class DashboardPageComponent implements OnInit, OnDestroy {
 
   private language = '';
 
-  constructor(public deckStore: DeckStoreService) {}
+  constructor(
+    public deckStore: DeckStoreService,
+    private decksStore: DecksStoreService
+  ) {}
 
   ngOnInit(): void {
     this.deckStore.deck$.pipe(takeUntil(this.destroy$)).subscribe((deck) => {
-      this.allCards$.next(deck.cards.sort(byDate));
+      this.allCards$.next([...deck.cards].sort(byDate));
       this.tags = deck.tags;
       this.language = deck.language;
-      setLastLanguage(deck.language);
 
-      const storage = getLanguageTagStorage(deck.language);
-      this.noTags$.next(storage.noTags);
+      const tagFilter = getTagFilter(this.decksStore.container(deck.language));
+      this.noTags$.next(tagFilter.noTags);
       this.selectedTags$.next(
-        deck.tags.filter((tag) => storage.tagIds.includes(tag.id))
+        deck.tags.filter((tag) => tagFilter.tagIds.includes(tag.id))
       );
     });
 
@@ -78,10 +76,7 @@ export class DashboardPageComponent implements OnInit, OnDestroy {
           return;
         }
 
-        setLanguageTagStorage(this.language, {
-          noTags,
-          tagIds: selectedTags.map((tag) => tag.id),
-        });
+        this.saveTagFilter(selectedTags, noTags);
       });
 
     combineLatest([this.allCards$, this.selectedTags$, this.noTags$])
@@ -113,6 +108,26 @@ export class DashboardPageComponent implements OnInit, OnDestroy {
   ngOnDestroy(): void {
     this.destroy$.next(null);
     this.destroy$.complete();
+  }
+
+  // The filter is kept with the deck on the device, as in the mobile app.
+  private saveTagFilter(selectedTags: TagItem[], noTags: boolean): void {
+    const container = this.decksStore.container(this.language);
+    if (!container) {
+      return;
+    }
+
+    const current = getTagFilter(container);
+    const tagIds = selectedTags.map((tag) => tag.id);
+    const isSame =
+      current.noTags === noTags &&
+      current.tagIds.length === tagIds.length &&
+      current.tagIds.every((id, index) => id === tagIds[index]);
+    if (isSame) {
+      return;
+    }
+
+    this.decksStore.store.storeDeck({ ...container, selectedTags, noTags });
   }
 
   onSelectTags(tags: TagItem[]): void {
