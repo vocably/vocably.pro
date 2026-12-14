@@ -8,12 +8,11 @@ import {
   RouterOutlet,
 } from '@angular/router';
 import { IonicModule } from '@ionic/angular';
-import { loadLanguageDeck } from '@vocably/api';
 import { GoogleLanguage } from '@vocably/model';
 import {
   combineLatest,
+  distinctUntilChanged,
   filter,
-  from,
   map,
   startWith,
   Subject,
@@ -27,6 +26,7 @@ import { HeaderComponent } from '../../header/header.component';
 import { RouterParamsService } from '../../router-params.service';
 import { DeckListStoreService } from '../deck-list-store.service';
 import { DeckStoreService } from '../deck-store.service';
+import { DecksStoreService } from '../decks-store.service';
 
 @Component({
   selector: 'app-selected-deck',
@@ -57,6 +57,7 @@ export class SelectedDeckComponent implements OnInit, OnDestroy {
     private router: Router,
     public deckListStore: DeckListStoreService,
     public deckStore: DeckStoreService,
+    decksStore: DecksStoreService,
     routerParams: RouterParamsService
   ) {
     routerParams.data$.pipe(takeUntil(this.destroy$)).subscribe((data) => {
@@ -77,30 +78,41 @@ export class SelectedDeckComponent implements OnInit, OnDestroy {
         }
       });
 
-    this.deckListStore.decks$.pipe(takeUntil(this.destroy$));
+    const language$ = this.router.events.pipe(
+      takeUntil(this.destroy$),
+      filter((event) => event instanceof NavigationEnd),
+      startWith(null),
+      withLatestFrom(this.route.params),
+      map(([_, params]): GoogleLanguage => params['language']),
+      filter((language) => this.deckListStore.decks$.value.includes(language)),
+      // Every navigation within the deck picks up the server changes.
+      tap((language) => {
+        decksStore.refreshLanguage(language);
+      }),
+      distinctUntilChanged(),
+      tap((language) => {
+        this.language = language;
+        decksStore.store.selectLanguage(language);
+      })
+    );
 
-    this.router.events
+    // The deck stored on the device is shown right away and follows every
+    // local change and refresh.
+    language$
       .pipe(
-        takeUntil(this.destroy$),
-        filter((event) => event instanceof NavigationEnd),
-        startWith(null),
-        withLatestFrom(this.route.params),
-        map(([_, params]) => params['language']),
-        filter((language) =>
-          this.deckListStore.decks$.value.includes(language)
+        switchMap((language) =>
+          decksStore.snapshot$.pipe(
+            map((snapshot) => snapshot.decks[language]?.deck),
+            distinctUntilChanged()
+          )
         ),
-        tap(() => (this.isLoading = true)),
-        tap((language) => {
-          this.language = language;
-        }),
-        switchMap((language) => from(loadLanguageDeck(language)))
+        takeUntil(this.destroy$)
       )
-      .subscribe((result) => {
-        this.isLoading = false;
-        if (result.success === false) {
-          throw new Error(result.reason);
+      .subscribe((deck) => {
+        this.isLoading = deck === undefined;
+        if (deck) {
+          this.deckStore.store(deck);
         }
-        this.deckStore.store(result.value);
       });
   }
 

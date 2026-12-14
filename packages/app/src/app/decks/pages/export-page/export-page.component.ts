@@ -7,7 +7,7 @@ import { MatRadioButton, MatRadioGroup } from '@angular/material/radio';
 import { DomSanitizer } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
 import { TranslocoModule } from '@jsverse/transloco';
-import { CardItem, languageList } from '@vocably/model';
+import { byDate, CardItem, languageList } from '@vocably/model';
 import { cardsToCsv } from '@vocably/model-operations';
 import { get } from 'lodash-es';
 import { Subject, takeUntil } from 'rxjs';
@@ -53,7 +53,7 @@ export class ExportPageComponent implements OnInit, OnDestroy {
     private dialog: MatDialog
   ) {
     this.deckStore.deck$.pipe(takeUntil(this.destroy$)).subscribe((deck) => {
-      this.cards = deck.cards;
+      this.cards = [...deck.cards].sort(byDate);
 
       const csvData = cardsToCsv({
         cards: this.cards,

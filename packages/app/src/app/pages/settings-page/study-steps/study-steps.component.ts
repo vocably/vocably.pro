@@ -8,10 +8,10 @@ import { defaultStudyFlow } from '@vocably/srs';
 import {
   getUserMetadata,
   saveUserMetadata,
-  listLanguages,
   getUserStaticMetadata,
 } from '@vocably/api';
 import { AuthService } from '../../../auth/auth.service';
+import { DecksStoreService } from '../../../decks/decks-store.service';
 import { detectTargetLanguage } from '../../../welcome/pages/index-page/detectTargetLanguage';
 
 const stepLabelKeys: Record<string, string> = {
@@ -34,27 +34,28 @@ export class StudyStepsComponent implements OnInit {
   sourceLanguage: string | null = null;
   translationLanguage: string | null = null;
   authService = inject(AuthService);
+  decksStore = inject(DecksStoreService);
   transloco = inject(TranslocoService);
 
   isPaid = false;
 
   async ngOnInit() {
-    const [metadataResult, staticMetadataResult, languagesResult] =
-      await Promise.all([
-        getUserMetadata(),
-        getUserStaticMetadata(),
-        listLanguages(),
-      ]);
+    const [metadataResult, staticMetadataResult] = await Promise.all([
+      getUserMetadata(),
+      getUserStaticMetadata(),
+      this.decksStore.ready(),
+    ]);
 
     if (!metadataResult.success) return;
     if (!staticMetadataResult.success) return;
-    if (!languagesResult.success) return;
+
+    const languages = this.decksStore.languages;
 
     this.translationLanguage =
       metadataResult.value.defaultTranslationLanguage ?? detectTargetLanguage();
 
-    if (languagesResult.value.length > 0) {
-      this.sourceLanguage = languagesResult.value[0];
+    if (languages.length > 0) {
+      this.sourceLanguage = languages[0];
     }
 
     if (!this.sourceLanguage || !this.translationLanguage) return;

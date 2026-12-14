@@ -1,87 +1,39 @@
 import { Injectable } from '@angular/core';
-import { loadLanguageDeck, saveLanguageDeck } from '@vocably/api';
-import { makeDelete, makeRestore, makeUpdate } from '@vocably/crud';
 import { CardItem, Result, SrsCard } from '@vocably/model';
-import { from, map, Observable, of, switchMap, take, tap } from 'rxjs';
+import { from, Observable } from 'rxjs';
 import { DeckStoreService } from './deck-store.service';
+import { DecksStoreService } from './decks-store.service';
 
+/**
+ * Card operations on the selected deck. They go through the local-first deck
+ * store: the deck on the device changes right away and the change is synced
+ * to the server in the background.
+ */
 @Injectable({
   providedIn: 'root',
 })
 export class DeckService {
-  constructor(private deckStore: DeckStoreService) {}
+  constructor(
+    private deckStore: DeckStoreService,
+    private decksStore: DecksStoreService
+  ) {}
 
-  public restore(cardItem: CardItem): Observable<Result<true>> {
-    const deck = this.deckStore.deck$.value;
-    const restoreResult = makeRestore(deck.cards)(cardItem);
+  private get language(): string {
+    return this.deckStore.deck$.value.language;
+  }
 
-    if (!restoreResult.success) {
-      return of(restoreResult);
-    }
-
-    return from(saveLanguageDeck(deck)).pipe(
-      map((saveResult) => {
-        if (!saveResult.success) {
-          return saveResult;
-        } else {
-          return restoreResult;
-        }
-      }),
-      tap((result) => result.success && this.deckStore.store(deck))
-    );
+  public restore(cardItem: CardItem): Observable<Result<CardItem>> {
+    return from(this.decksStore.store.restoreCard(this.language, cardItem));
   }
 
   public update(
     id: string,
     data: Partial<SrsCard>
   ): Observable<Result<CardItem>> {
-    return this.deckStore.deck$.pipe(
-      take(1),
-      map((deck) => deck.language),
-      switchMap((language) => loadLanguageDeck(language)),
-      tap((loadDeckResult) => {
-        if (loadDeckResult.success) {
-          this.deckStore.store(loadDeckResult.value);
-        }
-      }),
-      switchMap(async (loadDeckResult) => {
-        if (loadDeckResult.success === false) {
-          return loadDeckResult;
-        }
-
-        const updateResult = makeUpdate(loadDeckResult.value.cards)(id, data);
-        if (updateResult.success === false) {
-          return updateResult;
-        }
-
-        const saveResult = await saveLanguageDeck(loadDeckResult.value);
-
-        if (saveResult.success === false) {
-          return saveResult;
-        }
-
-        return updateResult;
-      })
-    );
+    return from(this.decksStore.store.updateCard(this.language, id, data));
   }
 
-  public delete(id: string): Observable<Result<true>> {
-    const deck = this.deckStore.deck$.value;
-    const collectionDeleteResult = makeDelete(deck.cards)(id);
-
-    if (!collectionDeleteResult.success) {
-      return of(collectionDeleteResult);
-    }
-
-    return from(saveLanguageDeck(deck)).pipe(
-      map((saveResult) => {
-        if (!saveResult.success) {
-          return saveResult;
-        } else {
-          return collectionDeleteResult;
-        }
-      }),
-      tap((result) => result.success && this.deckStore.store(deck))
-    );
+  public delete(id: string): Observable<Result<unknown>> {
+    return from(this.decksStore.store.removeCard(this.language, id));
   }
 }

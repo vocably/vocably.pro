@@ -310,6 +310,57 @@ describe('createDecksStore', () => {
     expect(stored('user-1.languageTransformations')).toEqual({ en: [] });
   });
 
+  it('adds many cards with a single storage write', async () => {
+    backend.decks.en = serializeDeck(makeDeck('en', ['hello']));
+    await start();
+
+    let writes = 0;
+    const setItem = storage.setItem;
+    storage.setItem = async (key, value) => {
+      if (key === 'user-1.languageDecks') {
+        writes++;
+      }
+      return setItem(key, value);
+    };
+
+    const result = await store.addCards('en', [
+      makeCard('en', 'one'),
+      makeCard('en', 'two'),
+    ]);
+
+    expect(writes).toBe(1);
+    expect(
+      result.success && result.value.map((card) => card.data.source)
+    ).toEqual(['one', 'two']);
+    expect(sources('en')).toEqual(['hello', 'one', 'two']);
+    expect(store.getTransformations('en')).toHaveLength(2);
+
+    await store.sync();
+
+    expect(serverSources('en')).toEqual(['hello', 'one', 'two']);
+  });
+
+  it('restores a removed card with its original id', async () => {
+    backend.decks.en = serializeDeck(makeDeck('en', ['hello', 'bye']));
+    await start();
+
+    const card = store.getSnapshot().decks.en.deck.cards[1];
+    await store.removeCard('en', card.id);
+    expect(sources('en')).toEqual(['hello']);
+
+    const result = await store.restoreCard('en', card);
+
+    expect(result).toEqual({ success: true, value: card });
+    expect(sources('en')).toEqual(['hello', 'bye']);
+
+    await store.sync();
+
+    expect(backend.decks.en.cards.map((item) => item.id)).toEqual([
+      'c-hello',
+      'c-bye',
+    ]);
+  });
+
   it('does not change anything when updating a missing card', async () => {
     backend.decks.en = serializeDeck(makeDeck('en', ['hello']));
     await start();

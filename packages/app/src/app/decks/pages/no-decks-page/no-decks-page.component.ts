@@ -2,9 +2,9 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslocoModule } from '@jsverse/transloco';
 import { GoogleLanguage } from '@vocably/model';
-import { getLastLanguage } from '../../../../deckStorage';
 import { HeaderComponent } from '../../../header/header.component';
 import { DeckListStoreService } from '../../deck-list-store.service';
+import { DecksStoreService } from '../../decks-store.service';
 
 @Component({
   selector: 'app-no-decks-page',
@@ -15,13 +15,14 @@ import { DeckListStoreService } from '../../deck-list-store.service';
 export class NoDecksPageComponent implements OnInit {
   constructor(
     deckListStore: DeckListStoreService,
+    decksStore: DecksStoreService,
     router: Router,
     route: ActivatedRoute
   ) {
     const decks = deckListStore.decks$.value;
 
     if (decks.length > 0) {
-      const lastLanguage = getLastLanguage();
+      const lastLanguage = decksStore.snapshot.selectedLanguage;
       const language =
         lastLanguage && decks.includes(lastLanguage as GoogleLanguage)
           ? lastLanguage

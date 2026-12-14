@@ -23,7 +23,6 @@ import {
 import { createLock } from './lock';
 import { DecksStorage } from './storage';
 import {
-  applyTransformation,
   applyTransformations,
   LanguageDeckTransformation,
 } from './transformations';
@@ -81,6 +80,10 @@ export type DecksStore = {
   storeDeck: (container: LanguageContainerDeck) => Promise<Result<unknown>>;
 
   addCard: (language: string, card: SrsCard) => Promise<Result<CardItem>>;
+  // Adds many cards with a single storage write, e.g. for an import.
+  addCards: (language: string, cards: SrsCard[]) => Promise<Result<CardItem[]>>;
+  // Puts a removed card back with its original id.
+  restoreCard: (language: string, card: CardItem) => Promise<Result<CardItem>>;
   updateCard: (
     language: string,
     id: string,
@@ -507,13 +510,13 @@ export const createDecksStore = ({
     });
   };
 
-  // Applies a transformation to the local deck and, for signed-in users,
-  // queues it for the server.
+  // Applies transformations to the local deck and, for signed-in users,
+  // queues them for the server.
   const transform = async (
     language: string,
-    createTransformation: (
+    createTransformations: (
       deck: LanguageDeck
-    ) => Result<LanguageDeckTransformation>
+    ) => Result<LanguageDeckTransformation[]>
   ): Promise<Result<LanguageDeck>> => {
     const result = await exclusive(async () => {
       const identity = await currentIdentity();
@@ -521,20 +524,20 @@ export const createDecksStore = ({
         snapshot.decks[language] ??
         createDefaultLanguageContainerDeck(language);
 
-      const transformationResult = createTransformation(container.deck);
-      if (!transformationResult.success) {
-        return transformationResult;
+      const transformationsResult = createTransformations(container.deck);
+      if (!transformationsResult.success) {
+        return transformationsResult;
       }
-      const transformation = transformationResult.value;
+      const transformations = transformationsResult.value;
 
       // `applyTransformation` changes the arrays it gets.
-      const deck = applyTransformation(
+      const deck = applyTransformations(
         {
           ...container.deck,
           cards: [...container.deck.cards],
           tags: [...container.deck.tags],
         },
-        transformation
+        transformations
       );
 
       const commitResult = await commitDecks(identity, {
@@ -550,7 +553,7 @@ export const createDecksStore = ({
       if (identity.type === 'user') {
         queue = {
           ...queue,
-          [language]: [...(queue[language] ?? []), transformation],
+          [language]: [...(queue[language] ?? []), ...transformations],
         };
         await persistQueue(identity);
       }
@@ -652,10 +655,44 @@ export const createDecksStore = ({
     let cardItem: CardItem | undefined;
     const result = await transform(language, (deck) => {
       cardItem = makeCreate([...deck.cards])(card);
-      return ok({ type: 'addCard', card: cardItem });
+      return ok([{ type: 'addCard', card: cardItem }]);
     });
 
     return result.success ? ok(cardItem!) : result;
+  };
+
+  const addCards = async (
+    language: string,
+    cards: SrsCard[]
+  ): Promise<Result<CardItem[]>> => {
+    let cardItems: CardItem[] = [];
+    const result = await transform(language, (deck) => {
+      const create = makeCreate([...deck.cards]);
+      cardItems = cards.map((card) => create(card));
+      return ok(
+        cardItems.map(
+          (card): LanguageDeckTransformation => ({
+            type: 'addCard',
+            card,
+          })
+        )
+      );
+    });
+
+    return result.success ? ok(cardItems) : result;
+  };
+
+  const restoreCard = async (
+    language: string,
+    card: CardItem
+  ): Promise<Result<CardItem>> => {
+    const result = await transform(language, () =>
+      ok([{ type: 'addCard', card }])
+    );
+
+    return result.success
+      ? ok(result.value.cards.find((item) => item.id === card.id)!)
+      : result;
   };
 
   const updateCard = async (
@@ -665,7 +702,7 @@ export const createDecksStore = ({
   ): Promise<Result<CardItem>> => {
     const result = await transform(language, (deck) =>
       deck.cards.some((card) => card.id === id)
-        ? ok({ type: 'updateCard', id, data })
+        ? ok([{ type: 'updateCard', id, data }])
         : fail(`Unable to find card with id ${id}`)
     );
 
@@ -675,7 +712,7 @@ export const createDecksStore = ({
   };
 
   const removeCard = (language: string, id: string) =>
-    transform(language, () => ok({ type: 'removeCard', id }));
+    transform(language, () => ok([{ type: 'removeCard', id }]));
 
   const addTag = async (
     language: string,
@@ -684,7 +721,7 @@ export const createDecksStore = ({
     let tagItem: TagItem | undefined;
     const result = await transform(language, (deck) => {
       tagItem = makeCreate([...deck.tags])(tag);
-      return ok({ type: 'addTag', tag: tagItem });
+      return ok([{ type: 'addTag', tag: tagItem }]);
     });
 
     return result.success ? ok(tagItem!) : result;
@@ -697,7 +734,7 @@ export const createDecksStore = ({
   ): Promise<Result<TagItem>> => {
     const result = await transform(language, (deck) =>
       deck.tags.some((tag) => tag.id === id)
-        ? ok({ type: 'updateTag', id, data })
+        ? ok([{ type: 'updateTag', id, data }])
         : fail(`Unable to find tag with id ${id}`)
     );
 
@@ -707,10 +744,10 @@ export const createDecksStore = ({
   };
 
   const removeTag = (language: string, id: string) =>
-    transform(language, () => ok({ type: 'removeTag', id }));
+    transform(language, () => ok([{ type: 'removeTag', id }]));
 
   const updateSettings = (language: string, settings: DeckSettings) =>
-    transform(language, () => ok({ type: 'updateSettings', data: settings }));
+    transform(language, () => ok([{ type: 'updateSettings', data: settings }]));
 
   return {
     subscribe: (listener) => {
@@ -730,6 +767,8 @@ export const createDecksStore = ({
     selectLanguage,
     storeDeck,
     addCard,
+    addCards,
+    restoreCard,
     updateCard,
     removeCard,
     addTag,

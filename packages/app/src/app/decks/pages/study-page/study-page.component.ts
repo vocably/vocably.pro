@@ -45,8 +45,8 @@ import { AuthService } from '../../../auth/auth.service';
 import { getStudySettings } from '../../../../study-settings';
 import { cloneDeep, shuffle } from 'lodash-es';
 import { analysisItemToCardItem } from '../../../../analysisItemToCardItem';
-import { getLanguageTagStorage } from '../../../../tagsStorage';
-import { filterByTags } from '../../../../filterByTags';
+import { filterByTags, getTagFilter } from '../../../../filterByTags';
+import { DecksStoreService } from '../../decks-store.service';
 
 @Component({
   selector: 'app-study-page',
@@ -160,6 +160,7 @@ export class StudyPageComponent implements OnInit, OnDestroy {
   constructor(
     private deckStore: DeckStoreService,
     private deckService: DeckService,
+    private decksStore: DecksStoreService,
     private dialog: MatDialog,
     private authService: AuthService,
     private route: ActivatedRoute,
@@ -248,7 +249,10 @@ export class StudyPageComponent implements OnInit, OnDestroy {
 
   private filteredDeckCards(): CardItem[] {
     const deck = this.deckStore.deck$.value;
-    return filterByTags(deck.cards, getLanguageTagStorage(deck.language));
+    return filterByTags(
+      deck.cards,
+      getTagFilter(this.decksStore.container(deck.language))
+    );
   }
 
   private updateHasCardsLeftForToday() {
