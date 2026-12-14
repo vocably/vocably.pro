@@ -76,7 +76,13 @@ export const applyTransformation = (
   }
 
   if (transformation.type === 'addTag') {
-    deck.tags.push(transformation.tag);
+    // A sync cut off before the queue was saved replays its transformations.
+    const tagAlreadyExists = deck.tags.some(
+      (t) => t.id === transformation.tag.id
+    );
+    if (!tagAlreadyExists) {
+      deck.tags.push(transformation.tag);
+    }
   }
 
   if (transformation.type === 'updateTag') {

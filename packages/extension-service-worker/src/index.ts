@@ -6,15 +6,13 @@ import {
   analyze,
   configureApi,
   explain,
-  loadLanguageDeck,
   postOnboardingAction,
   publicAnalyze,
   publicAnalyzeUnitsOfSpeech,
   publicExplain,
-  saveLanguageDeck,
   tts,
 } from '@vocably/api';
-import { isItem, makeCreate, makeDelete, makeUpdate } from '@vocably/crud';
+import { isItem } from '@vocably/crud';
 import {
   onAddCardRequest,
   onAnalyzeRequest,
@@ -67,6 +65,7 @@ import {
 import {
   Analysis,
   AnalyzePayload,
+  CardItem,
   Facility,
   isCardItem,
   isEligibleForTrial,
@@ -74,6 +73,8 @@ import {
   mapUserAttributes,
   Platform,
   Result,
+  TagItem,
+  TranslationCards,
 } from '@vocably/model';
 import {
   analysisToTranslationCards,
@@ -92,7 +93,13 @@ import {
 import { browserEnv, hasOffscreen } from './browserEnv';
 import { getCardsLimit } from './getCardsLimit';
 import { getUserAttributes } from './getUserAttributes';
-import { addLanguage, getUserLanguages, removeLanguage } from './languageList';
+import {
+  getLocalDeck,
+  getStoreWithDeck,
+  refreshLanguage,
+  syncDecks,
+} from './decksStore';
+import { addLanguage, getUserLanguages } from './languageList';
 import { getLastUsedTagsIds, saveLastUsedTagsIds } from './lastUsedTagsIds';
 import { getLocationLanguage, storeLocationLanguage } from './locationLanguage';
 import {
@@ -194,6 +201,13 @@ export const registerServiceWorker = (
       return;
     }
 
+    // Runs on every start of the worker: pushes the changes a stopped worker
+    // left in the queue.
+    syncDecks().catch((error) => {
+      console.error('Syncing the decks failed', error);
+      posthog.capture('extension-decks-sync-error', { error: String(error) });
+    });
+
     const facility: Facility =
       registerServiceWorkerOptions.facility === 'ios-safari'
         ? 'ios-safari-extension'
@@ -267,7 +281,7 @@ export const registerServiceWorker = (
         analyze({
           ...analyzePayload,
         }),
-        loadLanguageDeck(analyzePayload.sourceLanguage),
+        refreshLanguage(analyzePayload.sourceLanguage),
       ]);
     }
 
@@ -285,7 +299,7 @@ export const registerServiceWorker = (
 
     return [
       analysisResult,
-      await loadLanguageDeck(analysisResult.value.sourceLanguage),
+      await refreshLanguage(analysisResult.value.sourceLanguage),
     ];
   };
 
@@ -374,48 +388,76 @@ export const registerServiceWorker = (
     }
   });
 
-  onRemoveCardRequest(async (sendResponse, payload) => {
-    const getLanguageDeckResult = await loadLanguageDeck(
-      payload.translationCards.sourceLanguage
-    );
+  const notSignedIn: Result<never> = {
+    success: false,
+    errorCode: 'AUTH_UNABLE_TO_GET_USER_SESSION',
+    reason: 'The collection can only be changed by a signed in user.',
+  };
 
-    if (getLanguageDeckResult.success === false) {
-      return sendResponse(getLanguageDeckResult);
+  const tagOperationError = (reason: string, payload: unknown) => ({
+    success: false as const,
+    errorCode: 'EXTENSION_UNABLE_TO_COMPLETE_TAG_OPERATION',
+    reason,
+    extra: { payload },
+  });
+
+  // Answers a card or tag change with the local deck, which already has it.
+  // The store pushes the change to the server in the background.
+  const withDeck = async (
+    translationCards: TranslationCards,
+    result: Result<unknown>
+  ): Promise<Result<TranslationCards>> => {
+    if (result.success === false) {
+      return result;
     }
 
-    makeDelete(getLanguageDeckResult.value.cards)(payload.card.id);
-
-    const saveLanguageDeckResult = await saveLanguageDeck(
-      getLanguageDeckResult.value
-    );
-
-    if (saveLanguageDeckResult.success === false) {
-      return sendResponse(saveLanguageDeckResult);
-    }
-
-    return sendResponse({
+    return {
       success: true,
       value: {
-        ...payload.translationCards,
-        deck: getLanguageDeckResult.value,
+        ...translationCards,
+        deck: await getLocalDeck(translationCards.sourceLanguage),
       },
-    });
+    };
+  };
+
+  const findCard = (
+    store: Awaited<ReturnType<typeof getStoreWithDeck>>,
+    language: string,
+    cardId: string
+  ): CardItem | undefined =>
+    store
+      .getSnapshot()
+      .decks[language]?.deck.cards.find((card) => card.id === cardId);
+
+  onRemoveCardRequest(async (sendResponse, payload) => {
+    if (!(await isSignedIn())) {
+      return sendResponse(notSignedIn);
+    }
+
+    const language = payload.translationCards.sourceLanguage;
+    const store = await getStoreWithDeck(language);
+
+    return sendResponse(
+      await withDeck(
+        payload.translationCards,
+        await store.removeCard(language, payload.card.id)
+      )
+    );
   });
 
   onAddCardRequest(async (sendResponse, payload) => {
-    const getLanguageDeckResult = await loadLanguageDeck(
-      payload.translationCards.sourceLanguage
-    );
-
     posthog.capture('addCard', {
       ...payload.card.data,
     });
 
-    if (getLanguageDeckResult.success === false) {
-      return sendResponse(getLanguageDeckResult);
+    if (!(await isSignedIn())) {
+      return sendResponse(notSignedIn);
     }
 
-    const tagMap = buildTagMap(getLanguageDeckResult.value.tags);
+    const language = payload.translationCards.sourceLanguage;
+    const store = await getStoreWithDeck(language);
+
+    const tagMap = buildTagMap((await getLocalDeck(language)).tags);
     const lastUsedTagsIds = await getLastUsedTagsIds();
 
     const tags = uniq(lastUsedTagsIds)
@@ -424,32 +466,20 @@ export const registerServiceWorker = (
 
     await saveLastUsedTagsIds(tags.map((t) => t.id));
 
-    makeCreate(getLanguageDeckResult.value.cards)({
-      ...createSrsItem(),
-      ...payload.card.data,
-      tags,
-    });
-
-    const saveLanguageDeckResult = await saveLanguageDeck(
-      getLanguageDeckResult.value
+    return sendResponse(
+      await withDeck(
+        payload.translationCards,
+        await store.addCard(language, {
+          ...createSrsItem(),
+          ...payload.card.data,
+          tags,
+        })
+      )
     );
-
-    if (saveLanguageDeckResult.success === false) {
-      return sendResponse(saveLanguageDeckResult);
-    }
-
-    return sendResponse({
-      success: true,
-      value: {
-        ...payload.translationCards,
-        deck: getLanguageDeckResult.value,
-      },
-    });
   });
 
   onListLanguagesRequest(async (sendResponse) => {
-    // Nothing to list without a collection. The cache is left alone, so the
-    // real list is fetched once the user signs in.
+    // Nothing to list without a collection.
     if (!(await isSignedIn())) {
       return sendResponse({ success: true, value: [] });
     }
@@ -458,7 +488,7 @@ export const registerServiceWorker = (
   });
 
   onLoadLanguageDeck(async (sendResponse, language) =>
-    sendResponse(await loadLanguageDeck(language))
+    sendResponse(await refreshLanguage(language))
   );
 
   onAnalyticsCapture(async (sendResponse, { event, properties }) => {
@@ -694,209 +724,146 @@ export const registerServiceWorker = (
       );
     }
 
-    const languageDeckResult = await loadLanguageDeck(
-      payload.translationCards.sourceLanguage
+    if (!(await isSignedIn())) {
+      return sendResponse(notSignedIn);
+    }
+
+    const language = payload.translationCards.sourceLanguage;
+    const store = await getStoreWithDeck(language);
+
+    return sendResponse(
+      await withDeck(
+        payload.translationCards,
+        await store.updateCard(language, payload.card.id, payload.data)
+      )
     );
-
-    if (languageDeckResult.success === false) {
-      return sendResponse(languageDeckResult);
-    }
-
-    const updateResult = makeUpdate(languageDeckResult.value.cards)(
-      payload.card.id,
-      payload.data
-    );
-
-    if (updateResult.success === false) {
-      return sendResponse(updateResult);
-    }
-
-    const saveResult = await saveLanguageDeck(languageDeckResult.value);
-
-    if (saveResult.success === false) {
-      return sendResponse(saveResult);
-    }
-
-    return sendResponse({
-      success: true,
-      value: {
-        ...payload.translationCards,
-        deck: languageDeckResult.value,
-      },
-    });
   });
 
   onAttachTag(async (sendResponse, payload) => {
-    const languageDeckResult = await loadLanguageDeck(
-      payload.translationCards.sourceLanguage
-    );
+    if (!(await isSignedIn())) {
+      return sendResponse(notSignedIn);
+    }
 
-    if (languageDeckResult.success === false) {
-      return sendResponse(languageDeckResult);
+    const language = payload.translationCards.sourceLanguage;
+    const store = await getStoreWithDeck(language);
+
+    const card = findCard(store, language, payload.cardId);
+    if (card === undefined) {
+      return sendResponse(
+        tagOperationError(
+          `Unable to find card with ID ${payload.cardId}`,
+          payload
+        )
+      );
     }
 
     const tagCandidate = payload.tag;
-    const tagItem = isItem(tagCandidate)
-      ? languageDeckResult.value.tags.find((t) => t.id === tagCandidate.id)
-      : makeCreate(languageDeckResult.value.tags)(tagCandidate.data);
+    let tagItem: TagItem | undefined;
+
+    if (isItem(tagCandidate)) {
+      tagItem = (await getLocalDeck(language)).tags.find(
+        (t) => t.id === tagCandidate.id
+      );
+    } else {
+      const addTagResult = await store.addTag(language, tagCandidate.data);
+      if (addTagResult.success === false) {
+        return sendResponse(addTagResult);
+      }
+      tagItem = addTagResult.value;
+    }
 
     if (tagItem === undefined) {
-      return sendResponse({
-        success: false,
-        errorCode: 'EXTENSION_UNABLE_TO_COMPLETE_TAG_OPERATION',
-        reason: `Unable to find tag in the collection`,
-        extra: {
-          payload,
-        },
-      });
+      return sendResponse(
+        tagOperationError('Unable to find tag in the collection', payload)
+      );
     }
 
-    const card = languageDeckResult.value.cards.find(
-      (c) => c.id === payload.cardId
+    // The card is read again: adding the tag has replaced the deck.
+    const tags = findCard(store, language, payload.cardId)?.data.tags ?? [];
+    const newTags = tags.some((t) => t.id === tagItem!.id)
+      ? tags
+      : [...tags, tagItem];
+
+    await saveLastUsedTagsIds(newTags.map((t) => t.id));
+
+    return sendResponse(
+      await withDeck(
+        payload.translationCards,
+        await store.updateCard(language, payload.cardId, { tags: newTags })
+      )
     );
-
-    if (card === undefined) {
-      return sendResponse({
-        success: false,
-        errorCode: 'EXTENSION_UNABLE_TO_COMPLETE_TAG_OPERATION',
-        reason: `Unable to find card with ID ${payload.cardId}`,
-        extra: {
-          payload,
-        },
-      });
-    }
-
-    if (!card.data.tags.some((t) => t.id === tagItem.id)) {
-      card.data.tags.push(tagItem);
-    }
-
-    await saveLastUsedTagsIds(card.data.tags.map((t) => t.id));
-
-    const saveResult = await saveLanguageDeck(languageDeckResult.value);
-
-    if (saveResult.success === false) {
-      return sendResponse(saveResult);
-    }
-
-    return sendResponse({
-      success: true,
-      value: {
-        ...payload.translationCards,
-        deck: languageDeckResult.value,
-      },
-    });
   });
 
   onDetachTag(async (sendResponse, payload) => {
-    const languageDeckResult = await loadLanguageDeck(
-      payload.translationCards.sourceLanguage
-    );
-
-    if (languageDeckResult.success === false) {
-      return sendResponse(languageDeckResult);
+    if (!(await isSignedIn())) {
+      return sendResponse(notSignedIn);
     }
 
-    const card = languageDeckResult.value.cards.find(
-      (c) => c.id === payload.cardId
-    );
+    const language = payload.translationCards.sourceLanguage;
+    const store = await getStoreWithDeck(language);
 
+    const card = findCard(store, language, payload.cardId);
     if (card === undefined) {
-      return sendResponse({
-        success: false,
-        errorCode: 'EXTENSION_UNABLE_TO_COMPLETE_TAG_OPERATION',
-        reason: `Unable to find card with ID ${payload.cardId}`,
-        extra: {
-          payload,
-        },
-      });
+      return sendResponse(
+        tagOperationError(
+          `Unable to find card with ID ${payload.cardId}`,
+          payload
+        )
+      );
     }
 
-    card.data.tags = card.data.tags.filter((t) => t.id !== payload.tag.id);
+    const tags = card.data.tags.filter((t) => t.id !== payload.tag.id);
 
-    await saveLastUsedTagsIds(card.data.tags.map((t) => t.id));
+    await saveLastUsedTagsIds(tags.map((t) => t.id));
 
-    const saveResult = await saveLanguageDeck(languageDeckResult.value);
-
-    if (saveResult.success === false) {
-      return sendResponse(saveResult);
-    }
-
-    return sendResponse({
-      success: true,
-      value: {
-        ...payload.translationCards,
-        deck: languageDeckResult.value,
-      },
-    });
+    return sendResponse(
+      await withDeck(
+        payload.translationCards,
+        await store.updateCard(language, payload.cardId, { tags })
+      )
+    );
   });
 
   onUpdateTag(async (sendResponse, payload) => {
-    const languageDeckResult = await loadLanguageDeck(
-      payload.translationCards.sourceLanguage
+    if (!(await isSignedIn())) {
+      return sendResponse(notSignedIn);
+    }
+
+    const language = payload.translationCards.sourceLanguage;
+    const store = await getStoreWithDeck(language);
+
+    // The tag copies on the cards are updated along with it.
+    return sendResponse(
+      await withDeck(
+        payload.translationCards,
+        await store.updateTag(language, payload.tag.id, payload.tag.data)
+      )
     );
-
-    if (languageDeckResult.success === false) {
-      return sendResponse(languageDeckResult);
-    }
-
-    const updateResult = makeUpdate(languageDeckResult.value.tags)(
-      payload.tag.id,
-      payload.tag.data
-    );
-
-    if (updateResult.success === false) {
-      return sendResponse(updateResult);
-    }
-
-    const saveResult = await saveLanguageDeck(languageDeckResult.value);
-
-    if (saveResult.success === false) {
-      return sendResponse(saveResult);
-    }
-
-    return sendResponse({
-      success: true,
-      value: {
-        ...payload.translationCards,
-        deck: languageDeckResult.value,
-      },
-    });
   });
 
   onDeleteTag(async (sendResponse, payload) => {
-    const languageDeckResult = await loadLanguageDeck(
-      payload.translationCards.sourceLanguage
+    if (!(await isSignedIn())) {
+      return sendResponse(notSignedIn);
+    }
+
+    const language = payload.translationCards.sourceLanguage;
+    const store = await getStoreWithDeck(language);
+
+    if (
+      !(await getLocalDeck(language)).tags.some((t) => t.id === payload.tag.id)
+    ) {
+      return sendResponse(
+        tagOperationError('Unable to find tag in the collection', payload)
+      );
+    }
+
+    // The tag is removed from the cards as well.
+    return sendResponse(
+      await withDeck(
+        payload.translationCards,
+        await store.removeTag(language, payload.tag.id)
+      )
     );
-
-    if (languageDeckResult.success === false) {
-      return sendResponse(languageDeckResult);
-    }
-
-    const deleteResult = makeDelete(languageDeckResult.value.tags)(
-      payload.tag.id
-    );
-
-    if (deleteResult.success === false) {
-      return sendResponse(deleteResult);
-    }
-
-    languageDeckResult.value.cards.forEach((card) => {
-      card.data.tags = card.data.tags.filter((t) => t.id !== payload.tag.id);
-    });
-
-    const saveResult = await saveLanguageDeck(languageDeckResult.value);
-
-    if (saveResult.success === false) {
-      return sendResponse(saveResult);
-    }
-
-    return sendResponse({
-      success: true,
-      value: {
-        ...payload.translationCards,
-        deck: languageDeckResult.value,
-      },
-    });
   });
 
   onGetLanguagePairs(async (sendResponse) => {

@@ -1,57 +1,32 @@
-import { listLanguages } from '@vocably/api';
 import { GoogleLanguage, Result } from '@vocably/model';
+import { uniq } from 'lodash-es';
+import { getDecksStore } from './decksStore';
 
-let cache: {
-  readonly timestamp: number;
-  readonly list: GoogleLanguage[];
-} = {
-  timestamp: 0,
-  list: [],
-};
+// The languages translated from while the worker runs, the way the server
+// list used to pick them up. A language without cards has no local deck.
+let translatedLanguages: GoogleLanguage[] = [];
 
 export const getUserLanguages = async (): Promise<Result<GoogleLanguage[]>> => {
-  const currentTimestamp = new Date().getTime();
-  if (cache.timestamp > currentTimestamp) {
-    return {
-      success: true,
-      value: cache.list,
-    };
+  const store = await getDecksStore();
+
+  if (Object.keys(store.getSnapshot().decks).length === 0) {
+    await store.refresh().catch((error) => {
+      console.error('Refreshing the decks failed', error);
+    });
   }
-
-  const result = await listLanguages().catch((error) => {
-    console.error('List languages error', error);
-    throw error;
-  });
-
-  if (result.success === false) {
-    return result;
-  }
-
-  const hour = 60 * 60 * 1000;
-  cache = {
-    timestamp: currentTimestamp + hour,
-    list: result.value as GoogleLanguage[],
-  };
 
   return {
     success: true,
-    value: cache.list,
-  };
-};
-
-export const removeLanguage = (toBeRemoved: GoogleLanguage) => {
-  cache = {
-    ...cache,
-    list: cache.list.filter((language) => language !== toBeRemoved),
+    value: uniq([
+      ...(Object.keys(store.getSnapshot().decks) as GoogleLanguage[]),
+      ...translatedLanguages,
+    ]),
   };
 };
 
 export const addLanguage = (toBeAdded: GoogleLanguage) => {
-  cache = {
-    ...cache,
-    list: [
-      ...cache.list.filter((language) => language !== toBeAdded),
-      toBeAdded,
-    ],
-  };
+  translatedLanguages = [
+    ...translatedLanguages.filter((language) => language !== toBeAdded),
+    toBeAdded,
+  ];
 };

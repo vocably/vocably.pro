@@ -47,6 +47,19 @@ const tagTitlesOf = (deck: LanguageDeck, cardId: string) =>
     .data.tags.map((tag) => tag.data.title);
 
 describe('applyTransformations', () => {
+  it('ignores a tag that is already in the deck when replaying "addTag"', () => {
+    const deck = applyTransformations(makeDeck(), [
+      { type: 'addTag', tag: makeTag('t-home', 'home') },
+      { type: 'addTag', tag: makeTag('t-home', 'home') },
+    ]);
+
+    expect(deck.tags.map((tag) => tag.id)).toEqual([
+      't-travel',
+      't-food',
+      't-home',
+    ]);
+  });
+
   it('ignores a card that is already in the deck when replaying "addCard"', () => {
     const deck = applyTransformations(makeDeck(), [
       { type: 'addCard', card: makeCard('c-kaas', 'kaas') },
