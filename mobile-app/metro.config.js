@@ -13,6 +13,7 @@ const sharedPackages = [
   'sulna',
   'srs',
   'model-operations',
+  'decks',
 ];
 
 const buildSharedPackagePath = (package) =>

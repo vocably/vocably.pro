@@ -1,6 +1,6 @@
 import Foundation
 
-/// Swift port of mobile-app/src/deckTransformations.ts.
+/// Swift port of packages/decks/src/transformations.ts.
 ///
 /// A deck is `LanguageDeck` as JSON: `{language, cards: CardItem[], tags: TagItem[], settings?}`.
 /// A transformation is `LanguageDeckTransformation` as JSON, discriminated by `type`.

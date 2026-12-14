@@ -439,6 +439,11 @@ export class VocablyTranslation {
                   <i>{this.result.value.aiThinksItIs}</i>
                 </div>
               )}
+              {/*
+                The cards' events bubble out of this element under the same
+                names as its own, so each handler stops the original before
+                re-emitting it. Otherwise listeners get every event twice.
+              */}
               <vocably-translation-cards
                 cards={this.translationCards}
                 translationCards={this.result.value}
@@ -458,7 +463,10 @@ export class VocablyTranslation {
                 updateTag={this.updateTag}
                 deleteTag={this.deleteTag}
                 qualityVote={this.qualityVote}
-                onRemoveCard={(e) => this.removeCard.emit(e.detail)}
+                onRemoveCard={(e) => {
+                  e.stopPropagation();
+                  this.removeCard.emit(e.detail);
+                }}
                 onAddCard={(e) => {
                   e.stopPropagation();
                   this.addCard.emit(e.detail);
@@ -466,7 +474,10 @@ export class VocablyTranslation {
                 onAddCardIntent={(e) => {
                   this.cardToAdd = e.detail.card.data;
                 }}
-                onWatchMePaying={() => this.watchMePaying.emit()}
+                onWatchMePaying={(e) => {
+                  e.stopPropagation();
+                  this.watchMePaying.emit();
+                }}
                 onResultUpdated={(e) => {
                   this.result = e.detail;
                 }}
@@ -527,12 +538,21 @@ export class VocablyTranslation {
                       updateTag={this.updateTag}
                       deleteTag={this.deleteTag}
                       qualityVote={this.qualityVote}
-                      onRemoveCard={(e) => this.removeCard.emit(e.detail)}
-                      onAddCard={(e) => this.addCard.emit(e.detail)}
+                      onRemoveCard={(e) => {
+                        e.stopPropagation();
+                        this.removeCard.emit(e.detail);
+                      }}
+                      onAddCard={(e) => {
+                        e.stopPropagation();
+                        this.addCard.emit(e.detail);
+                      }}
                       onAddCardIntent={(e) => {
                         this.cardToAdd = e.detail.card.data;
                       }}
-                      onWatchMePaying={() => this.watchMePaying.emit()}
+                      onWatchMePaying={(e) => {
+                        e.stopPropagation();
+                        this.watchMePaying.emit();
+                      }}
                       onResultUpdated={(e) => {
                         this.result = e.detail;
                       }}

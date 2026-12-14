@@ -1,0 +1,28 @@
+{
+  "name": "@vocably/decks",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Local-first language decks with a queue of transformations synced to the server",
+  "main": "dist/commonjs/index.js",
+  "module": "dist/esm/index.js",
+  "types": "dist/esm/index.d.ts",
+  "scripts": {
+    "build": "tsc && tsc --project tsconfig.commonjs.json",
+    "watch-esm": "tsc --watch",
+    "watch-commonjs": "tsc --watch --project tsconfig.commonjs.json",
+    "start": "run-p watch*",
+    "test": "jest",
+    "decks": "npm start"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/vocably-pro/vocably.git"
+  },
+  "devDependencies": {
+    "@types/jest": "^29.5.0",
+    "fake-indexeddb": "^6.2.9",
+    "jest": "^29.7.0",
+    "jest-cli": "^29.7.0",
+    "ts-jest": "^29.1.2"
+  }
+}

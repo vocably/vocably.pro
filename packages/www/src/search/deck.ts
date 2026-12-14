@@ -1,5 +1,5 @@
-import { loadLanguageDeck, saveLanguageDeck } from '@vocably/api';
-import { isItem, makeCreate, makeDelete, makeUpdate } from '@vocably/crud';
+import { isItem } from '@vocably/crud';
+import { DecksStore } from '@vocably/decks';
 import {
   AddCardPayload,
   AttachTagPayload,
@@ -9,6 +9,7 @@ import {
   LanguageDeck,
   RemoveCardPayload,
   Result,
+  TagItem,
   TranslationCards,
   UpdateCardPayload,
   UpdateTagPayload,
@@ -16,67 +17,74 @@ import {
 import { buildTagMap, updateDetachedCard } from '@vocably/model-operations';
 import { createSrsItem } from '@vocably/srs';
 import { uniq } from 'lodash-es';
+import { getDecksStore } from './decksStore';
 import { getLastUsedTagsIds, saveLastUsedTagsIds } from './lastUsedTags';
 
 /**
  * Card and tag operations for the website, ported from the extension's service
- * worker (`packages/extension-service-worker/src/index.ts`). The extension
- * wraps them in message passing only because its content script cannot reach
- * the network; the website calls them directly.
+ * worker (`packages/extension-service-worker/src/index.ts`).
  *
- * There is no per card endpoint: the backend stores one document per language,
- * so every operation loads the whole deck, mutates it, and saves it back. Like
- * the extension, this is last writer wins across devices.
+ * They run on the local-first deck store (`./decksStore`): a change is applied
+ * to the deck on the device right away and queued for the server, where it is
+ * saved in the background. A change that fails to reach the server stays
+ * queued and goes with the next search.
  */
 
-type Mutation = (deck: LanguageDeck) => Result<unknown> | void;
+export const getLocalDeck = (
+  store: DecksStore,
+  language: string
+): LanguageDeck | undefined => store.getSnapshot().decks[language]?.deck;
 
-const mutateDeck = async (
+/**
+ * `vocably-translation` re-renders from the deck it is handed back, which is
+ * how a freshly added card turns into a removable one.
+ */
+const withLocalDeck = (
+  store: DecksStore,
+  translationCards: TranslationCards
+): TranslationCards => {
+  const deck = getLocalDeck(store, translationCards.sourceLanguage);
+
+  return deck ? { ...translationCards, deck } : translationCards;
+};
+
+const run = async (
   translationCards: TranslationCards,
-  mutate: Mutation
+  change: (store: DecksStore, language: string) => Promise<Result<unknown>>
 ): Promise<Result<TranslationCards>> => {
-  const deckResult = await loadLanguageDeck(translationCards.sourceLanguage);
+  const store = await getDecksStore();
+  const result = await change(store, translationCards.sourceLanguage);
 
-  if (deckResult.success === false) {
-    return deckResult;
+  if (result.success === false) {
+    return result;
   }
 
-  const mutationResult = mutate(deckResult.value);
-
-  if (mutationResult && mutationResult.success === false) {
-    return mutationResult;
-  }
-
-  const saveResult = await saveLanguageDeck(deckResult.value);
-
-  if (saveResult.success === false) {
-    return saveResult;
-  }
-
-  // `vocably-translation` re-renders from the deck it is handed back, which is
-  // how a freshly added card turns into a removable one.
   return {
     success: true,
-    value: {
-      ...translationCards,
-      deck: deckResult.value,
-    },
+    value: withLocalDeck(store, translationCards),
   };
 };
+
+const tagOperationError = (reason: string, extra: unknown): Result<never> => ({
+  success: false,
+  errorCode: 'UNABLE_TO_COMPLETE_TAG_OPERATION',
+  reason,
+  extra,
+});
 
 export const addCard = ({
   translationCards,
   card,
 }: AddCardPayload): Promise<Result<TranslationCards>> =>
-  mutateDeck(translationCards, (deck) => {
-    const tagMap = buildTagMap(deck.tags);
+  run(translationCards, (store, language) => {
+    const tagMap = buildTagMap(getLocalDeck(store, language)?.tags ?? []);
     const tags = uniq(getLastUsedTagsIds())
       .filter((tagId) => tagMap[tagId])
       .map((tagId) => tagMap[tagId]);
 
     saveLastUsedTagsIds(tags.map((tag) => tag.id));
 
-    makeCreate(deck.cards)({
+    return store.addCard(language, {
       ...createSrsItem(),
       ...card.data,
       tags,
@@ -87,9 +95,9 @@ export const removeCard = ({
   translationCards,
   card,
 }: RemoveCardPayload): Promise<Result<TranslationCards>> =>
-  mutateDeck(translationCards, (deck) => {
-    makeDelete(deck.cards)(card.id);
-  });
+  run(translationCards, (store, language) =>
+    store.removeCard(language, card.id)
+  );
 
 export const updateCard = async (
   payload: UpdateCardPayload
@@ -102,8 +110,8 @@ export const updateCard = async (
     return updateDetachedCard({ ...payload, card });
   }
 
-  return mutateDeck(translationCards, (deck) =>
-    makeUpdate(deck.cards)(card.id, data)
+  return run(translationCards, (store, language) =>
+    store.updateCard(language, card.id, data)
   );
 };
 
@@ -112,38 +120,51 @@ export const attachTag = ({
   cardId,
   tag,
 }: AttachTagPayload): Promise<Result<TranslationCards>> =>
-  mutateDeck(translationCards, (deck) => {
-    // The tags menu sends an existing `TagItem` when a tag is picked, and a
-    // bare `{ data }` candidate when the user types a new one.
-    const tagItem = isItem(tag)
-      ? deck.tags.find((deckTag) => deckTag.id === tag.id)
-      : makeCreate(deck.tags)(tag.data);
-
-    if (tagItem === undefined) {
-      return {
-        success: false,
-        errorCode: 'UNABLE_TO_COMPLETE_TAG_OPERATION',
-        reason: 'Unable to find tag in the collection',
-        extra: { cardId, tag },
-      };
-    }
-
-    const card = deck.cards.find((deckCard) => deckCard.id === cardId);
+  run(translationCards, async (store, language) => {
+    const deck = getLocalDeck(store, language);
+    const card = deck?.cards.find((deckCard) => deckCard.id === cardId);
 
     if (card === undefined) {
-      return {
-        success: false,
-        errorCode: 'UNABLE_TO_COMPLETE_TAG_OPERATION',
-        reason: `Unable to find card with ID ${cardId}`,
-        extra: { cardId, tag },
-      };
+      return tagOperationError(`Unable to find card with ID ${cardId}`, {
+        cardId,
+        tag,
+      });
     }
 
-    if (!card.data.tags.some((cardTag) => cardTag.id === tagItem.id)) {
-      card.data.tags.push(tagItem);
+    // The tags menu sends an existing `TagItem` when a tag is picked, and a
+    // bare `{ data }` candidate when the user types a new one.
+    let tagItem: TagItem | undefined;
+
+    if (isItem(tag)) {
+      tagItem = deck?.tags.find((deckTag) => deckTag.id === tag.id);
+    } else {
+      const addTagResult = await store.addTag(language, tag.data);
+
+      if (addTagResult.success === false) {
+        return addTagResult;
+      }
+
+      tagItem = addTagResult.value;
     }
 
-    saveLastUsedTagsIds(card.data.tags.map((cardTag) => cardTag.id));
+    if (tagItem === undefined) {
+      return tagOperationError('Unable to find tag in the collection', {
+        cardId,
+        tag,
+      });
+    }
+
+    const tags = card.data.tags.some((cardTag) => cardTag.id === tagItem.id)
+      ? card.data.tags
+      : [...card.data.tags, tagItem];
+
+    saveLastUsedTagsIds(tags.map((cardTag) => cardTag.id));
+
+    if (tags === card.data.tags) {
+      return { success: true, value: null };
+    }
+
+    return store.updateCard(language, cardId, { tags });
   });
 
 export const detachTag = ({
@@ -151,59 +172,36 @@ export const detachTag = ({
   cardId,
   tag,
 }: DetachTagPayload): Promise<Result<TranslationCards>> =>
-  mutateDeck(translationCards, (deck) => {
-    const card = deck.cards.find((deckCard) => deckCard.id === cardId);
+  run(translationCards, async (store, language) => {
+    const card = getLocalDeck(store, language)?.cards.find(
+      (deckCard) => deckCard.id === cardId
+    );
 
     if (card === undefined) {
-      return {
-        success: false,
-        errorCode: 'UNABLE_TO_COMPLETE_TAG_OPERATION',
-        reason: `Unable to find card with ID ${cardId}`,
-        extra: { cardId, tag },
-      };
+      return tagOperationError(`Unable to find card with ID ${cardId}`, {
+        cardId,
+        tag,
+      });
     }
 
-    card.data.tags = card.data.tags.filter((cardTag) => cardTag.id !== tag.id);
+    const tags = card.data.tags.filter((cardTag) => cardTag.id !== tag.id);
 
-    saveLastUsedTagsIds(card.data.tags.map((cardTag) => cardTag.id));
+    saveLastUsedTagsIds(tags.map((cardTag) => cardTag.id));
+
+    return store.updateCard(language, cardId, { tags });
   });
 
+// The store renames and removes the copies of the tag the cards carry too.
 export const updateTag = ({
   translationCards,
   tag,
 }: UpdateTagPayload): Promise<Result<TranslationCards>> =>
-  mutateDeck(translationCards, (deck) => {
-    const updateResult = makeUpdate(deck.tags)(tag.id, tag.data);
-
-    if (updateResult.success === false) {
-      return updateResult;
-    }
-
-    // Cards carry their own copy of each tag, so a rename has to reach them
-    // too, the way the mobile app's `applyTransformation` does. The extension's
-    // own handler skips this and leaves the old title on the card until the
-    // deck is reloaded.
-    deck.cards.forEach((card) => {
-      card.data.tags = card.data.tags.map((cardTag) =>
-        cardTag.id === tag.id ? updateResult.value : cardTag
-      );
-    });
-  });
+  run(translationCards, (store, language) =>
+    store.updateTag(language, tag.id, tag.data)
+  );
 
 export const deleteTag = ({
   translationCards,
   tag,
 }: DeleteTagPayload): Promise<Result<TranslationCards>> =>
-  mutateDeck(translationCards, (deck) => {
-    const deleteResult = makeDelete(deck.tags)(tag.id);
-
-    if (deleteResult.success === false) {
-      return deleteResult;
-    }
-
-    deck.cards.forEach((card) => {
-      card.data.tags = card.data.tags.filter(
-        (cardTag) => cardTag.id !== tag.id
-      );
-    });
-  });
+  run(translationCards, (store, language) => store.removeTag(language, tag.id));

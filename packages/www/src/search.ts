@@ -7,6 +7,7 @@ import {
   AnalyzePayload,
   GoogleLanguage,
   isGoogleLanguage,
+  LanguageDeck,
   languageList,
   RemoveCardPayload,
   Result,
@@ -21,17 +22,18 @@ import { searchConfig } from './constants';
 
 import posthog from 'posthog-js';
 import { captureQualityVote, initPosthog } from './posthog';
-import { loadLanguageDeck } from '@vocably/api';
 import { analysisToTranslationCards } from '@vocably/model-operations';
 import {
   addCard,
   attachTag,
   deleteTag,
   detachTag,
+  getLocalDeck,
   removeCard,
   updateCard,
   updateTag,
 } from './search/deck';
+import { getDecksStore } from './search/decksStore';
 import { getCardsLimit } from './search/cardsLimit';
 import { configureDeckApi, isLoggedIn, onSignedIn } from './user';
 
@@ -337,6 +339,32 @@ const wireTranslation = (translation: HTMLVocablyTranslationElement) => {
     translation.hideActions = false;
   };
 
+  // A new search may have replaced the result while the deck was loading.
+  const applyDeck = (deck: LanguageDeck) => {
+    const currentResult = translation.result;
+
+    if (
+      !currentResult ||
+      currentResult.success === false ||
+      currentResult.value.sourceLanguage !== deck.language
+    ) {
+      return;
+    }
+
+    translation.result = {
+      success: true,
+      value: {
+        ...currentResult.value,
+        deck,
+      },
+    };
+  };
+
+  /**
+   * Syncs the collection of the searched language, and only that one, with
+   * the server on every search. The copy kept on the device is shown first,
+   * so the buttons don't wait for the network when it is there.
+   */
   const loadDeck = async () => {
     await configureDeckApi();
 
@@ -352,31 +380,34 @@ const wireTranslation = (translation: HTMLVocablyTranslationElement) => {
       return;
     }
 
-    const [deckResult, cardsLimit] = await Promise.all([
-      loadLanguageDeck(result.value.sourceLanguage),
-      getCardsLimit(),
-    ]);
+    const language = result.value.sourceLanguage;
+    const store = await getDecksStore();
 
+    // Pushes the changes still queued on the device, then loads the deck.
+    const refreshing = store.refreshLanguage(language).catch(
+      (error): Result<LanguageDeck> => ({
+        success: false,
+        reason: 'Unable to refresh the deck.',
+        extra: error,
+      })
+    );
+    const cardsLimit = await getCardsLimit();
     translation.cardsLimit = cardsLimit;
+
+    const localDeck = getLocalDeck(store, language);
+
+    if (localDeck) {
+      applyDeck(localDeck);
+      await showActions();
+    }
+
+    const deckResult = await refreshing;
 
     if (deckResult.success === false) {
       return;
     }
 
-    // A new search may have replaced the result while the deck was loading.
-    const currentResult = translation.result;
-
-    if (!currentResult || currentResult.success === false) {
-      return;
-    }
-
-    translation.result = {
-      success: true,
-      value: {
-        ...currentResult.value,
-        deck: deckResult.value,
-      },
-    };
+    applyDeck(deckResult.value);
   };
 
   isLoggedIn().then(async (result) => {

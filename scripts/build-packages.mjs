@@ -15,6 +15,7 @@ const packages = [
   'browser-i18n',
   'webpack',
   'api',
+  'decks',
   'lambda-shared',
   'analyze',
   'browser',

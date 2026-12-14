@@ -1,6 +1,6 @@
 import { CardItem, LanguageDeck, TagItem } from '@vocably/model';
 import { createSrsItem } from '@vocably/srs';
-import { applyTransformations } from './deckTransformations';
+import { applyTransformations } from './transformations';
 
 const makeTag = (id: string, title: string): TagItem => ({
   id,

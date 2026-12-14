@@ -76,14 +76,15 @@ Packages must be built in this order (handled by `build-packages.mjs`):
 7. **webpack** - Shared webpack utilities
 8. **crud** - DynamoDB CRUD operations
 9. **api** - REST API client library
-10. **lambda-shared** - Shared Lambda utilities
-11. **analyze** - Word/phrase analysis and translation logic
-12. **browser** - Browser API compatibility layer
-13. **extension-stay-alive** - Keep extension alive utility
-14. **extension-messages** - Extension message passing protocol
-15. **extension-service-worker** - Background service worker logic
-16. **extension-content-ui** - StencilJS web components for UI
-17. **extension-content-script** - Content script for text selection
+10. **decks** - Local-first language decks synced to the server
+11. **lambda-shared** - Shared Lambda utilities
+12. **analyze** - Word/phrase analysis and translation logic
+13. **browser** - Browser API compatibility layer
+14. **extension-stay-alive** - Keep extension alive utility
+15. **extension-messages** - Extension message passing protocol
+16. **extension-service-worker** - Background service worker logic
+17. **extension-content-ui** - StencilJS web components for UI
+18. **extension-content-script** - Content script for text selection
 
 ### Main Applications
 
@@ -121,6 +122,7 @@ Packages must be built in this order (handled by `build-packages.mjs`):
 - **`@vocably/api`** - REST API client used by mobile/web/extensions
 - **`@vocably/analyze`** - Translation and dictionary lookup logic (Google Translate integration)
 - **`@vocably/srs`** - Spaced repetition algorithm for flashcards
+- **`@vocably/decks`** - Framework-agnostic, local-first store of the user's language decks (`createDecksStore`). Works on any async key-value storage (`DecksStorage`: MMKV, `localStorage` via `createWebStorage`, etc.). Every card/tag/settings change is applied locally first and, for signed-in users, queued as a transformation and replayed onto the server deck by `sync()`; anonymous users get no queue and no network calls. Storage keys (`keys.ts`) are shared with the iOS translation extension, so don't rename them. Exposes `subscribe`/`getSnapshot` for React's `useSyncExternalStore`. Used by the mobile app's `LanguagesContainer`.
 - **`@vocably/crud`** - DynamoDB operations
 - **`@vocably/model-operations`** - Domain model manipulation utilities
 - **`@vocably/sulna`** - String utilities (tokenization, extractTranslation, trimArticle, sanitizeTranscript)

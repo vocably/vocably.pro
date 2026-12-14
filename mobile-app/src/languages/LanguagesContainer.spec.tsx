@@ -193,6 +193,19 @@ const textOf = (testID: string) => {
 const serverSources = (backend: Backend, language: string) =>
   (backend.decks[language]?.cards ?? []).map((card) => card.data.source);
 
+// Calls the listener the container registered with the AppState of the React
+// Native Jest preset.
+const comeToForeground = () => {
+  const listeners = (
+    AppState.addEventListener as unknown as {
+      mock: { calls: [string, (state: AppStateStatus) => void][] };
+    }
+  ).mock.calls
+    .filter(([type]) => type === 'change')
+    .map(([, listener]) => listener);
+  listeners[listeners.length - 1]('active');
+};
+
 let backend: Backend;
 
 beforeEach(async () => {
@@ -328,17 +341,9 @@ describe('LanguagesContainer', () => {
       JSON.stringify({ en: [{ type: 'addCard', card }] })
     );
 
-    // The app comes to the foreground. The listener is the one the container
-    // registered with the AppState of the React Native Jest preset.
-    const listeners = (
-      AppState.addEventListener as unknown as {
-        mock: { calls: [string, (state: AppStateStatus) => void][] };
-      }
-    ).mock.calls
-      .filter(([type]) => type === 'change')
-      .map(([, listener]) => listener);
+    // The app comes to the foreground.
     await act(async () => {
-      listeners[listeners.length - 1]('active');
+      comeToForeground();
     });
 
     await waitFor(() => expect(textOf('cards-en')).toBe('hello,goodbye'));

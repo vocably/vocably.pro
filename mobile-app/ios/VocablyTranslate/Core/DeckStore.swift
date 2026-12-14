@@ -1,8 +1,8 @@
 import Foundation
 
 /// Swift port of the card operations and the background synchronisation in
-/// mobile-app/src/languages/LanguagesContainer.tsx and
-/// useLanguageTransformations.ts.
+/// packages/decks/src/DecksStore.ts (used by
+/// mobile-app/src/languages/LanguagesContainer.tsx).
 ///
 /// Every change is applied to the locally stored deck right away and queued as
 /// a transformation. `sync()` replays the queue on top of the remote deck and
@@ -104,7 +104,7 @@ final class DeckStore {
 
   // MARK: Operations
 
-  /// `useAnalyzeOperations().onAdd` + `useLanguageDeck().add` + `LanguagesContainer.addCard`.
+  /// `useAnalyzeOperations().onAdd` + `useLanguageDeck().add` + `DecksStore.addCard`.
   /// Returns the new card id.
   @discardableResult
   func add(_ associated: AssociatedCard) -> String {
@@ -136,19 +136,19 @@ final class DeckStore {
     return cardItem["id"]?.stringValue ?? ""
   }
 
-  /// `onRemove` + `LanguagesContainer.removeCard`
+  /// `onRemove` + `DecksStore.removeCard`
   func remove(cardId: String, language: String) {
     transform(language: language, DeckTransformations.removeCard(id: cardId))
     selectLanguage(language)
   }
 
-  /// `onTagsChange` + `LanguagesContainer.updateCard`
+  /// `onTagsChange` + `DecksStore.updateCard`
   func setTags(cardId: String, language: String, tags: [Tag]) {
     transform(language: language, DeckTransformations.updateCard(id: cardId, data: .object(["tags": .array(tags.map(\.json))])))
     storage.setJSON(.array(tags.map { .string($0.id) }), forKey: StorageKeys.lastUsedTagIds)
   }
 
-  /// `LanguagesContainer.addTag`
+  /// `DecksStore.addTag`
   func addTag(title: String, language: String) -> Tag {
     let tagItem = Cards.makeItem(data: .object(["title": .string(title)]))
     transform(language: language, .object(["type": "addTag", "tag": tagItem]))
@@ -166,7 +166,9 @@ final class DeckStore {
 
   // MARK: Synchronisation
 
-  /// `syncDecks` from LanguagesContainer.tsx
+  /// `sync` from packages/decks/src/DecksStore.ts, except that the merged
+  /// deck it saves doesn't replace the local one: the app picks up the server
+  /// deck after its own next sync or refresh.
   func sync() async {
     guard case .loggedIn = authStatus else { return }
     guard !isSyncing else { return }
