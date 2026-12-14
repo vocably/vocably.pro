@@ -27,7 +27,7 @@ enum StorageKeys {
   static let authStatus = "vocablyAuthStatus"
   /// src/auth/AuthStorage.ts (Amplify token map)
   static let auth = "auth"
-  /// src/languages/LanguagesContainer.tsx
+  /// packages/decks/src/keys.ts
   static let selectedLanguage = "languagesContainerSelectedLanguage"
   /// src/TranslationPreset/useTranslationPresetSelectedLanguage.ts
   static let presetSelectedLanguage = "translationPresetSelectedLanguage"
@@ -42,9 +42,9 @@ enum StorageKeys {
   /// src/PersistCardsLimit.tsx
   static let cardsLimit = "cardsLimit"
 
-  /// src/languages/LanguagesContainer.tsx
+  /// packages/decks/src/keys.ts
   static func languageDecks(_ storageId: String) -> String { "\(storageId).languageDecks" }
-  /// src/languages/useLanguageTransformations.ts
+  /// packages/decks/src/keys.ts
   static func transformations(_ storageId: String) -> String { "\(storageId).languageTransformations" }
   /// src/UserMetadataContainer.tsx
   static func userMetadata(_ storageId: String) -> String { "\(storageId).userMetadata" }

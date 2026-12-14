@@ -3,7 +3,7 @@ import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Button, IconButton, Text, useTheme } from 'react-native-paper';
 import { clear, getAll } from '../asyncAppStorage';
-import { loadTransformationsFromStorage } from '../languages/useLanguageTransformations';
+import { loadTransformationsFromStorage } from '../languages/LanguagesContainer';
 import { CustomSurface } from '../ui/CustomSurface';
 import {
   loadStudyStreakFromStorage,
