@@ -286,9 +286,8 @@ export const createDecksStore = ({
         continue;
       }
 
-      const saveResult = await saveLanguageDeck(
-        applyTransformations(loadResult.value, pending)
-      );
+      const savedDeck = applyTransformations(loadResult.value, pending);
+      const saveResult = await saveLanguageDeck(savedDeck);
       if (!saveResult.success) {
         continue;
       }
@@ -310,8 +309,24 @@ export const createDecksStore = ({
           return;
         }
 
-        queue = { ...queue, [language]: current.slice(pending.length) };
+        const rest = current.slice(pending.length);
+        queue = { ...queue, [language]: rest };
         await persistQueue(identity);
+
+        // The saved deck also holds the changes made elsewhere (another
+        // device, the web app). It becomes the local deck, with the
+        // transformations queued during the save applied on top.
+        const container = snapshot.decks[language];
+        if (container) {
+          await commitDecks(identity, {
+            ...snapshot.decks,
+            [language]: {
+              ...container,
+              status: 'loaded',
+              deck: applyTransformations(savedDeck, rest),
+            },
+          });
+        }
       });
     }
   };

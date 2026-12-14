@@ -166,7 +166,9 @@ final class DeckStore {
 
   // MARK: Synchronisation
 
-  /// `sync` from packages/decks/src/DecksStore.ts
+  /// `sync` from packages/decks/src/DecksStore.ts, except that the merged
+  /// deck it saves doesn't replace the local one: the app picks up the server
+  /// deck after its own next sync or refresh.
   func sync() async {
     guard case .loggedIn = authStatus else { return }
     guard !isSyncing else { return }

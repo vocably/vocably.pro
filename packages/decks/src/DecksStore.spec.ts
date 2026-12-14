@@ -390,6 +390,9 @@ describe('createDecksStore', () => {
     backend.decks.en = serializeDeck(makeDeck('en', ['hello']));
     await start();
 
+    // Another device adds a card the app doesn't know about.
+    backend.decks.en = serializeDeck(makeDeck('en', ['hello', 'browser']));
+
     backend.heldMethods = ['PUT'];
     await store.addCard('en', makeCard('en', 'first'));
     await waitFor(() =>
@@ -404,8 +407,42 @@ describe('createDecksStore', () => {
     backend.release();
     await store.sync();
 
-    expect(serverSources('en')).toEqual(['hello', 'first', 'second']);
+    expect(serverSources('en')).toEqual([
+      'hello',
+      'browser',
+      'first',
+      'second',
+    ]);
+    expect(sources('en')).toEqual(['hello', 'browser', 'first', 'second']);
     expect(store.getTransformations('en')).toEqual([]);
+  });
+
+  it('takes the changes made elsewhere into the local deck after a sync', async () => {
+    backend.decks.en = serializeDeck(makeDeck('en', ['hello'], [travel]));
+    await start();
+    await store.storeDeck({
+      ...store.getSnapshot().decks.en,
+      selectedTags: [travel],
+    });
+
+    // Another device adds a card the app doesn't know about.
+    backend.decks.en = serializeDeck(
+      makeDeck('en', ['hello', 'browser'], [travel])
+    );
+
+    await store.addCard('en', makeCard('en', 'app'));
+    expect(sources('en')).toEqual(['hello', 'app']);
+
+    await store.sync();
+
+    expect(serverSources('en')).toEqual(['hello', 'browser', 'app']);
+    expect(sources('en')).toEqual(['hello', 'browser', 'app']);
+    expect(store.getSnapshot().decks.en.selectedTags).toEqual([travel]);
+    expect(
+      stored('user-1.languageDecks').en.deck.cards.map(
+        (card: { data: { source: string } }) => card.data.source
+      )
+    ).toEqual(['hello', 'browser', 'app']);
   });
 
   it('keeps a change made while the server decks are being loaded', async () => {
