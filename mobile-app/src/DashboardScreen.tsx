@@ -480,9 +480,10 @@ export const DashboardScreen: FC<Props> = ({ navigation }) => {
               <View style={{ flexDirection: 'row', gap: 4 }}>
                 <Button
                   testID="dashboard-study"
+                  // The height goes on the content, not the button, so the
+                  // pressable area (and its ripple) covers the whole button.
+                  contentStyle={{ height: 40 * fontScale }}
                   style={{
-                    height: 40 * fontScale,
-                    justifyContent: 'center',
                     borderRadius: STUDY_BUTTON_RADIUS,
                     borderTopRightRadius: hasTags
                       ? STUDY_BUTTON_SMALL_RADIUS
@@ -496,15 +497,16 @@ export const DashboardScreen: FC<Props> = ({ navigation }) => {
                   }}
                   labelStyle={{
                     fontSize: 18,
+                    // Paper's labelLarge line height (20) is too tight for
+                    // an 18px font and pushes the glyphs down. The content
+                    // has a fixed height and centers the label, so the
+                    // label's own vertical margins are not needed either.
+                    lineHeight: 24,
+                    marginVertical: 0,
                   }}
                   mode={'contained'}
                   icon={({ color }) => (
-                    <Icon
-                      name="school-outline"
-                      size={20}
-                      color={color}
-                      style={{ transform: [{ translateY: -1 }] }}
-                    />
+                    <Icon name="school-outline" size={20} color={color} />
                   )}
                   onPress={() => navigation.navigate('Study')}
                   disabled={cards.length === 0}
