@@ -119,6 +119,7 @@ import { isInPaidGroup, isSignedIn } from './session';
 import { getSettings, setSettings } from './settings';
 import { getRateResponse, saveRateResponse } from './rateResponse';
 import { invalidateUserMetadata } from './userMetadata';
+import { createIndexedDbStorage } from '@vocably/decks';
 
 /**
  * Keeps the flat shape the extension entry points build from their Terraform
@@ -194,7 +195,16 @@ export const registerServiceWorker = (
     registerServiceWorkerOptions.auth.storage
   );
 
-  configureApi(registerServiceWorkerOptions.api);
+  configureApi({
+    ...registerServiceWorkerOptions.api,
+    // Safari's service worker may lack IndexedDB: `@vocably/api` then keeps
+    // the cache in memory.
+    cacheStorage:
+      registerServiceWorkerOptions.api.cacheStorage ??
+      (typeof indexedDB !== 'undefined'
+        ? createIndexedDbStorage({ dbName: 'vocably-api-cache' })
+        : undefined),
+  });
 
   isLoggedIn$.subscribe(async (isLoggedIn) => {
     if (!isLoggedIn) {

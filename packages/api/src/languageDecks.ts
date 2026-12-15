@@ -1,6 +1,7 @@
 import { LanguageDeck, Result, TagItem } from '@vocably/model';
 import { deserializeDeck, serializeDeck } from '@vocably/model-operations';
 import { XMLParser } from 'fast-xml-parser';
+import { cachedGet, cachedPut, removeCached } from './cache';
 import { request } from './restClient';
 
 const parser = new XMLParser();
@@ -9,10 +10,10 @@ export const saveLanguageDeck = async (
   languageDeck: LanguageDeck
 ): Promise<Result<null>> => {
   try {
-    return await request(`/languages/${languageDeck.language}`, {
-      method: 'PUT',
-      body: JSON.stringify(serializeDeck(languageDeck)),
-    });
+    return await cachedPut(
+      `/languages/${languageDeck.language}`,
+      serializeDeck(languageDeck)
+    );
   } catch (e) {
     return {
       success: false,
@@ -27,9 +28,7 @@ export const loadLanguageDeck = async (
   language: string
 ): Promise<Result<LanguageDeck>> => {
   try {
-    const result = await request(`/languages/${language}`, {
-      method: 'GET',
-    });
+    const result = await cachedGet(`/languages/${language}`);
 
     if (result.success === false) {
       return result;
@@ -101,9 +100,11 @@ export const deleteLanguageDeck = async (
   language: string
 ): Promise<Result<null>> => {
   try {
-    return await request(`/languages/${language}`, {
+    const result = await request(`/languages/${language}`, {
       method: 'DELETE',
     });
+    await removeCached(`/languages/${language}`);
+    return result;
   } catch (e) {
     return {
       success: false,

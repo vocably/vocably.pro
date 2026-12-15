@@ -1,19 +1,24 @@
 import { Result } from '@vocably/model';
-import { request as httpRequest } from '@vocably/model-operations';
+import {
+  RawResponse,
+  requestWithResponse as httpRequestWithResponse,
+} from '@vocably/model-operations';
 import { merge } from 'lodash-es';
 import { apiOptions } from './config';
 
-export const request = async (
+// An authenticated API request that also returns the status and the headers.
+// A 304 Not Modified is a success without a value.
+export const requestWithResponse = async (
   url: string,
   init: RequestInit
-): Promise<Result<any>> => {
+): Promise<Result<RawResponse>> => {
   const token = await apiOptions.getJwtToken();
   let headers = {
     Authorization: `Bearer ${token}`,
   };
-  let result = await httpRequest(
+  let result = await httpRequestWithResponse(
     apiOptions.baseUrl + url,
-    merge(init, {
+    merge({}, init, {
       headers,
     })
   );
@@ -27,9 +32,9 @@ export const request = async (
     headers = {
       Authorization: `Bearer ${await apiOptions.getJwtToken()}`,
     };
-    result = await httpRequest(
+    result = await httpRequestWithResponse(
       apiOptions.baseUrl + url,
-      merge(init, {
+      merge({}, init, {
         headers,
       })
     );
@@ -41,4 +46,20 @@ export const request = async (
   }
 
   return result;
+};
+
+export const request = async (
+  url: string,
+  init: RequestInit
+): Promise<Result<any>> => {
+  const result = await requestWithResponse(url, init);
+
+  if (result.success === false) {
+    return result;
+  }
+
+  return {
+    success: true,
+    value: result.value.value,
+  };
 };

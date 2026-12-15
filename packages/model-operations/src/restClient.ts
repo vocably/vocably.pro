@@ -1,10 +1,19 @@
 import { Result } from '@vocably/model';
 import { merge } from 'lodash-es';
 
-export const request = async (
+export type RawResponse = {
+  status: number;
+  headers: Headers;
+  // `undefined` for a 304 Not Modified, which has no body.
+  value: any;
+};
+
+// Like `request`, but also returns the status and the headers. A 304 Not
+// Modified (an answer to `If-None-Match`) is a success without a value.
+export const requestWithResponse = async (
   url: string,
   init: RequestInit
-): Promise<Result<any>> => {
+): Promise<Result<RawResponse>> => {
   try {
     const headers = {
       'Content-Type': 'application/json',
@@ -17,6 +26,17 @@ export const request = async (
         headers,
       })
     );
+
+    if (response.status === 304) {
+      return {
+        success: true,
+        value: {
+          status: response.status,
+          headers: response.headers,
+          value: undefined,
+        },
+      };
+    }
 
     if (!response.ok) {
       console.error('API error', await response.text());
@@ -38,13 +58,21 @@ export const request = async (
     ) {
       return {
         success: true,
-        value: await response.json(),
+        value: {
+          status: response.status,
+          headers: response.headers,
+          value: await response.json(),
+        },
       };
     }
 
     return {
       success: true,
-      value: await response.text(),
+      value: {
+        status: response.status,
+        headers: response.headers,
+        value: await response.text(),
+      },
     };
   } catch (e: any) {
     if (e.name === 'AbortError') {
@@ -75,4 +103,20 @@ export const request = async (
       extra: e,
     };
   }
+};
+
+export const request = async (
+  url: string,
+  init: RequestInit
+): Promise<Result<any>> => {
+  const result = await requestWithResponse(url, init);
+
+  if (result.success === false) {
+    return result;
+  }
+
+  return {
+    success: true,
+    value: result.value.value,
+  };
 };

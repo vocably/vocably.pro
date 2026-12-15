@@ -21,6 +21,7 @@ import { RootModalStack } from './RootModalStack';
 import { ThemeProvider } from './ThemeProvider';
 import { TranslationPresetContainer } from './TranslationPreset/TranslationPresetContainer';
 import { UserMetadataContainer } from './UserMetadataContainer';
+import { apiCacheStorage } from './apiCacheStorage';
 import { apiEventBus } from './apiEventBus';
 import { safeFetchAuthSession } from './auth/safeFunctions';
 import { StatusBar } from 'react-native';
@@ -38,6 +39,7 @@ configureApi({
   onError: (error) => {
     apiEventBus.emit('error', error);
   },
+  cacheStorage: apiCacheStorage,
 });
 
 const App = () => {

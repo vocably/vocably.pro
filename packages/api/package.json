@@ -11,7 +11,7 @@
     "watch-esm": "tsc --watch",
     "watch-commonjs": "tsc --watch --project tsconfig.commonjs.json",
     "start": "run-p watch*",
-    "test": "echo '@vocably/api has no tests.'",
+    "test": "jest",
     "api": "npm start"
   },
   "repository": {

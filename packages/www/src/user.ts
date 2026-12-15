@@ -187,8 +187,8 @@ let apiPromise: Promise<void> | null = null;
  */
 export const configureDeckApi = (): Promise<void> => {
   if (apiPromise === null) {
-    apiPromise = import('@vocably/api')
-      .then(({ configureApi }) => {
+    apiPromise = Promise.all([import('@vocably/api'), import('@vocably/decks')])
+      .then(([{ configureApi }, { createIndexedDbStorage }]) => {
         configureApi({
           baseUrl: window['apiBaseUrl'],
           publicBaseUrl: window['publicApiBaseUrl'],
@@ -196,6 +196,8 @@ export const configureDeckApi = (): Promise<void> => {
           region: '',
           cardsBucket: '',
           getJwtToken: getIdToken,
+          // Shared with the web app, which has the same origin.
+          cacheStorage: createIndexedDbStorage({ dbName: 'vocably-api-cache' }),
         });
       })
       .catch((e) => {

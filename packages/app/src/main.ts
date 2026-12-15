@@ -9,6 +9,7 @@ import { initializePaddle } from '@paddle/paddle-js';
 import * as Sentry from '@sentry/angular';
 
 import { configureApi } from '@vocably/api';
+import { createIndexedDbStorage } from '@vocably/decks';
 import posthog from 'posthog-js';
 import { maintainAppSize } from './app-size';
 import { AppModule } from './app/app.module';
@@ -87,6 +88,8 @@ configureApi({
     fetchAuthSession().then(
       (session) => session.tokens?.idToken?.toString() ?? ''
     ),
+  // Shared with the website, which has the same origin.
+  cacheStorage: createIndexedDbStorage({ dbName: 'vocably-api-cache' }),
 });
 
 maintainAppSize();
