@@ -19,6 +19,8 @@ const setTapHelperIsNeeded = async (isNeeded: boolean) => {
   AsyncStorage.setItem('swiperTapHelperIsNeeded', isNeeded ? 'true' : 'false');
 };
 
+const CARD_PADDING = 20;
+
 type Props = {
   autoPlay: boolean;
   playRandomExample: boolean;
@@ -34,10 +36,9 @@ export const Card: FC<Props> = ({
   direction,
   deckSettings,
 }) => {
-  const [containerHeight, setContainerHeight] = useState(300);
-  const [cardSideHeight, setCardSideHeight] = useState(0);
-
-  const cardIsBiggerThanContainer = cardSideHeight > containerHeight;
+  // Height of the side shown before the tap and of the side shown after it.
+  const [initialSideHeight, setInitialSideHeight] = useState(0);
+  const [flippedSideHeight, setFlippedSideHeight] = useState(0);
 
   const flipAnimation = useRef(new Animated.Value(0)).current;
   const flipToFrontStyle = {
@@ -96,7 +97,7 @@ export const Card: FC<Props> = ({
   };
 
   return (
-    <Displayer style={{ flex: 1 }}>
+    <Displayer style={{ flexGrow: 1 }}>
       {tapHelperIsNeededResult.status === 'loaded' &&
         tapHelperIsNeededResult.value && (
           <TapDot
@@ -109,44 +110,55 @@ export const Card: FC<Props> = ({
       <TouchableWithoutFeedback testID="study-card" onPress={onPress}>
         <View
           style={{
-            flex: 1,
+            flexGrow: 1,
             alignItems: 'center',
-            justifyContent: cardIsBiggerThanContainer ? 'flex-start' : 'center',
+            justifyContent: 'center',
             width: '100%',
-            padding: 20,
+            padding: CARD_PADDING,
+            // Both sides are absolutely positioned: the visible side sets the
+            // height, so the surrounding ScrollView scrolls only when it is
+            // too tall and centers it otherwise.
+            minHeight:
+              (isFlipped ? flippedSideHeight : initialSideHeight) +
+              CARD_PADDING * 2,
           }}
-          onLayout={(e) => setContainerHeight(e.nativeEvent.layout.height)}
         >
-          <Animated.View
+          <View
             style={{
-              backfaceVisibility: 'hidden',
-              ...flipToFrontStyle,
-              display: 'flex',
-              maxWidth: '100%',
+              position: 'absolute',
+              left: CARD_PADDING,
+              right: CARD_PADDING,
+              alignItems: 'center',
             }}
-            pointerEvents={!isFlipped ? 'none' : 'auto'}
-            onLayout={(e) =>
-              setCardSideHeight(
-                Math.max(cardSideHeight, e.nativeEvent.layout.height)
-              )
-            }
+            pointerEvents="box-none"
+            onLayout={(e) => setFlippedSideHeight(e.nativeEvent.layout.height)}
           >
-            {isReverse ? (
-              <ReverseCardBack
-                deckSettings={deckSettings}
-                autoPlay={autoPlay && isFlipped}
-                playRandomExample={playRandomExample}
-                card={card}
-                onPress={onPress}
-              />
-            ) : (
-              <CardBack
-                deckSettings={deckSettings}
-                card={card}
-                onPress={onPress}
-              />
-            )}
-          </Animated.View>
+            <Animated.View
+              style={{
+                backfaceVisibility: 'hidden',
+                ...flipToFrontStyle,
+                display: 'flex',
+                maxWidth: '100%',
+              }}
+              pointerEvents={!isFlipped ? 'none' : 'auto'}
+            >
+              {isReverse ? (
+                <ReverseCardBack
+                  deckSettings={deckSettings}
+                  autoPlay={autoPlay && isFlipped}
+                  playRandomExample={playRandomExample}
+                  card={card}
+                  onPress={onPress}
+                />
+              ) : (
+                <CardBack
+                  deckSettings={deckSettings}
+                  card={card}
+                  onPress={onPress}
+                />
+              )}
+            </Animated.View>
+          </View>
           <Animated.View
             style={{
               position: 'absolute',
@@ -158,11 +170,7 @@ export const Card: FC<Props> = ({
               ...flipToBackStyle,
             }}
             pointerEvents={isFlipped ? 'none' : 'auto'}
-            onLayout={(e) =>
-              setCardSideHeight(
-                Math.max(cardSideHeight, e.nativeEvent.layout.height)
-              )
-            }
+            onLayout={(e) => setInitialSideHeight(e.nativeEvent.layout.height)}
           >
             {isReverse ? (
               <ReverseCardFront

@@ -1,15 +1,9 @@
 import { SrsScore } from '@vocably/srs';
-import React, {
-  createContext,
-  FC,
-  ReactNode,
-  useEffect,
-  useRef,
-  useState,
-} from 'react';
+import React, { FC, ReactNode, useRef, useState } from 'react';
 import {
   Animated,
   PanResponder,
+  ScrollView,
   StyleSheet,
   useWindowDimensions,
   View,
@@ -85,10 +79,48 @@ export const SwipeGrade: FC<{
     })
   ).current;
 
+  // When the card is taller than the visible area, vertical drags scroll it
+  // instead of grading it as "medium".
+  const [isScrollable, setIsScrollable] = useState(false);
+  const isScrollableRef = useRef(false);
+  const viewportHeightRef = useRef(0);
+  const contentHeightRef = useRef(0);
+  const updateIsScrollable = () => {
+    const scrollable =
+      viewportHeightRef.current > 0 &&
+      contentHeightRef.current > viewportHeightRef.current + 1;
+    isScrollableRef.current = scrollable;
+    setIsScrollable(scrollable);
+  };
+
+  const reset = () => {
+    Animated.spring(pan, {
+      toValue: { x: 0, y: 0 },
+      bounciness: 12,
+      speed: 48,
+      useNativeDriver: true,
+    }).start();
+
+    weakVisibility.setValue(0);
+    mediumVisibility.setValue(0);
+    strongVisibility.setValue(0);
+    movementRef.current = null;
+  };
+
   const panResponder = useRef(
     PanResponder.create({
       onMoveShouldSetPanResponder: (evt, gestureState) => {
+        if (
+          isScrollableRef.current &&
+          Math.abs(gestureState.dx * 2) <= Math.abs(gestureState.dy)
+        ) {
+          return false;
+        }
         return Math.abs(gestureState.dx) >= 8 || Math.abs(gestureState.dy) >= 8;
+      },
+      onPanResponderTerminationRequest: () => false,
+      onPanResponderTerminate: () => {
+        reset();
       },
       onPanResponderGrant: () => {
         movementStartRef.current = Date.now();
@@ -130,7 +162,10 @@ export const SwipeGrade: FC<{
             x: gestureState.dx,
             y: 0,
           });
-        } else if (movementRef.current === 'vertical') {
+        } else if (
+          movementRef.current === 'vertical' &&
+          !isScrollableRef.current
+        ) {
           mediumVisibility.setValue(
             Math.min(1, gestureState.dy / sufficientVerticalDisplacement)
           );
@@ -220,17 +255,7 @@ export const SwipeGrade: FC<{
           }
         }
 
-        Animated.spring(pan, {
-          toValue: { x: 0, y: 0 },
-          bounciness: 12,
-          speed: 48,
-          useNativeDriver: true,
-        }).start();
-
-        weakVisibility.setValue(0);
-        mediumVisibility.setValue(0);
-        strongVisibility.setValue(0);
-        movementRef.current = null;
+        reset();
       },
     })
   ).current;
@@ -377,7 +402,26 @@ export const SwipeGrade: FC<{
           ]}
           {...panResponder.panHandlers}
         >
-          {children}
+          <ScrollView
+            testID="study-card-scroll"
+            style={{ flex: 1, width: '100%' }}
+            contentContainerStyle={{
+              flexGrow: 1,
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
+            scrollEnabled={isScrollable}
+            onLayout={(event) => {
+              viewportHeightRef.current = event.nativeEvent.layout.height;
+              updateIsScrollable();
+            }}
+            onContentSizeChange={(_, height) => {
+              contentHeightRef.current = height;
+              updateIsScrollable();
+            }}
+          >
+            {children}
+          </ScrollView>
         </Animated.View>
       </View>
       <View
