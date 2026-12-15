@@ -144,10 +144,12 @@ resource "aws_api_gateway_method_response" "put_language_200" {
   status_code = "200"
 
   response_parameters = {
-    "method.response.header.Access-Control-Allow-Origin" = true
-    "method.response.header.Timestamp"                   = true
-    "method.response.header.Content-Length"              = true
-    "method.response.header.Content-Type"                = true
+    "method.response.header.Access-Control-Allow-Origin"   = true
+    "method.response.header.Timestamp"                     = true
+    "method.response.header.Content-Length"                = true
+    "method.response.header.Content-Type"                  = true
+    "method.response.header.ETag"                          = true
+    "method.response.header.Access-Control-Expose-Headers" = true
   }
 
   response_models = {
@@ -178,11 +180,15 @@ resource "aws_api_gateway_integration_response" "put_language_200" {
   http_method = aws_api_gateway_method.put_language.http_method
   status_code = aws_api_gateway_method_response.put_language_200.status_code
 
+  // S3 returns the new object's ETag on PUT; expose it so browser clients
+  // can read it cross-origin.
   response_parameters = {
-    "method.response.header.Access-Control-Allow-Origin" = "'*'"
-    "method.response.header.Timestamp"                   = "integration.response.header.Date"
-    "method.response.header.Content-Length"              = "integration.response.header.Content-Length"
-    "method.response.header.Content-Type"                = "integration.response.header.Content-Type"
+    "method.response.header.Access-Control-Allow-Origin"   = "'*'"
+    "method.response.header.Timestamp"                     = "integration.response.header.Date"
+    "method.response.header.Content-Length"                = "integration.response.header.Content-Length"
+    "method.response.header.Content-Type"                  = "integration.response.header.Content-Type"
+    "method.response.header.ETag"                          = "integration.response.header.ETag"
+    "method.response.header.Access-Control-Expose-Headers" = "'ETag'"
   }
 }
 
