@@ -117,6 +117,7 @@ module "language_cors" {
     "Content-Encoding",
     "Authorization",
     "Content-Type",
+    "If-None-Match",
     "X-Amz-Date",
     "X-Amz-Security-Token",
     "X-Api-Key",
@@ -215,14 +216,15 @@ resource "aws_api_gateway_method_response" "get_language_200" {
   status_code = "200"
 
   response_parameters = {
-    "method.response.header.Access-Control-Allow-Origin" = true
-    "method.response.header.Timestamp"                   = true
-    "method.response.header.Content-Length"              = true
-    "method.response.header.Content-Type"                = true
-    "method.response.header.ETag"                        = true
-    "method.response.header.Last-Modified"               = true
-    "method.response.header.Cache-Control"               = true
-    "method.response.header.Vary"                        = true
+    "method.response.header.Access-Control-Allow-Origin"   = true
+    "method.response.header.Timestamp"                     = true
+    "method.response.header.Content-Length"                = true
+    "method.response.header.Content-Type"                  = true
+    "method.response.header.ETag"                          = true
+    "method.response.header.Last-Modified"                 = true
+    "method.response.header.Cache-Control"                 = true
+    "method.response.header.Vary"                          = true
+    "method.response.header.Access-Control-Expose-Headers" = true
   }
 
   response_models = {
@@ -237,11 +239,12 @@ resource "aws_api_gateway_method_response" "get_language_304" {
   status_code = "304"
 
   response_parameters = {
-    "method.response.header.Access-Control-Allow-Origin" = true
-    "method.response.header.ETag"                        = true
-    "method.response.header.Last-Modified"               = true
-    "method.response.header.Cache-Control"               = true
-    "method.response.header.Vary"                        = true
+    "method.response.header.Access-Control-Allow-Origin"   = true
+    "method.response.header.ETag"                          = true
+    "method.response.header.Last-Modified"                 = true
+    "method.response.header.Cache-Control"                 = true
+    "method.response.header.Vary"                          = true
+    "method.response.header.Access-Control-Expose-Headers" = true
   }
 }
 
@@ -288,15 +291,18 @@ resource "aws_api_gateway_integration_response" "get_language_200" {
   http_method = aws_api_gateway_method.get_language.http_method
   status_code = aws_api_gateway_method_response.get_language_200.status_code
 
+  // Exposes the ETag so browser clients (`@vocably/api`'s cache) can read it
+  // cross-origin.
   response_parameters = {
-    "method.response.header.Access-Control-Allow-Origin" = "'*'"
-    "method.response.header.Timestamp"                   = "integration.response.header.Date"
-    "method.response.header.Content-Length"              = "integration.response.header.Content-Length"
-    "method.response.header.Content-Type"                = "integration.response.header.Content-Type"
-    "method.response.header.ETag"                        = "integration.response.header.ETag"
-    "method.response.header.Last-Modified"               = "integration.response.header.Last-Modified"
-    "method.response.header.Cache-Control"               = "'private, no-cache'"
-    "method.response.header.Vary"                        = "'Authorization'"
+    "method.response.header.Access-Control-Allow-Origin"   = "'*'"
+    "method.response.header.Timestamp"                     = "integration.response.header.Date"
+    "method.response.header.Content-Length"                = "integration.response.header.Content-Length"
+    "method.response.header.Content-Type"                  = "integration.response.header.Content-Type"
+    "method.response.header.ETag"                          = "integration.response.header.ETag"
+    "method.response.header.Last-Modified"                 = "integration.response.header.Last-Modified"
+    "method.response.header.Cache-Control"                 = "'private, no-cache'"
+    "method.response.header.Vary"                          = "'Authorization'"
+    "method.response.header.Access-Control-Expose-Headers" = "'ETag'"
   }
 }
 
@@ -313,11 +319,12 @@ resource "aws_api_gateway_integration_response" "get_language_304" {
   selection_pattern = "304"
 
   response_parameters = {
-    "method.response.header.Access-Control-Allow-Origin" = "'*'"
-    "method.response.header.ETag"                        = "integration.response.header.ETag"
-    "method.response.header.Last-Modified"               = "integration.response.header.Last-Modified"
-    "method.response.header.Cache-Control"               = "'private, no-cache'"
-    "method.response.header.Vary"                        = "'Authorization'"
+    "method.response.header.Access-Control-Allow-Origin"   = "'*'"
+    "method.response.header.ETag"                          = "integration.response.header.ETag"
+    "method.response.header.Last-Modified"                 = "integration.response.header.Last-Modified"
+    "method.response.header.Cache-Control"                 = "'private, no-cache'"
+    "method.response.header.Vary"                          = "'Authorization'"
+    "method.response.header.Access-Control-Expose-Headers" = "'ETag'"
   }
 }
 
