@@ -197,7 +197,9 @@ resource "aws_api_gateway_method" "get_user_file" {
   authorizer_id = aws_api_gateway_authorizer.rest_api_cognito.id
 
   request_parameters = {
-    "method.request.path.userFile" = true
+    "method.request.path.userFile"            = true
+    "method.request.header.If-None-Match"     = false
+    "method.request.header.If-Modified-Since" = false
   }
 }
 
@@ -212,10 +214,29 @@ resource "aws_api_gateway_method_response" "get_user_file_200" {
     "method.response.header.Timestamp"                   = true
     "method.response.header.Content-Length"              = true
     "method.response.header.Content-Type"                = true
+    "method.response.header.ETag"                        = true
+    "method.response.header.Last-Modified"               = true
+    "method.response.header.Cache-Control"               = true
+    "method.response.header.Vary"                        = true
   }
 
   response_models = {
     "application/json" = "Empty"
+  }
+}
+
+resource "aws_api_gateway_method_response" "get_user_file_304" {
+  rest_api_id = aws_api_gateway_rest_api.rest_api.id
+  resource_id = aws_api_gateway_method.get_user_file.resource_id
+  http_method = aws_api_gateway_method.get_user_file.http_method
+  status_code = "304"
+
+  response_parameters = {
+    "method.response.header.Access-Control-Allow-Origin" = true
+    "method.response.header.ETag"                        = true
+    "method.response.header.Last-Modified"               = true
+    "method.response.header.Cache-Control"               = true
+    "method.response.header.Vary"                        = true
   }
 }
 
@@ -247,8 +268,10 @@ resource "aws_api_gateway_integration" "get_user_file" {
   credentials             = aws_iam_role.user_files_api_bucket.arn
 
   request_parameters = {
-    "integration.request.path.userId"   = "context.authorizer.claims.sub",
-    "integration.request.path.userFile" = "method.request.path.userFile"
+    "integration.request.path.userId"              = "context.authorizer.claims.sub",
+    "integration.request.path.userFile"            = "method.request.path.userFile"
+    "integration.request.header.If-None-Match"     = "method.request.header.If-None-Match"
+    "integration.request.header.If-Modified-Since" = "method.request.header.If-Modified-Since"
   }
 }
 
@@ -265,6 +288,31 @@ resource "aws_api_gateway_integration_response" "get_user_file_200" {
     "method.response.header.Timestamp"                   = "integration.response.header.Date"
     "method.response.header.Content-Length"              = "integration.response.header.Content-Length"
     "method.response.header.Content-Type"                = "integration.response.header.Content-Type"
+    "method.response.header.ETag"                        = "integration.response.header.ETag"
+    "method.response.header.Last-Modified"               = "integration.response.header.Last-Modified"
+    "method.response.header.Cache-Control"               = "'private, no-cache'"
+    "method.response.header.Vary"                        = "'Authorization'"
+  }
+}
+
+// S3 answers a matching If-None-Match / If-Modified-Since with 304 Not Modified,
+// which lets the browser serve its cached copy.
+resource "aws_api_gateway_integration_response" "get_user_file_304" {
+  depends_on = [aws_api_gateway_integration.get_user_file]
+
+  rest_api_id = aws_api_gateway_rest_api.rest_api.id
+  resource_id = aws_api_gateway_method.get_user_file.resource_id
+  http_method = aws_api_gateway_method.get_user_file.http_method
+  status_code = aws_api_gateway_method_response.get_user_file_304.status_code
+
+  selection_pattern = "304"
+
+  response_parameters = {
+    "method.response.header.Access-Control-Allow-Origin" = "'*'"
+    "method.response.header.ETag"                        = "integration.response.header.ETag"
+    "method.response.header.Last-Modified"               = "integration.response.header.Last-Modified"
+    "method.response.header.Cache-Control"               = "'private, no-cache'"
+    "method.response.header.Vary"                        = "'Authorization'"
   }
 }
 
