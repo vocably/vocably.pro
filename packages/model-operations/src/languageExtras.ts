@@ -84,3 +84,19 @@ export const mergeExtras = (
 // The extras the cards of a deck hold.
 export const getExtras = (deck: LanguageDeck): LanguageExtras =>
   splitExtras(deck).extras;
+
+// Keeps only the extras of the cards the deck has, e.g. to drop the ones of
+// cards removed by clients that don't know about extras.
+export const pruneExtras = (
+  extras: LanguageExtras,
+  deck: BaseLanguageDeck
+): LanguageExtras => {
+  const ids = new Set(deck.cards.map((card) => card.id));
+  const cards: LanguageExtras['cards'] = {};
+  for (const [id, entry] of Object.entries(extras.cards)) {
+    if (ids.has(id)) {
+      cards[id] = entry;
+    }
+  }
+  return { ...extras, cards };
+};

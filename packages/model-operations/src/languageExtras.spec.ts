@@ -4,6 +4,7 @@ import {
   isEmptyExtra,
   mapLanguageExtras,
   mergeExtras,
+  pruneExtras,
   setCardExtra,
   splitExtras,
 } from './languageExtras';
@@ -94,6 +95,20 @@ describe('languageExtras', () => {
     expect(isEmptyExtra({})).toBe(true);
     expect(isEmptyExtra({ sideA: undefined })).toBe(true);
     expect(isEmptyExtra({ sideA: '' })).toBe(false);
+  });
+
+  it('prunes the extras of cards the deck does not have', () => {
+    expect(
+      pruneExtras(
+        {
+          cards: {
+            c1: { extra: { sideA: 'A' } },
+            removed: { extra: { sideB: 'B' } },
+          },
+        },
+        baseDeck
+      )
+    ).toEqual({ cards: { c1: { extra: { sideA: 'A' } } } });
   });
 
   it('normalises the stored extras', () => {

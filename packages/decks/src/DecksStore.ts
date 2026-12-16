@@ -24,6 +24,7 @@ import {
   createEmptyLanguageExtras,
   getExtras,
   mergeExtras,
+  pruneExtras,
   splitExtras,
 } from '@vocably/model-operations';
 import { isUndefined, omitBy } from 'lodash-es';
@@ -380,7 +381,16 @@ export const createDecksStore = ({
           continue;
         }
 
-        const extras = applyExtrasTransformations(loadResult.value, pending);
+        let extras = applyExtrasTransformations(loadResult.value, pending);
+        // A removal also drops the extras of cards that are gone otherwise,
+        // e.g. removed by clients that don't know about extras. The deck has
+        // just been saved: it tells which cards exist.
+        if (
+          savedDeck &&
+          pending.some((transformation) => transformation.type === 'removeCard')
+        ) {
+          extras = pruneExtras(extras, savedDeck);
+        }
         // E.g. a removed card that had no extra: nothing to save.
         const changed =
           JSON.stringify(extras) !== JSON.stringify(loadResult.value);

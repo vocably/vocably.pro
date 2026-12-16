@@ -1005,6 +1005,32 @@ describe('createDecksStore', () => {
       expect(extraOf('c-hello')).toEqual({ sideA: 'A' });
     });
 
+    it('of cards removed elsewhere are pruned on removal', async () => {
+      await startWith({
+        cards: {
+          'c-hello': { extra: { sideA: 'A' } },
+          'c-world': { extra: { sideA: 'W' } },
+          'c-orphan': { extra: { sideA: 'O' } },
+        },
+      });
+
+      await store.removeCard('en', 'c-world');
+      await store.sync();
+
+      expect(backend.extras.en).toEqual({
+        cards: { 'c-hello': { extra: { sideA: 'A' } } },
+      });
+    });
+
+    it('of cards removed elsewhere are kept on other changes', async () => {
+      await startWith({ cards: { 'c-orphan': { extra: { sideA: 'O' } } } });
+
+      await store.updateCard('en', 'c-hello', { extra: { sideA: 'A' } });
+      await store.sync();
+
+      expect(backend.extras.en.cards['c-orphan']).toBeDefined();
+    });
+
     it('are not saved when a card without an extra is removed', async () => {
       await startWith({ cards: { 'c-hello': { extra: { sideA: 'A' } } } });
 
