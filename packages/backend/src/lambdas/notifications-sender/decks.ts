@@ -1,5 +1,5 @@
 import { GetObjectCommand, S3Client } from '@aws-sdk/client-s3';
-import { LanguageDeck, Result, resultify } from '@vocably/model';
+import { BaseLanguageDeck, Result, resultify } from '@vocably/model';
 import { deserializeDeck } from '@vocably/model-operations';
 import { Readable } from 'node:stream';
 
@@ -13,7 +13,7 @@ const streamToString = (stream: Readable): Promise<string> =>
     stream.on('error', reject);
   });
 
-const stringBodyToDeckObject = (body: string): Result<LanguageDeck> => {
+const stringBodyToDeckObject = (body: string): Result<BaseLanguageDeck> => {
   try {
     return {
       success: true,
@@ -31,7 +31,7 @@ const stringBodyToDeckObject = (body: string): Result<LanguageDeck> => {
 export const getDeck = async (
   sub: string,
   language: string
-): Promise<Result<LanguageDeck>> => {
+): Promise<Result<BaseLanguageDeck>> => {
   const getObjectResult = await resultify(
     s3Client.send(
       new GetObjectCommand({

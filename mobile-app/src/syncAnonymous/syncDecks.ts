@@ -1,15 +1,24 @@
-import { loadLanguageDeck, saveLanguageDeck } from '@vocably/api';
-import { LanguageDeck, Result } from '@vocably/model';
+import {
+  loadLanguageDeck,
+  loadLanguageExtras,
+  saveLanguageDeck,
+  saveLanguageExtras,
+} from '@vocably/api';
+import { BaseLanguageDeck, LanguageDeck, Result } from '@vocably/model';
+import { mergeExtras, splitExtras } from '@vocably/model-operations';
 
 const syncSingleDeck = async (
-  fromDeck: LanguageDeck
+  anonymousDeck: LanguageDeck
 ): Promise<Result<LanguageDeck>> => {
+  // The extras are stored apart from the deck.
+  const { deck: fromDeck, extras: fromExtras } = splitExtras(anonymousDeck);
+
   const loadDeckResult = await loadLanguageDeck(fromDeck.language);
   if (loadDeckResult.success === false) {
     return loadDeckResult;
   }
 
-  const syncedDeck: LanguageDeck = {
+  const syncedDeck: BaseLanguageDeck = {
     language: fromDeck.language,
     tags: fromDeck.tags.reduce((acc, fromTag) => {
       if (acc.find((t) => t.id === fromTag.id)) {
@@ -33,7 +42,27 @@ const syncSingleDeck = async (
     return saveResult;
   }
 
-  return { success: true, value: syncedDeck };
+  const loadExtrasResult = await loadLanguageExtras(fromDeck.language);
+  if (loadExtrasResult.success === false) {
+    return loadExtrasResult;
+  }
+
+  // Like the cards, the server ones win.
+  const syncedExtras = {
+    cards: { ...fromExtras.cards, ...loadExtrasResult.value.cards },
+  };
+
+  if (Object.keys(fromExtras.cards).length > 0) {
+    const saveExtrasResult = await saveLanguageExtras(
+      fromDeck.language,
+      syncedExtras
+    );
+    if (saveExtrasResult.success === false) {
+      return saveExtrasResult;
+    }
+  }
+
+  return { success: true, value: mergeExtras(syncedDeck, syncedExtras) };
 };
 
 export const syncDecks = async (

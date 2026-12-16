@@ -1,6 +1,11 @@
 import { CardItem, LanguageDeck, TagItem } from '@vocably/model';
 import { createSrsItem } from '@vocably/srs';
-import { applyTransformations } from './transformations';
+import {
+  affectsDeck,
+  affectsExtras,
+  applyExtrasTransformations,
+  applyTransformations,
+} from './transformations';
 
 const makeTag = (id: string, title: string): TagItem => ({
   id,
@@ -144,5 +149,77 @@ describe('applyTransformations', () => {
 
     expect(deck.cards).not.toBe(cards);
     expect(deck.tags).not.toBe(tags);
+  });
+});
+
+describe('card extras', () => {
+  const withExtra = makeCard('c-new', 'nieuw');
+  withExtra.data.extra = { sideA: 'A' };
+
+  it('tells which files a transformation changes', () => {
+    const extraOnly = {
+      type: 'updateCard' as const,
+      id: 'c-huis',
+      data: { extra: { sideA: 'A' } },
+    };
+    const both = {
+      type: 'updateCard' as const,
+      id: 'c-huis',
+      data: { translation: 'house', extra: {} },
+    };
+    const deckOnly = {
+      type: 'updateCard' as const,
+      id: 'c-huis',
+      data: { translation: 'house' },
+    };
+
+    expect([affectsDeck(extraOnly), affectsExtras(extraOnly)]).toEqual([
+      false,
+      true,
+    ]);
+    expect([affectsDeck(both), affectsExtras(both)]).toEqual([true, true]);
+    expect([affectsDeck(deckOnly), affectsExtras(deckOnly)]).toEqual([
+      true,
+      false,
+    ]);
+    expect(affectsExtras({ type: 'addCard', card: withExtra })).toBe(true);
+    expect(affectsExtras({ type: 'addCard', card: makeCard('c-x', 'x') })).toBe(
+      false
+    );
+    expect(affectsExtras({ type: 'removeCard', id: 'c-huis' })).toBe(true);
+    expect(
+      affectsExtras({ type: 'updateSettings', data: { hideDefinitions: true } })
+    ).toBe(false);
+  });
+
+  it('applies the transformations to the extras', () => {
+    const extras = applyExtrasTransformations(
+      { cards: { 'c-huis': { extra: { sideB: 'B' } }, 'c-fiets': {} } },
+      [
+        { type: 'addCard', card: withExtra },
+        { type: 'updateCard', id: 'c-brood', data: { extra: { sideA: 'A' } } },
+        { type: 'updateCard', id: 'c-huis', data: { extra: {} } },
+        { type: 'removeCard', id: 'c-fiets' },
+        { type: 'updateCard', id: 'c-brood', data: { translation: 'bread' } },
+      ]
+    );
+
+    expect(extras).toEqual({
+      cards: {
+        'c-new': { extra: { sideA: 'A' } },
+        'c-brood': { extra: { sideA: 'A' } },
+      },
+    });
+  });
+
+  it('replaces the extra of a card in the deck', () => {
+    const deck = makeDeck();
+    deck.cards[2].data.extra = { sideA: 'A', sideB: 'B' };
+
+    const updated = applyTransformations(deck, [
+      { type: 'updateCard', id: 'c-huis', data: { extra: { sideB: 'b' } } },
+    ]);
+
+    expect(updated.cards[2].data.extra).toEqual({ sideB: 'b' });
   });
 });

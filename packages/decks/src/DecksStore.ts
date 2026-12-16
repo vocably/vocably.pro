@@ -1,19 +1,32 @@
 import {
   deleteLanguageDeck,
+  deleteLanguageExtras,
   listLanguages,
   loadLanguageDeck,
+  loadLanguageExtras,
   saveLanguageDeck,
+  saveLanguageExtras,
 } from '@vocably/api';
 import { makeCreate } from '@vocably/crud';
 import {
+  BaseLanguageDeck,
+  CardExtra,
   CardItem,
+  CardItemData,
   DeckSettings,
   LanguageDeck,
+  LanguageExtras,
   Result,
-  SrsCard,
   Tag,
   TagItem,
 } from '@vocably/model';
+import {
+  createEmptyLanguageExtras,
+  getExtras,
+  mergeExtras,
+  splitExtras,
+} from '@vocably/model-operations';
+import { isUndefined, omitBy } from 'lodash-es';
 import { DecksIdentity, getStorageId } from './identity';
 import {
   decksStorageKey,
@@ -23,6 +36,9 @@ import {
 import { createLock } from './lock';
 import { DecksStorage } from './storage';
 import {
+  affectsDeck,
+  affectsExtras,
+  applyExtrasTransformations,
   applyTransformations,
   LanguageDeckTransformation,
 } from './transformations';
@@ -79,15 +95,20 @@ export type DecksStore = {
   // local view state (`selectedTags`, `noTags`).
   storeDeck: (container: LanguageContainerDeck) => Promise<Result<unknown>>;
 
-  addCard: (language: string, card: SrsCard) => Promise<Result<CardItem>>;
+  addCard: (language: string, card: CardItemData) => Promise<Result<CardItem>>;
   // Adds many cards with a single storage write, e.g. for an import.
-  addCards: (language: string, cards: SrsCard[]) => Promise<Result<CardItem[]>>;
+  addCards: (
+    language: string,
+    cards: CardItemData[]
+  ) => Promise<Result<CardItem[]>>;
   // Puts a removed card back with its original id.
   restoreCard: (language: string, card: CardItem) => Promise<Result<CardItem>>;
+  // `data.extra` is merged into the card's extra: a field set to `undefined`
+  // is cleared, and `extra: undefined` clears the whole extra.
   updateCard: (
     language: string,
     id: string,
-    data: Partial<SrsCard>
+    data: Partial<CardItemData>
   ) => Promise<Result<CardItem>>;
   removeCard: (language: string, id: string) => Promise<Result<unknown>>;
   addTag: (language: string, tag: Tag) => Promise<Result<TagItem>>;
@@ -115,6 +136,48 @@ const fail = (reason: string, extra?: unknown): Result<never> => ({
 });
 
 const isEmpty = (object: object) => Object.keys(object).length === 0;
+
+// The server deck with its extras. When the extras couldn't be loaded, the
+// ones the local deck holds are kept, so a failed request doesn't blank them.
+const withExtras = (
+  deck: BaseLanguageDeck,
+  extrasResult: Result<LanguageExtras>,
+  localDeck: LanguageDeck | undefined
+): LanguageDeck =>
+  mergeExtras(
+    deck,
+    extrasResult.success
+      ? extrasResult.value
+      : localDeck
+        ? getExtras(localDeck)
+        : createEmptyLanguageExtras()
+  );
+
+const loadServerDeck = async (
+  language: string
+): Promise<
+  Result<{ deck: BaseLanguageDeck; extras: Result<LanguageExtras> }>
+> => {
+  const [deckResult, extrasResult] = await Promise.all([
+    loadLanguageDeck(language),
+    loadLanguageExtras(language),
+  ]);
+  if (!deckResult.success) {
+    return deckResult;
+  }
+  return ok({ deck: deckResult.value, extras: extrasResult });
+};
+
+// The complete extra an update leaves the card with: the fields of
+// `update` replace those of `current`, and fields set to `undefined` are
+// dropped. `undefined` clears the whole extra.
+const mergeExtra = (
+  current: CardExtra | undefined,
+  update: CardExtra | undefined
+): CardExtra =>
+  update === undefined
+    ? {}
+    : (omitBy({ ...current, ...update }, isUndefined) as CardExtra);
 
 const isSameTransformation = (
   a: LanguageDeckTransformation | undefined,
@@ -290,15 +353,44 @@ export const createDecksStore = ({
         continue;
       }
 
-      const loadResult = await loadLanguageDeck(language);
-      if (!loadResult.success) {
-        continue;
+      // The extras live in a file of their own: each file is loaded and saved
+      // only when the transformations change it. A failure leaves the whole
+      // batch queued; replaying a saved part is harmless.
+      let savedDeck: BaseLanguageDeck | null = null;
+      if (pending.some(affectsDeck)) {
+        const loadResult = await loadLanguageDeck(language);
+        if (!loadResult.success) {
+          continue;
+        }
+
+        const { deck } = splitExtras(
+          applyTransformations(loadResult.value, pending)
+        );
+        const saveResult = await saveLanguageDeck(deck);
+        if (!saveResult.success) {
+          continue;
+        }
+        savedDeck = deck;
       }
 
-      const savedDeck = applyTransformations(loadResult.value, pending);
-      const saveResult = await saveLanguageDeck(savedDeck);
-      if (!saveResult.success) {
-        continue;
+      let savedExtras: LanguageExtras | null = null;
+      if (pending.some(affectsExtras)) {
+        const loadResult = await loadLanguageExtras(language);
+        if (!loadResult.success) {
+          continue;
+        }
+
+        const extras = applyExtrasTransformations(loadResult.value, pending);
+        // E.g. a removed card that had no extra: nothing to save.
+        const changed =
+          JSON.stringify(extras) !== JSON.stringify(loadResult.value);
+        if (changed) {
+          const saveResult = await saveLanguageExtras(language, extras);
+          if (!saveResult.success) {
+            continue;
+          }
+        }
+        savedExtras = extras;
       }
 
       await exclusive(async () => {
@@ -322,17 +414,27 @@ export const createDecksStore = ({
         queue = { ...queue, [language]: rest };
         await persistQueue(identity);
 
-        // The saved deck also holds the changes made elsewhere (another
-        // device, the web app). It becomes the local deck, with the
-        // transformations queued during the save applied on top.
+        // The saved files also hold the changes made elsewhere (another
+        // device, the web app). They become the local deck, with the
+        // transformations queued during the save applied on top. A file that
+        // wasn't saved is taken from the local deck.
         const container = snapshot.decks[language];
         if (container) {
+          const local = splitExtras(container.deck);
+          const deck = mergeExtras(
+            savedDeck ?? local.deck,
+            savedExtras ?? local.extras
+          );
           await commitDecks(identity, {
             ...snapshot.decks,
             [language]: {
               ...container,
               status: 'loaded',
-              deck: applyTransformations(savedDeck, rest),
+              // `applyTransformation` changes the arrays it gets.
+              deck: applyTransformations(
+                { ...deck, tags: [...deck.tags], cards: [...deck.cards] },
+                rest
+              ),
             },
           });
         }
@@ -398,7 +500,7 @@ export const createDecksStore = ({
     const serverDecks = await Promise.all(
       listResult.value.map(async (language) => ({
         language,
-        result: await loadLanguageDeck(language),
+        result: await loadServerDeck(language),
       }))
     );
 
@@ -415,7 +517,11 @@ export const createDecksStore = ({
         decks[language] = {
           status: 'loaded',
           deck: result.success
-            ? result.value
+            ? withExtras(
+                result.value.deck,
+                result.value.extras,
+                container?.deck
+              )
             : (container?.deck ?? createDefaultLanguageDeck(language)),
           selectedTags: container?.selectedTags ?? [],
           noTags: container?.noTags ?? false,
@@ -465,11 +571,10 @@ export const createDecksStore = ({
 
     const changesBefore = localChanges[language];
 
-    const loadResult = await loadLanguageDeck(language);
+    const loadResult = await loadServerDeck(language);
     if (!loadResult.success) {
       return loadResult;
     }
-    const serverDeck = loadResult.value;
 
     return exclusive(async () => {
       if (loadedFor !== identity.id) {
@@ -479,6 +584,11 @@ export const createDecksStore = ({
       const container = snapshot.decks[language];
       const hasQueue = (queue[language] ?? []).length > 0;
       const changedMeanwhile = localChanges[language] !== changesBefore;
+      const serverDeck = withExtras(
+        loadResult.value.deck,
+        loadResult.value.extras,
+        container?.deck
+      );
 
       // The server doesn't have these changes yet: the local deck wins.
       if (container && (hasQueue || changedMeanwhile)) {
@@ -586,17 +696,21 @@ export const createDecksStore = ({
     let deck = createDefaultLanguageDeck(language);
 
     if (identity.type === 'user') {
-      const loadResult = await loadLanguageDeck(language);
+      const loadResult = await loadServerDeck(language);
       if (!loadResult.success) {
         return loadResult;
       }
 
-      const saveResult = await saveLanguageDeck(loadResult.value);
+      const saveResult = await saveLanguageDeck(loadResult.value.deck);
       if (!saveResult.success) {
         return saveResult;
       }
 
-      deck = loadResult.value;
+      deck = withExtras(
+        loadResult.value.deck,
+        loadResult.value.extras,
+        undefined
+      );
     }
 
     const commitResult = await exclusive(() =>
@@ -620,6 +734,9 @@ export const createDecksStore = ({
       if (!deleteResult.success) {
         return deleteResult;
       }
+
+      // Not fatal: extras of cards that are gone are never shown.
+      await deleteLanguageExtras(language);
     }
 
     return exclusive(async () => {
@@ -650,7 +767,7 @@ export const createDecksStore = ({
 
   const addCard = async (
     language: string,
-    card: SrsCard
+    card: CardItemData
   ): Promise<Result<CardItem>> => {
     let cardItem: CardItem | undefined;
     const result = await transform(language, (deck) => {
@@ -663,7 +780,7 @@ export const createDecksStore = ({
 
   const addCards = async (
     language: string,
-    cards: SrsCard[]
+    cards: CardItemData[]
   ): Promise<Result<CardItem[]>> => {
     let cardItems: CardItem[] = [];
     const result = await transform(language, (deck) => {
@@ -698,13 +815,23 @@ export const createDecksStore = ({
   const updateCard = async (
     language: string,
     id: string,
-    data: Partial<SrsCard>
+    data: Partial<CardItemData>
   ): Promise<Result<CardItem>> => {
-    const result = await transform(language, (deck) =>
-      deck.cards.some((card) => card.id === id)
-        ? ok([{ type: 'updateCard', id, data }])
-        : fail(`Unable to find card with id ${id}`)
-    );
+    const result = await transform(language, (deck) => {
+      const card = deck.cards.find((card) => card.id === id);
+      if (!card) {
+        return fail(`Unable to find card with id ${id}`);
+      }
+
+      // The queued update carries the complete extra, so replaying it and
+      // saving it to the extras file don't depend on the previous one.
+      const update =
+        'extra' in data
+          ? { ...data, extra: mergeExtra(card.data.extra, data.extra) }
+          : data;
+
+      return ok([{ type: 'updateCard', id, data: update }]);
+    });
 
     return result.success
       ? ok(result.value.cards.find((card) => card.id === id)!)

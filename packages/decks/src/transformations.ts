@@ -1,22 +1,26 @@
 import { makeDelete, makeUpdate } from '@vocably/crud';
 import {
   CardItem,
+  CardItemData,
   DeckSettings,
   LanguageDeck,
-  SrsCard,
+  LanguageExtras,
   Tag,
   TagItem,
 } from '@vocably/model';
+import { isEmptyExtra, setCardExtra } from '@vocably/model-operations';
 
 export type TransformationAddCard = {
   type: 'addCard';
   card: CardItem;
 };
 
+// `data.extra`, when present, is the card's complete extra: it replaces the
+// previous one, and `{}` clears it.
 export type TransformationUpdateCard = {
   type: 'updateCard';
   id: string;
-  data: Partial<SrsCard>;
+  data: Partial<CardItemData>;
 };
 
 export type TransformationRemoveCard = {
@@ -129,3 +133,57 @@ export const applyTransformations = (
 ): LanguageDeck => {
   return transformations.reduce(applyTransformation, deck);
 };
+
+// Card extras are stored apart from the deck (see `@vocably/api`'s
+// `languageExtras`). The transformations carry them inside the card data;
+// these tell the sync which of the two files a transformation changes.
+
+const hasExtra = (data: Partial<CardItemData>) => 'extra' in data;
+
+export const affectsExtras = (
+  transformation: LanguageDeckTransformation
+): boolean =>
+  (transformation.type === 'addCard' &&
+    !isEmptyExtra(transformation.card.data.extra)) ||
+  (transformation.type === 'updateCard' && hasExtra(transformation.data)) ||
+  transformation.type === 'removeCard';
+
+// An update of nothing but the extra leaves the deck file alone.
+export const affectsDeck = (
+  transformation: LanguageDeckTransformation
+): boolean =>
+  !(
+    transformation.type === 'updateCard' &&
+    Object.keys(transformation.data).every((key) => key === 'extra')
+  );
+
+export const applyExtrasTransformation = (
+  extras: LanguageExtras,
+  transformation: LanguageDeckTransformation
+): LanguageExtras => {
+  if (
+    transformation.type === 'addCard' &&
+    !isEmptyExtra(transformation.card.data.extra)
+  ) {
+    return setCardExtra(
+      extras,
+      transformation.card.id,
+      transformation.card.data.extra
+    );
+  }
+
+  if (transformation.type === 'updateCard' && hasExtra(transformation.data)) {
+    return setCardExtra(extras, transformation.id, transformation.data.extra);
+  }
+
+  if (transformation.type === 'removeCard') {
+    return setCardExtra(extras, transformation.id, undefined);
+  }
+
+  return extras;
+};
+
+export const applyExtrasTransformations = (
+  extras: LanguageExtras,
+  transformations: LanguageDeckTransformation[]
+): LanguageExtras => transformations.reduce(applyExtrasTransformation, extras);

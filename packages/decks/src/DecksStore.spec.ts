@@ -1,5 +1,5 @@
 import { configureApi } from '@vocably/api';
-import { LanguageDeck, SrsCard, TagItem } from '@vocably/model';
+import { LanguageDeck, LanguageExtras, SrsCard, TagItem } from '@vocably/model';
 import { serializeDeck } from '@vocably/model-operations';
 import { createSrsItem } from '@vocably/srs';
 import { createServer } from 'http';
@@ -9,15 +9,19 @@ import { DecksIdentity } from './identity';
 import { createMemoryStorage } from './storage';
 import { createDefaultLanguageContainerDeck, DecksCollection } from './types';
 
-// An in-process stand-in for the `/languages` endpoints of the API. It
-// speaks HTTP, so the real `@vocably/api` client talks to it through `fetch`.
+// An in-process stand-in for the `/languages` and the
+// `/files/language-extras-*.json` endpoints of the API. It speaks HTTP, so the
+// real `@vocably/api` client talks to it through `fetch`.
 type Backend = {
   url: string;
   decks: Record<string, ReturnType<typeof serializeDeck>>;
+  extras: Record<string, LanguageExtras>;
   requests: string[];
   isDown: boolean;
   // Methods that fail while the rest of the API keeps working.
   failingMethods: string[];
+  // Paths that fail while the rest of the API keeps working.
+  failingPaths: string[];
   // Holds the responses to these methods until `release` is called.
   heldMethods: string[];
   release: () => void;
@@ -29,9 +33,11 @@ const startBackend = async (): Promise<Backend> => {
   const backend: Backend = {
     url: '',
     decks: {},
+    extras: {},
     requests: [],
     isDown: false,
     failingMethods: [],
+    failingPaths: [],
     heldMethods: [],
     release: () => {
       const toRelease = held;
@@ -50,7 +56,11 @@ const startBackend = async (): Promise<Backend> => {
       backend.requests.push(`${method} ${path}`);
 
       const respond = () => {
-        if (backend.isDown || backend.failingMethods.includes(method)) {
+        if (
+          backend.isDown ||
+          backend.failingMethods.includes(method) ||
+          backend.failingPaths.includes(path)
+        ) {
           res.statusCode = 500;
           res.end('Server is down');
           return;
@@ -65,6 +75,33 @@ const startBackend = async (): Promise<Backend> => {
           res.setHeader('Content-Type', 'application/xml');
           res.end(`<ListBucketResult>${contents}</ListBucketResult>`);
           return;
+        }
+
+        const extrasFile = path.match(/^\/files\/language-extras-(.+)\.json$/);
+        if (extrasFile) {
+          const language = extrasFile[1];
+          if (method === 'GET') {
+            const extras = backend.extras[language];
+            if (extras) {
+              res.setHeader('Content-Type', 'application/json');
+              res.end(JSON.stringify(extras));
+              return;
+            }
+            // A missing user file is an empty 204.
+            res.statusCode = 204;
+            res.end();
+            return;
+          }
+          if (method === 'PUT') {
+            backend.extras[language] = JSON.parse(body);
+            res.end();
+            return;
+          }
+          if (method === 'DELETE') {
+            delete backend.extras[language];
+            res.end();
+            return;
+          }
         }
 
         const language = path.replace(/^\/languages\//, '');
@@ -638,7 +675,10 @@ describe('createDecksStore', () => {
       expect(result).toMatchObject({ success: true });
       expect(sources('en')).toEqual(['hello']);
       expect(Object.keys(stored('user-1.languageDecks'))).toEqual(['en']);
-      expect(backend.requests).toEqual(['GET /languages/en']);
+      expect(backend.requests).toEqual([
+        'GET /languages/en',
+        'GET /files/language-extras-en.json',
+      ]);
     });
 
     it('leaves the other languages alone', async () => {
@@ -654,7 +694,10 @@ describe('createDecksStore', () => {
 
       expect(sources('en')).toEqual(['new']);
       expect(sources('fr')).toEqual(['local']);
-      expect(backend.requests).toEqual(['GET /languages/en']);
+      expect(backend.requests).toEqual([
+        'GET /languages/en',
+        'GET /files/language-extras-en.json',
+      ]);
     });
 
     it('pushes the queued changes before loading', async () => {
@@ -769,6 +812,227 @@ describe('createDecksStore', () => {
       });
       expect(sources('en')).toEqual(['local']);
       expect(backend.requests).toEqual([]);
+    });
+  });
+
+  describe('card extras', () => {
+    const extrasUrl = '/files/language-extras-en.json';
+
+    const extraOf = (id: string) =>
+      store.getSnapshot().decks.en.deck.cards.find((card) => card.id === id)
+        ?.data.extra;
+
+    const serverCardData = () =>
+      (backend.decks.en?.cards ?? []).map((card) => card.data);
+
+    const startWith = async (extras: LanguageExtras = { cards: {} }) => {
+      backend.decks.en = serializeDeck(makeDeck('en', ['hello', 'world']));
+      backend.extras.en = extras;
+      await start();
+      backend.requests = [];
+    };
+
+    it('are merged into the cards on refresh', async () => {
+      await startWith({
+        cards: {
+          'c-hello': { extra: { synonyms: ['hi'] } },
+          'c-gone': { extra: { sideA: 'A' } },
+        },
+      });
+
+      expect(extraOf('c-hello')).toEqual({ synonyms: ['hi'] });
+      expect(extraOf('c-world')).toBeUndefined();
+    });
+
+    it('are merged on update and saved to the extras file only', async () => {
+      await startWith({
+        cards: { 'c-hello': { extra: { synonyms: ['hi'] } } },
+      });
+
+      const result = await store.updateCard('en', 'c-hello', {
+        extra: { sideA: 'A' },
+      });
+      await store.sync();
+
+      expect(result).toMatchObject({
+        success: true,
+        value: { data: { extra: { synonyms: ['hi'], sideA: 'A' } } },
+      });
+      expect(backend.extras.en).toEqual({
+        cards: { 'c-hello': { extra: { synonyms: ['hi'], sideA: 'A' } } },
+      });
+      expect(backend.requests).not.toContain('PUT /languages/en');
+      expect(backend.requests).toContain(`PUT ${extrasUrl}`);
+      expect(store.getTransformations('en')).toEqual([]);
+      expect(extraOf('c-hello')).toEqual({ synonyms: ['hi'], sideA: 'A' });
+    });
+
+    it('queue the complete extra', async () => {
+      await startWith({
+        cards: { 'c-hello': { extra: { synonyms: ['hi'] } } },
+      });
+      backend.isDown = true;
+
+      await store.updateCard('en', 'c-hello', { extra: { sideB: 'B' } });
+
+      expect(store.getTransformations('en')).toEqual([
+        {
+          type: 'updateCard',
+          id: 'c-hello',
+          data: { extra: { synonyms: ['hi'], sideB: 'B' } },
+        },
+      ]);
+      backend.isDown = false;
+    });
+
+    it('clear a field set to undefined and the whole extra', async () => {
+      await startWith({
+        cards: { 'c-hello': { extra: { synonyms: ['hi'], sideA: 'A' } } },
+      });
+
+      await store.updateCard('en', 'c-hello', { extra: { sideA: undefined } });
+      await store.sync();
+      expect(extraOf('c-hello')).toEqual({ synonyms: ['hi'] });
+      expect(backend.extras.en).toEqual({
+        cards: { 'c-hello': { extra: { synonyms: ['hi'] } } },
+      });
+
+      await store.updateCard('en', 'c-hello', { extra: undefined });
+      await store.sync();
+      expect(extraOf('c-hello')).toBeUndefined();
+      expect(backend.extras.en).toEqual({ cards: {} });
+    });
+
+    it('leave the extras file alone on other updates', async () => {
+      await startWith();
+
+      await store.updateCard('en', 'c-hello', { translation: 'hallo' });
+      await store.sync();
+
+      expect(backend.requests).toContain('PUT /languages/en');
+      expect(backend.requests).not.toContain(`GET ${extrasUrl}`);
+      expect(backend.requests).not.toContain(`PUT ${extrasUrl}`);
+    });
+
+    it('never reach the deck file', async () => {
+      await startWith();
+
+      await store.addCard('en', {
+        ...makeCard('en', 'new'),
+        extra: { sideA: 'A' },
+      });
+      await store.updateCard('en', 'c-hello', {
+        translation: 'hallo',
+        extra: { sideB: 'B' },
+      });
+      await store.sync();
+
+      expect(serverCardData().every((data) => !('extra' in data))).toBe(true);
+      expect(serverSources('en')).toEqual(['hello', 'world', 'new']);
+      const newId = store
+        .getSnapshot()
+        .decks.en.deck.cards.find((card) => card.data.source === 'new')!.id;
+      expect(backend.extras.en).toEqual({
+        cards: {
+          [newId]: { extra: { sideA: 'A' } },
+          'c-hello': { extra: { sideB: 'B' } },
+        },
+      });
+      expect(extraOf(newId)).toEqual({ sideA: 'A' });
+    });
+
+    it('are removed with the card', async () => {
+      await startWith({ cards: { 'c-hello': { extra: { sideA: 'A' } } } });
+
+      await store.removeCard('en', 'c-hello');
+      await store.sync();
+
+      expect(serverSources('en')).toEqual(['world']);
+      expect(backend.extras.en).toEqual({ cards: {} });
+    });
+
+    it('keep the ones saved elsewhere', async () => {
+      await startWith();
+      backend.extras.en = {
+        cards: { 'c-world': { extra: { sideA: 'from another device' } } },
+      };
+
+      await store.updateCard('en', 'c-hello', { extra: { sideA: 'A' } });
+      await store.sync();
+
+      expect(backend.extras.en).toEqual({
+        cards: {
+          'c-world': { extra: { sideA: 'from another device' } },
+          'c-hello': { extra: { sideA: 'A' } },
+        },
+      });
+      expect(extraOf('c-world')).toEqual({ sideA: 'from another device' });
+    });
+
+    it('stay queued when the extras file can not be saved', async () => {
+      await startWith();
+      backend.failingPaths = [extrasUrl];
+
+      await store.addCard('en', {
+        ...makeCard('en', 'new'),
+        extra: { sideA: 'A' },
+      });
+      await store.sync();
+
+      expect(store.getTransformations('en')).toHaveLength(1);
+
+      backend.failingPaths = [];
+      await store.sync();
+
+      expect(store.getTransformations('en')).toEqual([]);
+      expect(serverSources('en')).toEqual(['hello', 'world', 'new']);
+      expect(Object.keys(backend.extras.en.cards)).toHaveLength(1);
+    });
+
+    it('are kept when the extras file can not be loaded', async () => {
+      await startWith({ cards: { 'c-hello': { extra: { sideA: 'A' } } } });
+      backend.failingPaths = [extrasUrl];
+      backend.decks.en = serializeDeck(
+        makeDeck('en', ['hello', 'world', 'more'])
+      );
+
+      await store.refresh();
+
+      expect(sources('en')).toEqual(['hello', 'world', 'more']);
+      expect(extraOf('c-hello')).toEqual({ sideA: 'A' });
+
+      await store.refreshLanguage('en');
+      expect(extraOf('c-hello')).toEqual({ sideA: 'A' });
+    });
+
+    it('are not saved when a card without an extra is removed', async () => {
+      await startWith({ cards: { 'c-hello': { extra: { sideA: 'A' } } } });
+
+      await store.removeCard('en', 'c-world');
+      await store.sync();
+
+      expect(serverSources('en')).toEqual(['hello']);
+      expect(backend.requests).not.toContain(`PUT ${extrasUrl}`);
+      expect(store.getTransformations('en')).toEqual([]);
+    });
+
+    it('are deleted with the language', async () => {
+      await startWith({ cards: { 'c-hello': { extra: { sideA: 'A' } } } });
+
+      await store.deleteLanguage('en');
+
+      expect(backend.decks.en).toBeUndefined();
+      expect(backend.extras.en).toBeUndefined();
+    });
+
+    it('come with an added language', async () => {
+      backend.decks.en = serializeDeck(makeDeck('en', ['hello']));
+      backend.extras.en = { cards: { 'c-hello': { extra: { sideA: 'A' } } } };
+      await store.load();
+
+      await store.addLanguage('en');
+
+      expect(extraOf('c-hello')).toEqual({ sideA: 'A' });
     });
   });
 
