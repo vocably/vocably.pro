@@ -175,6 +175,8 @@ export const vi = {
   'decks.card_form.source': 'Từ hoặc cụm từ',
   'decks.card_form.part_of_speech': 'Từ loại',
   'decks.card_form.examples': 'Ví dụ',
+  'decks.card_form.side_a': 'Mặt trước bổ sung',
+  'decks.card_form.side_b': 'Mặt sau bổ sung',
   'decks.card_form.translation': 'Bản dịch',
   'decks.card_form.definition': 'Định nghĩa',
   'decks.card_form.save': 'Lưu',

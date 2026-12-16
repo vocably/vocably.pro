@@ -162,6 +162,8 @@ export const zh = {
   'decks.card_form.source': '单词或短语',
   'decks.card_form.part_of_speech': '词性',
   'decks.card_form.examples': '例句',
+  'decks.card_form.side_a': '卡片正面附加内容',
+  'decks.card_form.side_b': '卡片背面附加内容',
   'decks.card_form.translation': '翻译',
   'decks.card_form.definition': '释义',
   'decks.card_form.save': '保存',

@@ -66,6 +66,32 @@
     ></textarea>
   </div>
 
+  <div class="field">
+    <label class="field-label" [htmlFor]="'sideA_' + item.id">{{
+      'decks.card_form.side_a' | transloco
+    }}</label>
+    <textarea
+      class="form-control"
+      [id]="'sideA_' + item.id"
+      name="sideA"
+      [(ngModel)]="model.extra.sideA"
+      rows="3"
+    ></textarea>
+  </div>
+
+  <div class="field">
+    <label class="field-label" [htmlFor]="'sideB_' + item.id">{{
+      'decks.card_form.side_b' | transloco
+    }}</label>
+    <textarea
+      class="form-control"
+      [id]="'sideB_' + item.id"
+      name="sideB"
+      [(ngModel)]="model.extra.sideB"
+      rows="3"
+    ></textarea>
+  </div>
+
   <div class="form-actions">
     <button
       data-test="cancel"

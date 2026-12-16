@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { CardItem, Result, SrsCard } from '@vocably/model';
+import { CardItem, CardItemData, Result } from '@vocably/model';
 import { from, Observable } from 'rxjs';
 import { DeckStoreService } from './deck-store.service';
 import { DecksStoreService } from './decks-store.service';
@@ -28,7 +28,7 @@ export class DeckService {
 
   public update(
     id: string,
-    data: Partial<SrsCard>
+    data: Partial<CardItemData>
   ): Observable<Result<CardItem>> {
     return from(this.decksStore.store.updateCard(this.language, id, data));
   }

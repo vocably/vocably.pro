@@ -1,13 +1,15 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { TranslocoModule } from '@jsverse/transloco';
-import { CardItem, SrsCard } from '@vocably/model';
+import { CardExtra, CardItem, SrsCard } from '@vocably/model';
 import { pick } from 'lodash-es';
 
 export type CardFormEntity = Pick<
   SrsCard,
   'source' | 'definition' | 'translation' | 'partOfSpeech' | 'example'
->;
+> & {
+  extra: Pick<CardExtra, 'sideA' | 'sideB'>;
+};
 
 @Component({
   selector: 'app-card-form',
@@ -25,12 +27,15 @@ export class CardFormComponent implements OnInit {
   constructor() {}
 
   ngOnInit(): void {
-    this.model = pick(this.item.data, [
-      'source',
-      'definition',
-      'translation',
-      'partOfSpeech',
-      'example',
-    ]);
+    this.model = {
+      ...pick(this.item.data, [
+        'source',
+        'definition',
+        'translation',
+        'partOfSpeech',
+        'example',
+      ]),
+      extra: pick(this.item.data.extra ?? {}, ['sideA', 'sideB']),
+    };
   }
 }

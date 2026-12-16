@@ -179,6 +179,8 @@ export const pt = {
   'decks.card_form.source': 'Palavra ou frase',
   'decks.card_form.part_of_speech': 'Classe gramatical',
   'decks.card_form.examples': 'Exemplos',
+  'decks.card_form.side_a': 'Frente extra do cartão',
+  'decks.card_form.side_b': 'Verso extra do cartão',
   'decks.card_form.translation': 'Tradução',
   'decks.card_form.definition': 'Definição',
   'decks.card_form.save': 'Salvar',

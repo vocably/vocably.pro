@@ -75,12 +75,19 @@ export class EditCardComponent implements OnInit {
 
   ngOnInit(): void {}
 
-  onSave(entityValues: CardFormEntity) {
+  onSave({ extra, ...entityValues }: CardFormEntity) {
+    // The store merges `extra` field by field: an emptied field is sent as
+    // `undefined` to clear it, and the other extras (e.g. synonyms) are kept.
     this.save.emit({
       ...this.item,
       data: {
         ...this.item.data,
         ...entityValues,
+        extra: {
+          ...this.item.data.extra,
+          sideA: extra.sideA?.trim() || undefined,
+          sideB: extra.sideB?.trim() || undefined,
+        },
       },
     });
 
