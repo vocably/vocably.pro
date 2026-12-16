@@ -5,6 +5,10 @@ import XCTest
 final class DeckStoreTests: XCTestCase {
   private var remoteDeck: JSONValue = .null
   private var savedDecks: [JSONValue] = []
+  /// `nil` stands for a missing extras file
+  private var remoteExtras: JSONValue?
+  private var savedExtras: [JSONValue] = []
+  private var failExtras = false
   private var stores: [DeckStore] = []
 
   override func tearDown() async throws {
@@ -19,9 +23,24 @@ final class DeckStoreTests: XCTestCase {
     TestSupport.pinClock()
     remoteDeck = DeckSerializer.serialize(TestSupport.deck(cards: [TestSupport.card("remote", source: "Baum")]))
     savedDecks = []
+    remoteExtras = nil
+    savedExtras = []
+    failExtras = false
 
     FakeServer.handler = { [unowned self] request in
+      if request.path == "/files/language-extras-de.json", self.failExtras {
+        return (500, Data())
+      }
       switch (request.method, request.path) {
+      case ("GET", "/files/language-extras-de.json"):
+        // A missing user file is an empty 204
+        guard let extras = self.remoteExtras else { return (204, Data()) }
+        return (200, Data(extras.serialized().utf8))
+      case ("PUT", "/files/language-extras-de.json"):
+        let extras = JSONValue.parse(data: request.body)!
+        self.savedExtras.append(extras)
+        self.remoteExtras = extras
+        return (200, Data())
       case ("GET", "/languages/de"):
         return (200, Data(self.remoteDeck.serialized().utf8))
       case ("PUT", "/languages/de"):
@@ -155,6 +174,141 @@ final class DeckStoreTests: XCTestCase {
 
     XCTAssertEqual(store.cards(language: "de").map { $0["id"]?.stringValue }, ["remote"])
     XCTAssertEqual(store.loadDecks()["de"]?["selectedTags"], .array(["keep"]))
+  }
+
+  // MARK: Card extras
+
+  private static let extrasPath = "/files/language-extras-de.json"
+
+  private static func extras(_ entries: [String: JSONValue]) -> JSONValue {
+    .object(["cards": .object(entries.mapValues { .object(["extra": $0]) })])
+  }
+
+  private func card(_ id: String, source: String, extra: JSONValue? = nil) -> JSONValue {
+    var card = TestSupport.card(id, source: source)
+    if let extra {
+      card["data"]?["extra"] = extra
+    }
+    return card
+  }
+
+  /// A local deck and a queue, as the app leaves them
+  private func storage(cards: [JSONValue], queue: [JSONValue] = []) -> InMemoryStorage {
+    InMemoryStorage([
+      StorageKeys.languageDecks("sub"): JSONValue.object(["de": .object(["status": "loaded", "deck": TestSupport.deck(cards: cards), "selectedTags": .array([])])]).serialized(),
+      StorageKeys.transformations("sub"): JSONValue.object(["de": .array(queue)]).serialized(),
+    ])
+  }
+
+  private func requested(_ method: String, _ path: String) -> Bool {
+    FakeServer.requests.contains { $0.method == method && $0.path == path }
+  }
+
+  func testSyncSavesAnExtraOnlyUpdateToTheExtrasFile() async {
+    remoteExtras = Self.extras(["other": .object(["sideA": "from another device"])])
+    let update = DeckTransformations.updateCard(id: "remote", data: .object(["extra": .object(["sideA": "A"])]))
+    let store = makeStore(storage: storage(cards: [card("remote", source: "Baum")], queue: [update]), status: .loggedIn(sub: "sub"))
+
+    await store.sync()
+
+    XCTAssertEqual(remoteExtras, Self.extras([
+      "other": .object(["sideA": "from another device"]),
+      "remote": .object(["sideA": "A"]),
+    ]))
+    XCTAssertFalse(requested("PUT", "/languages/de"))
+    XCTAssertEqual(store.loadTransformations()["de"], [])
+  }
+
+  func testSyncKeepsExtrasOutOfTheDeckFile() async {
+    let added = card("new", source: "Haus", extra: .object(["sideA": "A"]))
+    let queue = [
+      DeckTransformations.addCard(added),
+      DeckTransformations.updateCard(id: "remote", data: .object(["translation": "tree", "extra": .object(["sideB": "B"])])),
+    ]
+    let store = makeStore(storage: storage(cards: [], queue: queue), status: .loggedIn(sub: "sub"))
+
+    await store.sync()
+
+    let savedCards = savedDecks.last?["cards"]?.arrayValue ?? []
+    XCTAssertEqual(savedCards.map { $0["id"]?.stringValue }, ["remote", "new"])
+    XCTAssertTrue(savedCards.allSatisfy { $0["data"]?["extra"] == nil })
+    XCTAssertEqual(savedCards.first?["data"]?["translation"], "tree")
+    XCTAssertEqual(remoteExtras, Self.extras([
+      "new": .object(["sideA": "A"]),
+      "remote": .object(["sideB": "B"]),
+    ]))
+    XCTAssertEqual(store.loadTransformations()["de"], [])
+  }
+
+  func testRemovalPrunesTheExtrasOfCardsThatAreGone() async {
+    remoteExtras = Self.extras([
+      "remote": .object(["sideA": "R"]),
+      "keep": .object(["sideA": "K"]),
+      "orphan": .object(["sideA": "O"]),
+    ])
+    remoteDeck = DeckSerializer.serialize(TestSupport.deck(cards: [
+      TestSupport.card("remote", source: "Baum"),
+      TestSupport.card("keep", source: "Haus"),
+    ]))
+    let store = makeStore(storage: storage(cards: [], queue: [DeckTransformations.removeCard(id: "remote")]), status: .loggedIn(sub: "sub"))
+
+    await store.sync()
+
+    XCTAssertEqual(remoteExtras, Self.extras(["keep": .object(["sideA": "K"])]))
+  }
+
+  func testRemovingACardWithoutAnExtraLeavesTheExtrasFileAlone() async {
+    remoteExtras = Self.extras(["remote": .object(["sideA": "R"])])
+    remoteDeck = DeckSerializer.serialize(TestSupport.deck(cards: [
+      TestSupport.card("remote", source: "Baum"),
+      TestSupport.card("plain", source: "Haus"),
+    ]))
+    let store = makeStore(storage: storage(cards: [], queue: [DeckTransformations.removeCard(id: "plain")]), status: .loggedIn(sub: "sub"))
+
+    await store.sync()
+
+    XCTAssertTrue(requested("PUT", "/languages/de"))
+    XCTAssertFalse(requested("PUT", Self.extrasPath))
+    XCTAssertEqual(store.loadTransformations()["de"], [])
+  }
+
+  func testFailedExtrasSaveKeepsTheBatchQueued() async {
+    failExtras = true
+    let queue = [DeckTransformations.addCard(card("new", source: "Haus", extra: .object(["sideA": "A"])))]
+    let store = makeStore(storage: storage(cards: [], queue: queue), status: .loggedIn(sub: "sub"))
+
+    await store.sync()
+    XCTAssertEqual(store.loadTransformations()["de"]?.count, 1)
+
+    failExtras = false
+    await store.sync()
+
+    XCTAssertEqual(store.loadTransformations()["de"], [])
+    XCTAssertEqual(remoteDeck["cards"]?.arrayValue?.map { $0["id"]?.stringValue }, ["remote", "new"])
+    XCTAssertEqual(remoteExtras, Self.extras(["new": .object(["sideA": "A"])]))
+  }
+
+  func testRefreshMergesTheRemoteExtras() async {
+    remoteExtras = Self.extras([
+      "remote": .object(["synonyms": .array(["Gehölz"])]),
+      "gone": .object(["sideA": "A"]),
+    ])
+    let store = makeStore(storage: storage(cards: []), status: .loggedIn(sub: "sub"))
+
+    await store.refresh(language: "de")
+
+    let cards = store.cards(language: "de")
+    XCTAssertEqual(cards.map { $0["id"]?.stringValue }, ["remote"])
+    XCTAssertEqual(cards.first?["data"]?["extra"], .object(["synonyms": .array(["Gehölz"])]))
+  }
+
+  func testRefreshKeepsTheLocalExtrasWhenTheExtrasCannotBeLoaded() async {
+    failExtras = true
+    let store = makeStore(storage: storage(cards: [card("remote", source: "Baum", extra: .object(["sideA": "local"]))]), status: .loggedIn(sub: "sub"))
+
+    await store.refresh(language: "de")
+
+    XCTAssertEqual(store.cards(language: "de").first?["data"]?["extra"], .object(["sideA": "local"]))
   }
 }
 

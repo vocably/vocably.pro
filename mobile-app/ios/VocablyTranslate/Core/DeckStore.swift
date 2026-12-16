@@ -181,14 +181,43 @@ final class DeckStore {
         continue
       }
 
-      guard let remoteDeck = try? await api.loadLanguageDeck(language) else {
-        continue
+      // The extras live in a file of their own: each file is loaded and saved
+      // only when the transformations change it. The queue is shared with the
+      // app, so it can hold extra edits even though the extension makes none.
+      // A failure leaves the whole batch queued; replaying a saved part is
+      // harmless.
+      var savedDeck: JSONValue?
+      if snapshot.contains(where: DeckTransformations.affectsDeck) {
+        guard let remoteDeck = try? await api.loadLanguageDeck(language) else {
+          continue
+        }
+
+        let deck = LanguageExtras.split(DeckTransformations.apply(remoteDeck, snapshot)).deck
+
+        guard (try? await api.saveLanguageDeck(deck)) != nil else {
+          continue
+        }
+        savedDeck = deck
       }
 
-      let deck = DeckTransformations.apply(remoteDeck, snapshot)
+      if snapshot.contains(where: DeckTransformations.affectsExtras) {
+        guard let remoteExtras = try? await api.loadLanguageExtras(language) else {
+          continue
+        }
 
-      guard (try? await api.saveLanguageDeck(deck)) != nil else {
-        continue
+        var extras = DeckTransformations.applyExtras(remoteExtras, snapshot)
+        // A removal also drops the extras of cards that are gone otherwise,
+        // e.g. removed by clients that don't know about extras.
+        if let savedDeck, snapshot.contains(where: { $0["type"]?.stringValue == "removeCard" }) {
+          extras = LanguageExtras.prune(extras, deck: savedDeck)
+        }
+
+        // E.g. a removed card that had no extra: nothing to save
+        if extras != remoteExtras {
+          guard (try? await api.saveLanguageExtras(language, extras)) != nil else {
+            continue
+          }
+        }
       }
 
       // Transformations might've been added while saving the deck, by the
@@ -216,24 +245,27 @@ final class DeckStore {
 
     await sync()
 
-    guard (loadTransformations()[language] ?? []).isEmpty,
-          let remoteDeck = try? await api.loadLanguageDeck(language)
-    else {
-      return
-    }
+    guard (loadTransformations()[language] ?? []).isEmpty else { return }
+
+    async let deckResult = try? api.loadLanguageDeck(language)
+    async let extrasResult = try? api.loadLanguageExtras(language)
+    guard let serverDeck = await deckResult else { return }
+    let serverExtras = await extrasResult
 
     // Something may have been queued while loading
     guard (loadTransformations()[language] ?? []).isEmpty else { return }
 
     var decks = loadDecks()
-    guard decks[language] != nil || !(remoteDeck["cards"]?.arrayValue ?? []).isEmpty else {
+    guard decks[language] != nil || !(serverDeck["cards"]?.arrayValue ?? []).isEmpty else {
       // Don't create an empty deck just because the user looked something up
       return
     }
 
     var container = container(language: language, in: decks)
+    // When the extras couldn't be loaded, the local ones are kept
+    let extras = serverExtras ?? LanguageExtras.split(container["deck"] ?? .null).extras
     container["status"] = "loaded"
-    container["deck"] = remoteDeck
+    container["deck"] = LanguageExtras.merge(serverDeck, extras)
     decks[language] = container
     saveDecks(decks)
   }
