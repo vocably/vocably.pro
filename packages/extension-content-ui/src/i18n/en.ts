@@ -32,6 +32,7 @@ export const en = {
   'translation.ai_thinks': 'AI thinks that',
   'translation.means': 'means',
   'translation.example': 'Example:',
+  'translation.related_words': 'Related words:',
   'translation.learn': 'Learn',
   'translation.remove_card': 'Remove card',
   'translation.edit_tags': 'Edit tags',

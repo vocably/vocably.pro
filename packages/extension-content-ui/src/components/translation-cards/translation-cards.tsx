@@ -686,6 +686,17 @@ export class VocablyTranslationCards {
                       ></vocably-card-examples>
                     </div>
                   )}
+                  {(card.data.extra?.synonyms ?? []).length > 0 && (
+                    <div
+                      data-test="related-words"
+                      class={{ 'vocably-mt-6': !!card.data.example }}
+                    >
+                      <div class="vocably-small vocably-mb-6">
+                        {t('translation.related_words')}
+                      </div>
+                      <div>{(card.data.extra?.synonyms ?? []).join(', ')}</div>
+                    </div>
+                  )}
                   {isItem(card) && card.data.tags.length > 0 && (
                     <div
                       class="vocably-mt-12"

@@ -1,6 +1,10 @@
 import { CardItem } from '@vocably/model';
 import { createSrsItem } from '@vocably/srs';
-import { combineCards, getCardCandidates } from './createTranslationCards';
+import {
+  combineCards,
+  createTranslationCards,
+  getCardCandidates,
+} from './createTranslationCards';
 
 describe('createCards', () => {
   describe('addCardCandidates', () => {
@@ -265,6 +269,83 @@ describe('createCards', () => {
         },
         existingItems[1],
       ]);
+    });
+
+    it('unites the synonyms', () => {
+      const card = {
+        language: 'nl',
+        source: 'inzetten',
+        partOfSpeech: 'verb',
+        definition: 'moeite doen',
+        translation: 'to stake',
+        tags: [],
+        ...createSrsItem(),
+      };
+
+      const combined = combineCards(
+        [{ ...card, extra: { synonyms: ['gebruiken', 'aanwenden'] } }],
+        { ...card, extra: { synonyms: ['aanwenden', 'riskeren'] } }
+      );
+
+      expect(combined[0].extra).toEqual({
+        synonyms: ['gebruiken', 'aanwenden', 'riskeren'],
+      });
+    });
+  });
+
+  describe('synonyms', () => {
+    const analysisItem = {
+      source: 'inzetten',
+      partOfSpeech: 'verb',
+      definitions: ['moeite doen'],
+      translation: 'to stake',
+    };
+
+    it('maps the synonyms of an analysis item to the card extras', () => {
+      const [card] = createTranslationCards({
+        collection: [],
+        language: 'nl',
+        analysisItems: [
+          { ...analysisItem, synonyms: ['gebruiken', 'aanwenden'] },
+        ],
+      });
+
+      expect(card.data.extra).toEqual({ synonyms: ['gebruiken', 'aanwenden'] });
+    });
+
+    it('adds no extras when there are no synonyms', () => {
+      const [card] = createTranslationCards({
+        collection: [],
+        language: 'nl',
+        analysisItems: [{ ...analysisItem, synonyms: [] }],
+      });
+
+      expect(card.data.extra).toBeUndefined();
+    });
+
+    it('keeps the synonyms of a saved card whole', () => {
+      const [saved] = createTranslationCards({
+        collection: [],
+        language: 'nl',
+        analysisItems: [analysisItem],
+      });
+
+      const [card] = createTranslationCards({
+        collection: [
+          {
+            id: 'card1',
+            created: 1,
+            data: {
+              ...(saved.data as CardItem['data']),
+              extra: { synonyms: ['gebruiken', 'aanwenden'] },
+            },
+          },
+        ],
+        language: 'nl',
+        analysisItems: [{ ...analysisItem, synonyms: ['riskeren'] }],
+      });
+
+      expect(card.data.extra).toEqual({ synonyms: ['gebruiken', 'aanwenden'] });
     });
   });
 });

@@ -32,6 +32,7 @@ export const zhTW = {
   'translation.ai_thinks': 'AI 認為',
   'translation.means': '的意思是',
   'translation.example': '例句：',
+  'translation.related_words': '相關詞彙：',
   'translation.learn': '學習',
   'translation.remove_card': '移除卡片',
   'translation.edit_tags': '編輯標籤',

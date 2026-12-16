@@ -34,6 +34,7 @@ export const es = {
   'translation.ai_thinks': 'La IA cree que',
   'translation.means': 'significa',
   'translation.example': 'Ejemplo:',
+  'translation.related_words': 'Palabras relacionadas:',
   'translation.learn': 'Aprender',
   'translation.remove_card': 'Eliminar tarjeta',
   'translation.edit_tags': 'Editar etiquetas',

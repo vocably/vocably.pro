@@ -33,6 +33,7 @@ export const cs = {
   'translation.ai_thinks': 'Podle AI',
   'translation.means': 'znamená',
   'translation.example': 'Příklad:',
+  'translation.related_words': 'Související slova:',
   'translation.learn': 'Učit se',
   'translation.remove_card': 'Odstranit kartičku',
   'translation.edit_tags': 'Upravit štítky',

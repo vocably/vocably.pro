@@ -1,4 +1,4 @@
-import { AnalysisItem, SrsCard } from '@vocably/model';
+import { AnalysisItem, CardItemData } from '@vocably/model';
 import { join } from '@vocably/sulna';
 import { pick } from 'lodash-es';
 import { createSrsItem } from '@vocably/srs';
@@ -11,7 +11,7 @@ type Payload = {
 export const analysisItemToCard = ({
   language,
   analysisItem,
-}: Payload): SrsCard => {
+}: Payload): CardItemData => {
   return {
     language,
     source: analysisItem.source,
@@ -27,6 +27,9 @@ export const analysisItemToCard = ({
     pluralForm: analysisItem.pluralForm,
     tags: [],
     ...pick(analysisItem, ['g', 'frequency']),
+    ...(analysisItem.synonyms?.length
+      ? { extra: { synonyms: analysisItem.synonyms } }
+      : {}),
     ...createSrsItem(),
   };
 };

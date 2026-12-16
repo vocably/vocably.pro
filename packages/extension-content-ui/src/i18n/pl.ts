@@ -33,6 +33,7 @@ export const pl = {
   'translation.ai_thinks': 'Według AI',
   'translation.means': 'oznacza',
   'translation.example': 'Przykład:',
+  'translation.related_words': 'Powiązane słowa:',
   'translation.learn': 'Ucz się',
   'translation.remove_card': 'Usuń fiszkę',
   'translation.edit_tags': 'Edytuj tagi',

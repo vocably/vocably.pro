@@ -346,6 +346,10 @@ Polish, Slovak and Czech language pickers use `Polski`, `Slovenčina` and `Češ
 
 The language-name files `packages/i18n/src/{pl,cs,sk}.ts` and `packages/browser-i18n/src/{pl,cs,sk}.ts` hold the case forms the UI templates depend on: `objective_*` is a plural adjective that precedes the word for cards ("angielskie fiszki", "anglické kartičky"), `in_*` is the "in <language>" form ("po angielsku", "anglicky", "po anglicky"), and `for_*` follows "dla" (Polish genitive, "angielskiego") or "pro"/"pre" (Czech/Slovak accusative, "angličtinu").
 
+### Related words
+
+Card synonyms (`AnalysisItem.synonyms`, stored in `CardExtra.synonyms`) are always shown to users under the label "Related words" (`Related words:` in the extension's `translation.related_words`, and its translations), never "Synonyms".
+
 ### No emoji
 
 Never use emoji in UI texts, translations, or components. Use icons (e.g. MaterialCommunityIcons via React Native Paper's `Icon`) instead.

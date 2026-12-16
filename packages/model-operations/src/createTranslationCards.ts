@@ -1,13 +1,13 @@
 import { Collection } from '@vocably/crud';
-import { AnalysisItem, SrsCard, TranslationCard } from '@vocably/model';
+import { AnalysisItem, CardItemData, TranslationCard } from '@vocably/model';
 import { explode, join } from '@vocably/sulna';
 import { merge } from 'lodash-es';
 import { byCard, equalCards } from './compareCards';
 import { analysisItemToCard } from './analysisItemToCard';
 
 export const getCardCandidates = (
-  collection: Collection<SrsCard>,
-  cardCandidates: SrsCard[]
+  collection: Collection<CardItemData>,
+  cardCandidates: CardItemData[]
 ): TranslationCard[] => {
   return cardCandidates.map((card) => {
     const existingItem = collection.find(byCard(card));
@@ -18,11 +18,38 @@ export const getCardCandidates = (
       };
     }
 
-    return merge({ data: card }, existingItem);
+    const merged = merge({ data: card }, existingItem);
+
+    // lodash merges arrays index by index, which would mix the synonyms of the
+    // saved card with the fresh ones. The saved ones win as a whole.
+    const synonyms = existingItem.data.extra?.synonyms ?? card.extra?.synonyms;
+    if (synonyms !== undefined) {
+      merged.data.extra = { ...merged.data.extra, synonyms };
+    }
+
+    return merged;
   });
 };
 
-export const combineCards = (acc: SrsCard[], card: SrsCard): SrsCard[] => {
+const combineSynonyms = (
+  a: CardItemData,
+  b: CardItemData
+): Pick<CardItemData, 'extra'> => {
+  const synonyms = [
+    ...new Set([...(a.extra?.synonyms ?? []), ...(b.extra?.synonyms ?? [])]),
+  ];
+
+  if (synonyms.length === 0) {
+    return {};
+  }
+
+  return { extra: { ...a.extra, synonyms } };
+};
+
+export const combineCards = (
+  acc: CardItemData[],
+  card: CardItemData
+): CardItemData[] => {
   const existingIndex = acc.findIndex(equalCards(card));
   if (existingIndex === -1) {
     return [...acc, card];
@@ -39,12 +66,13 @@ export const combineCards = (acc: SrsCard[], card: SrsCard): SrsCard[] => {
         ...explode(existingCard.definition),
         ...explode(card.definition),
       ]),
+      ...combineSynonyms(existingCard, card),
     };
   });
 };
 
 type Payload = {
-  collection: Collection<SrsCard>;
+  collection: Collection<CardItemData>;
   analysisItems: AnalysisItem[];
   language: string;
 };

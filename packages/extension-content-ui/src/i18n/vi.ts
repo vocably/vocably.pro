@@ -32,6 +32,7 @@ export const vi = {
   'translation.ai_thinks': 'AI cho rằng',
   'translation.means': 'có nghĩa là',
   'translation.example': 'Ví dụ:',
+  'translation.related_words': 'Từ liên quan:',
   'translation.learn': 'Học',
   'translation.remove_card': 'Xóa thẻ',
   'translation.edit_tags': 'Chỉnh sửa thẻ tag',
