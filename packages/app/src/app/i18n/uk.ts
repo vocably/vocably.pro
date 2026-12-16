@@ -182,6 +182,8 @@ export const uk = {
   'decks.card_form.source': 'Слово або фраза',
   'decks.card_form.part_of_speech': 'Частина мови',
   'decks.card_form.examples': 'Приклади',
+  'decks.card_form.side_a': 'Додаткова лицьова сторона',
+  'decks.card_form.side_b': 'Додатковий зворотний бік',
   'decks.card_form.translation': 'Переклад',
   'decks.card_form.definition': 'Визначення',
   'decks.card_form.save': 'Зберегти',

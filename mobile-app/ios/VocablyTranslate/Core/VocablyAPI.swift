@@ -84,6 +84,28 @@ struct VocablyAPI {
     _ = try await authenticatedRequest("/languages/\(escape(language))", method: "PUT", body: body)
   }
 
+  // MARK: Authenticated API (packages/api/src/languageExtras.ts)
+
+  private func extrasPath(_ language: String) -> String {
+    "/files/language-extras-\(escape(language)).json"
+  }
+
+  /// `loadLanguageExtras`: GET /files/language-extras-{language}.json. A
+  /// missing file comes back as an empty 204.
+  func loadLanguageExtras(_ language: String) async throws -> JSONValue {
+    let data = try await authenticatedRequest(extrasPath(language), method: "GET", body: nil)
+    guard !data.isEmpty, let extras = JSONValue.parse(data: data) else {
+      return LanguageExtras.empty
+    }
+    return LanguageExtras.normalize(extras)
+  }
+
+  /// `saveLanguageExtras`: PUT /files/language-extras-{language}.json
+  func saveLanguageExtras(_ language: String, _ extras: JSONValue) async throws {
+    let body = Data(extras.serialized().utf8)
+    _ = try await authenticatedRequest(extrasPath(language), method: "PUT", body: body)
+  }
+
   // MARK: Plumbing
 
   private func escape(_ segment: String) -> String {

@@ -80,6 +80,105 @@ final class DeckSerializerTests: XCTestCase {
   }
 }
 
+final class LanguageExtrasTests: XCTestCase {
+  private func card(_ id: String, extra: JSONValue? = nil) -> JSONValue {
+    var card = TestSupport.card(id, source: id)
+    if let extra {
+      card["data"]?["extra"] = extra
+    }
+    return card
+  }
+
+  private func extras(_ entries: [String: JSONValue]) -> JSONValue {
+    .object(["cards": .object(entries.mapValues { .object(["extra": $0]) })])
+  }
+
+  func testSerializerLeavesExtrasOut() {
+    let deck = TestSupport.deck(cards: [card("a", extra: .object(["sideA": "A"]))])
+
+    let serialized = DeckSerializer.serialize(deck)
+    XCTAssertNil(serialized["cards"]?.arrayValue?.first?["data"]?["extra"])
+    XCTAssertEqual(serialized["cards"]?.arrayValue?.first?["data"]?["futureField"]?["nested"], true)
+
+    var leaked = serialized
+    leaked["cards"] = .array([card("a", extra: .object(["sideA": "A"]))])
+    XCTAssertNil(DeckSerializer.deserialize(leaked)["cards"]?.arrayValue?.first?["data"]?["extra"])
+  }
+
+  func testSplitAndMergeRoundTrip() {
+    let merged = TestSupport.deck(cards: [card("a", extra: .object(["synonyms": .array(["b"])])), card("c")])
+
+    let (deck, split) = LanguageExtras.split(merged)
+
+    XCTAssertEqual(deck, TestSupport.deck(cards: [card("a"), card("c")]))
+    XCTAssertEqual(split, extras(["a": .object(["synonyms": .array(["b"])])]))
+    XCTAssertEqual(LanguageExtras.merge(deck, split), merged)
+  }
+
+  func testMergeIgnoresUnknownCardsAndEmptyExtras() {
+    let deck = TestSupport.deck(cards: [card("a"), card("c")])
+    let merged = LanguageExtras.merge(deck, extras(["gone": .object(["sideA": "A"]), "c": .object([:])]))
+    XCTAssertEqual(merged, deck)
+  }
+
+  func testPrune() {
+    let deck = TestSupport.deck(cards: [card("a")])
+    XCTAssertEqual(
+      LanguageExtras.prune(extras(["a": .object(["sideA": "A"]), "gone": .object(["sideB": "B"])]), deck: deck),
+      extras(["a": .object(["sideA": "A"])])
+    )
+  }
+
+  func testNormalize() {
+    XCTAssertEqual(LanguageExtras.normalize(nil), LanguageExtras.empty)
+    XCTAssertEqual(LanguageExtras.normalize(.object([:])), LanguageExtras.empty)
+    XCTAssertEqual(LanguageExtras.normalize(.object(["cards": .array([])])), LanguageExtras.empty)
+    XCTAssertEqual(
+      LanguageExtras.normalize(.object(["cards": .object([
+        "a": .object(["extra": .object(["sideA": "A"])]),
+        "b": .object([:]),
+        "c": .object(["extra": "broken"]),
+      ])])),
+      extras(["a": .object(["sideA": "A"])])
+    )
+  }
+
+  func testWhichFilesATransformationChanges() {
+    let extraOnly = DeckTransformations.updateCard(id: "a", data: .object(["extra": .object(["sideA": "A"])]))
+    let both = DeckTransformations.updateCard(id: "a", data: .object(["translation": "t", "extra": .object([:])]))
+    let deckOnly = DeckTransformations.updateCard(id: "a", data: .object(["translation": "t"]))
+
+    XCTAssertEqual([DeckTransformations.affectsDeck(extraOnly), DeckTransformations.affectsExtras(extraOnly)], [false, true])
+    XCTAssertEqual([DeckTransformations.affectsDeck(both), DeckTransformations.affectsExtras(both)], [true, true])
+    XCTAssertEqual([DeckTransformations.affectsDeck(deckOnly), DeckTransformations.affectsExtras(deckOnly)], [true, false])
+    XCTAssertTrue(DeckTransformations.affectsExtras(DeckTransformations.addCard(card("n", extra: .object(["sideA": "A"])))))
+    XCTAssertFalse(DeckTransformations.affectsExtras(DeckTransformations.addCard(card("n"))))
+    XCTAssertTrue(DeckTransformations.affectsExtras(DeckTransformations.removeCard(id: "a")))
+    XCTAssertFalse(DeckTransformations.affectsExtras(.object(["type": "updateSettings", "data": .object([:])])))
+  }
+
+  func testApplyExtras() {
+    let result = DeckTransformations.applyExtras(
+      extras(["huis": .object(["sideB": "B"]), "fiets": .object(["sideA": "F"])]),
+      [
+        DeckTransformations.addCard(card("new", extra: .object(["sideA": "A"]))),
+        DeckTransformations.updateCard(id: "brood", data: .object(["extra": .object(["sideA": "A"])])),
+        DeckTransformations.updateCard(id: "huis", data: .object(["extra": .object([:])])),
+        DeckTransformations.removeCard(id: "fiets"),
+        DeckTransformations.updateCard(id: "brood", data: .object(["translation": "bread"])),
+      ]
+    )
+
+    XCTAssertEqual(result, extras(["new": .object(["sideA": "A"]), "brood": .object(["sideA": "A"])]))
+  }
+
+  func testLocalUpdateReplacesTheWholeExtra() {
+    let deck = TestSupport.deck(cards: [card("a", extra: .object(["sideA": "A", "sideB": "B"]))])
+    let updated = DeckTransformations.apply(deck, DeckTransformations.updateCard(id: "a", data: .object(["extra": .object(["sideB": "b"])])))
+    XCTAssertEqual(updated["cards"]?.arrayValue?.first?["data"]?["extra"], .object(["sideB": "b"]))
+  }
+}
+
 final class CardsTests: XCTestCase {
   override func setUp() {
     TestSupport.pinClock()

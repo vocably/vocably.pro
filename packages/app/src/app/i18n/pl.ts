@@ -177,6 +177,8 @@ export const pl = {
   'decks.card_form.source': 'Słowo lub fraza',
   'decks.card_form.part_of_speech': 'Część mowy',
   'decks.card_form.examples': 'Przykłady',
+  'decks.card_form.side_a': 'Dodatkowy przód fiszki',
+  'decks.card_form.side_b': 'Dodatkowy tył fiszki',
   'decks.card_form.translation': 'Tłumaczenie',
   'decks.card_form.definition': 'Definicja',
   'decks.card_form.save': 'Zapisz',

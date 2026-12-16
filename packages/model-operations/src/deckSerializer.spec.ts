@@ -112,6 +112,18 @@ describe('deckSerializer', () => {
       const result = serializeDeck(languageDeck);
       expect(result).toEqual(serializedLanguageDeck);
     });
+
+    it('leaves the extras out', () => {
+      const withExtras: LanguageDeck = {
+        ...languageDeck,
+        cards: languageDeck.cards.map((card) => ({
+          ...card,
+          data: { ...card.data, extra: { sideA: 'A' } },
+        })),
+      };
+
+      expect(serializeDeck(withExtras)).toEqual(serializedLanguageDeck);
+    });
   });
 
   describe('deserializeDeck', () => {

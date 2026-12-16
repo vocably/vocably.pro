@@ -1,4 +1,4 @@
-import { LanguageDeck, Result, TagItem } from '@vocably/model';
+import { BaseLanguageDeck, Result, TagItem } from '@vocably/model';
 import { deserializeDeck, serializeDeck } from '@vocably/model-operations';
 import { XMLParser } from 'fast-xml-parser';
 import { cachedGet, cachedPut, removeCached } from './cache';
@@ -6,8 +6,10 @@ import { request } from './restClient';
 
 const parser = new XMLParser();
 
+// The deck file holds no extras (see `languageExtras.ts`): `serializeDeck`
+// leaves them out even when the deck passed in has some.
 export const saveLanguageDeck = async (
-  languageDeck: LanguageDeck
+  languageDeck: BaseLanguageDeck
 ): Promise<Result<null>> => {
   try {
     return await cachedPut(
@@ -26,7 +28,7 @@ export const saveLanguageDeck = async (
 
 export const loadLanguageDeck = async (
   language: string
-): Promise<Result<LanguageDeck>> => {
+): Promise<Result<BaseLanguageDeck>> => {
   try {
     const result = await cachedGet(`/languages/${language}`);
 
@@ -118,14 +120,14 @@ export const deleteLanguageDeck = async (
 export const deleteTag = async (
   language: string,
   id: string
-): Promise<Result<LanguageDeck>> => {
+): Promise<Result<BaseLanguageDeck>> => {
   const loadResult = await loadLanguageDeck(language);
 
   if (loadResult.success === false) {
     return loadResult;
   }
 
-  const newDeck: LanguageDeck = {
+  const newDeck: BaseLanguageDeck = {
     ...loadResult.value,
     cards: loadResult.value.cards.map((card) => {
       if (!card.data.tags) {
@@ -158,14 +160,14 @@ export const deleteTag = async (
 export const updateTag = async (
   language: string,
   tag: TagItem
-): Promise<Result<LanguageDeck>> => {
+): Promise<Result<BaseLanguageDeck>> => {
   const loadResult = await loadLanguageDeck(language);
 
   if (loadResult.success === false) {
     return loadResult;
   }
 
-  const newDeck: LanguageDeck = {
+  const newDeck: BaseLanguageDeck = {
     ...loadResult.value,
     cards: loadResult.value.cards.map((card) => {
       if (!card.data.tags) {

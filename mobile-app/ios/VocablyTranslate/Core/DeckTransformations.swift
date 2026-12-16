@@ -88,6 +88,62 @@ enum DeckTransformations {
     transformations.reduce(deck, apply)
   }
 
+  // MARK: Card extras
+
+  // Card extras are stored apart from the deck (see `LanguageExtras`). The
+  // transformations carry them inside the card data; these tell the sync
+  // which of the two files a transformation changes.
+
+  /// `affectsExtras`
+  static func affectsExtras(_ transformation: JSONValue) -> Bool {
+    switch transformation["type"]?.stringValue {
+    case "addCard":
+      return !LanguageExtras.isEmptyExtra(transformation["card"]?["data"]?["extra"])
+    case "updateCard":
+      return transformation["data"]?["extra"] != nil
+    case "removeCard":
+      return true
+    default:
+      return false
+    }
+  }
+
+  /// `affectsDeck`: an update of nothing but the extra leaves the deck file alone
+  static func affectsDeck(_ transformation: JSONValue) -> Bool {
+    guard transformation["type"]?.stringValue == "updateCard" else { return true }
+    let keys = transformation["data"]?.objectValue.map { Array($0.keys) } ?? []
+    return !keys.allSatisfy { $0 == "extra" }
+  }
+
+  /// `applyExtrasTransformation`
+  static func applyExtras(_ extras: JSONValue, _ transformation: JSONValue) -> JSONValue {
+    switch transformation["type"]?.stringValue {
+    case "addCard":
+      guard let card = transformation["card"],
+            let id = card["id"]?.stringValue,
+            !LanguageExtras.isEmptyExtra(card["data"]?["extra"])
+      else { return extras }
+      return LanguageExtras.setCardExtra(extras, id: id, extra: card["data"]?["extra"])
+
+    case "updateCard":
+      guard let id = transformation["id"]?.stringValue,
+            let extra = transformation["data"]?["extra"]
+      else { return extras }
+      return LanguageExtras.setCardExtra(extras, id: id, extra: extra)
+
+    case "removeCard":
+      guard let id = transformation["id"]?.stringValue else { return extras }
+      return LanguageExtras.setCardExtra(extras, id: id, extra: nil)
+
+    default:
+      return extras
+    }
+  }
+
+  static func applyExtras(_ extras: JSONValue, _ transformations: [JSONValue]) -> JSONValue {
+    transformations.reduce(extras, applyExtras)
+  }
+
   /// `{ ...item, updated: now, data: { ...item.data, ...data } }`
   private static func merging(_ item: JSONValue, data: JSONValue?, updated: JSONValue) -> JSONValue {
     var result = item
@@ -120,6 +176,8 @@ enum DeckSerializer {
       guard case .object(var data) = card["data"] ?? .null else { return card }
       let tagIds = (data["tags"]?.arrayValue ?? []).compactMap { $0["id"] }
       data.removeValue(forKey: "tags")
+      // Extras live in a file of their own (see `LanguageExtras`)
+      data.removeValue(forKey: "extra")
       data["tagIds"] = .array(tagIds)
       serializedCard["data"] = .object(data)
       return serializedCard
@@ -143,6 +201,7 @@ enum DeckSerializer {
       guard case .object(var data) = card["data"] ?? .null else { return card }
       let tagIds = (data["tagIds"]?.arrayValue ?? []).compactMap { $0.stringValue }
       data.removeValue(forKey: "tagIds")
+      data.removeValue(forKey: "extra")
       data["tags"] = .array(tagIds.compactMap { tagMap[$0] })
       deserializedCard["data"] = .object(data)
       return deserializedCard
@@ -152,6 +211,96 @@ enum DeckSerializer {
     if result["settings"] == nil || result["settings"] == .null {
       result["settings"] = .object([:])
     }
+    return result
+  }
+}
+
+/// Swift port of packages/model-operations/src/languageExtras.ts.
+///
+/// The extras of a language (`LanguageExtras`) as JSON:
+/// `{cards: {[cardId]: {extra: CardExtra}}}`, stored in
+/// `/files/language-extras-{language}.json`.
+enum LanguageExtras {
+  static let empty: JSONValue = .object(["cards": .object([:])])
+
+  /// `isEmptyExtra`: `nil`, `{}` and an object of nulls mean "no extra"
+  static func isEmptyExtra(_ extra: JSONValue?) -> Bool {
+    guard let object = extra?.objectValue else { return true }
+    return object.values.allSatisfy { $0 == .null }
+  }
+
+  /// `mapLanguageExtras`: normalises whatever the extras file holds
+  static func normalize(_ value: JSONValue?) -> JSONValue {
+    guard let cards = value?["cards"]?.objectValue else { return empty }
+    var result: [String: JSONValue] = [:]
+    for (id, entry) in cards {
+      if let extra = entry["extra"], extra.objectValue != nil, !isEmptyExtra(extra) {
+        result[id] = .object(["extra": extra])
+      }
+    }
+    return .object(["cards": .object(result)])
+  }
+
+  static func setCardExtra(_ extras: JSONValue, id: String, extra: JSONValue?) -> JSONValue {
+    var cards = extras["cards"]?.objectValue ?? [:]
+    if isEmptyExtra(extra) {
+      cards.removeValue(forKey: id)
+    } else {
+      cards[id] = .object(["extra": extra!])
+    }
+    var result = extras.objectValue == nil ? empty : extras
+    result["cards"] = .object(cards)
+    return result
+  }
+
+  /// `splitExtras`: the deck without extras, and the extras it held
+  static func split(_ deck: JSONValue) -> (deck: JSONValue, extras: JSONValue) {
+    var extras: [String: JSONValue] = [:]
+    var result = deck
+    let cards = (deck["cards"]?.arrayValue ?? []).map { card -> JSONValue in
+      guard case .object(var data) = card["data"] ?? .null,
+            let extra = data.removeValue(forKey: "extra")
+      else { return card }
+      if let id = card["id"]?.stringValue, !isEmptyExtra(extra) {
+        extras[id] = .object(["extra": extra])
+      }
+      var stripped = card
+      stripped["data"] = .object(data)
+      return stripped
+    }
+    if deck["cards"] != nil {
+      result["cards"] = .array(cards)
+    }
+    return (result, .object(["cards": .object(extras)]))
+  }
+
+  /// `mergeExtras`: puts the extras into the cards of a deck. Extras of
+  /// cards the deck doesn't have are ignored.
+  static func merge(_ deck: JSONValue, _ extras: JSONValue) -> JSONValue {
+    let byId = extras["cards"]?.objectValue ?? [:]
+    var result = deck
+    let cards = (deck["cards"]?.arrayValue ?? []).map { card -> JSONValue in
+      guard case .object(var data) = card["data"] ?? .null else { return card }
+      data.removeValue(forKey: "extra")
+      if let id = card["id"]?.stringValue, let extra = byId[id]?["extra"], !isEmptyExtra(extra) {
+        data["extra"] = extra
+      }
+      var merged = card
+      merged["data"] = .object(data)
+      return merged
+    }
+    if deck["cards"] != nil {
+      result["cards"] = .array(cards)
+    }
+    return result
+  }
+
+  /// `pruneExtras`: keeps only the extras of the cards the deck has
+  static func prune(_ extras: JSONValue, deck: JSONValue) -> JSONValue {
+    let ids = Set((deck["cards"]?.arrayValue ?? []).compactMap { $0["id"]?.stringValue })
+    let cards = (extras["cards"]?.objectValue ?? [:]).filter { ids.contains($0.key) }
+    var result = extras.objectValue == nil ? empty : extras
+    result["cards"] = .object(cards)
     return result
   }
 }

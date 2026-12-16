@@ -182,6 +182,8 @@ export const ru = {
   'decks.card_form.source': 'Слово/фраза',
   'decks.card_form.part_of_speech': 'Часть речи',
   'decks.card_form.examples': 'Примеры',
+  'decks.card_form.side_a': 'Дополнительная лицевая сторона',
+  'decks.card_form.side_b': 'Дополнительная обратная сторона',
   'decks.card_form.translation': 'Перевод',
   'decks.card_form.definition': 'Определение',
   'decks.card_form.save': 'Сохранить',

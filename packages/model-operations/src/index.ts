@@ -1,6 +1,7 @@
 export * from './buildTagMap';
 export * from './compareCards';
 export * from './deckSerializer';
+export * from './languageExtras';
 export * from './getAddedToday';
 export * from './googleLanguageMapper';
 export * from './languageToLexicalaLanguage';

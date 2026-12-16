@@ -88,11 +88,39 @@ export const isCard = (something: any): something is Card => {
 
 export type SrsCard = Card & SrsItem;
 
-export type CardItem = {
+/**
+ * Card data that changes rarely. It is stored apart from the deck, in
+ * `/files/language-extras-${language}.json` (see `LanguageExtras`).
+ */
+export type CardExtra = {
+  synonyms?: string[];
+  sideA?: string;
+  sideB?: string;
+};
+
+/**
+ * The extras of a language, keyed by card id.
+ */
+export type LanguageExtras = {
+  cards: Record<string, { extra?: CardExtra }>;
+};
+
+export type CardItemData = SrsCard & {
+  extra?: CardExtra;
+};
+
+/**
+ * A card as the deck file (`/languages/${language}`) holds it: no extras.
+ */
+export type BaseCardItem = {
   id: string;
   created: number;
   updated?: number;
   data: SrsCard;
+};
+
+export type CardItem = Omit<BaseCardItem, 'data'> & {
+  data: CardItemData;
 };
 
 export type DeckSettings = {
@@ -106,7 +134,14 @@ export type LanguageDeck = {
   settings?: DeckSettings;
 };
 
-export const byDate = (a: CardItem, b: CardItem): number => {
+/**
+ * A deck as the deck file (`/languages/${language}`) holds it: no extras.
+ */
+export type BaseLanguageDeck = Omit<LanguageDeck, 'cards'> & {
+  cards: BaseCardItem[];
+};
+
+export const byDate = (a: BaseCardItem, b: BaseCardItem): number => {
   let k = b.created - a.created;
 
   if (k !== 0) {

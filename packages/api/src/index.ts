@@ -15,6 +15,11 @@ export {
   saveLanguageDeck,
   updateTag,
 } from './languageDecks';
+export {
+  deleteLanguageExtras,
+  loadLanguageExtras,
+  saveLanguageExtras,
+} from './languageExtras';
 export * from './notifications';
 export * from './onboarding';
 export * from './parseJson';

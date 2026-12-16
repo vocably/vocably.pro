@@ -210,7 +210,7 @@ A native Swift (SwiftUI) extension that makes Vocably the system translation app
 - **Shared storage**: it opens the app's MMKV instance (`vocably`, multi-process mode) in the root of the `group.vocably.app` container, through the `MMKVAppExtension` pod. That pod is pinned to the MMKV core react-native-mmkv uses, so check `NitroMmkv.podspec` when upgrading react-native-mmkv. `src/mmkvStorage.ts` must stay in `multi-process` mode.
 - **Ported logic**: `Core/` holds Swift ports of the app's logic. Each type points to its TypeScript source; keep both sides in sync when changing either.
   - `DeckStore`: `@vocably/decks` (`packages/decks/src/DecksStore.ts`) operations, the transformation queue and `sync`
-  - `DeckTransformations`: `packages/decks/src/transformations.ts` and the deck serializer
+  - `DeckTransformations`: `packages/decks/src/transformations.ts` and the deck serializer; `LanguageExtras` ports `packages/model-operations/src/languageExtras.ts`. Card extras (`data.extra`) live in `/files/language-extras-{language}.json`, not the deck file: the queue is shared with the app, so `DeckStore.sync` writes the extras file for the app's extra edits too, and `refresh` merges the extras back into the cards.
   - `PresetStore`: `TranslationPresetContainer`, language pairs
   - `Cards`: `makeCards`, `associateCards`
   - `LookUpModel`: `LookUpScreen`, `UnitsOfSpeechAnalyze`
