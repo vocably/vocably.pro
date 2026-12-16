@@ -249,6 +249,10 @@ export const registerWebsiteContentScript = async () => {
       allowFirstTranslationCongratulation: true,
       webPaymentLink: `${window.location.origin}/app/subscribe`,
       paymentLink: `${window.location.origin}/app/subscribe`,
+      // Every page is `lang="en"`: that is the interface, while the words on
+      // it are in the language being studied. Without a `lang` on the
+      // selected text, the last used source language is kept.
+      ignoreDocumentLanguage: true,
     },
   });
 };

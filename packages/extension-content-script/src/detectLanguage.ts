@@ -1,12 +1,20 @@
 import { TextSelection } from './selection';
 import { GoogleLanguage, isGoogleLanguage } from '@vocably/model';
 import { api } from './api';
+import { contentScriptConfiguration } from './configuration';
 import { isSelection } from './isSelection';
 
 const getNodeLanguage = (
   node: Node | null | undefined
 ): GoogleLanguage | undefined => {
   if (!node) {
+    return undefined;
+  }
+
+  if (
+    contentScriptConfiguration.ignoreDocumentLanguage &&
+    node === document.documentElement
+  ) {
     return undefined;
   }
 

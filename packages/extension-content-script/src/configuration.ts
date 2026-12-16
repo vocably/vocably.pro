@@ -6,6 +6,9 @@ export type ContentScriptConfiguration = {
   // Used instead of the platform's own payment link when set. A web page that
   // embeds the content script has no store to send the user to.
   paymentLink?: string;
+  // The `lang` of the page itself is the language of its interface, not of
+  // the text on it: only `lang` set on elements inside the page is detected.
+  ignoreDocumentLanguage?: boolean;
 };
 
 export let contentScriptConfiguration: ContentScriptConfiguration = {
