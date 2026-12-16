@@ -8,6 +8,7 @@ import {
 } from '@vocably/model';
 import { sanitizeTranscript } from '@vocably/sulna';
 import { addArticle } from './addArticle';
+import { sanitizeSynonyms } from './sanitizeSynonyms';
 import { aiAnalyse, AiAnalysis } from './unitOfSpeechAnalyse';
 import { translateUnitOfSpeech } from './translateUnitOfSpeech';
 
@@ -70,6 +71,11 @@ export const aiAnalysisToItem = ({
 
   if (aiAnalysis.frequency !== undefined) {
     analysisItem.frequency = aiAnalysis.frequency;
+  }
+
+  const synonyms = sanitizeSynonyms(aiAnalysis.synonyms, aiAnalysis.source);
+  if (synonyms.length > 0) {
+    analysisItem.synonyms = synonyms;
   }
 
   return analysisItem;

@@ -76,6 +76,7 @@ export type AnalysisItem = {
   presentTenses?: string;
   pluralForm?: string;
   frequency?: number; // 1 (rare) to 10 (most common)
+  synonyms?: string[];
 };
 
 export type ValidAnalysisItems = [AnalysisItem, ...AnalysisItem[]];
