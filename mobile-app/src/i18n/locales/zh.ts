@@ -703,6 +703,7 @@ const translations: BaseTranslations = {
     neverAgain: '我不想再看到这条消息',
   },
   cardDefinition: {
+    relatedWords: '相关：',
     present: '现在时',
     past: '过去时',
     plural: '复数形式',

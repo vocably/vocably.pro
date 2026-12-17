@@ -1,6 +1,7 @@
 import {
   Card,
   CardItem,
+  CardItemData,
   DeckSettings,
   Result,
   SrsCard,
@@ -19,7 +20,7 @@ import {
 export type Deck = {
   status: LanguageContainerDeck['status'];
   deck: LanguageContainerDeck['deck'];
-  add: (card: Card) => Promise<Result<CardItem>>;
+  add: (card: Card & Pick<CardItemData, 'extra'>) => Promise<Result<CardItem>>;
   update: (id: string, data: Partial<SrsCard>) => Promise<Result<CardItem>>;
   remove: (id: string) => Promise<Result<unknown>>;
   addTags: (tags: Tag[]) => Promise<Result<TagItem[]>>;
@@ -54,7 +55,9 @@ export const useLanguageDeck = ({ language, autoReload }: Options): Deck => {
   const deck: LanguageContainerDeck =
     decks[language] ?? createDefaultLanguageContainerDeck(language);
 
-  const add = async (card: Card): Promise<Result<CardItem>> => {
+  const add = async (
+    card: Card & Pick<CardItemData, 'extra'>
+  ): Promise<Result<CardItem>> => {
     return collectionAddCard(language, {
       ...card,
       ...createSrsItem(),

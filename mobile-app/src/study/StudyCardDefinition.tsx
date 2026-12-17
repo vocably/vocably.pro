@@ -1,17 +1,18 @@
 import { useNavigation } from '@react-navigation/native';
-import { Card } from '@vocably/model';
+import { Card, CardItemData } from '@vocably/model';
 import { explode, isGoodPlural } from '@vocably/sulna';
 import React, { FC } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleProp, TextStyle, View } from 'react-native';
 import { Text } from 'react-native-paper';
 import { isolate } from '../isolate';
-import { maskTheWord } from '../maskTheWord';
+import { hideRevealingWords, maskTheWord } from '../maskTheWord';
+import { RelatedWords } from '../RelatedWords';
 import { Tag } from '../Tag';
 import { useAppTheme } from '../ThemeProvider';
 
 type Props = {
-  card: Card;
+  card: Card & Pick<CardItemData, 'extra'>;
   maskSource?: boolean;
   showInflections?: boolean;
   onPress?: () => unknown;
@@ -44,6 +45,11 @@ export const StudyCardDefinition: FC<Props> = ({
       .filter((text) => !(text.includes('[') && text.includes(']')))
       .map((text) => maskTheWord(card.source, card.language)(text).value);
   }
+
+  const synonyms = card.extra?.synonyms ?? [];
+  const relatedWords = maskSource
+    ? hideRevealingWords(synonyms, card.source, card.language)
+    : synonyms;
 
   // The translation is the answer, so it gets the same prominence
   // as the source word on the front of the card
@@ -161,6 +167,15 @@ export const StudyCardDefinition: FC<Props> = ({
           </View>
         )}
         {lines.map(renderLine)}
+        <RelatedWords
+          words={relatedWords}
+          fontSize={16}
+          onPress={onPress}
+          onLookUp={(word) => {
+            // @ts-ignore
+            navigation.push('LookUpModal', { text: word });
+          }}
+        />
       </View>
     </View>
   );

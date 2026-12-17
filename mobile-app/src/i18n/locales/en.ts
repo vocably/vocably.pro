@@ -760,6 +760,7 @@ const translations = {
     neverAgain: "I don't want to see this message again",
   },
   cardDefinition: {
+    relatedWords: 'Related:',
     present: 'Present tense',
     past: 'Past tense',
     plural: 'Plural form',

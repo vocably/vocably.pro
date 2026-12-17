@@ -776,6 +776,7 @@ const translations: BaseTranslations = {
     neverAgain: 'Nie chcę więcej widzieć tej wiadomości',
   },
   cardDefinition: {
+    relatedWords: 'Powiązane:',
     present: 'Czas teraźniejszy',
     past: 'Czas przeszły',
     plural: 'Liczba mnoga',

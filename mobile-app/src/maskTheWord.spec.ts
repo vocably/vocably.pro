@@ -1,4 +1,4 @@
-import { compareWords, maskTheWord } from './maskTheWord';
+import { compareWords, hideRevealingWords, maskTheWord } from './maskTheWord';
 
 describe('maskTheWord', () => {
   it('masks the word as is', () => {
@@ -73,5 +73,23 @@ describe('maskTheWord', () => {
     it('in - intro', () => {
       expect(compareWords('in', 'intro')).toEqual(false);
     });
+  });
+});
+
+describe('hideRevealingWords', () => {
+  it('leaves out the words that contain the source', () => {
+    expect(
+      hideRevealingWords(['make up', 'create', 'produce', 'Make'], 'make', 'en')
+    ).toEqual(['create', 'produce']);
+  });
+
+  it('ignores the article of the source', () => {
+    expect(
+      hideRevealingWords(
+        ['die Bankfiliale', 'das Geldinstitut'],
+        'die Bank',
+        'de'
+      )
+    ).toEqual(['das Geldinstitut']);
   });
 });

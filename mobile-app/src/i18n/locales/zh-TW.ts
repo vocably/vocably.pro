@@ -710,6 +710,7 @@ const translations: BaseTranslations = {
     neverAgain: '我不想再看到這則訊息',
   },
   cardDefinition: {
+    relatedWords: '相關：',
     present: '現在式',
     past: '過去式',
     plural: '複數形式',

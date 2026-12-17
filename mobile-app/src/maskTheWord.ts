@@ -70,3 +70,15 @@ export const maskTheWord =
       value,
     };
   };
+
+// A related word that contains the source (e.g. "make up" for "make") gives
+// the answer away, so it is left out rather than masked.
+// Mirrors packages/app/src/app/srs/reverse-front/reverse-front.component.ts
+export const hideRevealingWords = (
+  words: string[],
+  source: string,
+  language: string
+): string[] => {
+  const mask = maskTheWord(source, language);
+  return words.filter((word) => !mask(word).masked);
+};

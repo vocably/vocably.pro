@@ -1,4 +1,5 @@
-import { Card, TagItem } from '@vocably/model';
+import { useNavigation } from '@react-navigation/native';
+import { Card, CardItemData, TagItem } from '@vocably/model';
 import React, { FC, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleProp, View, ViewStyle } from 'react-native';
@@ -11,9 +12,10 @@ import { CardExample } from './CardExample';
 import { CardListItemHeader } from './CardListItemHeader';
 import { CardListItemHeaderRtl } from './CardListItemHeaderRtl';
 import { isRtlLanguage } from './isRtlLanguage';
+import { RelatedWords } from './RelatedWords';
 
 type Props = {
-  card: Card;
+  card: Card & Pick<CardItemData, 'extra'>;
   style?: StyleProp<ViewStyle>;
   showExamples?: boolean;
   savingTagsInProgress?: boolean;
@@ -41,6 +43,7 @@ export const CardListItem: FC<Props> = ({
 }) => {
   const { t } = useTranslation();
   const theme = useTheme();
+  const navigation = useNavigation();
 
   const onTagClose = (tagToRemove: TagItem) => () => {
     onTagsChange(card.tags.filter((t) => t.id !== tagToRemove.id));
@@ -91,6 +94,18 @@ export const CardListItem: FC<Props> = ({
           hideDefinitions={hideDefinitions}
         />
       </View>
+      <RelatedWords
+        style={{ marginTop: 8 }}
+        words={card.extra?.synonyms ?? []}
+        onLookUp={
+          disabledModalLookup
+            ? undefined
+            : (word) => {
+                // @ts-ignore
+                navigation.push('LookUpModal', { text: word });
+              }
+        }
+      />
       {showExamples && card.example && (
         <View style={{ marginTop: 7, gap: 5 }}>
           <Text style={{ fontWeight: 'bold' }}>{t('common.examples')}</Text>

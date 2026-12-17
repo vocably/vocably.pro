@@ -22,6 +22,10 @@ enum Cards {
       if let number = item.number { card["number"] = .string(number) }
       if let pluralForm = item.pluralForm { card["pluralForm"] = .string(pluralForm) }
       if let frequency = item.frequency { card["frequency"] = .number(frequency) }
+      // Mirrors analysisItemToCard from packages/model-operations
+      if let synonyms = item.synonyms, !synonyms.isEmpty {
+        card["extra"] = .object(["synonyms": .array(synonyms.map { .string($0) })])
+      }
       return .object(card)
     }
   }

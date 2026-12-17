@@ -26,6 +26,7 @@ const analysis: Analysis = {
       g: 'f',
       pluralForm: 'Banken',
       frequency: 8,
+      synonyms: ['das Geldinstitut', 'die Sitzbank'],
     },
     {
       source: 'bank',
@@ -85,6 +86,24 @@ describe('makeCards', () => {
       example: '',
     });
     expect(unknown).not.toHaveProperty('frequency');
+  });
+
+  it('keeps the synonyms as the card extra', () => {
+    const [noun, unknown] = makeCards(analysis);
+
+    expect(noun.extra).toEqual({
+      synonyms: ['das Geldinstitut', 'die Sitzbank'],
+    });
+    expect(unknown).not.toHaveProperty('extra');
+  });
+
+  it('leaves out an empty list of synonyms', () => {
+    const [card] = makeCards({
+      ...analysis,
+      items: [{ ...analysis.items[0], synonyms: [] }],
+    });
+
+    expect(card).not.toHaveProperty('extra');
   });
 });
 

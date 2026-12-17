@@ -759,6 +759,7 @@ const translations: BaseTranslations = {
     neverAgain: 'Não quero ver esta mensagem novamente',
   },
   cardDefinition: {
+    relatedWords: 'Relacionadas:',
     present: 'Tempo presente',
     past: 'Tempo passado',
     plural: 'Forma plural',

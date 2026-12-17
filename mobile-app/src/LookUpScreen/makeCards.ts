@@ -1,8 +1,10 @@
-import { Analysis, Card } from '@vocably/model';
+import { Analysis, Card, CardItemData } from '@vocably/model';
 import { join } from '@vocably/sulna';
 import { pick } from 'lodash-es';
 
-export const makeCards = (analysis: Analysis): Card[] => {
+export const makeCards = (
+  analysis: Analysis
+): (Card & Pick<CardItemData, 'extra'>)[] => {
   return analysis.items.map((item) => ({
     language: analysis.sourceLanguage,
     source: item.source,
@@ -20,6 +22,8 @@ export const makeCards = (analysis: Analysis): Card[] => {
       'pluralForm',
       'frequency',
     ]),
+    // Mirrors analysisItemToCard from @vocably/model-operations
+    ...(item.synonyms?.length ? { extra: { synonyms: item.synonyms } } : {}),
     tags: [],
   }));
 };

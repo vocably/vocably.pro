@@ -19,6 +19,7 @@ struct AnalysisItem: Codable, Equatable, Identifiable {
   var presentTenses: String?
   var pluralForm: String?
   var frequency: Double?
+  var synonyms: [String]?
 
   var id: String { "\(source)|\(partOfSpeech ?? "")" }
 }

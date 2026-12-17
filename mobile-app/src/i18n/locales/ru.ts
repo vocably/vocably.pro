@@ -779,6 +779,7 @@ const translations: BaseTranslations = {
     neverAgain: 'Не показывать больше',
   },
   cardDefinition: {
+    relatedWords: 'Связанные:',
     present: 'Настоящее время',
     past: 'Прошедшее время',
     plural: 'Множественное число',

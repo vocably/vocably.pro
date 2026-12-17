@@ -10,6 +10,7 @@ import {
 } from '@vocably/decks';
 import {
   CardItem,
+  CardItemData,
   DeckSettings,
   Result,
   SrsCard,
@@ -105,7 +106,7 @@ type Languages = {
   syncDecks: () => Promise<unknown>;
   refreshLanguages: () => Promise<void>;
   addNewLanguage: (language: string) => Promise<Result<unknown>>;
-  addCard: (language: string, data: SrsCard) => Promise<Result<CardItem>>;
+  addCard: (language: string, data: CardItemData) => Promise<Result<CardItem>>;
   updateCard: (
     language: string,
     id: string,

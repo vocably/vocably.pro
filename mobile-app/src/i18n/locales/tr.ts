@@ -757,6 +757,7 @@ const translations: BaseTranslations = {
     neverAgain: 'Bu mesajı bir daha görmek istemiyorum',
   },
   cardDefinition: {
+    relatedWords: 'İlgili:',
     present: 'Şimdiki zaman',
     past: 'Geçmiş zaman',
     plural: 'Çoğul hali',

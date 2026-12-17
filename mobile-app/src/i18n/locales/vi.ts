@@ -746,6 +746,7 @@ const translations: BaseTranslations = {
     neverAgain: 'Tôi không muốn thấy thông báo này nữa',
   },
   cardDefinition: {
+    relatedWords: 'Liên quan:',
     present: 'Thì hiện tại',
     past: 'Thì quá khứ',
     plural: 'Dạng số nhiều',

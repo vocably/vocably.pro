@@ -1,4 +1,4 @@
-import { Card, CardItem } from '@vocably/model';
+import { Card, CardItem, CardItemData } from '@vocably/model';
 import { byCard } from '@vocably/model-operations';
 
 export const getAssociatedCardItem = (
@@ -15,11 +15,11 @@ export const getAssociatedCardItem = (
 
 export type AssociatedCard = {
   id: string | null;
-  card: Card;
+  card: Card & Pick<CardItemData, 'extra'>;
 };
 
 export const associateCards = (
-  cards: Card[],
+  cards: (Card & Pick<CardItemData, 'extra'>)[],
   existingCards: CardItem[]
 ): AssociatedCard[] => {
   return cards.map((card) => {

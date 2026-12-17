@@ -66,6 +66,7 @@ struct ResultItemView: View {
     VStack(alignment: .leading, spacing: 7) {
       header
       definitions
+      relatedWords
       if let example = card.card["example"]?.stringValue, !example.isEmpty {
         VStack(alignment: .leading, spacing: 5) {
           Text(i18n.t("common.examples")).bold()
@@ -164,6 +165,30 @@ struct ResultItemView: View {
         }
         .foregroundStyle(index == 0 && !translation.isEmpty ? Theme.secondary : Theme.onSurface)
       }
+    }
+  }
+
+  /// RelatedWords.tsx: the card synonyms as flat chips. Unlike the app, they
+  /// can't be looked up from here.
+  @ViewBuilder
+  private var relatedWords: some View {
+    let words = (card.card["extra"]?["synonyms"]?.arrayValue ?? []).compactMap(\.stringValue)
+    if !words.isEmpty {
+      FlowLayout(spacing: 5) {
+        Text(i18n.t("cardDefinition.relatedWords"))
+          .font(.subheadline)
+          .foregroundStyle(Theme.onSurface)
+          .padding(.vertical, 2)
+        ForEach(words, id: \.self) { word in
+          Text(word)
+            .font(.subheadline)
+            .foregroundStyle(Theme.secondary)
+            .padding(.horizontal, 7)
+            .padding(.vertical, 2)
+            .background(Theme.inputBackground, in: RoundedRectangle(cornerRadius: 4))
+        }
+      }
+      .padding(.top, 1)
     }
   }
 

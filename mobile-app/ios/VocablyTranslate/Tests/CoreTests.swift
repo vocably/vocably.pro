@@ -197,6 +197,17 @@ final class CardsTests: XCTestCase {
     XCTAssertEqual(card["frequency"], 8)
     XCTAssertEqual(card["tags"], .array([]))
     XCTAssertNil(card["tense"])
+    XCTAssertNil(card["extra"])
+  }
+
+  func testMakeCardsKeepsSynonymsAsExtra() {
+    let item = AnalysisItem(
+      source: "Haus", definitions: [], translation: "house", synonyms: ["Gebäude", "Heim"]
+    )
+    let empty = AnalysisItem(source: "Haus", definitions: [], translation: "house", synonyms: [])
+    let cards = Cards.makeCards(items: [item, empty], sourceLanguage: "de")
+    XCTAssertEqual(cards[0]["extra"]?["synonyms"], .array(["Gebäude", "Heim"]))
+    XCTAssertNil(cards[1]["extra"])
   }
 
   func testAssociateMatchesCaseInsensitiveSourceAndPartOfSpeech() {

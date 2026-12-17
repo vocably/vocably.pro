@@ -780,6 +780,7 @@ const translations: BaseTranslations = {
     neverAgain: 'Túto správu už nechcem vidieť',
   },
   cardDefinition: {
+    relatedWords: 'Súvisiace:',
     present: 'Prítomný čas',
     past: 'Minulý čas',
     plural: 'Množné číslo',
