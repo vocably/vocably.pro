@@ -684,9 +684,9 @@ const translations: BaseTranslations = {
       title: 'Editar cartões',
       intro: 'Você pode editar os cartões de duas formas:',
       myCardsItem:
-        '• <bold>Tela Meus cartões</bold>: deslize um cartão para a esquerda para ver o menu de edição.',
+        '<bold>Tela Meus cartões</bold>: deslize um cartão para a esquerda para ver o menu de edição.',
       studySessionItem:
-        '• <bold>Sessão de estudo</bold>: toque no botão «Editar» (<editIcon/>).',
+        '<bold>Sessão de estudo</bold>: toque no botão «Editar» (<editIcon/>).',
     },
     howToGroupCards: {
       title: 'Agrupar cartões',

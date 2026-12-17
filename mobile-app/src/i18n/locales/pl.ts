@@ -701,9 +701,9 @@ const translations: BaseTranslations = {
       title: 'Edytowanie fiszek',
       intro: 'Fiszki możesz edytować na dwa sposoby:',
       myCardsItem:
-        '• <bold>Ekran Moje fiszki</bold>: przesuń fiszkę w lewo, aby wyświetlić menu edycji.',
+        '<bold>Ekran Moje fiszki</bold>: przesuń fiszkę w lewo, aby wyświetlić menu edycji.',
       studySessionItem:
-        '• <bold>Sesja nauki</bold>: dotknij przycisku „Edytuj” (<editIcon/>).',
+        '<bold>Sesja nauki</bold>: dotknij przycisku „Edytuj” (<editIcon/>).',
     },
     howToGroupCards: {
       title: 'Grupowanie fiszek',

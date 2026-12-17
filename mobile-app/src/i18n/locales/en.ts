@@ -684,9 +684,9 @@ const translations = {
       title: 'Edit cards',
       intro: 'You can edit cards in two ways:',
       myCardsItem:
-        '• <bold>My cards screen</bold>: Swipe a card left to reveal the edit menu.',
+        '<bold>My cards screen</bold>: Swipe a card left to reveal the edit menu.',
       studySessionItem:
-        '• <bold>Study session</bold>: Tap the "Edit" (<editIcon/>) button.',
+        '<bold>Study session</bold>: Tap the "Edit" (<editIcon/>) button.',
     },
     howToGroupCards: {
       title: 'Group cards',

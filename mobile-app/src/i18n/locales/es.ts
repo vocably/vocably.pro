@@ -688,9 +688,9 @@ const translations: BaseTranslations = {
       title: 'Editar tarjetas',
       intro: 'Puedes editar tarjetas de dos formas:',
       myCardsItem:
-        '• <bold>Pantalla Mis tarjetas</bold>: desliza una tarjeta hacia la izquierda para mostrar el menú de edición.',
+        '<bold>Pantalla Mis tarjetas</bold>: desliza una tarjeta hacia la izquierda para mostrar el menú de edición.',
       studySessionItem:
-        '• <bold>Sesión de estudio</bold>: pulsa el botón «Editar» (<editIcon/>).',
+        '<bold>Sesión de estudio</bold>: pulsa el botón «Editar» (<editIcon/>).',
     },
     howToGroupCards: {
       title: 'Agrupar tarjetas',

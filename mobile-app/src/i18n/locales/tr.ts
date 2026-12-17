@@ -682,9 +682,9 @@ const translations: BaseTranslations = {
       title: 'Kartları düzenle',
       intro: 'Kartları iki şekilde düzenleyebilirsin:',
       myCardsItem:
-        '• <bold>Kartlarım ekranı</bold>: Düzenleme menüsünü görmek için bir kartı sola kaydır.',
+        '<bold>Kartlarım ekranı</bold>: Düzenleme menüsünü görmek için bir kartı sola kaydır.',
       studySessionItem:
-        '• <bold>Çalışma oturumu</bold>: «Düzenle» (<editIcon/>) düğmesine dokun.',
+        '<bold>Çalışma oturumu</bold>: «Düzenle» (<editIcon/>) düğmesine dokun.',
     },
     howToGroupCards: {
       title: 'Kartları grupla',

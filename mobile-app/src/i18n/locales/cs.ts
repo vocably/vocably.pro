@@ -704,9 +704,9 @@ const translations: BaseTranslations = {
       title: 'Úprava kartiček',
       intro: 'Kartičky můžete upravovat dvěma způsoby:',
       myCardsItem:
-        '• <bold>Obrazovka Moje kartičky</bold>: Přejeďte kartičkou doleva a zobrazí se nabídka úprav.',
+        '<bold>Obrazovka Moje kartičky</bold>: Přejeďte kartičkou doleva a zobrazí se nabídka úprav.',
       studySessionItem:
-        '• <bold>Během učení</bold>: Klepněte na tlačítko „Upravit“ (<editIcon/>).',
+        '<bold>Během učení</bold>: Klepněte na tlačítko „Upravit“ (<editIcon/>).',
     },
     howToGroupCards: {
       title: 'Seskupení kartiček',

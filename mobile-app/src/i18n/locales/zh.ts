@@ -631,9 +631,9 @@ const translations: BaseTranslations = {
       title: '编辑卡片',
       intro: '你可以通过两种方式编辑卡片：',
       myCardsItem:
-        '• <bold>“我的卡片”页面</bold>：将卡片向左滑动即可显示编辑菜单。',
+        '<bold>“我的卡片”页面</bold>：将卡片向左滑动即可显示编辑菜单。',
       studySessionItem:
-        '• <bold>学习过程中</bold>：点击“编辑”（<editIcon/>）按钮。',
+        '<bold>学习过程中</bold>：点击“编辑”（<editIcon/>）按钮。',
     },
     howToGroupCards: {
       title: '将卡片分组',

@@ -670,9 +670,9 @@ const translations: BaseTranslations = {
       title: 'Chỉnh sửa thẻ',
       intro: 'Bạn có thể chỉnh sửa thẻ theo hai cách:',
       myCardsItem:
-        '• <bold>Màn hình Thẻ của tôi</bold>: vuốt thẻ sang trái để hiện menu chỉnh sửa.',
+        '<bold>Màn hình Thẻ của tôi</bold>: vuốt thẻ sang trái để hiện menu chỉnh sửa.',
       studySessionItem:
-        '• <bold>Phiên học</bold>: chạm vào nút «Chỉnh sửa» (<editIcon/>).',
+        '<bold>Phiên học</bold>: chạm vào nút «Chỉnh sửa» (<editIcon/>).',
     },
     howToGroupCards: {
       title: 'Nhóm thẻ',
