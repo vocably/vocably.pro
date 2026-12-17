@@ -2,6 +2,7 @@ import { Component, Input } from '@angular/core';
 import { MatIcon } from '@angular/material/icon';
 import { TranslocoModule } from '@jsverse/transloco';
 import { CardItem } from '@vocably/model';
+import { RelatedWordsComponent } from '../related-words/related-words.component';
 import { explode, isGoodPlural } from '@vocably/sulna';
 
 // Wraps text in a Unicode "first strong isolate" so RTL content (e.g. Arabic)
@@ -15,7 +16,7 @@ type Inflection = {
 
 @Component({
   selector: 'app-srs-back',
-  imports: [MatIcon, TranslocoModule],
+  imports: [MatIcon, TranslocoModule, RelatedWordsComponent],
   templateUrl: './back.component.html',
   styleUrl: './back.component.scss',
 })
@@ -29,6 +30,10 @@ export class BackComponent {
 
   get definitions(): string[] {
     return explode(this.card.data.definition ?? '');
+  }
+
+  get relatedWords(): string[] {
+    return this.card.data.extra?.synonyms ?? [];
   }
 
   get inflections(): Inflection[] {

@@ -12,6 +12,9 @@
       }
     </div>
   }
+  @if (relatedWords.length > 0) {
+    <app-srs-related-words [words]="relatedWords" />
+  }
 </div>
 @if (examples.length > 0) {
   <div class="examples">

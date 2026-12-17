@@ -1,0 +1,4 @@
+<span class="label">{{ 'decks.card.related_words' | transloco }}</span>
+@for (word of words; track word) {
+  <bdi class="word">{{ word }}</bdi>
+}
