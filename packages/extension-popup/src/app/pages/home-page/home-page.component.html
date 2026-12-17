@@ -69,6 +69,8 @@
       [paymentLink]="paymentLink"
       [isLoadingExtraWords]="isLoadingExtraWords"
       [isLoggedInUser]="isLoggedIn === true"
+      [relatedWordsClickable]="true"
+      (relatedWordClick)="onRelatedWordClick($event)"
       (confirm)="onSignIn()"
     ></vocably-translation>
   </ng-container>

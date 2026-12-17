@@ -35,7 +35,7 @@ export const tr = {
   'translation.ai_thinks': 'Yapay zeka şunu düşünüyor:',
   'translation.means': 'anlamına gelir',
   'translation.example': 'Örnek:',
-  'translation.related_words': 'İlgili kelimeler:',
+  'translation.related_words': 'İlgili:',
   'translation.learn': 'Öğren',
   'translation.remove_card': 'Kartı kaldır',
   'translation.edit_tags': 'Etiketleri düzenle',

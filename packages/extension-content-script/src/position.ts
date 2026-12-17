@@ -5,7 +5,7 @@ export type GlobalRect = {
   height: number;
 };
 
-export const getGlobalRect = (rect: DOMRect): GlobalRect => {
+export const getGlobalRect = (rect: GlobalRect): GlobalRect => {
   return {
     width: rect.width,
     height: rect.height,

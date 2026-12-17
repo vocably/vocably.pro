@@ -8,16 +8,20 @@ import {
   tts,
 } from '@vocably/api';
 import { detectLocale } from '@vocably/browser-i18n';
-import { registerContentScript } from '@vocably/extension-content-script';
+import {
+  lookUpRelatedWord,
+  registerContentScript,
+} from '@vocably/extension-content-script';
 import type { ExtensionSettings } from '@vocably/extension-messages';
 import {
   GoogleLanguage,
   isGoogleLanguage,
+  RelatedWordClickPayload,
   Result,
   TranslationCards,
 } from '@vocably/model';
 import { analysisToTranslationCards } from '@vocably/model-operations';
-import { searchConfig } from './constants';
+import { lookUpRelatedWordEvent, searchConfig } from './constants';
 import { getPreferredTargetLanguage } from './preferredLanguages';
 import { getCardsLimit } from './search/cardsLimit';
 import {
@@ -255,4 +259,16 @@ export const registerWebsiteContentScript = async () => {
       ignoreDocumentLanguage: true,
     },
   });
+
+  // The related words of the cards on the search page open this popup.
+  window.addEventListener(
+    lookUpRelatedWordEvent,
+    (event: CustomEvent<RelatedWordClickPayload>) => {
+      event.preventDefault();
+      lookUpRelatedWord(
+        event.detail,
+        window.matchMedia('(pointer: coarse)').matches
+      );
+    }
+  );
 };

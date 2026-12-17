@@ -348,7 +348,7 @@ The language-name files `packages/i18n/src/{pl,cs,sk}.ts` and `packages/browser-
 
 ### Related words
 
-Card synonyms (`AnalysisItem.synonyms`, stored in `CardExtra.synonyms`) are always shown to users under the label "Related words" (`Related words:` in the extension's `translation.related_words`, and its translations), never "Synonyms".
+Card synonyms (`AnalysisItem.synonyms`, stored in `CardExtra.synonyms`) are called "Related words" wherever they are named to users, never "Synonyms". The extension's translation cards show them right under the definitions as one row: the one-word label `translation.related_words` ("Related:", and its translations) followed by a button per word, each opening a popup for that word.
 
 ### No emoji
 

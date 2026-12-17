@@ -15,6 +15,8 @@ import { detectLanguage } from './detectLanguage';
 import { getContext } from './getContext';
 import { getText } from './getText';
 import { createPopup, destroyAllOverlays, popupAlreadyExists } from './popup';
+
+export { lookUpRelatedWord } from './popup';
 import { getGlobalRect } from './position';
 import { getSelection, isValidSelection, TextSelection } from './selection';
 import { initYoutube, InitYouTubeOptions } from './youtube';

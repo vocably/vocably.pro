@@ -77,13 +77,14 @@ const mockSetInternalProxyLanguage: typeof setInternalProxyLanguage =
     await timeout(200);
   };
 
-const mockAnalyze: typeof analyze = async () => {
+const mockAnalyze: typeof analyze = async (payload) => {
+  console.log('Analyze', payload);
   await timeout(200);
 
   return {
     success: true,
     value: {
-      source: 'gemaakt',
+      source: 'source' in payload ? payload.source : 'gemaakt',
       sourceLanguage: 'nl',
       targetLanguage: 'en',
       aiThinksItIs: 'made',
@@ -126,6 +127,7 @@ const mockAnalyze: typeof analyze = async () => {
           translation: 'made',
           partOfSpeech: 'adjective',
           frequency: 5,
+          synonyms: ['gekunsteld', 'geforceerd', 'onecht'],
         },
         {
           source: 'maken',
@@ -139,6 +141,7 @@ const mockAnalyze: typeof analyze = async () => {
           translation: 'to make',
           partOfSpeech: 'verb',
           frequency: 9,
+          synonyms: ['creëren', 'vervaardigen', 'produceren', 'bouwen'],
         },
       ],
     },

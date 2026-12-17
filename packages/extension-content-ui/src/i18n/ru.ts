@@ -33,7 +33,7 @@ export const ru = {
   'translation.ai_thinks': 'ИИ считает, что',
   'translation.means': 'означает',
   'translation.example': 'Пример:',
-  'translation.related_words': 'Связанные слова:',
+  'translation.related_words': 'Связанные:',
   'translation.learn': 'Учить',
   'translation.remove_card': 'Удалить карточку',
   'translation.edit_tags': 'Редактировать теги',

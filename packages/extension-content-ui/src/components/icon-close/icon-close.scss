@@ -1,14 +1,17 @@
 @import '../../styles/variables';
 
 :host {
+  --color: #{$v-light-color-body};
+  --size: 18px;
+
   display: inline-block;
-  width: 18px;
-  height: 18px;
+  width: var(--size);
+  height: var(--size);
 }
 
 .svg {
   height: 100%;
   width: auto;
 
-  fill: $v-light-color-body;
+  fill: var(--color);
 }

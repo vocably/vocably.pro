@@ -57,6 +57,19 @@ export type QualityVotePayload = {
   direction: 'direct' | 'reverse';
 };
 
+/**
+ * A click on one of the related words of a card, asking for the word to be
+ * looked up on its own.
+ */
+export type RelatedWordClickPayload = {
+  word: string;
+  // The related words are in the language of the card source.
+  sourceLanguage: GoogleLanguage;
+  targetLanguage: GoogleLanguage;
+  // Where the clicked word is, in client coordinates.
+  rect: { left: number; top: number; width: number; height: number };
+};
+
 export type TagCandidate = TagItem | Pick<TagItem, 'data'>;
 
 export type UpdateCardPayload = {

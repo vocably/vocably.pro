@@ -1,8 +1,8 @@
 import { setLocale } from '@vocably/extension-content-ui/src/i18n';
-import { GoogleLanguage } from '@vocably/model';
+import { GoogleLanguage, RelatedWordClickPayload } from '@vocably/model';
 import { api } from './api';
 import { setContents, TearDown } from './popup/contents';
-import { GlobalRect } from './position';
+import { getGlobalRect, GlobalRect } from './position';
 import {
   applyMaxZIndex,
   applyPosition,
@@ -95,6 +95,7 @@ type PopupOptions = {
   text: string;
   context?: string;
   detectedLanguage?: GoogleLanguage;
+  targetLanguage?: GoogleLanguage;
   globalRect: GlobalRect;
   isTouchscreen: boolean;
   initiator?: string;
@@ -120,9 +121,13 @@ export const createPopup = async (options: PopupOptions) => {
     popup,
     source: options.text,
     detectedLanguage: options.detectedLanguage,
+    targetLanguage: options.targetLanguage,
     context: options.context,
     autoPlay,
     initiator: options.initiator,
+    // A related word opens its own popup on top of this one.
+    onRelatedWordClick: (payload) =>
+      lookUpRelatedWord(payload, options.isTouchscreen),
   });
 
   const viewport = await getVisibleViewport();
@@ -161,6 +166,28 @@ export const createPopup = async (options: PopupOptions) => {
   document.body.appendChild(overlay);
 
   popupStack.push({ overlay, resizeObserver, tearDownContents });
+};
+
+/**
+ * Opens a popup for a related word of a card, anchored at the clicked word and
+ * translated between the languages of that card.
+ */
+export const lookUpRelatedWord = async (
+  { word, sourceLanguage, targetLanguage, rect }: RelatedWordClickPayload,
+  isTouchscreen: boolean
+) => {
+  if (popupAlreadyExists(word)) {
+    return;
+  }
+
+  await createPopup({
+    text: word,
+    detectedLanguage: sourceLanguage,
+    targetLanguage,
+    globalRect: getGlobalRect(rect),
+    isTouchscreen,
+    initiator: 'related-word',
+  });
 };
 
 export const destroyOverlay = (overlayToDestroy: HTMLVocablyOverlayElement) => {

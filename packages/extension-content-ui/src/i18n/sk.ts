@@ -33,7 +33,7 @@ export const sk = {
   'translation.ai_thinks': 'Podľa AI',
   'translation.means': 'znamená',
   'translation.example': 'Príklad:',
-  'translation.related_words': 'Súvisiace slová:',
+  'translation.related_words': 'Súvisiace:',
   'translation.learn': 'Učiť sa',
   'translation.remove_card': 'Odstrániť kartičku',
   'translation.edit_tags': 'Upraviť štítky',

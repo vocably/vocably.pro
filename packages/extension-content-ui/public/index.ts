@@ -115,6 +115,7 @@ const simpletonTranslationResult: Result<TranslationCards> = {
         tense: 'present',
         presentTenses: 'maak, maakt',
         pastTenses: 'makte, gemaakt',
+        synonyms: ['vervaardigd', 'gecreëerd', 'gebouwd'],
       },
     ],
   },
@@ -213,6 +214,7 @@ const successfulTranslationResult: Result<TranslationCards> = {
         tense: 'present',
         presentTenses: 'maak, maakt, maken',
         pastTenses: 'maakte, heeft gemaakt',
+        synonyms: ['creëren', 'vervaardigen', 'produceren', 'bouwen'],
       },
       {
         source: 'gemaakt',
@@ -227,6 +229,7 @@ const successfulTranslationResult: Result<TranslationCards> = {
         partOfSpeech: 'adjective',
         frequency: 5,
         tense: 'present',
+        synonyms: ['gekunsteld', 'geforceerd', 'onecht'],
       },
     ],
   },
@@ -288,6 +291,7 @@ const englishTranslationResult: Result<TranslationCards> = {
         tense: 'present',
         presentTenses: 'bring, brings',
         pastTenses: 'brought',
+        synonyms: ['carry', 'take', 'fetch', 'deliver'],
       },
     ],
   },
@@ -376,6 +380,7 @@ const extra: Result<TranslationCards> = {
         frequency: 10,
         tense: 'present',
         pastTenses: 'maakte, heeft gemaakt',
+        synonyms: ['creëren', 'vervaardigen', 'produceren', 'bouwen'],
       },
     ],
     extraItems: [
@@ -392,6 +397,7 @@ const extra: Result<TranslationCards> = {
         partOfSpeech: 'adjective',
         frequency: 5,
         tense: 'present',
+        synonyms: ['gekunsteld', 'geforceerd', 'onecht'],
       },
     ],
   },
@@ -503,6 +509,7 @@ const nonLoggedInTranslationResult: Result<TranslationCards> = {
         tense: 'present',
         presentTenses: 'maak, maakt',
         pastTenses: 'makte, gemaakt',
+        synonyms: ['vervaardigd', 'gecreëerd', 'gebouwd'],
       },
     ],
   },
@@ -712,4 +719,16 @@ document
     translation.qualityVote = async (payload) => {
       console.log('Quality vote', payload);
     };
+  });
+
+// ---- Related words
+
+// Clicking a related word asks for a new popup, which the content script opens.
+document
+  .querySelectorAll<HTMLVocablyTranslationElement>('vocably-translation')
+  .forEach((translation) => {
+    translation.relatedWordsClickable = true;
+    translation.addEventListener('relatedWordClick', (event) => {
+      console.log('relatedWordClick', (event as CustomEvent).detail);
+    });
   });

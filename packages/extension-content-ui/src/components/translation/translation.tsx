@@ -25,6 +25,7 @@ import {
   isGoogleTTSLanguage,
   languageList,
   QualityVotePayload,
+  RelatedWordClickPayload,
   RateInteractionPayload,
   RemoveCardPayload,
   Result,
@@ -117,6 +118,7 @@ export class VocablyTranslation {
   @Prop() isLightweight = false;
   @Prop() isLoadingExtraWords = false;
   @Prop() isLoggedInUser = false;
+  @Prop() relatedWordsClickable = false;
   // Keeps the add and remove buttons out of the first render while the deck is
   // still unknown, so a card that is already in the collection doesn't flash a
   // Learn button before it turns into the remove button.
@@ -130,6 +132,7 @@ export class VocablyTranslation {
   @Event() removeCard: EventEmitter<RemoveCardPayload>;
   @Event() addCard: EventEmitter<AddCardPayload>;
   @Event() watchMePaying: EventEmitter<void>;
+  @Event() relatedWordClick: EventEmitter<RelatedWordClickPayload>;
 
   @Element() el: HTMLElement;
 
@@ -463,6 +466,11 @@ export class VocablyTranslation {
                 updateTag={this.updateTag}
                 deleteTag={this.deleteTag}
                 qualityVote={this.qualityVote}
+                relatedWordsClickable={this.relatedWordsClickable}
+                onRelatedWordClick={(e) => {
+                  e.stopPropagation();
+                  this.relatedWordClick.emit(e.detail);
+                }}
                 onRemoveCard={(e) => {
                   e.stopPropagation();
                   this.removeCard.emit(e.detail);
@@ -538,6 +546,11 @@ export class VocablyTranslation {
                       updateTag={this.updateTag}
                       deleteTag={this.deleteTag}
                       qualityVote={this.qualityVote}
+                      relatedWordsClickable={this.relatedWordsClickable}
+                      onRelatedWordClick={(e) => {
+                        e.stopPropagation();
+                        this.relatedWordClick.emit(e.detail);
+                      }}
                       onRemoveCard={(e) => {
                         e.stopPropagation();
                         this.removeCard.emit(e.detail);

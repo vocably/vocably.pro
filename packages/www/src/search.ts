@@ -9,6 +9,7 @@ import {
   isGoogleLanguage,
   LanguageDeck,
   languageList,
+  RelatedWordClickPayload,
   RemoveCardPayload,
   Result,
   TranslationCards,
@@ -18,7 +19,7 @@ import { isObject } from 'lodash-es';
 import { track } from './analytics';
 import { analyze as requestAnalyze } from './search/analyze';
 import { playAudioPronunciation } from './search/playAudioPronunciation';
-import { searchConfig } from './constants';
+import { lookUpRelatedWordEvent, searchConfig } from './constants';
 
 import posthog from 'posthog-js';
 import { captureQualityVote, initPosthog } from './posthog';
@@ -255,6 +256,44 @@ const wireTranslation = (translation: HTMLVocablyTranslationElement) => {
   translation.qualityVote = captureQualityVote;
 
   translation.paymentLink = '/app/subscribe';
+
+  // A related word of a card opens the popup of the website content script,
+  // loaded by the main bundle. Until it has loaded, the word becomes a new
+  // search instead.
+  translation.relatedWordsClickable = true;
+  // @ts-ignore
+  translation.addEventListener(
+    'relatedWordClick',
+    ({ detail }: CustomEvent<RelatedWordClickPayload>) => {
+      posthog.capture('search-related-word-clicked', {
+        word: detail.word,
+        sourceLanguage: detail.sourceLanguage,
+        targetLanguage: detail.targetLanguage,
+      });
+
+      const handled = !window.dispatchEvent(
+        new CustomEvent(lookUpRelatedWordEvent, {
+          detail,
+          cancelable: true,
+        })
+      );
+
+      if (handled) {
+        return;
+      }
+
+      const values: SearchValues = {
+        sourceLanguage: detail.sourceLanguage,
+        targetLanguage: detail.targetLanguage,
+        text: detail.word,
+        isReversed: false,
+      };
+
+      applyValuesToDom(values);
+      search(values).then();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  );
 
   translation.canCongratulate = !knowsHowToAdd();
 
@@ -523,18 +562,22 @@ const analyze = async (searchValues: SearchValues) => {
   });
 };
 
+const search = async (values: SearchValues) => {
+  if (isSearchValues(values)) {
+    // The heading and the paragraph of the prerendered SEO page describe
+    // its own word only.
+    document.getElementById('seo-heading')?.remove();
+    document.getElementById('explanation')?.remove();
+    saveSearchValues(values);
+  }
+
+  await analyze(values);
+};
+
 searchForm.addEventListener(
   'formSubmit',
   async (e: CustomEvent<SearchValues>) => {
-    if (isSearchValues(e.detail)) {
-      // The heading and the paragraph of the prerendered SEO page describe
-      // its own word only.
-      document.getElementById('seo-heading')?.remove();
-      document.getElementById('explanation')?.remove();
-      saveSearchValues(e.detail);
-    }
-
-    await analyze(e.detail);
+    await search(e.detail);
   }
 );
 

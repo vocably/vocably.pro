@@ -23,6 +23,7 @@ import {
   isCardItem,
   isDetachedCardItem,
   QualityVotePayload,
+  RelatedWordClickPayload,
   RemoveCardPayload,
   Result,
   TagCandidate,
@@ -122,6 +123,9 @@ export class VocablyTranslationCards {
     data: DeleteTagPayload
   ) => Promise<Result<TranslationCards>>;
   @Prop() qualityVote?: (payload: QualityVotePayload) => Promise<void>;
+  // Shows the related words as buttons that emit `relatedWordClick`. Off
+  // where nothing handles the event.
+  @Prop() relatedWordsClickable = false;
 
   @Event() removeCard: EventEmitter<RemoveCardPayload>;
   @Event() addCard: EventEmitter<AddCardPayload>;
@@ -131,6 +135,7 @@ export class VocablyTranslationCards {
   @Event({ bubbles: true }) addCardIntent: EventEmitter<AddCardPayload>;
   @Event() watchMePaying: EventEmitter<void>;
   @Event() resultUpdated: EventEmitter<Result<TranslationCards>>;
+  @Event() relatedWordClick: EventEmitter<RelatedWordClickPayload>;
 
   @State() saveCardClicked = false;
   @State() addedItemIndex = -1;
@@ -676,40 +681,66 @@ export class VocablyTranslationCards {
                     updateCard={this.makeUpdateCard(card)}
                     isLightweight={this.isLightweight}
                   ></vocably-card-definitions>
-                  {card.data.example && (
-                    <div>
-                      <div class="vocably-small vocably-mb-6">
-                        {t('translation.example')}
-                      </div>
-                      <vocably-card-examples
-                        example={card.data.example}
-                      ></vocably-card-examples>
-                    </div>
-                  )}
                   {(card.data.extra?.synonyms ?? []).length > 0 && (
-                    <div
-                      data-test="related-words"
-                      class={{ 'vocably-mt-6': !!card.data.example }}
-                    >
-                      <div class="vocably-small vocably-mb-6">
-                        {t('translation.related_words')}
-                      </div>
-                      <div>{(card.data.extra?.synonyms ?? []).join(', ')}</div>
+                    <div data-test="related-words" class="vocably-mb-6">
+                      {this.relatedWordsClickable ? (
+                        <div class="vocably-related-words">
+                          <span class="vocably-small vocably-related-words-label">
+                            {t('translation.related_words')}
+                          </span>
+                          {(card.data.extra?.synonyms ?? []).map((word) => (
+                            <button
+                              type="button"
+                              class="vocably-related-word"
+                              data-test="related-word"
+                              onClick={(event) => {
+                                const rect = (
+                                  event.currentTarget as HTMLElement
+                                ).getBoundingClientRect();
+                                this.relatedWordClick.emit({
+                                  word,
+                                  sourceLanguage:
+                                    this.translationCards.sourceLanguage,
+                                  targetLanguage:
+                                    this.translationCards.targetLanguage,
+                                  rect: {
+                                    left: rect.left,
+                                    top: rect.top,
+                                    width: rect.width,
+                                    height: rect.height,
+                                  },
+                                });
+                              }}
+                            >
+                              {word}
+                            </button>
+                          ))}
+                        </div>
+                      ) : (
+                        <div>
+                          <span class="vocably-small vocably-related-words-label">
+                            {t('translation.related_words')}
+                          </span>{' '}
+                          {(card.data.extra?.synonyms ?? []).join(', ')}
+                        </div>
+                      )}
                     </div>
                   )}
                   {isItem(card) && card.data.tags.length > 0 && (
                     <div
-                      class="vocably-mt-12"
+                      class="vocably-mb-6"
                       style={{
                         display: 'flex',
-                        gap: '6px',
+                        gap: '8px',
                         flexWrap: 'wrap',
                       }}
                     >
                       {card.data.tags.map((tagItem) => (
                         <div class="vocably-tag">
-                          {tagItem.data.title}
-
+                          <vocably-icon-tag-outline class="vocably-tag-icon"></vocably-icon-tag-outline>
+                          <span class="vocably-tag-title">
+                            {tagItem.data.title}
+                          </span>
                           <button
                             type="button"
                             class="vocably-tag-remove-button"
@@ -725,11 +756,21 @@ export class VocablyTranslationCards {
                             {(!this.removing ||
                               this.removing.card !== card ||
                               this.removing.tag !== tagItem) && (
-                              <vocably-icon-remove class="vocably-tag-remove-button-icon"></vocably-icon-remove>
+                              <vocably-icon-close class="vocably-tag-remove-button-icon"></vocably-icon-close>
                             )}
                           </button>
                         </div>
                       ))}
+                    </div>
+                  )}
+                  {card.data.example && (
+                    <div>
+                      <div class="vocably-small vocably-mb-6">
+                        {t('translation.example')}
+                      </div>
+                      <vocably-card-examples
+                        example={card.data.example}
+                      ></vocably-card-examples>
                     </div>
                   )}
                 </div>

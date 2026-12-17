@@ -33,7 +33,7 @@ export const uk = {
   'translation.ai_thinks': 'ШІ вважає, що',
   'translation.means': 'означає',
   'translation.example': 'Приклад:',
-  'translation.related_words': 'Пов’язані слова:',
+  'translation.related_words': 'Пов’язані:',
   'translation.learn': 'Вчити',
   'translation.remove_card': 'Видалити картку',
   'translation.edit_tags': 'Редагувати теги',

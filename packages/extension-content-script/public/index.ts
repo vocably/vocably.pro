@@ -446,6 +446,7 @@ registerContentScript({
                   number: 'plural',
                   pastTenses: 'bleef, is gebleven',
                   tense: 'present',
+                  synonyms: ['verblijven', 'aanhouden', 'voortduren'],
                 },
                 {
                   source: 'uiteindelijk',
@@ -460,6 +461,7 @@ registerContentScript({
                   frequency: 6,
                   ipa: 'œy̯tˈɛin̯dələk',
                   number: 'singular',
+                  synonyms: ['ten slotte', 'tenslotte', 'op het eind'],
                 },
               ],
               failed: [],
@@ -546,6 +548,7 @@ const successfulResponse: Result<TranslationCards> = {
         translation: 'made',
         partOfSpeech: 'adjective',
         frequency: 3,
+        synonyms: ['gekunsteld', 'geforceerd', 'onecht'],
       },
       {
         source: 'maken',
@@ -559,6 +562,7 @@ const successfulResponse: Result<TranslationCards> = {
         translation: 'to make',
         partOfSpeech: 'verb',
         frequency: 10,
+        synonyms: ['creëren', 'vervaardigen', 'produceren', 'bouwen'],
       },
     ],
   },

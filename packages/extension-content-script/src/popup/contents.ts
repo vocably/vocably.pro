@@ -4,6 +4,7 @@ import {
   BatchUnitOfSpeechAnalyzePayload,
   GoogleLanguage,
   RateInteractionPayload,
+  RelatedWordClickPayload,
   RemoveCardPayload,
 } from '@vocably/model';
 import { FrequencyHoverPayload } from '@vocably/extension-content-ui/src/components/card-source/types';
@@ -16,9 +17,13 @@ type Options = {
   popup: HTMLElement;
   source: string;
   detectedLanguage: GoogleLanguage | undefined;
+  targetLanguage?: GoogleLanguage;
   autoPlay: boolean;
   context?: string;
   initiator?: string;
+  // Called when a related word of a card is clicked. The related words are
+  // shown as plain text without it.
+  onRelatedWordClick?: (payload: RelatedWordClickPayload) => void;
 };
 
 export type TearDown = () => void;
@@ -54,9 +59,11 @@ export const setContents = async ({
   popup,
   source,
   detectedLanguage,
+  targetLanguage,
   context,
   autoPlay,
   initiator,
+  onRelatedWordClick,
 }: Options): Promise<TearDown> => {
   let intervalId: ReturnType<typeof setInterval> | undefined = undefined;
   let waitForPaymentIntervalId: ReturnType<typeof setInterval> | undefined =
@@ -248,6 +255,15 @@ export const setContents = async ({
     translation.deleteTag = api.deleteTag;
     translation.updateTag = api.updateTag;
     translation.qualityVote = api.qualityVote;
+    translation.relatedWordsClickable = onRelatedWordClick !== undefined;
+
+    // @ts-ignore
+    translation.addEventListener(
+      'relatedWordClick',
+      ({ detail }: CustomEvent<RelatedWordClickPayload>) => {
+        onRelatedWordClick?.(detail);
+      }
+    );
 
     // @ts-ignore
     translation.addEventListener(
@@ -424,6 +440,7 @@ export const setContents = async ({
 
     analyze({
       sourceLanguage: explicitlySetLanguage ?? detectedLanguage,
+      targetLanguage,
     });
 
     popup.innerHTML = '';

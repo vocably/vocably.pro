@@ -27,6 +27,7 @@ import {
   UpdateCardPayload,
   UpdateTagPayload,
   QualityVotePayload,
+  RelatedWordClickPayload,
   CardsLimit,
   GoogleLanguage,
 } from '@vocably/model';
@@ -166,6 +167,26 @@ export class HomePageComponent implements OnInit, OnDestroy {
   onSearchValuesChanged(values: any) {
     localStorage.setItem(lastUsedSearchValuesKey, JSON.stringify(values));
     this.searchValues = values;
+  }
+
+  // A related word of a card is looked up on its own, as a new search.
+  async onRelatedWordClick(event: Event) {
+    const { detail } = event as CustomEvent<RelatedWordClickPayload>;
+
+    environment.analyticsCapture('popupRelatedWordClicked', {
+      word: detail.word,
+      sourceLanguage: detail.sourceLanguage,
+      targetLanguage: detail.targetLanguage,
+    });
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    await this.onSearchFormSubmit({
+      sourceLanguage: detail.sourceLanguage,
+      targetLanguage: detail.targetLanguage,
+      text: detail.word,
+      isReversed: false,
+    });
   }
 
   async onRetry() {

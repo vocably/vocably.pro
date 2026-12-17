@@ -12,10 +12,6 @@ $card-action-offset: 0.3em;
   margin-bottom: 6px;
 }
 
-.vocably-mt-6 {
-  margin-top: 6px;
-}
-
 .vocably-mt-12 {
   margin-top: 12px;
 }
@@ -165,35 +161,92 @@ vocably-play-sound {
   }
 }
 
+// Mirrors the `Tag` of the mobile app (mobile-app/src/ui/Tag.tsx): a pill
+// with a tag icon, the title and a round close button.
+$tag-color: rgb(106, 106, 106);
+
 .vocably-tag {
-  border: none;
-  border-radius: math.div($v-border-radius, 2);
-  background-color: $v-light-color-elevation-2;
-  padding: 6px;
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  box-sizing: border-box;
+  max-width: 100%;
+  min-height: 30px;
+  padding: 4px 4px 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba($tag-color, 0.18);
+  background-color: rgba($tag-color, 0.1);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.1px;
+  line-height: 1.2;
+  color: rgb(90, 90, 90);
+}
+
+.vocably-tag-icon {
+  --color: #{rgba($tag-color, 0.6)};
+  --size: 14px;
+
+  flex-shrink: 0;
+}
+
+.vocably-tag-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.vocably-tag-remove-button {
-  $height: 24px;
+.vocably-related-words {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
 
+.vocably-related-words-label {
+  margin-right: 2px;
+}
+
+.vocably-related-word {
   @include unstyled();
 
-  vertical-align: middle;
-  height: $height;
-  opacity: 0.3;
-  transition: opacity 300ms;
-  transform: scale(80%);
+  border-radius: math.div($v-border-radius, 2);
+  background-color: $v-light-color-elevation-2;
+  padding: 4px 8px;
+  white-space: nowrap;
+  transition: background-color 150ms;
+
+  &:hover,
+  &:focus-visible {
+    background-color: $v-light-color-elevation-3;
+  }
+}
+
+.vocably-tag-remove-button {
+  @include unstyled();
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  transition: background-color 150ms;
 
   .vocably-tag-remove-button-icon {
-    --color: #{$v-light-color-muted};
-    --size: #{$height};
+    --color: #{rgba($tag-color, 0.6)};
+    --size: 14px;
   }
 
-  &:hover {
-    opacity: 1;
+  vocably-icon-spin {
+    --size: 14px;
+  }
+
+  &:hover,
+  &:focus-visible {
+    background-color: rgba($tag-color, 0.18);
   }
 }
 

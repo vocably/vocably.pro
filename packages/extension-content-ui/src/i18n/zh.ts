@@ -32,7 +32,7 @@ export const zh = {
   'translation.ai_thinks': 'AI 认为',
   'translation.means': '的意思是',
   'translation.example': '例句：',
-  'translation.related_words': '相关词语：',
+  'translation.related_words': '相关：',
   'translation.learn': '学习',
   'translation.remove_card': '移除卡片',
   'translation.edit_tags': '编辑标签',
