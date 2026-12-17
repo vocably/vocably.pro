@@ -707,13 +707,13 @@ module.exports = {
             'https://lh3.googleusercontent.com/a/ACg8ocJ0yixYIsHtYF95-54EMGfjAHmNOQJO6SSzTGYiawv7cKdd4A=s48-w48-h48',
         },
         {
-          name: 'Fatemeh Douroudian',
-          date: '26 Sept 2024',
-          text: 'It’s great! I just wish I could use it outside of browsers to read PDFs. (I am working on mac)',
+          name: 'Dmitrii Babich',
+          date: '10 Jul 2024',
+          text: "Thanks to Vocably, I successfully built up the vocabulary I needed to pass my German B1 exam. The extension makes adding new words friction-free, and learning and revising them is easy. This was the key feature for me, as other applications require effort and context switching to create new cards. With Vocably, it's just one button click directly on the page. The new ChatGPT assistant is also great for new learners. Highly recommended for anyone learning a language.",
           stars: 5,
-          url: 'https://chromewebstore.google.com/reviews/d8e7427c-4f5e-4417-8d33-22b144f7ef37',
+          url: 'https://chromewebstore.google.com/reviews/11990636-c92e-415e-8b52-b5e6a820fa0c',
           image:
-            'https://lh3.googleusercontent.com/a-/ALV-UjXTJOfGHht1spl4riJ646om5zRBTm3xMRGkdqFQ08e27k8JBGUz=s48-w48-h48',
+            'https://lh3.googleusercontent.com/a-/ALV-UjWwQKOZQh1zfqIitD6yf3ii8bILnZbQlNizOocd_PBe5doUJSTmhw=s48-w48-h48',
         },
         {
           name: 'KuanYi Chen',
@@ -732,15 +732,6 @@ module.exports = {
           url: 'https://chromewebstore.google.com/reviews/bcad399a-2adb-428b-98aa-e264169f4f24',
           image:
             'https://lh3.googleusercontent.com/a-/ALV-UjUbpyJSmrIROMSbk99UqzKo784XW9mQVqqoo8mwx7CffRryi93N=s48-w48-h48',
-        },
-        {
-          name: 'Dmitrii Babich',
-          date: '10 Jul 2024',
-          text: "Thanks to Vocably, I successfully built up the vocabulary I needed to pass my German B1 exam. The extension makes adding new words friction-free, and learning and revising them is easy. This was the key feature for me, as other applications require effort and context switching to create new cards. With Vocably, it's just one button click directly on the page. The new ChatGPT assistant is also great for new learners. Highly recommended for anyone learning a language - it’s the perfect day-to-d... Show more",
-          stars: 5,
-          url: 'https://chromewebstore.google.com/reviews/11990636-c92e-415e-8b52-b5e6a820fa0c',
-          image:
-            'https://lh3.googleusercontent.com/a-/ALV-UjWwQKOZQh1zfqIitD6yf3ii8bILnZbQlNizOocd_PBe5doUJSTmhw=s48-w48-h48',
         },
         {
           name: 'Denis Shcherbak',
