@@ -13,7 +13,6 @@ import {
   CardItemData,
   DeckSettings,
   Result,
-  SrsCard,
   Tag,
   TagItem,
 } from '@vocably/model';
@@ -110,7 +109,7 @@ type Languages = {
   updateCard: (
     language: string,
     id: string,
-    data: Partial<SrsCard>
+    data: Partial<CardItemData>
   ) => Promise<Result<CardItem>>;
   removeCard: (language: string, id: string) => Promise<Result<unknown>>;
   addTag: (language: string, data: Tag) => Promise<Result<TagItem>>;

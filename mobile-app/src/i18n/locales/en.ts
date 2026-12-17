@@ -633,6 +633,7 @@ const translations = {
     transcriptionIpa: 'Transcription (IPA)',
     definition: 'Definition',
     example: 'Example',
+    relatedWords: 'Related words',
     partsOfSpeech: {
       noun: 'noun',
       verb: 'verb',

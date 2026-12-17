@@ -650,6 +650,7 @@ const translations: BaseTranslations = {
     transcriptionIpa: 'Транскрипція (IPA)',
     definition: 'Визначення',
     example: 'Приклад',
+    relatedWords: 'Пов’язані слова',
     partsOfSpeech: {
       noun: 'іменник',
       verb: 'дієслово',

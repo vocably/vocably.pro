@@ -631,6 +631,7 @@ const translations: BaseTranslations = {
     transcriptionIpa: 'Transkripsiyon (IPA)',
     definition: 'Tanım',
     example: 'Örnek',
+    relatedWords: 'İlgili kelimeler',
     partsOfSpeech: {
       noun: 'isim',
       verb: 'fiil',

@@ -1,21 +1,24 @@
-import { Card } from '@vocably/model';
-import { FC, useState } from 'react';
+import { Card, CardItemData } from '@vocably/model';
+import { FC, Ref, useState } from 'react';
 import { View } from 'react-native';
 import { IconButton, Menu, useTheme } from 'react-native-paper';
 import { useTranslation } from 'react-i18next';
 import { FormText } from './ui/FormText';
+import { RelatedWordsInput, RelatedWordsInputRef } from './RelatedWordsInput';
 
 type CardFormCard = Pick<
   Card,
   'source' | 'ipa' | 'partOfSpeech' | 'translation' | 'definition' | 'example'
->;
+> &
+  Pick<CardItemData, 'extra'>;
 
 type Props = {
   card: CardFormCard;
   onChange: (value: CardFormCard) => void;
+  relatedWordsRef?: Ref<RelatedWordsInputRef>;
 };
 
-export const CardForm: FC<Props> = ({ card, onChange }) => {
+export const CardForm: FC<Props> = ({ card, onChange, relatedWordsRef }) => {
   const onTextChange = (paramName: keyof CardFormCard) => (value: string) => {
     onChange({
       ...card,
@@ -106,6 +109,16 @@ export const CardForm: FC<Props> = ({ card, onChange }) => {
         value={card.example}
         multiline={true}
         onChangeText={onTextChange('example')}
+      />
+      <RelatedWordsInput
+        ref={relatedWordsRef}
+        words={card.extra?.synonyms ?? []}
+        onChange={(synonyms) =>
+          onChange({
+            ...card,
+            extra: { ...card.extra, synonyms },
+          })
+        }
       />
     </View>
   );

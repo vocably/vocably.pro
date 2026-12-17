@@ -8,6 +8,7 @@ import React, {
   useCallback,
   useEffect,
   useLayoutEffect,
+  useRef,
   useState,
 } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -15,6 +16,7 @@ import { Alert, View } from 'react-native';
 import { Button, Text, useTheme } from 'react-native-paper';
 import { Tag } from './ui/Tag';
 import { CardForm } from './CardForm';
+import { RelatedWordsInputRef } from './RelatedWordsInput';
 import { useLanguageDeck } from './languageDeck/useLanguageDeck';
 import { Loader } from './loaders/Loader';
 import { TagsSelector } from './TagsSelector';
@@ -46,6 +48,7 @@ export const EditCardScreen: FC<Props> = ({ route, navigation }) => {
   const [hasReset, setHasReset] = useState(false);
   const theme = useTheme();
   const { t } = useTranslation();
+  const relatedWordsRef = useRef<RelatedWordsInputRef>(null);
 
   useEffect(() => {
     setCardData({ ...card.data });
@@ -53,7 +56,19 @@ export const EditCardScreen: FC<Props> = ({ route, navigation }) => {
 
   const onUpdate = useCallback(async () => {
     setIsUpdating(true);
-    const updateResult = await deck.update(card.id, cardData);
+    // The related word that is still being typed is saved too
+    const synonyms =
+      relatedWordsRef.current?.commit() ?? cardData.extra?.synonyms ?? [];
+    const updateResult = await deck.update(card.id, {
+      ...cardData,
+      // The store merges `extra` field by field: emptied synonyms are sent
+      // as `undefined` to clear them, and the other extras are kept.
+      // Mirrors packages/app edit-card.component.ts
+      extra: {
+        ...cardData.extra,
+        synonyms: synonyms.length > 0 ? synonyms : undefined,
+      },
+    });
     if (updateResult.success === false) {
       Alert.alert(
         t('editCard.updateFailedTitle'),
@@ -216,6 +231,7 @@ export const EditCardScreen: FC<Props> = ({ route, navigation }) => {
         </View>
 
         <CardForm
+          relatedWordsRef={relatedWordsRef}
           card={cardData}
           onChange={(newCardData) => {
             setCardData({

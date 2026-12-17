@@ -650,6 +650,7 @@ const translations: BaseTranslations = {
     transcriptionIpa: 'Transkrypcja (IPA)',
     definition: 'Definicja',
     example: 'Przykład',
+    relatedWords: 'Powiązane słowa',
     partsOfSpeech: {
       noun: 'rzeczownik',
       verb: 'czasownik',

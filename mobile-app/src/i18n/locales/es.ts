@@ -637,6 +637,7 @@ const translations: BaseTranslations = {
     transcriptionIpa: 'Transcripción (IPA)',
     definition: 'Definición',
     example: 'Ejemplo',
+    relatedWords: 'Palabras relacionadas',
     partsOfSpeech: {
       noun: 'sustantivo',
       verb: 'verbo',

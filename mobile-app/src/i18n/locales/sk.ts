@@ -654,6 +654,7 @@ const translations: BaseTranslations = {
     transcriptionIpa: 'Prepis (IPA)',
     definition: 'Definícia',
     example: 'Príklad',
+    relatedWords: 'Súvisiace slová',
     partsOfSpeech: {
       noun: 'podstatné meno',
       verb: 'sloveso',

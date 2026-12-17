@@ -619,6 +619,7 @@ const translations: BaseTranslations = {
     transcriptionIpa: 'Phiên âm (IPA)',
     definition: 'Định nghĩa',
     example: 'Ví dụ',
+    relatedWords: 'Từ liên quan',
     partsOfSpeech: {
       noun: 'danh từ',
       verb: 'động từ',

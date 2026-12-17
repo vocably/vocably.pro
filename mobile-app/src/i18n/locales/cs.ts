@@ -653,6 +653,7 @@ const translations: BaseTranslations = {
     transcriptionIpa: 'Přepis (IPA)',
     definition: 'Definice',
     example: 'Příklad',
+    relatedWords: 'Související slova',
     partsOfSpeech: {
       noun: 'podstatné jméno',
       verb: 'sloveso',

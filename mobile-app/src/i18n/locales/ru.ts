@@ -652,6 +652,7 @@ const translations: BaseTranslations = {
     transcriptionIpa: 'Транскрипция (IPA)',
     definition: 'Определение',
     example: 'Пример',
+    relatedWords: 'Связанные слова',
     partsOfSpeech: {
       noun: 'существительное',
       verb: 'глагол',

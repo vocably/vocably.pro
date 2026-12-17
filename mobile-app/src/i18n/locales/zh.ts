@@ -583,6 +583,7 @@ const translations: BaseTranslations = {
     transcriptionIpa: '音标（IPA）',
     definition: '释义',
     example: '例句',
+    relatedWords: '相关词语',
     partsOfSpeech: {
       noun: '名词',
       verb: '动词',

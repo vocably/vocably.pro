@@ -4,7 +4,6 @@ import {
   CardItemData,
   DeckSettings,
   Result,
-  SrsCard,
   Tag,
   TagItem,
 } from '@vocably/model';
@@ -21,7 +20,10 @@ export type Deck = {
   status: LanguageContainerDeck['status'];
   deck: LanguageContainerDeck['deck'];
   add: (card: Card & Pick<CardItemData, 'extra'>) => Promise<Result<CardItem>>;
-  update: (id: string, data: Partial<SrsCard>) => Promise<Result<CardItem>>;
+  update: (
+    id: string,
+    data: Partial<CardItemData>
+  ) => Promise<Result<CardItem>>;
   remove: (id: string) => Promise<Result<unknown>>;
   addTags: (tags: Tag[]) => Promise<Result<TagItem[]>>;
   removeTag: (id: string) => Promise<Result<unknown>>;
@@ -101,7 +103,7 @@ export const useLanguageDeck = ({ language, autoReload }: Options): Deck => {
 
   const update = (
     id: string,
-    data: Partial<SrsCard>
+    data: Partial<CardItemData>
   ): Promise<Result<CardItem>> => {
     return collectionUpdateCard(language, id, data);
   };
