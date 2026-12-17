@@ -172,6 +172,7 @@ export const zhTW = {
   'decks.edit_card.edit': '編輯',
   'decks.edit_card.delete': '刪除',
   'decks.edit_card.restore': '復原',
+  'decks.card.related_words': '相關：',
   'decks.delete_dialog.title': '要刪除{{language}}嗎？',
   'decks.delete_dialog.cannot_undo': '此操作無法復原。',
   'decks.delete_dialog.yes': '是',

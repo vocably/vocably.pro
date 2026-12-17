@@ -194,6 +194,7 @@ export const tr = {
   'decks.edit_card.edit': 'Düzenle',
   'decks.edit_card.delete': 'Sil',
   'decks.edit_card.restore': 'geri yükle',
+  'decks.card.related_words': 'İlgili:',
   'decks.delete_dialog.title': '{{language}} silinsin mi?',
   'decks.delete_dialog.cannot_undo': 'Bu işlem geri alınamaz.',
   'decks.delete_dialog.yes': 'Evet',

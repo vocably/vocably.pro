@@ -188,6 +188,7 @@ export const pt = {
   'decks.edit_card.edit': 'Editar',
   'decks.edit_card.delete': 'Excluir',
   'decks.edit_card.restore': 'Restaurar',
+  'decks.card.related_words': 'Relacionadas:',
   'decks.delete_dialog.title': 'Excluir {{language}}?',
   'decks.delete_dialog.cannot_undo': 'Esta ação não pode ser desfeita.',
   'decks.delete_dialog.yes': 'Sim',

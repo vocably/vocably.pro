@@ -191,6 +191,7 @@ export const ru = {
   'decks.edit_card.edit': 'Редактировать',
   'decks.edit_card.delete': 'Удалить',
   'decks.edit_card.restore': 'восстановить',
+  'decks.card.related_words': 'Связанные:',
   'decks.delete_dialog.title': 'Удалить {{language}}?',
   'decks.delete_dialog.cannot_undo': 'Это действие нельзя отменить.',
   'decks.delete_dialog.yes': 'Да',

@@ -186,6 +186,7 @@ export const pl = {
   'decks.edit_card.edit': 'Edytuj',
   'decks.edit_card.delete': 'Usuń',
   'decks.edit_card.restore': 'przywróć',
+  'decks.card.related_words': 'Powiązane:',
   'decks.delete_dialog.title': 'Usunąć: {{language}}?',
   'decks.delete_dialog.cannot_undo': 'Tej czynności nie można cofnąć.',
   'decks.delete_dialog.yes': 'Tak',

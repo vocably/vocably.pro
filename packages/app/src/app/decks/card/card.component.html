@@ -29,3 +29,13 @@
     }
   </ul>
 </div>
+@if (item.data.extra?.synonyms?.length) {
+  <div class="pl-1_5 related-words" data-test="related-words">
+    <span class="small related-words-label">{{
+      'decks.card.related_words' | transloco
+    }}</span>
+    @for (word of item.data.extra?.synonyms; track word) {
+      <span class="related-word">{{ word }}</span>
+    }
+  </div>
+}

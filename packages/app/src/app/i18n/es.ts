@@ -191,6 +191,7 @@ export const es = {
   'decks.edit_card.edit': 'Editar',
   'decks.edit_card.delete': 'Eliminar',
   'decks.edit_card.restore': 'Restaurar',
+  'decks.card.related_words': 'Relacionadas:',
   'decks.delete_dialog.title': '¿Eliminar {{language}}?',
   'decks.delete_dialog.cannot_undo': 'Esta acción no se puede deshacer.',
   'decks.delete_dialog.yes': 'Sí',

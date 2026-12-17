@@ -1,3 +1,24 @@
 app-play-sound {
   font-size: 0.9em;
 }
+
+// Mirrors the related words of the extension's translation cards, without
+// the click: a label and the words as flat chips, right under the definitions.
+.related-words {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.related-words-label {
+  margin-right: 2px;
+}
+
+.related-word {
+  border-radius: 4px;
+  background-color: var(--contrast-bg);
+  padding: 4px 8px;
+  white-space: nowrap;
+}

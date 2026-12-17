@@ -187,6 +187,7 @@ export const cs = {
   'decks.edit_card.edit': 'Upravit',
   'decks.edit_card.delete': 'Smazat',
   'decks.edit_card.restore': 'obnovit',
+  'decks.card.related_words': 'Související:',
   'decks.delete_dialog.title': 'Smazat: {{language}}?',
   'decks.delete_dialog.cannot_undo': 'Tuto akci nelze vrátit zpět.',
   'decks.delete_dialog.yes': 'Ano',

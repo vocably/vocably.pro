@@ -190,6 +190,7 @@ export const en = {
   'decks.edit_card.edit': 'Edit',
   'decks.edit_card.delete': 'Delete',
   'decks.edit_card.restore': 'restore',
+  'decks.card.related_words': 'Related:',
   'decks.delete_dialog.title': 'Delete {{language}}?',
   'decks.delete_dialog.cannot_undo': 'This action cannot be undone.',
   'decks.delete_dialog.yes': 'Yes',

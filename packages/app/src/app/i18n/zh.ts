@@ -171,6 +171,7 @@ export const zh = {
   'decks.edit_card.edit': '编辑',
   'decks.edit_card.delete': '删除',
   'decks.edit_card.restore': '恢复',
+  'decks.card.related_words': '相关：',
   'decks.delete_dialog.title': '要删除{{language}}吗？',
   'decks.delete_dialog.cannot_undo': '此操作无法撤销。',
   'decks.delete_dialog.yes': '是',

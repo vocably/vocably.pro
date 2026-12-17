@@ -191,6 +191,7 @@ export const uk = {
   'decks.edit_card.edit': 'Редагувати',
   'decks.edit_card.delete': 'Видалити',
   'decks.edit_card.restore': 'відновити',
+  'decks.card.related_words': 'Пов’язані:',
   'decks.delete_dialog.title': 'Видалити {{language}}?',
   'decks.delete_dialog.cannot_undo': 'Цю дію не можна скасувати.',
   'decks.delete_dialog.yes': 'Так',

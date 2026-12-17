@@ -184,6 +184,7 @@ export const vi = {
   'decks.edit_card.edit': 'Chỉnh sửa',
   'decks.edit_card.delete': 'Xóa',
   'decks.edit_card.restore': 'khôi phục',
+  'decks.card.related_words': 'Liên quan:',
   'decks.delete_dialog.title': 'Xóa {{language}}?',
   'decks.delete_dialog.cannot_undo': 'Hành động này không thể hoàn tác.',
   'decks.delete_dialog.yes': 'Có',

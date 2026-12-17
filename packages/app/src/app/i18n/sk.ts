@@ -188,6 +188,7 @@ export const sk = {
   'decks.edit_card.edit': 'Upraviť',
   'decks.edit_card.delete': 'Odstrániť',
   'decks.edit_card.restore': 'obnoviť',
+  'decks.card.related_words': 'Súvisiace:',
   'decks.delete_dialog.title': 'Odstrániť: {{language}}?',
   'decks.delete_dialog.cannot_undo': 'Túto akciu nie je možné vrátiť späť.',
   'decks.delete_dialog.yes': 'Áno',
