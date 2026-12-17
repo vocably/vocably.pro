@@ -160,7 +160,7 @@ module.exports = (env) => {
         ...Object.fromEntries(
           seoLanguagePairs.map((pair) => [
             `/${pair}/`,
-            { target: 'http://localhost:8060' },
+            { target: 'http://127.0.0.1:8060' },
           ])
         ),
         '/app': {
