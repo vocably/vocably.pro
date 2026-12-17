@@ -184,6 +184,7 @@ export const uk = {
   'decks.card_form.examples': 'Приклади',
   'decks.card_form.side_a': 'Додаткова лицьова сторона',
   'decks.card_form.side_b': 'Додатковий зворотний бік',
+  'decks.card_form.related_words': 'Пов’язані слова',
   'decks.card_form.translation': 'Переклад',
   'decks.card_form.definition': 'Визначення',
   'decks.card_form.save': 'Зберегти',

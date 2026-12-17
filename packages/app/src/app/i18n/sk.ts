@@ -181,6 +181,7 @@ export const sk = {
   'decks.card_form.examples': 'Príklady',
   'decks.card_form.side_a': 'Doplňujúca predná strana kartičky',
   'decks.card_form.side_b': 'Doplňujúca zadná strana kartičky',
+  'decks.card_form.related_words': 'Súvisiace slová',
   'decks.card_form.translation': 'Preklad',
   'decks.card_form.definition': 'Definícia',
   'decks.card_form.save': 'Uložiť',

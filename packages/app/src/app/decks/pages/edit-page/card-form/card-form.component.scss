@@ -75,3 +75,22 @@ textarea.form-control {
     color: var(--emphasize-color);
   }
 }
+
+.related-words {
+  padding: 0.25rem 0.5rem;
+
+  &:focus-within {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.12);
+  }
+}
+
+.related-words-input {
+  flex: 1 0 8rem;
+  min-height: 2rem;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}

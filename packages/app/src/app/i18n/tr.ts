@@ -187,6 +187,7 @@ export const tr = {
   'decks.card_form.examples': 'Örnekler',
   'decks.card_form.side_a': 'Ek kart ön yüzü',
   'decks.card_form.side_b': 'Ek kart arka yüzü',
+  'decks.card_form.related_words': 'İlgili kelimeler',
   'decks.card_form.translation': 'Çeviri',
   'decks.card_form.definition': 'Tanım',
   'decks.card_form.save': 'Kaydet',

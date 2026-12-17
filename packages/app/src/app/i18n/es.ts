@@ -184,6 +184,7 @@ export const es = {
   'decks.card_form.examples': 'Ejemplos',
   'decks.card_form.side_a': 'Anverso adicional de la tarjeta',
   'decks.card_form.side_b': 'Reverso adicional de la tarjeta',
+  'decks.card_form.related_words': 'Palabras relacionadas',
   'decks.card_form.translation': 'Traducción',
   'decks.card_form.definition': 'Definición',
   'decks.card_form.save': 'Guardar',

@@ -181,6 +181,7 @@ export const pt = {
   'decks.card_form.examples': 'Exemplos',
   'decks.card_form.side_a': 'Frente extra do cartão',
   'decks.card_form.side_b': 'Verso extra do cartão',
+  'decks.card_form.related_words': 'Palavras relacionadas',
   'decks.card_form.translation': 'Tradução',
   'decks.card_form.definition': 'Definição',
   'decks.card_form.save': 'Salvar',

@@ -67,29 +67,30 @@
   </div>
 
   <div class="field">
-    <label class="field-label" [htmlFor]="'sideA_' + item.id">{{
-      'decks.card_form.side_a' | transloco
+    <label class="field-label" [htmlFor]="'relatedWords_' + item.id">{{
+      'decks.card_form.related_words' | transloco
     }}</label>
-    <textarea
-      class="form-control"
-      [id]="'sideA_' + item.id"
-      name="sideA"
-      [(ngModel)]="model.extra.sideA"
-      rows="3"
-    ></textarea>
-  </div>
-
-  <div class="field">
-    <label class="field-label" [htmlFor]="'sideB_' + item.id">{{
-      'decks.card_form.side_b' | transloco
-    }}</label>
-    <textarea
-      class="form-control"
-      [id]="'sideB_' + item.id"
-      name="sideB"
-      [(ngModel)]="model.extra.sideB"
-      rows="3"
-    ></textarea>
+    <mat-chip-grid #relatedWordsGrid class="form-control related-words">
+      @for (word of model.extra.synonyms; track word) {
+        <mat-chip-row
+          [disableRipple]="true"
+          (removed)="removeRelatedWord(word)"
+        >
+          {{ word }}
+          <button matChipRemove type="button" [attr.aria-label]="word">
+            <mat-icon>cancel</mat-icon>
+          </button>
+        </mat-chip-row>
+      }
+      <input
+        class="related-words-input"
+        [id]="'relatedWords_' + item.id"
+        [matChipInputFor]="relatedWordsGrid"
+        [matChipInputSeparatorKeyCodes]="separatorKeyCodes"
+        [matChipInputAddOnBlur]="true"
+        (matChipInputTokenEnd)="addRelatedWord($event)"
+      />
+    </mat-chip-grid>
   </div>
 
   <div class="form-actions">

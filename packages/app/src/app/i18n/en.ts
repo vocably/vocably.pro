@@ -183,6 +183,7 @@ export const en = {
   'decks.card_form.examples': 'Examples',
   'decks.card_form.side_a': 'Extra Card Front',
   'decks.card_form.side_b': 'Extra Card Back',
+  'decks.card_form.related_words': 'Related words',
   'decks.card_form.translation': 'Translation',
   'decks.card_form.definition': 'Definition',
   'decks.card_form.save': 'Save',

@@ -77,7 +77,7 @@ export class EditCardComponent implements OnInit {
 
   onSave({ extra, ...entityValues }: CardFormEntity) {
     // The store merges `extra` field by field: an emptied field is sent as
-    // `undefined` to clear it, and the other extras (e.g. synonyms) are kept.
+    // `undefined` to clear it, and the other extras (e.g. sideA, sideB) are kept.
     this.save.emit({
       ...this.item,
       data: {
@@ -85,8 +85,7 @@ export class EditCardComponent implements OnInit {
         ...entityValues,
         extra: {
           ...this.item.data.extra,
-          sideA: extra.sideA?.trim() || undefined,
-          sideB: extra.sideB?.trim() || undefined,
+          synonyms: extra.synonyms.length > 0 ? extra.synonyms : undefined,
         },
       },
     });

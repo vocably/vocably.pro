@@ -180,6 +180,7 @@ export const cs = {
   'decks.card_form.examples': 'Příklady',
   'decks.card_form.side_a': 'Doplňující přední strana kartičky',
   'decks.card_form.side_b': 'Doplňující zadní strana kartičky',
+  'decks.card_form.related_words': 'Související slova',
   'decks.card_form.translation': 'Překlad',
   'decks.card_form.definition': 'Definice',
   'decks.card_form.save': 'Uložit',

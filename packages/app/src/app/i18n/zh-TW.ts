@@ -165,6 +165,7 @@ export const zhTW = {
   'decks.card_form.examples': '例句',
   'decks.card_form.side_a': '卡片正面附加內容',
   'decks.card_form.side_b': '卡片背面附加內容',
+  'decks.card_form.related_words': '相關字詞',
   'decks.card_form.translation': '翻譯',
   'decks.card_form.definition': '定義',
   'decks.card_form.save': '儲存',
