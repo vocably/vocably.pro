@@ -7,6 +7,7 @@
   "author": "Dmytro Snisarenko <dmytro@sneas.io>",
   "scripts": {},
   "devDependencies": {
+    "@aws-sdk/client-lambda": "^3.1030.0",
     "dotenv": "^18.0.4",
     "typescript": "^5.9.3"
   }
