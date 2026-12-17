@@ -46,7 +46,8 @@ export const StudyCardDefinition: FC<Props> = ({
       .map((text) => maskTheWord(card.source, card.language)(text).value);
   }
 
-  const synonyms = card.extra?.synonyms ?? [];
+  // Related words accompany the definitions, so they are hidden with them
+  const synonyms = hideDefinitions ? [] : (card.extra?.synonyms ?? []);
   const relatedWords = maskSource
     ? hideRevealingWords(synonyms, card.source, card.language)
     : synonyms;

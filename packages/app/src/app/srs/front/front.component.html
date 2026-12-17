@@ -30,9 +30,6 @@
     }
   </div>
 }
-@if (relatedWords.length > 0) {
-  <app-srs-related-words class="related-words" [words]="relatedWords" />
-}
 @if (examples.length > 0) {
   <div class="examples">
     @for (example of examples; track $index) {

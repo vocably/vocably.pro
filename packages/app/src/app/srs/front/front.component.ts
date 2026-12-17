@@ -3,7 +3,6 @@ import { CardItem, isGoogleTTSLanguage } from '@vocably/model';
 import { explode, isGoodPlural, sanitizeTranscript } from '@vocably/sulna';
 import { PlaySoundComponent } from '../../components/play-sound/play-sound.component';
 import { TranslocoService } from '@jsverse/transloco';
-import { RelatedWordsComponent } from '../related-words/related-words.component';
 
 // Wraps text in a Unicode "first strong isolate" so RTL content (e.g. Arabic)
 // keeps its own direction without reordering the surrounding content.
@@ -11,7 +10,7 @@ const isolate = (text: string = '') => `⁨${text}⁩`;
 
 @Component({
   selector: 'app-srs-front',
-  imports: [PlaySoundComponent, RelatedWordsComponent],
+  imports: [PlaySoundComponent],
   templateUrl: './front.component.html',
   styleUrl: './front.component.scss',
 })
@@ -59,10 +58,6 @@ export class FrontComponent {
           value: isolate(pluralForm),
         }),
     ].filter(Boolean) as string[];
-  }
-
-  get relatedWords(): string[] {
-    return this.card.data.extra?.synonyms ?? [];
   }
 
   get examples(): string[] {

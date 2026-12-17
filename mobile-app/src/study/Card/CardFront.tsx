@@ -1,4 +1,3 @@
-import { useNavigation } from '@react-navigation/native';
 import { CardItem, DeckSettings, isGoogleTTSLanguage } from '@vocably/model';
 import { isGoodPlural, sanitizeTranscript } from '@vocably/sulna';
 import React, { FC, useEffect, useRef, useState } from 'react';
@@ -8,7 +7,6 @@ import { Text } from 'react-native-paper';
 import { CardExample, CardExampleRef } from '../../CardExample';
 import { isolate } from '../../isolate';
 import { PlaySound, PlaySoundRef } from '../../PlaySound';
-import { RelatedWords } from '../../RelatedWords';
 import { studySmallFontSize } from '../../styles';
 import { Tag } from '../../Tag';
 import { useAppTheme } from '../../ThemeProvider';
@@ -31,7 +29,6 @@ export const CardFront: FC<Props> = ({
 }) => {
   const theme = useAppTheme();
   const { t } = useTranslation();
-  const navigation = useNavigation();
 
   const [isAutoPlayed, setIsAutoPlayed] = useState(false);
   const playRef = useRef<PlaySoundRef>(null);
@@ -164,16 +161,6 @@ export const CardFront: FC<Props> = ({
           ))}
         </View>
       )}
-      <RelatedWords
-        style={{ marginTop: 14 }}
-        words={card.data.extra?.synonyms ?? []}
-        fontSize={16}
-        onPress={onPress}
-        onLookUp={(word) => {
-          // @ts-ignore
-          navigation.push('LookUpModal', { text: word });
-        }}
-      />
       {card.data.example && (
         <View style={{ marginTop: 20 }}>
           <CardExample
