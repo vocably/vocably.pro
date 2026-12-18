@@ -21,6 +21,7 @@ import {
 } from '../autoPlayState';
 import { useSelectedDeck } from '../languageDeck/useSelectedDeck';
 import { Loader } from '../loaders/Loader';
+import { usePlaySound } from '../PlaySoundContainer';
 import {
   getMaximumCardsPerSession,
   getMaximumNewCardsPerDay,
@@ -65,6 +66,7 @@ export const StudyScreen: Props = ({ route, navigation }) => {
   const theme = useTheme();
   const { t } = useTranslation();
   const isPremium = usePremium();
+  const { stop } = usePlaySound();
 
   const [autoPlayResult, setAutoPlay] = useAsync(
     getAutoPlayFromStorage,
@@ -330,7 +332,12 @@ export const StudyScreen: Props = ({ route, navigation }) => {
             icon={autoPlayResult.value ? 'volume-high' : 'volume-variant-off'}
             size={24}
             animated={true}
-            onPress={() => setAutoPlay(!autoPlayResult.value)}
+            onPress={() => {
+              if (autoPlayResult.value) {
+                stop();
+              }
+              setAutoPlay(!autoPlayResult.value);
+            }}
             style={{
               transform: [{ translateX: -9 }],
               backgroundColor: theme.colors.background,
@@ -353,6 +360,7 @@ export const StudyScreen: Props = ({ route, navigation }) => {
   }, [
     cards,
     autoPlayResult,
+    stop,
     loadDeckStatus,
     isRandomizerEnabledResult,
     maximumCardsPerSessionResult,

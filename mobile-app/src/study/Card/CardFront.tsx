@@ -47,9 +47,9 @@ export const CardFront: FC<Props> = ({
       return;
     }
 
-    playRef.current.play().then(() => {
-      if (cardExampleRef.current && playRandomExample) {
-        cardExampleRef.current.play();
+    playRef.current.play().then((result) => {
+      if (result && playRandomExample) {
+        cardExampleRef.current?.play();
       }
     });
     setIsAutoPlayed(true);
