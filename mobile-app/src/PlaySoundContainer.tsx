@@ -113,9 +113,6 @@ const loadAudio = async (
 
       RNBlobUtil.fs.unlink(localPath).catch(() => {});
       resolve({ success: false, reason: 'Unable to load sound resource' });
-      Sentry.captureException(new Error('Play sound error'), {
-        extra: { localPath, error: JSON.stringify(error) },
-      });
     });
   });
 };
