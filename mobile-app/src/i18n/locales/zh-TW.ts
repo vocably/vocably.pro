@@ -636,11 +636,13 @@ const translations: BaseTranslations = {
     },
     howToEditCards: {
       title: '編輯卡片',
-      intro: '你可以透過兩種方式編輯卡片：',
+      intro: '你可以透過三種方式編輯卡片：',
       myCardsItem:
         '<bold>「我的卡片」畫面</bold>：將卡片向左滑動即可顯示編輯選單。',
       studySessionItem:
         '<bold>學習階段</bold>：點按「編輯」（<editIcon/>）按鈕。',
+      browserItem:
+        '<bold>在瀏覽器中</bold>：前往 <link>vocably.pro</link> 新增及編輯卡片。此功能需要帳號。',
     },
     howToGroupCards: {
       title: '將卡片分組',

@@ -683,11 +683,13 @@ const translations: BaseTranslations = {
     },
     howToEditCards: {
       title: 'Editar cartões',
-      intro: 'Você pode editar os cartões de duas formas:',
+      intro: 'Você pode editar os cartões de três formas:',
       myCardsItem:
         '<bold>Tela Meus cartões</bold>: deslize um cartão para a esquerda para ver o menu de edição.',
       studySessionItem:
         '<bold>Sessão de estudo</bold>: toque no botão «Editar» (<editIcon/>).',
+      browserItem:
+        '<bold>No navegador</bold>: adicione e edite cartões em <link>vocably.pro</link>. Para isso, você precisa de uma conta.',
     },
     howToGroupCards: {
       title: 'Agrupar cartões',

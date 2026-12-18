@@ -700,11 +700,13 @@ const translations: BaseTranslations = {
     },
     howToEditCards: {
       title: 'Edytowanie fiszek',
-      intro: 'Fiszki możesz edytować na dwa sposoby:',
+      intro: 'Fiszki możesz edytować na trzy sposoby:',
       myCardsItem:
         '<bold>Ekran Moje fiszki</bold>: przesuń fiszkę w lewo, aby wyświetlić menu edycji.',
       studySessionItem:
         '<bold>Sesja nauki</bold>: dotknij przycisku „Edytuj” (<editIcon/>).',
+      browserItem:
+        '<bold>W przeglądarce</bold>: dodawaj i edytuj fiszki na stronie <link>vocably.pro</link>. Potrzebujesz do tego konta.',
     },
     howToGroupCards: {
       title: 'Grupowanie fiszek',

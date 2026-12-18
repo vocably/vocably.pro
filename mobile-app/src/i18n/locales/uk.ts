@@ -700,11 +700,13 @@ const translations: BaseTranslations = {
     },
     howToEditCards: {
       title: 'Редагувати картки',
-      intro: 'Картки можна редагувати двома способами:',
+      intro: 'Картки можна редагувати трьома способами:',
       myCardsItem:
         '<bold>На екрані «Картки»</bold>: проведіть карткою ліворуч, щоб відкрити меню редагування.',
       studySessionItem:
         '<bold>Під час навчання</bold>: натисніть кнопку «Редагувати» (<editIcon/>).',
+      browserItem:
+        '<bold>У браузері</bold>: додавайте й редагуйте картки на сайті <link>vocably.pro</link>. Для цього потрібен акаунт.',
     },
     howToGroupCards: {
       title: 'Групувати картки',

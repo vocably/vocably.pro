@@ -681,11 +681,13 @@ const translations: BaseTranslations = {
     },
     howToEditCards: {
       title: 'Kartları düzenle',
-      intro: 'Kartları iki şekilde düzenleyebilirsin:',
+      intro: 'Kartları üç şekilde düzenleyebilirsin:',
       myCardsItem:
         '<bold>Kartlarım ekranı</bold>: Düzenleme menüsünü görmek için bir kartı sola kaydır.',
       studySessionItem:
         '<bold>Çalışma oturumu</bold>: «Düzenle» (<editIcon/>) düğmesine dokun.',
+      browserItem:
+        '<bold>Tarayıcıda</bold>: <link>vocably.pro</link> adresinde kart ekleyip düzenleyebilirsin. Bunun için bir hesabın olmalı.',
     },
     howToGroupCards: {
       title: 'Kartları grupla',

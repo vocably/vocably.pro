@@ -704,11 +704,13 @@ const translations: BaseTranslations = {
     },
     howToEditCards: {
       title: 'Úprava kartičiek',
-      intro: 'Kartičky môžete upravovať dvoma spôsobmi:',
+      intro: 'Kartičky môžete upravovať troma spôsobmi:',
       myCardsItem:
         '<bold>Obrazovka Moje kartičky</bold>: Potiahnite kartičku doľava a zobrazí sa ponuka úprav.',
       studySessionItem:
         '<bold>Počas učenia</bold>: Ťuknite na tlačidlo „Upraviť“ (<editIcon/>).',
+      browserItem:
+        '<bold>V prehliadači</bold>: Pridávajte a upravujte kartičky na webe <link>vocably.pro</link>. Potrebujete na to účet.',
     },
     howToGroupCards: {
       title: 'Zoskupenie kartičiek',

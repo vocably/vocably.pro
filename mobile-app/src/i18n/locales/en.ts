@@ -683,11 +683,13 @@ const translations = {
     },
     howToEditCards: {
       title: 'Edit cards',
-      intro: 'You can edit cards in two ways:',
+      intro: 'You can edit cards in three ways:',
       myCardsItem:
         '<bold>My cards screen</bold>: Swipe a card left to reveal the edit menu.',
       studySessionItem:
         '<bold>Study session</bold>: Tap the "Edit" (<editIcon/>) button.',
+      browserItem:
+        '<bold>In the browser</bold>: Add and edit cards at <link>vocably.pro</link>. You need an account for this.',
     },
     howToGroupCards: {
       title: 'Group cards',

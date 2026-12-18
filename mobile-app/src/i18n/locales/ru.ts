@@ -702,11 +702,13 @@ const translations: BaseTranslations = {
     },
     howToEditCards: {
       title: 'Редактировать карточки',
-      intro: 'Карточки можно редактировать двумя способами:',
+      intro: 'Карточки можно редактировать тремя способами:',
       myCardsItem:
         '<bold>В разделе «Карточки»</bold>: смахните карточку влево, чтобы открыть меню редактирования.',
       studySessionItem:
         '<bold>Во время изучения</bold>: нажмите кнопку «Изменить» (<editIcon/>).',
+      browserItem:
+        '<bold>В браузере</bold>: добавляйте и редактируйте карточки на сайте <link>vocably.pro</link>. Для этого нужен аккаунт.',
     },
     howToGroupCards: {
       title: 'Группировать карточки',

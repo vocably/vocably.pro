@@ -669,11 +669,13 @@ const translations: BaseTranslations = {
     },
     howToEditCards: {
       title: 'Chỉnh sửa thẻ',
-      intro: 'Bạn có thể chỉnh sửa thẻ theo hai cách:',
+      intro: 'Bạn có thể chỉnh sửa thẻ theo ba cách:',
       myCardsItem:
         '<bold>Màn hình Thẻ của tôi</bold>: vuốt thẻ sang trái để hiện menu chỉnh sửa.',
       studySessionItem:
         '<bold>Phiên học</bold>: chạm vào nút «Chỉnh sửa» (<editIcon/>).',
+      browserItem:
+        '<bold>Trên trình duyệt</bold>: thêm và chỉnh sửa thẻ tại <link>vocably.pro</link>. Bạn cần có tài khoản để làm việc này.',
     },
     howToGroupCards: {
       title: 'Nhóm thẻ',

@@ -1,14 +1,15 @@
 import { useNavigation } from '@react-navigation/native';
-import { FC, PropsWithChildren, useEffect } from 'react';
+import { FC, PropsWithChildren, useContext, useEffect } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import {
   DimensionValue,
+  Linking,
   StyleProp,
   StyleSheet,
   View,
   ViewStyle,
 } from 'react-native';
-import { Text } from 'react-native-paper';
+import { Button, Text } from 'react-native-paper';
 import Animated, {
   Easing,
   SharedValue,
@@ -19,6 +20,7 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+import { AuthContext } from '../auth/AuthContainer';
 import { useAppTheme } from '../ThemeProvider';
 import { CustomScrollView } from '../ui/CustomScrollView';
 import { CustomSurface } from '../ui/CustomSurface';
@@ -416,7 +418,9 @@ type Props = {};
 
 export const HowToEditCardsScreen: FC<Props> = () => {
   const { t } = useTranslation();
-  const navigation = useNavigation();
+  const navigation = useNavigation<any>();
+  const theme = useAppTheme();
+  const { status: authStatus } = useContext(AuthContext);
 
   useEffect(() => {
     navigation.setOptions({ title: t('tips.howToEditCards.title') });
@@ -424,6 +428,25 @@ export const HowToEditCardsScreen: FC<Props> = () => {
 
   const bold = <Text style={{ fontWeight: 'bold' }} />;
   const editIcon = <Icon name={'pencil'} size={16} />;
+  const link = (
+    <Text
+      testID="how-to-edit-cards-website-link"
+      style={{ color: theme.colors.primary, textDecorationLine: 'underline' }}
+      onPress={() => Linking.openURL('https://vocably.pro')}
+    />
+  );
+
+  const onCreateAccount = () => {
+    navigation.navigate('LoginModal', {
+      form: 'signUp',
+      // `goBack()` here would pop this screen off the Tools stack behind the
+      // modal. Navigating focuses this screen, so the root stack closes the
+      // modal above it.
+      onLogin: () => {
+        navigation.navigate('HowToEditCards');
+      },
+    });
+  };
 
   return (
     <CustomScrollView>
@@ -444,6 +467,22 @@ export const HowToEditCardsScreen: FC<Props> = () => {
             />
           </IconItem>
           <StudySessionIllustration />
+          <IconItem icon="web" style={{ marginTop: 8 }}>
+            <Trans
+              i18nKey="tips.howToEditCards.browserItem"
+              components={{ bold, link }}
+            />
+          </IconItem>
+          {authStatus !== 'logged-in' && (
+            <Button
+              testID="how-to-edit-cards-create-account"
+              mode="contained"
+              icon="account-plus-outline"
+              onPress={onCreateAccount}
+            >
+              {t('settings.createAccount')}
+            </Button>
+          )}
         </View>
       </View>
     </CustomScrollView>
