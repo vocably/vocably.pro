@@ -1,4 +1,4 @@
-import { Route } from '@react-navigation/native';
+import { NavigationProp, Route } from '@react-navigation/native';
 import { StudyStreak, UserMetadata } from '@vocably/model';
 import { safeStringify } from '@vocably/sulna';
 import React, { FC, useContext, useEffect, useState } from 'react';
@@ -25,16 +25,17 @@ import { SignUpForm } from './SignUpForm';
 import { usePostHog } from 'posthog-react-native';
 
 type Props = {
+  navigation: NavigationProp<any>;
   route: Route<
     string,
     {
-      onLogin: () => void;
+      onLogin: (navigation: NavigationProp<any>) => void;
       form?: 'login' | 'signUp';
     }
   >;
 };
 
-export const LoginModal: FC<Props> = ({ route }) => {
+export const LoginModal: FC<Props> = ({ navigation, route }) => {
   const insets = useSafeAreaInsets();
   const theme = useTheme();
   const { onLogin } = route.params;
@@ -130,7 +131,7 @@ export const LoginModal: FC<Props> = ({ route }) => {
 
       await Promise.all([refreshLanguages(), refresh(), restore()]);
 
-      onLogin && onLogin();
+      onLogin && onLogin(navigation);
     };
 
     synchronize();

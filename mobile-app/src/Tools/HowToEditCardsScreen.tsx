@@ -1,4 +1,4 @@
-import { useNavigation } from '@react-navigation/native';
+import { NavigationProp, useNavigation } from '@react-navigation/native';
 import { FC, PropsWithChildren, useContext, useEffect } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import {
@@ -442,8 +442,8 @@ export const HowToEditCardsScreen: FC<Props> = () => {
       // `goBack()` here would pop this screen off the Tools stack behind the
       // modal. Navigating focuses this screen, so the root stack closes the
       // modal above it.
-      onLogin: () => {
-        navigation.navigate('HowToEditCards');
+      onLogin: (navigation: NavigationProp<any>) => {
+        navigation.goBack();
       },
     });
   };
