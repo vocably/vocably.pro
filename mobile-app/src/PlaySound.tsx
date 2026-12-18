@@ -1,4 +1,4 @@
-import { GoogleTTSLanguage, Result } from '@vocably/model';
+import { GoogleTTSLanguage } from '@vocably/model';
 import React, { forwardRef, useImperativeHandle, useState } from 'react';
 import {
   ColorValue,
@@ -10,11 +10,11 @@ import {
 } from 'react-native';
 import { useTheme } from 'react-native-paper';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
-import { usePlaySound } from './PlaySoundContainer';
+import { PlaybackResult, usePlaySound } from './PlaySoundContainer';
 import { iconButtonOpacity, pressedIconButtonOpacity } from './stupidConstants';
 
 export type PlaySoundRef = {
-  play: () => Promise<Result<unknown>>;
+  play: () => Promise<PlaybackResult>;
   stop: () => void;
 };
 
@@ -49,12 +49,12 @@ export const PlaySound = forwardRef<PlaySoundRef, Props>(
 
     const [isPlaying, setIsPlaying] = useState(false);
 
-    const play = async (): Promise<Result<unknown>> => {
+    const play = async (): Promise<PlaybackResult> => {
       setIsError(false);
       setIsPlaying(true);
       const result = await contextPlay(text, language);
       setIsPlaying(false);
-      if (!result.success) {
+      if (result && !result.success) {
         setIsError(true);
       }
       return result;

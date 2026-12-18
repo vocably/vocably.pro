@@ -20,8 +20,10 @@ import { isMainlandChinaTimeZone } from './isMainlandChinaTimeZone';
 
 type PlayingKey = { text: string; language: GoogleTTSLanguage };
 
+export type PlaybackResult = Result<unknown> | null;
+
 type PlaySoundContextValue = {
-  play: (text: string, language: GoogleTTSLanguage) => Promise<Result<unknown>>;
+  play: (text: string, language: GoogleTTSLanguage) => Promise<PlaybackResult>;
   stop: () => void;
   playing: PlayingKey | null;
 };
@@ -123,7 +125,7 @@ const loadAudio = async (
 export const PlaySoundContainer: FC<PropsWithChildren> = ({ children }) => {
   const [playing, setPlaying] = useState<PlayingKey | null>(null);
   const audioRef = useRef<Sound | null>(null);
-  const resolverRef = useRef<((value: Result<unknown>) => void) | null>(null);
+  const resolverRef = useRef<((value: PlaybackResult) => void) | null>(null);
   // Token bumps on every play() / stop() — any in-flight async work whose
   // captured token no longer matches knows it has been superseded and bails.
   const playTokenRef = useRef(0);
@@ -148,7 +150,7 @@ export const PlaySoundContainer: FC<PropsWithChildren> = ({ children }) => {
     if (resolverRef.current) {
       const resolver = resolverRef.current;
       resolverRef.current = null;
-      resolver({ success: true, value: null });
+      resolver(null);
     }
 
     setPlaying(null);
@@ -158,7 +160,7 @@ export const PlaySoundContainer: FC<PropsWithChildren> = ({ children }) => {
     async (
       text: string,
       language: GoogleTTSLanguage
-    ): Promise<Result<unknown>> => {
+    ): Promise<PlaybackResult> => {
       // Replace anything currently playing or loading.
       stop();
       const token = ++playTokenRef.current;
@@ -171,7 +173,7 @@ export const PlaySoundContainer: FC<PropsWithChildren> = ({ children }) => {
           const { audio } = loadedAudioResult.value;
           audio.release();
         }
-        return { success: false, reason: 'Play sound was stopped.' };
+        return null;
       }
 
       if (!loadedAudioResult.success) {
@@ -182,7 +184,7 @@ export const PlaySoundContainer: FC<PropsWithChildren> = ({ children }) => {
       const { audio } = loadedAudioResult.value;
       audioRef.current = audio;
 
-      return new Promise<Result<unknown>>((resolve) => {
+      return new Promise<PlaybackResult>((resolve) => {
         resolverRef.current = resolve;
         audio.play((success: any) => {
           audio.release();
