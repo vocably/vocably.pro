@@ -238,6 +238,22 @@ export const AuthContainer: FC<{
         authStatusResult.status === 'loaded' &&
         authStatusResult.value.status === 'logged-in'
       ) {
+        // Signing out revokes the refresh token, so do it only when the
+        // session is really gone. A rejected refresh token removes the tokens,
+        // while a network error throws and says nothing about the session.
+        const sessionResult = await resultify(safeFetchAuthSession(), {
+          reason: 'Unable to fetch auth session.',
+        });
+
+        if (!sessionResult.success || sessionResult.value.tokens) {
+          Sentry.captureMessage('Unauthorized API request, session is kept', {
+            extra: {
+              sessionFetched: sessionResult.success,
+            },
+          });
+          return;
+        }
+
         await forcefulSignOut();
         await setLoginStatus({ reason: 'logged-out' });
         await setAuthStatus({

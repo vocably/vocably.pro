@@ -29,16 +29,26 @@ export const requestWithResponse = async (
       result,
     });
     await new Promise((resolve) => setTimeout(resolve, 2000));
-    headers = {
-      Authorization: `Bearer ${await apiOptions.getJwtToken()}`,
-    };
-    result = await httpRequestWithResponse(
-      apiOptions.baseUrl + url,
-      merge({}, init, {
-        headers,
-      })
-    );
-    console.debug('retry result', result);
+    // If the refresh fails (e.g. no network), the 401 stays the result.
+    const newToken = await apiOptions
+      .getJwtToken({ forceRefresh: true })
+      .catch((error) => {
+        console.warn('Unable to refresh the token', error);
+        return null;
+      });
+
+    if (newToken !== null) {
+      headers = {
+        Authorization: `Bearer ${newToken}`,
+      };
+      result = await httpRequestWithResponse(
+        apiOptions.baseUrl + url,
+        merge({}, init, {
+          headers,
+        })
+      );
+      console.debug('retry result', result);
+    }
   }
 
   if (!result.success && apiOptions.onError) {

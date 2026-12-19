@@ -23,7 +23,10 @@ import { TranslationPresetContainer } from './TranslationPreset/TranslationPrese
 import { UserMetadataContainer } from './UserMetadataContainer';
 import { apiCacheStorage } from './apiCacheStorage';
 import { apiEventBus } from './apiEventBus';
-import { safeFetchAuthSession } from './auth/safeFunctions';
+import {
+  safeFetchAuthSession,
+  safeForceRefreshAuthSession,
+} from './auth/safeFunctions';
 import { StatusBar } from 'react-native';
 import { useColorScheme } from './useColorScheme';
 
@@ -32,10 +35,11 @@ configureApi({
   baseUrl: API_BASE_URL,
   region: API_REGION,
   cardsBucket: API_CARDS_BUCKET,
-  getJwtToken: () =>
-    safeFetchAuthSession().then(
-      (session) => session.tokens?.idToken?.toString() ?? ''
-    ),
+  getJwtToken: ({ forceRefresh = false } = {}) =>
+    (forceRefresh
+      ? safeForceRefreshAuthSession()
+      : safeFetchAuthSession()
+    ).then((session) => session.tokens?.idToken?.toString() ?? ''),
   onError: (error) => {
     apiEventBus.emit('error', error);
   },

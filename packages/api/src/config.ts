@@ -6,7 +6,9 @@ type ApiOptions = {
   baseUrl: string;
   region: string;
   cardsBucket: string;
-  getJwtToken: () => Promise<string>;
+  // `forceRefresh` is set after the API has rejected the current token, so the
+  // same token must not be returned again.
+  getJwtToken: (options?: { forceRefresh?: boolean }) => Promise<string>;
   onError?: (error: ResultError) => void;
   // Where responses with an ETag are cached between requests. Defaults to an
   // in-memory storage that lives as long as the JavaScript context.
