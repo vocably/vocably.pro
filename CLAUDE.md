@@ -260,6 +260,10 @@ Built via dual `tsc` invocations in `package.json`:
 - Run with `npm test` in package directory
 - CI runs all tests with `npm run test -ws -- --runInBand --silent`
 
+### Browser Testing
+
+Use the Playwright MCP tools (`mcp__playwright__*`) for browser tests, not Claude in Chrome, which runs in the user's own browser. Use Claude in Chrome only when explicitly asked to.
+
 ### Watch Mode Development
 
 For active development on a package:
