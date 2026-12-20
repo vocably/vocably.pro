@@ -213,8 +213,24 @@
   margin-top: 0;
   justify-content: flex-start;
 
-  & .cta-platforms a img {
-    filter: none;
-    opacity: 1;
+  & .cta-platforms {
+    flex-wrap: wrap;
+  }
+
+  // Pills instead of circles: the platform name is shown next to the icon.
+  & .cta-platforms a {
+    gap: 0.4rem;
+    width: auto;
+    padding: 0 0.75rem;
+    border-radius: 1rem;
+    color: inherit;
+    font-size: 0.8rem;
+    text-decoration: none;
+    white-space: nowrap;
+
+    & img {
+      filter: none;
+      opacity: 1;
+    }
   }
 }
