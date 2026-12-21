@@ -68,6 +68,7 @@ export const exampleWords: Record<GoogleLanguage, string> = {
   ku: 'çiya', // mountain
   ky: 'көл', // köl — lake
   lo: 'ຊ້າງ', // sang — elephant
+  la: 'sol', // sun
   lv: 'ozols', // oak
   lt: 'duona', // bread
   lb: 'Haus', // house

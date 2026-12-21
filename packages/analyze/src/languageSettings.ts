@@ -14,6 +14,7 @@ export const genderLanguages: Partial<Record<GoogleLanguage, string[]>> = {
   da: ['common', 'neuter'], // Danish
   no: ['masculine', 'feminine', 'neuter'], // Norwegian
   is: ['masculine', 'feminine', 'neuter'], // Icelandic
+  la: ['masculine', 'feminine', 'neuter'], // Latin
   ru: ['masculine', 'feminine', 'neuter'], // Russian
   uk: ['masculine', 'feminine', 'neuter'], // Ukrainian
   pl: [

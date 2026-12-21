@@ -100,6 +100,7 @@ export class AndroidTranslateComponent implements OnInit, OnDestroy {
             'ko',
             'ku',
             'ky',
+            'la',
             'lb',
             'lo',
             'lt',

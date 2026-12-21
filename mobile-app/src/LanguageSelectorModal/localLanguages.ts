@@ -55,6 +55,7 @@ export const localLanguages: Record<GoogleLanguage, string> = {
   ku: 'Kurdî',
   ky: 'Кыргызча',
   lo: 'ລາວ',
+  la: 'Latina',
   lv: 'Latviešu',
   lt: 'Lietuvių',
   lb: 'Lëtzebuergesch',

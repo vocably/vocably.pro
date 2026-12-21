@@ -233,6 +233,7 @@ module.exports = {
       { code: 'ku', label: 'Kurdish' },
       { code: 'ky', label: 'Kyrgyz' },
       { code: 'lo', label: 'Lao' },
+      { code: 'la', label: 'Latin' },
       { code: 'lv', label: 'Latvian' },
       { code: 'lt', label: 'Lithuanian' },
       { code: 'lb', label: 'Luxembourgish' },

@@ -62,6 +62,7 @@ const languageList = {
   ku: 'Kurdish',
   ky: 'Kyrgyz',
   lo: 'Lao',
+  la: 'Latin',
   lv: 'Latvian',
   lt: 'Lithuanian',
   lb: 'Luxembourgish',

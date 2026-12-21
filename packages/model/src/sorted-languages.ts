@@ -61,6 +61,7 @@ export const sortedTargetLanguages: GoogleLanguage[] = [
   'ku',
   'ky',
   'lo',
+  'la',
   'lv',
   'lt',
   'lb',

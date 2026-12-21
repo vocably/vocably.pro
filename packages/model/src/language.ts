@@ -52,6 +52,7 @@ export const GoogleLanguages = [
   'ku',
   'ky',
   'lo',
+  'la',
   'lv',
   'lt',
   'lb',
@@ -111,7 +112,7 @@ export const GoogleLanguages = [
   'zu',
 ] as const;
 
-export type GoogleLanguage = typeof GoogleLanguages[number];
+export type GoogleLanguage = (typeof GoogleLanguages)[number];
 
 export const ChatGPTLanguages = [
   'af',
@@ -167,6 +168,7 @@ export const ChatGPTLanguages = [
   'ku',
   'ky',
   'lo',
+  'la',
   'lv',
   'lt',
   'lb',
@@ -226,7 +228,7 @@ export const ChatGPTLanguages = [
   'zu',
 ] as const;
 
-export type ChatGPTLanguage = typeof ChatGPTLanguages[number];
+export type ChatGPTLanguage = (typeof ChatGPTLanguages)[number];
 
 export const isGoogleLanguage = (
   language: string
@@ -288,6 +290,7 @@ const GoogleTranslateLanguages = [
   'ku',
   'ky',
   'lo',
+  'la',
   'lv',
   'lt',
   'lb',
@@ -347,7 +350,7 @@ const GoogleTranslateLanguages = [
   'zu',
 ] as const;
 
-export type GoogleTranslateLanguage = typeof GoogleTranslateLanguages[number];
+export type GoogleTranslateLanguage = (typeof GoogleTranslateLanguages)[number];
 
 export const LexicalaLanguages = [
   'ar',
@@ -377,4 +380,4 @@ export const LexicalaLanguages = [
   'zh',
 ] as const;
 
-export type LexicalaLanguage = typeof LexicalaLanguages[number];
+export type LexicalaLanguage = (typeof LexicalaLanguages)[number];

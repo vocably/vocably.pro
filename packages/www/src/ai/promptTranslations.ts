@@ -222,6 +222,10 @@ export const promptTranslations: Record<GoogleLanguage, PromptTranslation> = {
     grammar: 'ໄວຍາກອນຂອງທ່ານ',
     response: 'ຄຳຕອບຕົວຈິງ',
   },
+  la: {
+    grammar: 'grammatica tua',
+    response: 'responsum ipsum',
+  },
   lv: {
     grammar: 'jūsu gramatika',
     response: 'pati atbilde',
