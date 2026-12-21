@@ -4,7 +4,8 @@
 $input-padding-x: 14px;
 
 // How far the card action sticks out above the card container, to visually
-// align the buttons with the card text. The card cover compensates for it,
+// align the buttons with the card text (see `cardActionStyle` in
+// translation-cards.tsx). The card cover compensates for it,
 // so keep both usages in sync.
 $card-action-offset: 0.3em;
 
@@ -47,10 +48,8 @@ $card-action-offset: 0.3em;
   }
 
   .vocably-card-action {
+    // Positioned inline in translation-cards.tsx, see `cardActionStyle`.
     $size: 24px;
-    position: absolute;
-    top: -$card-action-offset;
-    right: 0;
     min-width: $size;
     height: $size;
     line-height: $size;
@@ -110,6 +109,14 @@ $card-action-offset: 0.3em;
 
     &:active {
       filter: brightness(60%);
+    }
+
+    // `outline: none` above hides the browser's focus ring, so keyboard users
+    // need one of their own
+    &:focus-visible {
+      outline: 2px solid $v-light-color-primary;
+      outline-offset: 2px;
+      border-radius: 4px;
     }
 
     & > * {

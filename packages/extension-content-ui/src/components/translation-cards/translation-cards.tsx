@@ -62,6 +62,16 @@ const containerStyle = {
   gridTemplateColumns: 'minmax(0, 1fr)',
 };
 
+// The card actions follow the card source in the DOM, for the tab order, but
+// sit in the top right corner of the card container. The top offset aligns the
+// buttons with the card text, keep it in sync with $card-action-offset in
+// translation-cards.scss.
+const cardActionStyle = {
+  position: 'absolute',
+  top: '-0.3em',
+  right: '0',
+};
+
 const safeActionAreaStyle = {
   gridArea: '1 / 1',
   paddingRight: '34px',
@@ -528,141 +538,6 @@ export class VocablyTranslationCards {
                 class="vocably-card-container"
                 style={containerStyle}
               >
-                <div class="vocably-card-action">
-                  {!this.hideActions && isCardItem(card) && (
-                    <div
-                      style={{
-                        display: 'flex',
-                        flexDirection: 'column',
-                        gap: '8px',
-                        alignItems: 'flex-end',
-                        justifyContent: 'flex-end',
-                      }}
-                    >
-                      <div
-                        style={{
-                          display: 'flex',
-                          flexDirection: 'row',
-                          alignItems: 'center',
-                          gap: '4px',
-                          marginTop: '4px',
-                        }}
-                      >
-                        <button
-                          class="vocably-card-action-button"
-                          title={t('translation.remove_card')}
-                          disabled={this.isUpdating !== null}
-                          onClick={() => {
-                            if (this.disabled) {
-                              return false;
-                            }
-
-                            this.saveCardClicked = true;
-                            if (this.congratulateItemIndex === itemIndex) {
-                              this.congratulateItemIndex = -1;
-                            }
-                            this.addedItemIndex = -1;
-                            this.removeCard.emit({
-                              translationCards: this.translationCards,
-                              card,
-                            });
-                          }}
-                        >
-                          {this.isUpdating === card && (
-                            <vocably-icon-spin></vocably-icon-spin>
-                          )}
-                          {this.isUpdating !== card && (
-                            <vocably-icon-bookmark-check></vocably-icon-bookmark-check>
-                          )}
-                        </button>
-                      </div>
-
-                      <button
-                        class="vocably-card-action-button"
-                        title={t('translation.edit_tags')}
-                        disabled={this.isUpdating !== null}
-                        onClick={(e) => {
-                          if (this.disabled) {
-                            return;
-                          }
-
-                          e.target &&
-                            this.showTagMenu(e.target as HTMLElement, card.id);
-                        }}
-                      >
-                        {this.isUpdating !== card && (
-                          <vocably-icon-tag></vocably-icon-tag>
-                        )}
-                      </button>
-                    </div>
-                  )}
-                  {!this.hideActions && isDetachedCardItem(card) && (
-                    <button
-                      class={{
-                        'vocably-card-action-button': true,
-                        'vocably-card-add-button': true,
-                      }}
-                      title="Add card"
-                      disabled={this.isUpdating !== null}
-                      onClick={() => {
-                        if (this.disabled) {
-                          return false;
-                        }
-
-                        if (!this.isLoggedInUser) {
-                          // Adding is impossible until the visitor signs in,
-                          // which happens elsewhere. Their choice is handed
-                          // over to `vocably-translation`, the only part of
-                          // this that survives long enough to add the card once
-                          // the session and the collection are there.
-                          this.addCardIntent.emit({
-                            translationCards: this.translationCards,
-                            card,
-                          });
-                          this.showCover('sign-in', itemIndex);
-                          return;
-                        }
-
-                        if (!this.canAdd) {
-                          this.addAttemptIndex = itemIndex;
-                          return;
-                        } else {
-                          this.addAttemptIndex = -1;
-                        }
-
-                        this.saveCardClicked = true;
-                        if (this.congratulateItemIndex === -1) {
-                          this.congratulateItemIndex = itemIndex;
-                        }
-
-                        this.addedItemIndex = itemIndex;
-
-                        this.addCard.emit({
-                          translationCards: this.translationCards,
-                          card,
-                        });
-                      }}
-                    >
-                      <span class="vocably-card-action-icon">
-                        {this.isUpdating === card && (
-                          <vocably-icon-spin></vocably-icon-spin>
-                        )}
-                        {this.isUpdating !== card && (
-                          <vocably-icon-plus></vocably-icon-plus>
-                        )}
-                      </span>
-                      <span
-                        style={{
-                          marginLeft: '2px',
-                          display: 'inline-block',
-                          fontSize: '16px',
-                        }}
-                      >
-                        {t('translation.learn')}
-                      </span>
-                    </button>
-                  )}
-                </div>
                 <div
                   class="vocably-safe-action-area"
                   style={safeActionAreaStyle}
@@ -675,6 +550,148 @@ export class VocablyTranslationCards {
                     }}
                     class="vocably-card-source"
                   ></vocably-card-source>
+                  {/* After the card source, so Tab reaches the actions right after the
+                    word's own controls (pronunciation, frequency). Positioned
+                    at the top right of the card container, see
+                    `cardActionStyle`. */}
+                  <div class="vocably-card-action" style={cardActionStyle}>
+                    {!this.hideActions && isCardItem(card) && (
+                      <div
+                        style={{
+                          display: 'flex',
+                          flexDirection: 'column',
+                          gap: '8px',
+                          alignItems: 'flex-end',
+                          justifyContent: 'flex-end',
+                        }}
+                      >
+                        <div
+                          style={{
+                            display: 'flex',
+                            flexDirection: 'row',
+                            alignItems: 'center',
+                            gap: '4px',
+                            marginTop: '4px',
+                          }}
+                        >
+                          <button
+                            class="vocably-card-action-button"
+                            title={t('translation.remove_card')}
+                            disabled={this.isUpdating !== null}
+                            onClick={() => {
+                              if (this.disabled) {
+                                return false;
+                              }
+
+                              this.saveCardClicked = true;
+                              if (this.congratulateItemIndex === itemIndex) {
+                                this.congratulateItemIndex = -1;
+                              }
+                              this.addedItemIndex = -1;
+                              this.removeCard.emit({
+                                translationCards: this.translationCards,
+                                card,
+                              });
+                            }}
+                          >
+                            {this.isUpdating === card && (
+                              <vocably-icon-spin></vocably-icon-spin>
+                            )}
+                            {this.isUpdating !== card && (
+                              <vocably-icon-bookmark-check></vocably-icon-bookmark-check>
+                            )}
+                          </button>
+                        </div>
+
+                        <button
+                          class="vocably-card-action-button"
+                          title={t('translation.edit_tags')}
+                          disabled={this.isUpdating !== null}
+                          onClick={(e) => {
+                            if (this.disabled) {
+                              return;
+                            }
+
+                            e.target &&
+                              this.showTagMenu(
+                                e.target as HTMLElement,
+                                card.id
+                              );
+                          }}
+                        >
+                          {this.isUpdating !== card && (
+                            <vocably-icon-tag></vocably-icon-tag>
+                          )}
+                        </button>
+                      </div>
+                    )}
+                    {!this.hideActions && isDetachedCardItem(card) && (
+                      <button
+                        class={{
+                          'vocably-card-action-button': true,
+                          'vocably-card-add-button': true,
+                        }}
+                        title="Add card"
+                        disabled={this.isUpdating !== null}
+                        onClick={() => {
+                          if (this.disabled) {
+                            return false;
+                          }
+
+                          if (!this.isLoggedInUser) {
+                            // Adding is impossible until the visitor signs in,
+                            // which happens elsewhere. Their choice is handed
+                            // over to `vocably-translation`, the only part of
+                            // this that survives long enough to add the card once
+                            // the session and the collection are there.
+                            this.addCardIntent.emit({
+                              translationCards: this.translationCards,
+                              card,
+                            });
+                            this.showCover('sign-in', itemIndex);
+                            return;
+                          }
+
+                          if (!this.canAdd) {
+                            this.addAttemptIndex = itemIndex;
+                            return;
+                          } else {
+                            this.addAttemptIndex = -1;
+                          }
+
+                          this.saveCardClicked = true;
+                          if (this.congratulateItemIndex === -1) {
+                            this.congratulateItemIndex = itemIndex;
+                          }
+
+                          this.addedItemIndex = itemIndex;
+
+                          this.addCard.emit({
+                            translationCards: this.translationCards,
+                            card,
+                          });
+                        }}
+                      >
+                        <span class="vocably-card-action-icon">
+                          {this.isUpdating === card && (
+                            <vocably-icon-spin></vocably-icon-spin>
+                          )}
+                          {this.isUpdating !== card && (
+                            <vocably-icon-plus></vocably-icon-plus>
+                          )}
+                        </span>
+                        <span
+                          style={{
+                            marginLeft: '2px',
+                            display: 'inline-block',
+                            fontSize: '16px',
+                          }}
+                        >
+                          {t('translation.learn')}
+                        </span>
+                      </button>
+                    )}
+                  </div>
                   <vocably-card-definitions
                     class="vocably-mb-6"
                     card={card}
