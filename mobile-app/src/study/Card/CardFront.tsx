@@ -47,7 +47,11 @@ export const CardFront: FC<Props> = ({
       return;
     }
 
-    playRef.current.play().then(() => {
+    playRef.current.play().then((result) => {
+      if (result.success && result.value === 'stoppedByUser') {
+        return;
+      }
+
       if (cardExampleRef.current && playRandomExample) {
         cardExampleRef.current.play();
       }

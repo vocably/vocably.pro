@@ -41,6 +41,7 @@ import { usePremium } from '../usePremium';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import MaterialIcon from 'react-native-vector-icons/MaterialIcons';
 import { usePresentPaywall } from '../usePresentPaywall';
+import { usePlaySound } from '../PlaySoundContainer';
 
 const srsFieldsObject: Record<keyof SrsItem, true> = {
   state: true,
@@ -65,6 +66,7 @@ export const StudyScreen: Props = ({ route, navigation }) => {
   const theme = useTheme();
   const { t } = useTranslation();
   const isPremium = usePremium();
+  const { stop } = usePlaySound();
 
   const [autoPlayResult, setAutoPlay] = useAsync(
     getAutoPlayFromStorage,
@@ -330,7 +332,13 @@ export const StudyScreen: Props = ({ route, navigation }) => {
             icon={autoPlayResult.value ? 'volume-high' : 'volume-variant-off'}
             size={24}
             animated={true}
-            onPress={() => setAutoPlay(!autoPlayResult.value)}
+            onPress={() => {
+              if (autoPlayResult.value) {
+                stop();
+              }
+
+              setAutoPlay(!autoPlayResult.value);
+            }}
             style={{
               transform: [{ translateX: -9 }],
               backgroundColor: theme.colors.background,

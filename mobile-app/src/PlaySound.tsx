@@ -10,11 +10,11 @@ import {
 } from 'react-native';
 import { useTheme } from 'react-native-paper';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
-import { usePlaySound } from './PlaySoundContainer';
+import { PlayOutcome, usePlaySound } from './PlaySoundContainer';
 import { iconButtonOpacity, pressedIconButtonOpacity } from './stupidConstants';
 
 export type PlaySoundRef = {
-  play: () => Promise<Result<unknown>>;
+  play: () => Promise<Result<PlayOutcome>>;
   stop: () => void;
 };
 
@@ -49,7 +49,7 @@ export const PlaySound = forwardRef<PlaySoundRef, Props>(
 
     const [isPlaying, setIsPlaying] = useState(false);
 
-    const play = async (): Promise<Result<unknown>> => {
+    const play = async (): Promise<Result<PlayOutcome>> => {
       setIsError(false);
       setIsPlaying(true);
       const result = await contextPlay(text, language);

@@ -20,8 +20,17 @@ import { isMainlandChinaTimeZone } from './isMainlandChinaTimeZone';
 
 type PlayingKey = { text: string; language: GoogleTTSLanguage };
 
+/**
+ * 'stopped' — the sound played to the end.
+ * 'stoppedByUser' — playback was interrupted by stop() or by another play().
+ */
+export type PlayOutcome = 'stopped' | 'stoppedByUser';
+
 type PlaySoundContextValue = {
-  play: (text: string, language: GoogleTTSLanguage) => Promise<Result<unknown>>;
+  play: (
+    text: string,
+    language: GoogleTTSLanguage
+  ) => Promise<Result<PlayOutcome>>;
   stop: () => void;
   playing: PlayingKey | null;
 };
@@ -120,7 +129,9 @@ const loadAudio = async (
 export const PlaySoundContainer: FC<PropsWithChildren> = ({ children }) => {
   const [playing, setPlaying] = useState<PlayingKey | null>(null);
   const audioRef = useRef<Sound | null>(null);
-  const resolverRef = useRef<((value: Result<unknown>) => void) | null>(null);
+  const resolverRef = useRef<((value: Result<PlayOutcome>) => void) | null>(
+    null
+  );
   // Token bumps on every play() / stop() — any in-flight async work whose
   // captured token no longer matches knows it has been superseded and bails.
   const playTokenRef = useRef(0);
@@ -145,7 +156,7 @@ export const PlaySoundContainer: FC<PropsWithChildren> = ({ children }) => {
     if (resolverRef.current) {
       const resolver = resolverRef.current;
       resolverRef.current = null;
-      resolver({ success: true, value: null });
+      resolver({ success: true, value: 'stoppedByUser' });
     }
 
     setPlaying(null);
@@ -155,7 +166,7 @@ export const PlaySoundContainer: FC<PropsWithChildren> = ({ children }) => {
     async (
       text: string,
       language: GoogleTTSLanguage
-    ): Promise<Result<unknown>> => {
+    ): Promise<Result<PlayOutcome>> => {
       // Replace anything currently playing or loading.
       stop();
       const token = ++playTokenRef.current;
@@ -168,7 +179,7 @@ export const PlaySoundContainer: FC<PropsWithChildren> = ({ children }) => {
           const { audio } = loadedAudioResult.value;
           audio.release();
         }
-        return { success: false, reason: 'Play sound was stopped.' };
+        return { success: true, value: 'stoppedByUser' };
       }
 
       if (!loadedAudioResult.success) {
@@ -179,7 +190,7 @@ export const PlaySoundContainer: FC<PropsWithChildren> = ({ children }) => {
       const { audio } = loadedAudioResult.value;
       audioRef.current = audio;
 
-      return new Promise<Result<unknown>>((resolve) => {
+      return new Promise<Result<PlayOutcome>>((resolve) => {
         resolverRef.current = resolve;
         audio.play((success: any) => {
           audio.release();
@@ -192,7 +203,7 @@ export const PlaySoundContainer: FC<PropsWithChildren> = ({ children }) => {
           setPlaying(null);
 
           if (success) {
-            resolve({ success: true, value: null });
+            resolve({ success: true, value: 'stopped' });
           } else {
             resolve({
               success: false,
