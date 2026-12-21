@@ -27,6 +27,16 @@ type Reason = {
   text: string;
 };
 
+const parseCounter = (value: string | null): number | undefined => {
+  if (value === null) {
+    return undefined;
+  }
+
+  const counter = parseInt(value, 10);
+
+  return Number.isFinite(counter) && counter >= 0 ? counter : undefined;
+};
+
 @Component({
   selector: 'app-uninstall',
   templateUrl: './uninstall.component.html',
@@ -59,8 +69,22 @@ export class UninstallComponent implements OnInit {
         )
       : undefined;
 
+    // The extension appends its YouTube usage counters to the uninstall URL.
+    const params = new URLSearchParams(window.location.search);
+    const youtubeVisits = parseCounter(params.get('y'));
+    const youtubeTranslations = parseCounter(params.get('ty'));
+
     posthog.capture('$set', {
-      $set: { ...stats, daysBeforeUninstall: numberOfDays },
+      $set: {
+        ...stats,
+        daysBeforeUninstall: numberOfDays,
+        ...(youtubeVisits !== undefined && {
+          youtubeVisitsBeforeUninstall: youtubeVisits,
+        }),
+        ...(youtubeTranslations !== undefined && {
+          youtubeTranslationsBeforeUninstall: youtubeTranslations,
+        }),
+      },
     });
 
     const randomReasons: Reason[] = [

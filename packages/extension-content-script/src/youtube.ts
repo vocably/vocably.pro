@@ -144,6 +144,8 @@ const handlePlayerElement = (player: HTMLElement): (() => void) => {
               return;
             }
 
+            api.incrementYouTubeCounter('translated');
+
             videoElement?.pause();
             const detectedLanguage = await detectLanguage(anchor);
             await createPopup({
@@ -276,6 +278,12 @@ const hasTextSelection = (): boolean => {
 export const initYoutube = async (options: InitYouTubeOptions) => {
   if (!options.ytHosts.includes(window.location.host)) {
     return;
+  }
+
+  // YouTube's own iframes run the content script as well,
+  // so only the top frame counts as a visit.
+  if (window.top === window) {
+    api.incrementYouTubeCounter('opened');
   }
 
   setYouTubeStyles();

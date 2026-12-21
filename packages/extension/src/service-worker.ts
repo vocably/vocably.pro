@@ -20,6 +20,7 @@ registerServiceWorker({
     getJwtToken: getIdToken,
   },
   facility: 'chrome-or-safari',
+  uninstallUrl: 'https://app.vocably.pro/page/uninstall',
 });
 
 browserEnv.contextMenus.create({
@@ -41,8 +42,6 @@ chrome.runtime.onInstalled.addListener(async (details) => {
     });
   }
 });
-
-chrome.runtime.setUninstallURL('https://app.vocably.pro/page/uninstall');
 
 // @ts-ignore
 self.clearStorage = () => {

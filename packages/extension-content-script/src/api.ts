@@ -34,6 +34,7 @@ import {
   loadLanguageDeck,
   analyticsCapture,
   qualityVote,
+  incrementYouTubeCounter,
 } from '@vocably/extension-messages';
 
 export const api = {
@@ -73,6 +74,7 @@ export const api = {
   loadLanguageDeck,
   analyticsCapture,
   qualityVote,
+  incrementYouTubeCounter,
 };
 
 export type ApiConfigOptions = Partial<typeof api>;

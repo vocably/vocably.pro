@@ -60,6 +60,7 @@ import {
   onAnalyzeUnitsOfSpeech,
   onLoadLanguageDeck,
   onAnalyticsCapture,
+  onIncrementYouTubeCounter,
   onQualityVote,
 } from '@vocably/extension-messages';
 import {
@@ -93,6 +94,7 @@ import {
 import { browserEnv, hasOffscreen } from './browserEnv';
 import { getCardsLimit } from './getCardsLimit';
 import { getUserAttributes } from './getUserAttributes';
+import { incrementYouTubeCounter, updateUninstallUrl } from './youtubeCounters';
 import {
   getLocalDeck,
   getStoreWithDeck,
@@ -136,6 +138,9 @@ type RegisterServiceWorkerOptions = {
   api: Parameters<typeof configureApi>[0];
   facility: 'chrome-or-safari' | 'ios-safari';
   unlimitedMaxCards?: boolean;
+  // The page opened when the extension is uninstalled. The YouTube usage
+  // counters are appended to it as GET params.
+  uninstallUrl?: string;
 };
 
 export { getIdToken, isInPaidGroup, isSignedIn } from './session';
@@ -503,6 +508,22 @@ export const registerServiceWorker = (
 
   onAnalyticsCapture(async (sendResponse, { event, properties }) => {
     posthog.capture(event, properties);
+    return sendResponse();
+  });
+
+  const { uninstallUrl } = registerServiceWorkerOptions;
+
+  if (uninstallUrl) {
+    updateUninstallUrl(uninstallUrl);
+  }
+
+  onIncrementYouTubeCounter(async (sendResponse, kind) => {
+    await incrementYouTubeCounter(kind);
+
+    if (uninstallUrl) {
+      await updateUninstallUrl(uninstallUrl);
+    }
+
     return sendResponse();
   });
 

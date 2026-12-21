@@ -292,3 +292,8 @@ export const analyticsCapture = (
 ) => sendAnalyticsCapture({ event, properties });
 
 export { onAnalyticsCapture };
+
+export type YouTubeCounterKind = 'opened' | 'translated';
+
+export const [incrementYouTubeCounter, onIncrementYouTubeCounter] =
+  createScopedMessage<YouTubeCounterKind, void>('incrementYouTubeCounter');
