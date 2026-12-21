@@ -178,7 +178,11 @@ export const ArrangeByLetters: FC<Props> = ({
     }
 
     const timeOutId = setTimeout(async () => {
-      await playSoundRef.current?.play();
+      const result = await playSoundRef.current?.play();
+      if (result?.success && result.value === 'stoppedByUser') {
+        return;
+      }
+
       if (playRandomExample) {
         await reverseCardFrontRef.current?.playExample();
       }
