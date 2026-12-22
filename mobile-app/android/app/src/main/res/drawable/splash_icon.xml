@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Splash screen icon: the iOS launch logo centered in the 288dp splash icon box.
-     The system scales the icon up ~1.77x and masks it to a 192dp circle, so a 100dp
-     logo renders at ~177dp (iOS shows it at ~185pt) without being clipped. -->
+<!-- Android 7 fallback for drawable-v26/splash_icon.xml: fractional insets need API 26.
+     The icon isn't scaled by the system here, so the logo has its final size. -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
   <item android:width="288dp" android:height="288dp">
     <shape android:shape="rectangle">
@@ -9,8 +8,8 @@
     </shape>
   </item>
   <item
-    android:width="100dp"
-    android:height="28dp"
+    android:width="228dp"
+    android:height="64dp"
     android:gravity="center"
     android:drawable="@drawable/splash_logo" />
 </layer-list>

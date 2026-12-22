@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Splash screen icon: the iOS launch logo centered in the square 288dp splash icon box,
+     which the system masks to a 192dp circle. The insets are fractions because Android 12+
+     lays the icon out in a smaller box and scales it up, while older versions don't.
+     The image is 79% of the box (~228dp); without its transparent padding the logo is
+     ~176dp wide, which is close to the largest size that isn't clipped by the circle. -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+  android:drawable="@drawable/splash_logo"
+  android:insetLeft="10.5%"
+  android:insetRight="10.5%"
+  android:insetTop="39%"
+  android:insetBottom="39%" />
