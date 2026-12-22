@@ -8,7 +8,7 @@ import {
   getPushTokenOwner,
   getPushTokensBySub,
 } from '../../utils/pushTokens';
-import { sendPushMessage } from './sendPushMessage';
+import { getGcmRawContent, sendPushMessage } from './sendPushMessage';
 
 const mockSend = jest.fn<(command: any) => Promise<any>>();
 
@@ -164,5 +164,50 @@ describe('sendPushMessage', () => {
 
     expect(mockedDeletePushToken).toHaveBeenCalledTimes(1);
     expect(mockedDeletePushToken).toHaveBeenCalledWith('stale');
+  });
+
+  it('sends Android data for both Amplify and expo-notifications apps', async () => {
+    mockedGetPushTokensBySub.mockResolvedValue({
+      success: true,
+      value: [{ token: 'token', sub: 'sub', channelType: 'GCM' }],
+    });
+    mockPinpoint({ endpoints: [] });
+
+    await sendPushMessage('sub', body);
+
+    const command: any = mockSend.mock.calls
+      .map(([command]) => command)
+      .find((command) => command instanceof SendMessagesCommand);
+    const configuration: any =
+      command.input.MessageRequest.MessageConfiguration;
+    expect(configuration.DefaultPushNotificationMessage).toEqual(body);
+    expect(configuration.APNSMessage).toEqual({ Badge: 1 });
+    const rawContent: object = JSON.parse(configuration.GCMMessage.RawContent);
+    expect(rawContent).toEqual({
+      fcmV1Message: {
+        message: {
+          data: {
+            'pinpoint.notification.title': 'Title',
+            'pinpoint.notification.body': 'Body',
+            'pinpoint.notification.silentPush': '0',
+            'pinpoint.openApp': 'true',
+            title: 'Title',
+            message: 'Body',
+          },
+        },
+      },
+    });
+  });
+
+  it('keeps notification texts with quotes valid JSON', () => {
+    const rawContent = getGcmRawContent({
+      Title: 'Say "hi"',
+      Body: "It's time",
+    });
+
+    const data: Record<string, string> =
+      JSON.parse(rawContent).fcmV1Message.message.data;
+    expect(data.title).toBe('Say "hi"');
+    expect(data.message).toBe("It's time");
   });
 });

@@ -79,6 +79,27 @@ const getLegacyAddresses = async (sub: string): Promise<Address[]> => {
   }
 };
 
+// Android shows a data-only push message itself, so the text has to be in
+// keys the app understands. App versions with Amplify read the
+// `pinpoint.*` keys Pinpoint generates by default; versions with
+// expo-notifications read `title` and `message`. The GCM channel
+// authenticates with an FCM v1 service account, hence `fcmV1Message`.
+export const getGcmRawContent = (body: NotificationBody): string =>
+  JSON.stringify({
+    fcmV1Message: {
+      message: {
+        data: {
+          'pinpoint.notification.title': body.Title,
+          'pinpoint.notification.body': body.Body,
+          'pinpoint.notification.silentPush': '0',
+          'pinpoint.openApp': 'true',
+          title: body.Title,
+          message: body.Body,
+        },
+      },
+    },
+  });
+
 const getAddresses = async (sub: string): Promise<Result<Address[]>> => {
   const storedTokensResult = await getPushTokensBySub(sub);
   if (storedTokensResult.success === false) {
@@ -174,6 +195,9 @@ export const sendPushMessage = async (
             DefaultPushNotificationMessage: body,
             APNSMessage: {
               Badge: 1,
+            },
+            GCMMessage: {
+              RawContent: getGcmRawContent(body),
             },
           },
         },
