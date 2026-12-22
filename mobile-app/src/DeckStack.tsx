@@ -2,7 +2,6 @@ import { createStackNavigator } from '@react-navigation/stack';
 import { useTranslation } from 'react-i18next';
 
 import { DashboardScreen } from './DashboardScreen';
-import { NotificationsScreen } from './DeckStack/NotificationsScreen';
 import { EditDeckScreen } from './EditDeckScreen';
 import { Header } from './Header';
 import { useCurrentLanguageName } from './useCurrentLanguageName';
@@ -27,13 +26,6 @@ export const DeckStack = () => {
         name="EditDeck"
         options={{ title: t('deck.editDeckTitle', { languageName }) }}
         component={EditDeckScreen}
-      />
-      <Stack.Screen
-        name="Notifications"
-        options={{
-          title: t('deck.studyRemindersTitle', { languageName }),
-        }}
-        component={NotificationsScreen}
       />
     </Stack.Navigator>
   );

@@ -78,7 +78,7 @@ export const EditDeckScreen: FC<Props> = ({ navigation }) => {
         <ListItem
           testID="edit-deck-study-reminders"
           title={t('editDeck.studyReminders')}
-          onPress={() => navigation.navigate('Notifications')}
+          onPress={() => navigation.navigate('NotificationsModal')}
           leftIcon="bell-outline"
           rightIcon="menu-right"
           order="last"

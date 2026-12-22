@@ -6,6 +6,7 @@ import { Appbar, useTheme } from 'react-native-paper';
 import { renderAuthScreens } from './auth/authScreens';
 import { LoginModal } from './auth/LoginModal';
 import { ChatWithCardModal } from './ChatWithCard/ChatWithCardModal';
+import { NotificationsModal } from './DeckStack/NotificationsModal';
 import { EditCardScreen } from './EditCardScreen';
 import { ExportDeckModal } from './ExportDeckModal';
 import { FeedbackModal } from './FeedbackModal';
@@ -149,6 +150,14 @@ export const RootModalStack = () => {
           options={{
             headerShown: true,
             title: t('nav.exportDeck'),
+          }}
+        />
+        <Stack.Screen
+          name="NotificationsModal"
+          component={NotificationsModal}
+          options={{
+            headerShown: true,
+            title: '',
           }}
         />
         <Stack.Screen

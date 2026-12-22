@@ -159,7 +159,7 @@ The app is a bare React Native app with Expo SDK 56 modules. SDK 56 is the one t
 
 ## Push Notifications
 
-- `src/pushNotifications.ts` wraps `expo-notifications`: permission state for `DeckStack/NotificationsScreen.tsx`, the foreground handler, and the raw APNs/FCM device token (`getDevicePushTokenAsync`, not an Expo push token), which `src/registerPushToken.ts` sends to `POST /push-token`.
+- `src/pushNotifications.ts` wraps `expo-notifications`: permission state for `DeckStack/NotificationsModal.tsx`, the foreground handler, and the raw APNs/FCM device token (`getDevicePushTokenAsync`, not an Expo push token), which `src/registerPushToken.ts` sends to `POST /push-token`.
 - The backend sends through Pinpoint (`packages/backend/src/lambdas/notifications-sender/sendPushMessage.ts`). Android gets a data-only FCM message carrying both `title`/`message` (read by expo-notifications) and `pinpoint.notification.*` (read by app versions that still have Amplify push), so keep both until those versions are gone.
 - `ExpoAppDelegate` forwards the APNs callbacks; `AppDelegate.swift` must not implement them without calling `super`.
 

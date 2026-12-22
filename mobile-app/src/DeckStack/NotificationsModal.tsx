@@ -1,7 +1,8 @@
+import { NavigationProp } from '@react-navigation/native';
 import { getNotificationTime, setNotificationTime } from '@vocably/api';
 import { Result } from '@vocably/model';
 import { usePostHog } from 'posthog-react-native';
-import { FC, useEffect, useState } from 'react';
+import { FC, useEffect, useLayoutEffect, useState } from 'react';
 import { Alert, Platform, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { getTimeZone } from 'react-native-localize';
@@ -21,8 +22,11 @@ import { ListItem } from '../ui/ListItem';
 import { NotificationsAllowed } from './notifications/NotificationsAllowed';
 import { NotificationsDenied } from './notifications/NotificationsDenied';
 import { trimLanguage } from '@vocably/sulna';
+import { useCurrentLanguageName } from '../useCurrentLanguageName';
 
-type Props = {};
+type Props = {
+  navigation: NavigationProp<any>;
+};
 
 const enableNotificationIfNecessary = async (
   language: string
@@ -43,9 +47,10 @@ const enableNotificationIfNecessary = async (
   });
 };
 
-export const NotificationsScreen: FC<Props> = () => {
+export const NotificationsModal: FC<Props> = ({ navigation }) => {
   const insets = useSafeAreaInsets();
   const { t } = useTranslation();
+  const languageName = useCurrentLanguageName();
   const [notificationsStatus, setNotificationsStatus] = useState<
     NotificationsPermission | 'loading'
   >('loading');
@@ -57,6 +62,12 @@ export const NotificationsScreen: FC<Props> = () => {
   } = useSelectedDeck({ autoReload: false });
 
   const postHog = usePostHog();
+
+  useLayoutEffect(() => {
+    navigation.setOptions({
+      title: t('deck.studyRemindersTitle', { languageName }),
+    });
+  }, [navigation, t, languageName]);
 
   useEffect(() => {
     const intervalId = setInterval(async () => {

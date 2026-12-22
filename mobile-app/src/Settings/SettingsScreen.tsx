@@ -120,9 +120,7 @@ export const SettingsScreen: FC<Props> = ({ navigation }) => {
   };
 
   const goToStudyReminders = () => {
-    navigation.navigate('DeckScreen', {
-      screen: 'Notifications',
-    });
+    navigation.navigate('NotificationsModal');
   };
 
   const marginBottom = 24;
