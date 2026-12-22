@@ -142,6 +142,7 @@ export const CardExample = forwardRef<CardExampleRef, Props>(
                       // @ts-ignore
                       navigation.push('LookUpModal', {
                         text,
+                        sourceLanguage: language,
                       });
                     }
               }

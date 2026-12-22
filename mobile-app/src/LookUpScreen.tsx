@@ -29,7 +29,7 @@ import { TranslationPresetForm } from './LookUpScreen/TranslationPresetForm';
 import { SearchInput, SearchInputRef } from './SearchInput';
 import { mainPadding } from './styles';
 import { Preset } from './TranslationPreset/TranslationPresetContainer';
-import { useTranslationPreset } from './TranslationPreset/useTranslationPreset';
+import { useLookUpPreset } from './LookUpScreen/useLookUpPreset';
 import { Collapsible } from './ui/Collapsible';
 import { CustomSurface } from './ui/CustomSurface';
 import { Divider } from './ui/Divider';
@@ -93,6 +93,8 @@ type Props = {
   initialText?: string;
   isSharedLookUp?: boolean;
   isModal?: boolean;
+  // Overrides the source language of the preset for this screen only
+  sourceLanguage?: string;
 };
 
 export const LookUpScreen: FC<Props> = ({
@@ -100,8 +102,9 @@ export const LookUpScreen: FC<Props> = ({
   initialText = '',
   isSharedLookUp = false,
   isModal = false,
+  sourceLanguage,
 }) => {
-  const translationPresetState = useTranslationPreset();
+  const translationPresetState = useLookUpPreset(sourceLanguage);
   const { t } = useTranslation();
   const [lookUpText, setLookUpText] = useState(initialText);
   const [isAnalyzingPreset, setIsAnalyzingPreset] = useState<Preset | false>(

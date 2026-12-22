@@ -102,7 +102,10 @@ export const CardListItem: FC<Props> = ({
             ? undefined
             : (word) => {
                 // @ts-ignore
-                navigation.push('LookUpModal', { text: word });
+                navigation.push('LookUpModal', {
+                  text: word,
+                  sourceLanguage: card.language,
+                });
               }
         }
       />

@@ -105,6 +105,7 @@ export const CardDefinition: FC<Props> = ({
                       // @ts-ignore
                       navigation.push('LookUpModal', {
                         text: item.text,
+                        sourceLanguage: card.language,
                       });
                     }
                   : undefined

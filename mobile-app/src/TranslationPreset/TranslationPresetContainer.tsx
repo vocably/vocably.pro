@@ -43,7 +43,7 @@ export const TranslationPresetContext =
     },
   });
 
-const getPossibleTranslationLanguage = (
+export const getPossibleTranslationLanguage = (
   sourceLanguage: string,
   languagePairs: LanguagePairs,
   metadata: UserMetadata

@@ -117,6 +117,7 @@ export const StudyCardDefinition: FC<Props> = ({
               // @ts-ignore
               navigation.push('LookUpModal', {
                 text: line.text,
+                sourceLanguage: card.language,
               });
             }
           : undefined
@@ -174,7 +175,10 @@ export const StudyCardDefinition: FC<Props> = ({
           onPress={onPress}
           onLookUp={(word) => {
             // @ts-ignore
-            navigation.push('LookUpModal', { text: word });
+            navigation.push('LookUpModal', {
+              text: word,
+              sourceLanguage: card.language,
+            });
           }}
         />
       </View>
