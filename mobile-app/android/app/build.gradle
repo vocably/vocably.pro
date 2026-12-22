@@ -53,6 +53,13 @@ react {
 
     /* Autolinking */
     autolinkLibrariesWithApp()
+
+    /* Expo */
+    // Bundle with Expo CLI (export:embed), which matches the Expo Metro config.
+    // @expo/cli is nested under node_modules/expo, so resolve it from there.
+    entryFile = file("../../index.js")
+    cliFile = new File(["node", "--print", "require.resolve('@expo/cli', { paths: [require.resolve('expo/package.json')] })"].execute(null, rootDir).text.trim())
+    bundleCommand = "export:embed"
 }
 
 /**
@@ -91,8 +98,8 @@ android {
         applicationId "com.vocablypro"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 374
-        versionName "130"
+        versionCode 375
+        versionName "131"
     }
 
     signingConfigs {

@@ -1,3 +1,6 @@
+# Expo modules autolinking (use_expo_modules!)
+require File.join(File.dirname(`node --print "require.resolve('expo/package.json')"`), "scripts/autolinking")
+
 # Resolve react_native_pods.rb with node to allow for hoisting
 require Pod::Executable.execute_command('node', ['-p',
   'require.resolve(
@@ -5,7 +8,8 @@ require Pod::Executable.execute_command('node', ['-p',
     {paths: [process.argv[1]]},
   )', __dir__]).strip
 
-platform :ios, min_ios_version_supported
+# Expo SDK 56 requires iOS 16.4.
+platform :ios, '16.4'
 prepare_react_native_project!
 
 linkage = ENV['USE_FRAMEWORKS']
@@ -23,7 +27,22 @@ target 'VocablyTranslate' do
 end
 
 target 'VocablyPro' do
-  config = use_native_modules!
+  use_expo_modules!
+
+  # Expo's autolinking finds both Expo modules and React Native libraries,
+  # including those nested in node_modules/expo/node_modules.
+  config_command = [
+    'node',
+    '--no-warnings',
+    '--eval',
+    'require(\'expo/bin/autolinking\')',
+    'expo-modules-autolinking',
+    'react-native-config',
+    '--json',
+    '--platform',
+    'ios'
+  ]
+  config = use_native_modules!(config_command)
 
   use_react_native!(
     :path => config[:reactNativePath],

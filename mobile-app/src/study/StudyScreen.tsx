@@ -1,7 +1,7 @@
 import { NavigationProp, Route } from '@react-navigation/native';
 import { CardItem, GoogleLanguage, SrsItem } from '@vocably/model';
 import { craftTheStrategy, grade, slice, SrsScore } from '@vocably/srs';
-import { setBadgeCount } from 'aws-amplify/push-notifications';
+import { setBadgeCountAsync } from 'expo-notifications';
 import { cloneDeep, omit, shuffle } from 'lodash-es';
 import { usePostHog } from 'posthog-react-native';
 import React, {
@@ -115,7 +115,7 @@ export const StudyScreen: Props = ({ route, navigation }) => {
       maximumCardsPerSessionResult.status === 'loaded' &&
       cardsAnsweredToday.answers % maximumCardsPerSessionResult.value === 0
     ) {
-      setBadgeCount(0);
+      setBadgeCountAsync(0).catch(console.error);
     }
   }, [cardsAnsweredToday, maximumCardsPerSessionResult]);
 
@@ -253,7 +253,7 @@ export const StudyScreen: Props = ({ route, navigation }) => {
     }
 
     if (followingIndex === cards.length) {
-      setBadgeCount(0);
+      setBadgeCountAsync(0).catch(console.error);
     }
   };
 

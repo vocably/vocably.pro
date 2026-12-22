@@ -1,23 +1,25 @@
 import UIKit
+internal import Expo
 import React
 import React_RCTAppDelegate
 import ReactAppDependencyProvider
-import AmplifyRTNPushNotification
 
+// ExpoAppDelegate forwards UIApplicationDelegate events to Expo modules,
+// including remote notification registration for expo-notifications.
 @main
-class AppDelegate: UIResponder, UIApplicationDelegate {
+class AppDelegate: ExpoAppDelegate {
   var window: UIWindow?
 
-  var reactNativeDelegate: ReactNativeDelegate?
+  var reactNativeDelegate: ExpoReactNativeFactoryDelegate?
   var reactNativeFactory: RCTReactNativeFactory?
   var launchOptions: [UIApplication.LaunchOptionsKey: Any]?
 
-  func application(
+  public override func application(
     _ application: UIApplication,
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil
   ) -> Bool {
     let delegate = ReactNativeDelegate()
-    let factory = RCTReactNativeFactory(delegate: delegate)
+    let factory = ExpoReactNativeFactory(delegate: delegate)
     delegate.dependencyProvider = RCTAppDependencyProvider()
 
     reactNativeDelegate = delegate
@@ -25,15 +27,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     // React Native starts in SceneDelegate once the window scene connects.
     self.launchOptions = launchOptions
 
-    return true
-  }
-
-  func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
-    AmplifyPushNotification.didRegisterForRemoteNotifications(withDeviceToken: deviceToken)
-  }
-
-  func application(_ application: UIApplication, didReceiveRemoteNotification userInfo: [AnyHashable: Any], fetchCompletionHandler completionHandler: @escaping (UIBackgroundFetchResult) -> Void) {
-    AmplifyPushNotification.didReceiveRemoteNotification(userInfo, withCompletionHandler: completionHandler)
+    return super.application(application, didFinishLaunchingWithOptions: launchOptions)
   }
 }
 
@@ -57,7 +51,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     appDelegate.window = window
 
     // With scenes a launch URL arrives in connectionOptions instead of launchOptions,
-    // but Linking.getInitialURL() and Amplify push read the React Native launch options.
+    // but Linking.getInitialURL() reads the React Native launch options.
     var launchOptions = appDelegate.launchOptions ?? [:]
     if let url = connectionOptions.urlContexts.first?.url {
       launchOptions[.url] = url
@@ -76,7 +70,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
   }
 }
 
-class ReactNativeDelegate: RCTDefaultReactNativeFactoryDelegate {
+class ReactNativeDelegate: ExpoReactNativeFactoryDelegate {
   override func sourceURL(for bridge: RCTBridge) -> URL? {
     self.bundleURL()
   }

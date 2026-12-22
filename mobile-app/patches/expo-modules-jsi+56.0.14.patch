@@ -1,0 +1,17 @@
+diff --git a/node_modules/expo-modules-jsi/apple/scripts/build-xcframework.sh b/node_modules/expo-modules-jsi/apple/scripts/build-xcframework.sh
+index 7c2587a..0b654dd 100755
+--- a/node_modules/expo-modules-jsi/apple/scripts/build-xcframework.sh
++++ b/node_modules/expo-modules-jsi/apple/scripts/build-xcframework.sh
+@@ -217,7 +217,11 @@ build_slice() {
+     DEBUG_INFORMATION_FORMAT=dwarf-with-dsym \
+     COMPILER_INDEX_STORE_ENABLE=NO \
+     SWIFT_COMPILATION_MODE=wholemodule \
+-  )
++  ) 2>&1 | sed 's/^error: \(the following command failed with exit code 0 but produced no further output\)$/note: \1/'
++  # Xcode 27's nested xcodebuild can print the line above for a compile step that
++  # succeeded (exit code 0). The parent Xcode fails the build on any `error:` line a
++  # script prints, so it is downgraded to a note. `set -o pipefail` keeps real
++  # xcodebuild failures fatal.
+ 
+   local product_path="${BUILD_PRODUCTS_PATH}/${build_dir_name}"
+   local framework_src="${product_path}/PackageFrameworks/${PACKAGE_NAME}.framework"

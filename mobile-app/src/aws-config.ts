@@ -2,21 +2,11 @@ import { ResourcesConfig } from '@aws-amplify/core';
 import {
   AWS_CONFIG_IDENTITY_POOL_ID,
   AWS_CONFIG_OAUTH_DOMAIN,
-  AWS_CONFIG_PROJECT_REGION,
   AWS_CONFIG_USER_POOLS_ID,
   AWS_CONFIG_USER_POOLS_WEB_CLIENT_ID,
-  AWS_PINPOINT_PROJECT_ID,
 } from '@env';
 
 export const awsConfig: ResourcesConfig = {
-  Notifications: {
-    PushNotification: {
-      Pinpoint: {
-        region: AWS_CONFIG_PROJECT_REGION,
-        appId: AWS_PINPOINT_PROJECT_ID,
-      },
-    },
-  },
   Auth: {
     Cognito: {
       allowGuestAccess: true,

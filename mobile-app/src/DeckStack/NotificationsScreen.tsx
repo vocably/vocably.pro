@@ -1,10 +1,5 @@
 import { getNotificationTime, setNotificationTime } from '@vocably/api';
 import { Result } from '@vocably/model';
-import {
-  getPermissionStatus,
-  GetPermissionStatusOutput,
-  requestPermissions as amplifyRequestPermissions,
-} from 'aws-amplify/push-notifications';
 import { usePostHog } from 'posthog-react-native';
 import { FC, useEffect, useState } from 'react';
 import { Alert, Platform, View } from 'react-native';
@@ -14,7 +9,12 @@ import { Text } from 'react-native-paper';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useSelectedDeck } from '../languageDeck/useSelectedDeck';
 import { InlineLoader } from '../loaders/InlineLoader';
-import { registerPushToken } from '../registerPushToken';
+import {
+  getNotificationsPermission,
+  NotificationsPermission,
+  refreshPushToken,
+  requestNotificationsPermission,
+} from '../pushNotifications';
 import { CustomScrollView } from '../ui/CustomScrollView';
 import { CustomSurface } from '../ui/CustomSurface';
 import { ListItem } from '../ui/ListItem';
@@ -47,7 +47,7 @@ export const NotificationsScreen: FC<Props> = () => {
   const insets = useSafeAreaInsets();
   const { t } = useTranslation();
   const [notificationsStatus, setNotificationsStatus] = useState<
-    GetPermissionStatusOutput | 'loading'
+    NotificationsPermission | 'loading'
   >('loading');
 
   const [enablingNotifications, setEnablingNotifications] = useState(false);
@@ -60,7 +60,7 @@ export const NotificationsScreen: FC<Props> = () => {
 
   useEffect(() => {
     const intervalId = setInterval(async () => {
-      const status = await getPermissionStatus();
+      const status = await getNotificationsPermission();
       setNotificationsStatus(status);
     }, 1000);
 
@@ -78,12 +78,10 @@ export const NotificationsScreen: FC<Props> = () => {
   const requestPermissions = async () => {
     setEnablingNotifications(true);
 
-    amplifyRequestPermissions({
-      alert: true,
-      badge: true,
-      sound: true,
-    })
-      .then(async (enabled) => {
+    requestNotificationsPermission()
+      .then(async (permission) => {
+        const enabled = permission === 'granted';
+
         if (!enabled) {
           Alert.alert(
             t('notifications.failedTitle'),
@@ -94,7 +92,7 @@ export const NotificationsScreen: FC<Props> = () => {
         }
 
         if (enabled) {
-          registerPushToken();
+          refreshPushToken().catch(console.error);
           await enableNotificationIfNecessary(language);
         }
 
@@ -127,9 +125,7 @@ export const NotificationsScreen: FC<Props> = () => {
         <NotificationsAllowed language={language} />
       )}
       {notificationsStatus === 'denied' && <NotificationsDenied />}
-      {(notificationsStatus === 'shouldExplainThenRequest' ||
-        notificationsStatus === 'shouldRequest' ||
-        enablingNotifications) && (
+      {(notificationsStatus === 'shouldRequest' || enablingNotifications) && (
         <>
           <CustomSurface style={{ marginBottom: 8 }}>
             <ListItem

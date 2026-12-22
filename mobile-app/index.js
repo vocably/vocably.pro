@@ -6,10 +6,6 @@
 // both are registered through this same entry file.
 import './src/i18n';
 import { limitDevPerformanceMeasure } from './src/limitDevPerformanceMeasure';
-import {
-  initializePushNotifications,
-  onTokenReceived,
-} from 'aws-amplify/push-notifications';
 import { AppRegistry, LogBox } from 'react-native';
 import 'react-native-gesture-handler';
 import {
@@ -26,7 +22,7 @@ import 'react-native-get-random-values';
 import 'react-native-url-polyfill/auto';
 import { AuthStorage } from './src/auth/AuthStorage';
 import { awsConfig } from './src/aws-config';
-import { registerPushToken, setPushToken } from './src/registerPushToken';
+import { initializePushNotifications } from './src/pushNotifications';
 
 limitDevPerformanceMeasure();
 
@@ -42,12 +38,6 @@ LogBox.ignoreLogs([
 ]);
 
 initializePushNotifications();
-
-onTokenReceived((token) => {
-  console.log('New token received', token);
-  setPushToken(token);
-  registerPushToken();
-});
 
 AppRegistry.registerComponent(appName, () => App);
 AppRegistry.registerComponent(extensionName, () => ShareIntentApp);

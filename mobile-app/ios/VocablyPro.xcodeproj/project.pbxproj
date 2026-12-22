@@ -38,6 +38,7 @@
 		9C864F59300A9688DAEF0644 /* LookUpModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDFDA8A0593F89238EDBE35E /* LookUpModel.swift */; };
 		A4EEEB5425671E14CDB10152 /* AuthTokenProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D51D28160713DB165652D11 /* AuthTokenProvider.swift */; };
 		A8BA6905B480A781A0A5F511 /* DeckStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55D350252EAB78173785CE84 /* DeckStore.swift */; };
+		A9E7943162DA2E69DBCAB1DD /* ExpoModulesProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4282AF9A74845F61EA4AA75 /* ExpoModulesProvider.swift */; };
 		B268C12C9B8B537271F60796 /* VocablyAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B9008A7A7E8B0E2E0EB9811 /* VocablyAPI.swift */; };
 		CFF68553C9BB6CAA226FA976 /* Resources.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4179F9859A51E45DB6E53777 /* Resources.swift */; };
 		D7C4EDF82F57CF11D8EAE951 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84D8E5C3FB5D7116CA18B624 /* Models.swift */; };
@@ -155,6 +156,7 @@
 		BF7172682BE4D8F10096F153 /* Octicons.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = Octicons.ttf; sourceTree = "<group>"; };
 		BF7172692BE4D8F10096F153 /* SimpleLineIcons.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = SimpleLineIcons.ttf; sourceTree = "<group>"; };
 		BF71726A2BE4D8F10096F153 /* Zocial.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = Zocial.ttf; sourceTree = "<group>"; };
+		C4282AF9A74845F61EA4AA75 /* ExpoModulesProvider.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ExpoModulesProvider.swift; path = "Pods/Target Support Files/Pods-VocablyPro/ExpoModulesProvider.swift"; sourceTree = "<group>"; };
 		C4920D9F562209E0CC875CBE /* LookUpModelTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LookUpModelTests.swift; sourceTree = "<group>"; };
 		CC4FBC81FFD7D34492DA0B00 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
 		CE2CCFFD195F611E3967B8B3 /* VocablyTranslate.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = VocablyTranslate.entitlements; sourceTree = "<group>"; };
@@ -288,6 +290,14 @@
 			path = Resources;
 			sourceTree = "<group>";
 		};
+		337DA2DF7E49E7AD93081283 /* VocablyPro */ = {
+			isa = PBXGroup;
+			children = (
+				C4282AF9A74845F61EA4AA75 /* ExpoModulesProvider.swift */,
+			);
+			name = VocablyPro;
+			sourceTree = "<group>";
+		};
 		47CEECC1C446A7FED8166E32 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
@@ -323,6 +333,7 @@
 				2D16E6871FA4F8E400B85C8A /* Frameworks */,
 				BBD78D7AC51CEA395F1C20DB /* Pods */,
 				0A2E5EA60F65FE8EDB720F30 /* VocablyTranslate */,
+				F721987EB10EFAF07AD02353 /* ExpoModulesProviders */,
 			);
 			indentWidth = 2;
 			sourceTree = "<group>";
@@ -427,6 +438,14 @@
 			path = Tests;
 			sourceTree = "<group>";
 		};
+		F721987EB10EFAF07AD02353 /* ExpoModulesProviders */ = {
+			isa = PBXGroup;
+			children = (
+				337DA2DF7E49E7AD93081283 /* VocablyPro */,
+			);
+			name = ExpoModulesProviders;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -435,6 +454,7 @@
 			buildConfigurationList = 13B07F931A680F5B00A75B9A /* Build configuration list for PBXNativeTarget "VocablyPro" */;
 			buildPhases = (
 				C38B50BA6285516D6DCD4F65 /* [CP] Check Pods Manifest.lock */,
+				DBC612B2A08F6A94D1823792 /* [Expo] Configure project */,
 				13B07F871A680F5B00A75B9A /* Sources */,
 				13B07F8C1A680F5B00A75B9A /* Frameworks */,
 				13B07F8E1A680F5B00A75B9A /* Resources */,
@@ -589,7 +609,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "set -e\n\nWITH_ENVIRONMENT=\"$REACT_NATIVE_PATH/scripts/xcode/with-environment.sh\"\n\n/bin/sh -c \"$WITH_ENVIRONMENT ../node_modules/@sentry/react-native/scripts/sentry-xcode.sh\"\n";
+			shellScript = "set -e\n\nif [[ -f \"$PODS_ROOT/../.xcode.env\" ]]; then\n  source \"$PODS_ROOT/../.xcode.env\"\nfi\nif [[ -f \"$PODS_ROOT/../.xcode.env.local\" ]]; then\n  source \"$PODS_ROOT/../.xcode.env.local\"\nfi\n\n# Bundle with Expo CLI (export:embed), which matches the Expo Metro config.\n# @expo/cli is nested under node_modules/expo, so resolve it from there.\nexport ENTRY_FILE=\"$PROJECT_DIR/../index.js\"\nexport CLI_PATH=\"$(\"$NODE_BINARY\" --print \"require.resolve('@expo/cli', { paths: [require.resolve('expo/package.json')] })\")\"\nexport BUNDLE_COMMAND=\"export:embed\"\n\nWITH_ENVIRONMENT=\"$REACT_NATIVE_PATH/scripts/xcode/with-environment.sh\"\n\n/bin/sh -c \"$WITH_ENVIRONMENT ../node_modules/@sentry/react-native/scripts/sentry-xcode.sh\"\n";
 		};
 		33F299A4CB9982BA7460643C /* [CP] Embed Pods Frameworks */ = {
 			isa = PBXShellScriptBuildPhase;
@@ -683,6 +703,30 @@
 			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-VocablyTranslate/Pods-VocablyTranslate-resources.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
+		DBC612B2A08F6A94D1823792 /* [Expo] Configure project */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"$(SRCROOT)/.xcode.env",
+				"$(SRCROOT)/.xcode.env.local",
+				"$(SRCROOT)/VocablyPro/VocablyPro.entitlements",
+				"$(SRCROOT)/Pods/Target Support Files/Pods-VocablyPro/expo-configure-project.sh",
+			);
+			name = "[Expo] Configure project";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(SRCROOT)/Pods/Target Support Files/Pods-VocablyPro/ExpoModulesProvider.swift",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# This script configures Expo modules and generates the modules provider file.\nbash -l -c \"./Pods/Target\\ Support\\ Files/Pods-VocablyPro/expo-configure-project.sh\"\n";
+		};
 		E235C05ADACE081382539298 /* [CP] Copy Pods Resources */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
@@ -729,6 +773,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				323ABBD12E900D1500E86E85 /* AppDelegate.swift in Sources */,
+				A9E7943162DA2E69DBCAB1DD /* ExpoModulesProvider.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -793,7 +838,7 @@
 				CODE_SIGN_ENTITLEMENTS = VocablyTranslate/VocablyTranslate.entitlements;
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
 				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 434;
+				CURRENT_PROJECT_VERSION = 436;
 				DEVELOPMENT_TEAM = "";
 				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = 789D8NRAM6;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
@@ -808,6 +853,7 @@
 					"@executable_path/../../Frameworks",
 				);
 				MARKETING_VERSION = 131;
+				OTHER_SWIFT_FLAGS = "$(inherited) -D EXPO_CONFIGURATION_DEBUG";
 				PRODUCT_BUNDLE_IDENTIFIER = pro.vocably.app.translate;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -830,7 +876,7 @@
 				CODE_SIGN_ENTITLEMENTS = VocablyPro/VocablyPro.entitlements;
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
 				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 434;
+				CURRENT_PROJECT_VERSION = 436;
 				DEVELOPMENT_TEAM = "";
 				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = 789D8NRAM6;
 				ENABLE_BITCODE = NO;
@@ -845,6 +891,7 @@
 					"-ObjC",
 					"-lc++",
 				);
+				OTHER_SWIFT_FLAGS = "$(inherited) -D EXPO_CONFIGURATION_DEBUG";
 				PRODUCT_BUNDLE_IDENTIFIER = pro.vocably.app;
 				PRODUCT_NAME = VocablyPro;
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -869,7 +916,7 @@
 				CODE_SIGN_ENTITLEMENTS = VocablyPro/VocablyPro.entitlements;
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
 				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 434;
+				CURRENT_PROJECT_VERSION = 436;
 				DEVELOPMENT_TEAM = "";
 				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = 789D8NRAM6;
 				INFOPLIST_FILE = VocablyPro/Info.plist;
@@ -883,6 +930,7 @@
 					"-ObjC",
 					"-lc++",
 				);
+				OTHER_SWIFT_FLAGS = "$(inherited) -D EXPO_CONFIGURATION_RELEASE";
 				PRODUCT_BUNDLE_IDENTIFIER = pro.vocably.app;
 				PRODUCT_NAME = VocablyPro;
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -910,7 +958,7 @@
 				CODE_SIGN_ENTITLEMENTS = "Vocably for Safari/Vocably for Safari.entitlements";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
 				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 434;
+				CURRENT_PROJECT_VERSION = 436;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = "";
 				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = 789D8NRAM6;
@@ -920,7 +968,7 @@
 				INFOPLIST_FILE = "Vocably for Safari/Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "Vocably for Safari";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
-				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.4;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -934,6 +982,7 @@
 					"-framework",
 					SafariServices,
 				);
+				OTHER_SWIFT_FLAGS = "$(inherited) -D EXPO_CONFIGURATION_DEBUG";
 				PRODUCT_BUNDLE_IDENTIFIER = "pro.vocably.app.Vocably-for-Safari";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -961,7 +1010,7 @@
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
 				CODE_SIGN_STYLE = Manual;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 434;
+				CURRENT_PROJECT_VERSION = 436;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = "";
 				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = 789D8NRAM6;
@@ -971,7 +1020,7 @@
 				INFOPLIST_FILE = "Vocably for Safari/Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "Vocably for Safari";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
-				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.4;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -984,6 +1033,7 @@
 					"-framework",
 					SafariServices,
 				);
+				OTHER_SWIFT_FLAGS = "$(inherited) -D EXPO_CONFIGURATION_RELEASE";
 				PRODUCT_BUNDLE_IDENTIFIER = "pro.vocably.app.Vocably-for-Safari";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -1004,7 +1054,7 @@
 				CODE_SIGN_ENTITLEMENTS = VocablyTranslate/VocablyTranslate.entitlements;
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
 				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 434;
+				CURRENT_PROJECT_VERSION = 436;
 				DEVELOPMENT_TEAM = "";
 				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = 789D8NRAM6;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
@@ -1019,6 +1069,7 @@
 					"@executable_path/../../Frameworks",
 				);
 				MARKETING_VERSION = 131;
+				OTHER_SWIFT_FLAGS = "$(inherited) -D EXPO_CONFIGURATION_RELEASE";
 				PRODUCT_BUNDLE_IDENTIFIER = pro.vocably.app.translate;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -1083,7 +1134,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.4;
 				LD = "";
 				LDPLUSPLUS = "";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -1166,7 +1217,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.4;
 				LD = "";
 				LDPLUSPLUS = "";
 				LD_RUNPATH_SEARCH_PATHS = (

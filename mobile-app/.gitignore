@@ -85,3 +85,9 @@ ios/VocablyTranslate/.swiftpm/
 
 # Generated from .env by ios/VocablyTranslate/Scripts/generate-env.sh
 ios/VocablyTranslate/Generated/
+
+# Expo
+.expo/
+
+# Kotlin compiler daemon sessions
+android/.kotlin/

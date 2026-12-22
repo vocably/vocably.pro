@@ -1,6 +1,6 @@
 import { registerPushToken as apiRegisterPushToken } from '@vocably/api';
 import { PushChannelType, Result } from '@vocably/model';
-import { getPermissionStatus } from 'aws-amplify/push-notifications';
+import { getPermissionsAsync } from 'expo-notifications';
 import { debounce } from 'lodash-es';
 import { Platform } from 'react-native';
 import { safeFetchAuthSession } from './auth/safeFunctions';
@@ -12,7 +12,8 @@ export const setPushToken = (token: string) => {
   pushToken = token;
 };
 
-// Matches the channel type Amplify uses for the same token.
+// The token is the raw APNs/FCM device token, which Pinpoint addresses
+// through these channels.
 const getChannelType = (): PushChannelType => {
   if (Platform.OS === 'android') {
     return 'GCM';
@@ -32,8 +33,8 @@ export const registerPushToken = debounce(
       };
     }
 
-    const status = await getPermissionStatus();
-    if (status !== 'granted') {
+    const { granted } = await getPermissionsAsync();
+    if (!granted) {
       console.log("Notifications permission is not granted. Can't register.");
       return {
         success: true,

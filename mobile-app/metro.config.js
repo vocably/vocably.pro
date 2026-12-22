@@ -1,10 +1,9 @@
-const { getDefaultConfig, mergeConfig } = require('@react-native/metro-config');
+const { getSentryExpoConfig } = require('@sentry/react-native/metro');
 const path = require('path');
 
-const {
-  createSentryMetroSerializer,
-} = require('@sentry/react-native/dist/js/tools/sentryMetroSerializer');
-
+// The shared monorepo packages the app imports as @vocably/*. They are not
+// installed into mobile-app/node_modules: Metro maps each name straight to
+// its folder in ../packages and watches only these folders.
 const sharedPackages = [
   'api',
   'model',
@@ -29,21 +28,26 @@ const extraNodeModules = sharedPackages.reduce(
 
 /**
  * Metro configuration
- * https://reactnative.dev/docs/metro
+ * https://docs.expo.dev/guides/customizing-metro
  *
- * @type {import('@react-native/metro-config').MetroConfig}
+ * getSentryExpoConfig wraps expo/metro-config's getDefaultConfig and adds
+ * Sentry's serializer on top of Expo's (createSentryMetroSerializer would
+ * replace Expo's serializer).
+ *
+ * @type {import('expo/metro-config').MetroConfig}
  */
-const config = {
-  resolver: {
-    extraNodeModules,
-    nodeModulesPaths: [path.resolve(__dirname, 'node_modules')],
-  },
+const config = getSentryExpoConfig(__dirname);
 
-  watchFolders: sharedPackages.map(buildSharedPackagePath),
-
-  serializer: {
-    customSerializer: createSentryMetroSerializer(),
-  },
+// Expo detects monorepos on its own and would watch the whole repository and
+// resolve from the root node_modules. Assign (not merge) the monorepo settings
+// so the app keeps resolving third-party modules only from
+// mobile-app/node_modules (one copy of React and React Native) and watches
+// only the shared packages it uses.
+config.watchFolders = sharedPackages.map(buildSharedPackagePath);
+config.resolver.nodeModulesPaths = [path.resolve(__dirname, 'node_modules')];
+config.resolver.extraNodeModules = {
+  ...config.resolver.extraNodeModules,
+  ...extraNodeModules,
 };
 
-module.exports = mergeConfig(getDefaultConfig(__dirname), config);
+module.exports = config;

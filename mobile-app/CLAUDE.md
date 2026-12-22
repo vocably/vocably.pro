@@ -27,7 +27,7 @@ npm run reset-android      # Reset Android build
 ### Running Dev Server
 
 ```bash
-npm start                  # Start Metro bundler (with Safari extension dev setup)
+npm start                  # Start the Expo dev server (Metro; with Safari extension dev setup)
 npm run ios               # Run on iOS simulator
 npm run android           # Run on Android emulator
 npm run list-devices      # List available iOS simulators
@@ -126,8 +126,10 @@ src/
 
 ### Tech Stack
 
-- React Native 0.77.3 / React 18.3.1
-- AWS Amplify 6 (auth, push notifications)
+- React Native 0.85.3 / React 19.2.3
+- Expo SDK 56 modules (bare app, no Expo Go / config plugins)
+- AWS Amplify 6 (auth)
+- expo-notifications (push notifications)
 - React Navigation 7
 - React Native Paper 5 (UI components)
 - RevenueCat (in-app purchases)
@@ -139,13 +141,31 @@ src/
 
 - **iOS Safari Extension**: Built from `../packages/ios-extension`, copied to `ios/Vocably for Safari/Resources`
 - **Share Extension**: Separate app target for iOS/Android share intent
-- **Push Notifications**: AWS Pinpoint via Amplify
+- **Push Notifications**: `expo-notifications` on the device, sent by the backend through AWS Pinpoint (see below)
 - **Audio playback**: `react-native-sound` for pronunciation
 - **Shared Storage**: `react-native-shared-group-preferences` for iOS extension data sharing
 
+## Expo Modules
+
+The app is a bare React Native app with Expo SDK 56 modules. SDK 56 is the one that targets React Native 0.85.3 (check `expo-template-bare-minimum@sdk-<n>` before bumping either). It requires iOS 16.4, the app's minimum.
+
+- **Native setup** was applied by hand, following the SDK 56 bare template: `AppDelegate: ExpoAppDelegate` with `ExpoReactNativeFactory` (the window still starts in `SceneDelegate`), `use_expo_modules!` and Expo's autolinking command in the `Podfile`, `ExpoReactHostFactory` + `ApplicationLifecycleDispatcher` in `MainApplication.kt`, `ReactActivityDelegateWrapper` in both activities, and Expo autolinking in `android/settings.gradle`. Don't re-run `npx install-expo-modules`: it overwrites the Xcode bundle phase (dropping the Sentry wrapper) and emits APIs SDK 56 no longer has.
+- **Config plugins don't run.** When adding an Expo package, apply what its `plugin/` would do (permissions, Info.plist keys, entitlements) by hand.
+- **npm nests Expo's own packages** under `node_modules/expo/node_modules` (`@expo/cli`, `expo-modules-autolinking`, …), so native build files resolve them with `{ paths: [require.resolve('expo/package.json')] }`. `babel-preset-expo` is a direct devDependency so Babel can find it.
+- **Bundling goes through the Expo CLI**: `npm start` runs `expo start`, and release builds run `expo export:embed` (the `CLI_PATH`/`BUNDLE_COMMAND` exports in the Xcode "Bundle React Native code and images" phase, `cliFile`/`bundleCommand` in `android/app/build.gradle`). `react-native start` with the Expo Metro config can't produce source maps. The bundle root stays `index`.
+- **Metro**: `metro.config.js` builds on `getSentryExpoConfig` and then _assigns_ `watchFolders`, `resolver.nodeModulesPaths` and `resolver.extraNodeModules`, so the `@vocably/*` packages resolve to `../packages/*` and everything else only from `mobile-app/node_modules` (Expo's own monorepo detection would otherwise widen both). `package.json` `overrides` pin every `metro*` package to the version `@expo/metro` uses, so the CLI and Expo share one Metro.
+- **`patches/expo-modules-jsi+*.patch`**: ExpoModulesJSI's "Build ExpoModulesJSI xcframework" phase runs a nested `xcodebuild`, which under Xcode 27 sometimes prints `error: the following command failed with exit code 0 but produced no further output` for a step that succeeded. Xcode fails the archive on any `error:` line from a script, so the patch rewrites that one line to a `note:`. Re-check it when upgrading Expo.
+- **iOS Debug link errors** on `Sealable`/`ShadowNode` symbols mean `ios/Pods/React-Core-prebuilt` holds the release-flavor framework: `rm -rf ios/Pods/React-Core-prebuilt ~/Library/Caches/CocoaPods/Pods/External/React-Core-prebuilt && cd ios && pod install`.
+
+## Push Notifications
+
+- `src/pushNotifications.ts` wraps `expo-notifications`: permission state for `DeckStack/NotificationsScreen.tsx`, the foreground handler, and the raw APNs/FCM device token (`getDevicePushTokenAsync`, not an Expo push token), which `src/registerPushToken.ts` sends to `POST /push-token`.
+- The backend sends through Pinpoint (`packages/backend/src/lambdas/notifications-sender/sendPushMessage.ts`). Android gets a data-only FCM message carrying both `title`/`message` (read by expo-notifications) and `pinpoint.notification.*` (read by app versions that still have Amplify push), so keep both until those versions are gone.
+- `ExpoAppDelegate` forwards the APNs callbacks; `AppDelegate.swift` must not implement them without calling `super`.
+
 ## Environment Variables
 
-Uses `react-native-dotenv`. Required vars in `.env`:
+Uses `react-native-dotenv`, applied only outside `node_modules` (`babel.config.js`): besides `@env` imports it inlines every `process.env.X` from the bundler's environment, and Metro's workers set `JEST_WORKER_ID`, which made Reanimated run in its Jest mode. Required vars in `.env`:
 
 - `API_BASE_URL` - Backend API endpoint
 - `API_REGION` - AWS region
