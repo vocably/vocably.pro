@@ -51,6 +51,40 @@ export const setYouTubeStyles = () => {
   document.head.appendChild(style);
 };
 
+export const wordSelectionStyles = {
+  attribute: 'data-vocably-word-selection',
+  colorProperty: '--vocably-word-selection-color',
+  // Translucent, so the text keeps its color on both light and dark pages.
+  color: 'rgba(40, 165, 255, 0.45)',
+  duration: 150,
+};
+
+let wordSelectionStylesAreSet = false;
+
+export const setWordSelectionStyles = () => {
+  if (wordSelectionStylesAreSet) {
+    return;
+  }
+
+  wordSelectionStylesAreSet = true;
+
+  const { attribute, colorProperty, color } = wordSelectionStyles;
+  const style = document.createElement('style');
+  style.innerHTML = `
+  @property ${colorProperty} {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: ${color};
+  }
+
+  html[${attribute}] ::selection {
+    background-color: var(${colorProperty}, ${color}) !important;
+    color: currentColor !important;
+  }
+`;
+  document.head.appendChild(style);
+};
+
 export const snackbarTransitionDuration = 200;
 
 const snackbarClassName = 'vocably-snackbar';

@@ -1,0 +1,327 @@
+import { api } from './api';
+import {
+  animateSelection,
+  resetSelectionStyles,
+  saveSelection,
+  selectRange,
+  selectWords,
+} from './wordSelection/highlight';
+import {
+  getWordAtPoint,
+  isSameRange,
+  joinWords,
+  Point,
+} from './wordSelection/wordAtPoint';
+
+type WordSelectionOptions = {
+  onStart: () => void;
+  onSelect: () => Promise<void>;
+};
+
+const isAltOnly = (event: MouseEvent | KeyboardEvent): boolean =>
+  event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey;
+
+const isTyping = (): boolean => {
+  const element = document.activeElement;
+  return (
+    element instanceof HTMLElement &&
+    (element.isContentEditable ||
+      ['INPUT', 'TEXTAREA', 'SELECT'].includes(element.tagName))
+  );
+};
+
+/**
+ * While Alt (Option) is pressed, the word under the cursor gets selected.
+ * A click translates it, and a drag translates all the words on its way.
+ */
+export const initWordSelection = ({
+  onStart,
+  onSelect,
+}: WordSelectionOptions) => {
+  let pointer: Point | null = null;
+  let hoveredWord: Range | null = null;
+  // The word the drag was started from.
+  let draggedWord: Range | null = null;
+  // The word the drag has reached.
+  let reachedWord: Range | null = null;
+  let restoreSelection: (() => void) | null = null;
+  // The selection made by a click or a drag stays after Alt is released.
+  let hasOwnSelection = false;
+  // The page shouldn't react to the mouse events of a click or a drag.
+  let isGestureHandled = false;
+  // Alt was used for something else, like a keyboard shortcut.
+  let isSuspended = false;
+  // The selection has to stay intact until the popup is there.
+  let isTranslating = false;
+  // An updated extension leaves the old content script on the page.
+  let isDisconnected = false;
+
+  const checkConnection = async (): Promise<boolean> => {
+    try {
+      await api.ping();
+      return true;
+    } catch {
+      isDisconnected = true;
+      cancelHover();
+      return false;
+    }
+  };
+
+  const cancelHover = () => {
+    hoveredWord = null;
+
+    if (!restoreSelection) {
+      return;
+    }
+
+    resetSelectionStyles();
+    restoreSelection();
+    restoreSelection = null;
+  };
+
+  const hover = (point: Point) => {
+    if (
+      isDisconnected ||
+      isSuspended ||
+      isTranslating ||
+      // The overlay of a new popup doesn't cover the page right away.
+      document.querySelector('vocably-overlay')
+    ) {
+      return;
+    }
+
+    const word = getWordAtPoint(point);
+
+    if (!word) {
+      cancelHover();
+      return;
+    }
+
+    if (isSameRange(word, hoveredWord)) {
+      return;
+    }
+
+    if (!restoreSelection) {
+      restoreSelection = hasOwnSelection
+        ? () => window.getSelection()?.removeAllRanges()
+        : saveSelection();
+      hasOwnSelection = false;
+      checkConnection();
+    }
+
+    hoveredWord = word;
+    selectRange(word);
+    animateSelection(word);
+  };
+
+  const drag = (point: Point) => {
+    const word = getWordAtPoint(point, { isNearest: true });
+
+    if (
+      !word ||
+      !draggedWord ||
+      isSameRange(word, reachedWord) ||
+      // Words of different trees can't be selected together.
+      !joinWords(draggedWord, word)
+    ) {
+      return;
+    }
+
+    reachedWord = word;
+    selectWords(draggedWord, word);
+  };
+
+  const stopEvent = (event: Event) => {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+  };
+
+  const finishDrag = () => {
+    draggedWord = null;
+    reachedWord = null;
+    hoveredWord = null;
+    restoreSelection = null;
+    hasOwnSelection = true;
+  };
+
+  const onMouseMove = (event: MouseEvent) => {
+    pointer = { x: event.clientX, y: event.clientY };
+
+    if (draggedWord) {
+      if (event.buttons & 1) {
+        event.stopImmediatePropagation();
+        drag(pointer);
+        return;
+      }
+
+      // The button was released outside of the window.
+      finishDrag();
+    }
+
+    if (!isAltOnly(event)) {
+      isSuspended = false;
+      cancelHover();
+      return;
+    }
+
+    if (event.buttons === 0) {
+      hover(pointer);
+    }
+  };
+
+  const onPointerDown = (event: PointerEvent) => {
+    isGestureHandled = false;
+
+    if (event.pointerType !== 'mouse' || event.button !== 0) {
+      return;
+    }
+
+    if (isAltOnly(event)) {
+      pointer = { x: event.clientX, y: event.clientY };
+      hover(pointer);
+    }
+
+    if (isAltOnly(event) && hoveredWord) {
+      isGestureHandled = true;
+      // Prevented pointer events don't produce mouse events.
+      event.stopImmediatePropagation();
+    }
+  };
+
+  const onMouseDown = (event: MouseEvent) => {
+    if (isGestureHandled && hoveredWord) {
+      stopEvent(event);
+      draggedWord = hoveredWord;
+      reachedWord = hoveredWord;
+      onStart();
+      return;
+    }
+
+    const isInsidePopup = event
+      .composedPath()
+      .some((node) => (node as Element).tagName === 'VOCABLY-POPUP');
+
+    if (
+      !hasOwnSelection ||
+      isInsidePopup ||
+      event.button !== 0 ||
+      event.shiftKey
+    ) {
+      return;
+    }
+
+    // Browsers keep the selection when a selected link or a button is clicked,
+    // which would translate it once again.
+    hasOwnSelection = false;
+    resetSelectionStyles();
+    window.getSelection()?.removeAllRanges();
+  };
+
+  const onMouseUp = async (event: MouseEvent) => {
+    if (!draggedWord || event.button !== 0) {
+      return;
+    }
+
+    stopEvent(event);
+    drag({ x: event.clientX, y: event.clientY });
+    finishDrag();
+
+    isTranslating = true;
+    try {
+      if (await checkConnection()) {
+        await onSelect();
+      }
+    } finally {
+      isTranslating = false;
+    }
+  };
+
+  const onPointerUp = (event: PointerEvent) => {
+    if (isGestureHandled) {
+      event.stopImmediatePropagation();
+    }
+  };
+
+  // Alt + click on a link downloads it.
+  const onClick = (event: MouseEvent) => {
+    // The clicks made with the keyboard or by scripts have no details.
+    if (isGestureHandled && event.detail > 0) {
+      stopEvent(event);
+    }
+  };
+
+  const onKeyDown = (event: KeyboardEvent) => {
+    if (event.key !== 'Alt') {
+      if (event.altKey && !draggedWord) {
+        isSuspended = true;
+        cancelHover();
+      }
+      return;
+    }
+
+    // Alt is a part of typing in some of the keyboard layouts,
+    // so wait for the mouse to move.
+    if (!event.repeat && isAltOnly(event) && pointer && !isTyping()) {
+      hover(pointer);
+    }
+  };
+
+  const onKeyUp = (event: KeyboardEvent) => {
+    if (event.key !== 'Alt') {
+      return;
+    }
+
+    isSuspended = false;
+
+    if (hoveredWord || isGestureHandled) {
+      // Releasing Alt moves the focus to the browser's menu on Windows.
+      event.preventDefault();
+    }
+
+    if (!draggedWord) {
+      cancelHover();
+    }
+  };
+
+  const onScroll = () => {
+    if (!pointer) {
+      return;
+    }
+
+    if (draggedWord) {
+      drag(pointer);
+    } else if (hoveredWord) {
+      hover(pointer);
+    }
+  };
+
+  const onLeave = () => {
+    pointer = null;
+    if (!draggedWord) {
+      cancelHover();
+    }
+  };
+
+  const onBlur = () => {
+    isSuspended = false;
+    if (draggedWord) {
+      finishDrag();
+    } else {
+      cancelHover();
+    }
+  };
+
+  // The events are caught before they reach the page.
+  window.addEventListener('mousemove', onMouseMove, true);
+  window.addEventListener('pointerdown', onPointerDown, true);
+  window.addEventListener('pointerup', onPointerUp, true);
+  window.addEventListener('mousedown', onMouseDown, true);
+  window.addEventListener('mouseup', onMouseUp, true);
+  window.addEventListener('click', onClick, true);
+  window.addEventListener('dblclick', onClick, true);
+  window.addEventListener('keydown', onKeyDown, true);
+  window.addEventListener('keyup', onKeyUp, true);
+  window.addEventListener('scroll', onScroll, { capture: true, passive: true });
+  window.addEventListener('blur', onBlur);
+  document.documentElement.addEventListener('mouseleave', onLeave);
+};

@@ -19,6 +19,7 @@ import { createPopup, destroyAllOverlays, popupAlreadyExists } from './popup';
 export { lookUpRelatedWord } from './popup';
 import { getGlobalRect } from './position';
 import { getSelection, isValidSelection, TextSelection } from './selection';
+import { initWordSelection } from './wordSelection';
 import { initYoutube, InitYouTubeOptions } from './youtube';
 
 type RegisterContentScriptOptions = {
@@ -315,6 +316,11 @@ export const registerContentScript = async (
     'dblclick',
     showOnDbClick({ isTouchscreen: false })
   );
+
+  initWordSelection({
+    onStart: destroyButton,
+    onSelect: () => showPopup({ isTouchscreen: false }),
+  });
 
   // A web page that embeds the content script has no extension runtime.
   browserEnv?.runtime?.onMessage?.addListener((request) => {

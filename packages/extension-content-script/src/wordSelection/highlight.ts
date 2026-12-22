@@ -1,0 +1,115 @@
+import { MAX_SYMBOLS_TO_BE_TRANSLATED } from '@vocably/model';
+import { getSelection } from '../selection';
+import { setWordSelectionStyles, wordSelectionStyles } from '../styles';
+import { getWordsBetween, joinWords } from './wordAtPoint';
+
+/**
+ * Selects the range. The document's selection is used, so the selected text
+ * is available to everything that works with a regular selection.
+ */
+export const selectRange = (range: Range) => {
+  const selection = window.getSelection();
+  if (!selection) {
+    return;
+  }
+
+  setWordSelectionStyles();
+  document.documentElement.setAttribute(wordSelectionStyles.attribute, '');
+
+  // Unlike addRange(), it's able to select text inside of a shadow root.
+  selection.setBaseAndExtent(
+    range.startContainer,
+    range.startOffset,
+    range.endContainer,
+    range.endOffset
+  );
+};
+
+const selectWithinLimit = (range: Range): boolean => {
+  selectRange(range);
+  const text = getSelection()?.toString().trim() ?? '';
+  return text.length <= MAX_SYMBOLS_TO_BE_TRANSLATED;
+};
+
+/**
+ * Selects the words from one to another. When the text is too long to be
+ * translated, the selection stops at the last word that fits.
+ */
+export const selectWords = (from: Range, to: Range) => {
+  const words = getWordsBetween(from, to, MAX_SYMBOLS_TO_BE_TRANSLATED);
+  let fitting = from;
+  let low = 0;
+  let high = words.length - 1;
+  // Most of the time everything fits, so start with the last word.
+  let middle = high;
+
+  while (low <= high) {
+    const range = joinWords(from, words[middle]);
+    if (range && selectWithinLimit(range)) {
+      fitting = range;
+      low = middle + 1;
+    } else {
+      high = middle - 1;
+    }
+    middle = Math.floor((low + high) / 2);
+  }
+
+  selectRange(fitting);
+};
+
+/**
+ * CSS transitions don't apply to ::selection, but it takes its color from
+ * a custom property of the element that contains the text, and that property
+ * can be animated.
+ */
+export const animateSelection = (range: Range) => {
+  const element = range.startContainer.parentElement;
+  if (
+    !element ||
+    typeof element.animate !== 'function' ||
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  ) {
+    return;
+  }
+
+  element.animate(
+    [
+      { [wordSelectionStyles.colorProperty]: 'transparent' },
+      { [wordSelectionStyles.colorProperty]: wordSelectionStyles.color },
+    ] as Keyframe[],
+    { duration: wordSelectionStyles.duration, easing: 'ease-out' }
+  );
+};
+
+export const resetSelectionStyles = () => {
+  document.documentElement.removeAttribute(wordSelectionStyles.attribute);
+};
+
+/**
+ * Remembers the current selection and the text cursor.
+ * Returns the function that brings them back.
+ */
+export const saveSelection = (): (() => void) => {
+  const selection = window.getSelection();
+  const ranges: Range[] = [];
+  for (let i = 0; i < (selection?.rangeCount ?? 0); i++) {
+    ranges.push(selection!.getRangeAt(i).cloneRange());
+  }
+
+  const field = document.activeElement;
+  const isField =
+    field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement;
+  const start = isField ? field.selectionStart : null;
+  const end = isField ? field.selectionEnd : null;
+
+  return () => {
+    selection?.removeAllRanges();
+
+    if (isField && document.activeElement === field && start !== null) {
+      field.setSelectionRange(start, end);
+      return;
+    }
+
+    ranges.forEach((range) => selection?.addRange(range));
+  };
+};
