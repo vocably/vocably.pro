@@ -83,7 +83,7 @@ const translations = {
     send: 'Send',
     intro: 'Have questions or feature requests? Reach out anytime.',
     personalReply:
-      'I handle every inquiry personally and will get back to your email within a few days.',
+      'I will personally read your message and reply to you by email within a few days.',
     willReplyTo:
       "I'll reply to you at your email address <bold>{{email}}</bold>.",
     privateRelayNote:

@@ -85,7 +85,7 @@ const translations: BaseTranslations = {
     intro:
       'Soruların veya özellik istekleri mi var? Bana istediğin zaman ulaşabilirsin.',
     personalReply:
-      'Her başvuruyu kişisel olarak ben yanıtlarım ve birkaç gün içinde e-postana dönerim.',
+      'Mesajını bizzat okuyacağım ve birkaç gün içinde sana e-postayla cevap vereceğim.',
     willReplyTo: 'Sana <bold>{{email}}</bold> adresine cevap vereceğim.',
     privateRelayNote:
       'Kayıt sırasında özel bir Apple e-postası paylaşmışsın gibi görünüyor, ama merak etme — sorunsuz çalışmalı.',

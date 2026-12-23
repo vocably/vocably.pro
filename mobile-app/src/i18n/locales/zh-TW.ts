@@ -81,7 +81,7 @@ const translations: BaseTranslations = {
     noEmailMessage: '請直接在訊息中附上電子郵件地址，讓我可以回覆你。',
     send: '傳送',
     intro: '有任何問題或功能建議嗎？歡迎隨時與我聯絡。',
-    personalReply: '每則詢問我都會親自處理，並在幾天內回覆到你的電子郵件。',
+    personalReply: '我會親自閱讀你的訊息，並在幾天內以電子郵件回覆你。',
     willReplyTo: '我會回覆到你的電子郵件地址 <bold>{{email}}</bold>。',
     privateRelayNote:
       '看起來你在註冊時提供的是 Apple 隱藏電子郵件，不過別擔心——它應該可以正常運作。',

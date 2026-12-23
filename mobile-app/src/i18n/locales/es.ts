@@ -84,7 +84,7 @@ const translations: BaseTranslations = {
     send: 'Enviar',
     intro: '¿Tienes preguntas o sugerencias? Escríbeme cuando quieras.',
     personalReply:
-      'Yo me ocupo de cada consulta personalmente y te responderé por correo en pocos días.',
+      'Leeré tu mensaje personalmente y te responderé por correo en unos días.',
     willReplyTo: 'Te responderé a <bold>{{email}}</bold>.',
     privateRelayNote:
       'Parece que compartiste un correo privado de Apple al registrarte, pero tranquilo, debería funcionar bien.',

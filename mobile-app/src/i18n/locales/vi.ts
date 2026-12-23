@@ -84,7 +84,7 @@ const translations: BaseTranslations = {
     send: 'Gửi',
     intro: 'Có câu hỏi hoặc đề xuất? Hãy liên hệ với tôi bất cứ lúc nào.',
     personalReply:
-      'Tôi đích thân xử lý mọi câu hỏi và sẽ phản hồi email của bạn trong vài ngày.',
+      'Tôi sẽ đích thân đọc tin nhắn của bạn và trả lời bạn qua email trong vài ngày.',
     willReplyTo: 'Tôi sẽ trả lời bạn qua địa chỉ email <bold>{{email}}</bold>.',
     privateRelayNote:
       'Có vẻ bạn đã chia sẻ địa chỉ email riêng tư của Apple khi đăng ký, nhưng đừng lo — nó vẫn hoạt động bình thường.',

@@ -84,7 +84,7 @@ const translations: BaseTranslations = {
     send: 'Odoslať',
     intro: 'Máte otázky alebo návrhy na nové funkcie? Napíšte kedykoľvek.',
     personalReply:
-      'Každú otázku vybavujem osobne a na váš e-mail odpoviem do niekoľkých dní.',
+      'Vašu správu si osobne prečítam a do niekoľkých dní vám odpoviem e-mailom.',
     willReplyTo: 'Odpoviem vám na e-mailovú adresu <bold>{{email}}</bold>.',
     privateRelayNote:
       'Zdá sa, že pri registrácii bol použitý súkromný e-mail Apple, ale nemajte obavy — malo by to fungovať bez problémov.',
