@@ -783,16 +783,13 @@ const translations: BaseTranslations = {
     continue: 'Učit se dál',
   },
   requestFeedback: {
-    question:
-      'Lidé objevují aplikace jako Vocably díky hodnocení. Vaše hodnocení může někomu pomoct tuto aplikaci vybrat.',
-    questionSub: 'Zabere to méně než minutu a hodně by to pro mě znamenalo.',
+    question: 'Líbí se vám Vocably?',
+    questionSub: 'Vaše hodnocení pomáhá ostatním tuto aplikaci najít.',
     rateButton: 'Ohodnoťte Vocably v {{storeName}}',
-    later: 'Zeptat se později',
-    feedbackBefore:
-      'Pokud vám něco chybí nebo se vám něco nelíbí, můžete mi vždy',
-    feedbackLink: 'dát vědět',
-    feedbackAfter: '. Každou zpětnou vazbu beru vážně.',
-    neverAgain: 'Tuto zprávu už nechci vidět',
+    feedbackPrompt: 'Máte nápad nebo vám něco chybí? Čtu každou zprávu.',
+    feedbackButton: 'Podělit se o názor',
+    later: 'Později',
+    neverAgain: 'Už se neptat',
   },
   cardDefinition: {
     relatedWords: 'Související:',

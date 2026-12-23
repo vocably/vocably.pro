@@ -707,15 +707,13 @@ const translations: BaseTranslations = {
     continue: '继续学习',
   },
   requestFeedback: {
-    question:
-      '人们通过评分发现像 Vocably 这样的应用。你的评分可能会帮助别人选择这个应用。',
-    questionSub: '只需不到一分钟，对我来说意义重大。',
+    question: '喜欢 Vocably 吗？',
+    questionSub: '你的评分能帮助更多人发现它。',
     rateButton: '到 {{storeName}} 为 Vocably 评分',
-    later: '稍后再提醒我',
-    feedbackBefore: '如果你觉得缺少什么或有不喜欢的地方，随时可以',
-    feedbackLink: '告诉我',
-    feedbackAfter: '。我会认真看待每一条反馈。',
-    neverAgain: '我不想再看到这条消息',
+    feedbackPrompt: '有想法，或觉得缺少什么？每条消息我都会看。',
+    feedbackButton: '分享你的反馈',
+    later: '稍后',
+    neverAgain: '不再询问',
   },
   cardDefinition: {
     relatedWords: '相关：',

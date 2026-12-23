@@ -763,16 +763,14 @@ const translations: BaseTranslations = {
     continue: 'Continuar aprendendo',
   },
   requestFeedback: {
-    question:
-      'As pessoas descobrem apps como o Vocably graças às avaliações. A sua avaliação pode ajudar alguém a escolher este app.',
-    questionSub: 'Leva menos de um minuto e significaria muito para mim.',
+    question: 'Está gostando do Vocably?',
+    questionSub: 'Sua avaliação ajuda outras pessoas a encontrá-lo.',
     rateButton: 'Avaliar o Vocably na {{storeName}}',
-    later: 'Peça-me mais tarde',
-    feedbackBefore:
-      'Se está faltando algo ou se você não gostou de algo, sempre pode',
-    feedbackLink: 'me avisar',
-    feedbackAfter: '. Levo cada feedback a sério.',
-    neverAgain: 'Não quero ver esta mensagem novamente',
+    feedbackPrompt:
+      'Tem uma ideia ou sente falta de algo? Leio todas as mensagens.',
+    feedbackButton: 'Enviar feedback',
+    later: 'Mais tarde',
+    neverAgain: 'Não perguntar mais',
   },
   cardDefinition: {
     relatedWords: 'Relacionadas:',

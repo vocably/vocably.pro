@@ -750,17 +750,14 @@ const translations: BaseTranslations = {
     continue: 'Tiếp tục học',
   },
   requestFeedback: {
-    question:
-      'Mọi người tìm thấy những ứng dụng như Vocably nhờ các đánh giá. Đánh giá của bạn có thể giúp ai đó chọn ứng dụng này.',
-    questionSub:
-      'Việc này mất chưa đầy một phút và sẽ có ý nghĩa rất lớn với tôi.',
+    question: 'Bạn thích Vocably chứ?',
+    questionSub: 'Đánh giá của bạn giúp người khác tìm thấy ứng dụng.',
     rateButton: 'Đánh giá Vocably trên {{storeName}}',
-    later: 'Hỏi tôi sau',
-    feedbackBefore:
-      'Nếu bạn thấy thiếu hoặc không thích điều gì, bạn luôn có thể',
-    feedbackLink: 'cho tôi biết',
-    feedbackAfter: '. Tôi xem trọng mọi phản hồi.',
-    neverAgain: 'Tôi không muốn thấy thông báo này nữa',
+    feedbackPrompt:
+      'Bạn có ý tưởng hay thấy thiếu điều gì? Tôi đọc mọi tin nhắn.',
+    feedbackButton: 'Gửi phản hồi',
+    later: 'Để sau',
+    neverAgain: 'Không hỏi lại',
   },
   cardDefinition: {
     relatedWords: 'Liên quan:',

@@ -3,9 +3,10 @@ import { RateInteractionPayload } from '@vocably/model';
 import React, { FC } from 'react';
 import { StyleProp, View, ViewStyle } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { Button, Text, useTheme } from 'react-native-paper';
-import { Divider } from '../ui/Divider';
+import { Button, Text } from 'react-native-paper';
 import { mobileStoreName } from '../mobilePlatform';
+import { primaryShadow, useAppTheme } from '../ThemeProvider';
+import { Divider } from '../ui/Divider';
 
 export type Props = {
   style?: StyleProp<ViewStyle>;
@@ -16,65 +17,58 @@ export const RequestFeedbackForm: FC<Props> = ({
   style,
   onAction = () => {},
 }) => {
-  const theme = useTheme();
+  const theme = useAppTheme();
   const navigation = useNavigation();
   const { t } = useTranslation();
   return (
-    <View
-      style={[
-        {
-          flex: 0,
-          alignItems: 'center',
-          justifyContent: 'center',
-          gap: 16,
-        },
-        style,
-      ]}
-    >
-      <Divider style={{ width: '100%' }} />
-      <View>
-        <Text style={{ textAlign: 'center', fontWeight: 'bold' }}>
-          {t('requestFeedback.question', { storeName: mobileStoreName })}
-        </Text>
-      </View>
-      <View>
-        <Text style={{ textAlign: 'center' }}>
-          {t('requestFeedback.questionSub', { storeName: mobileStoreName })}
-        </Text>
-      </View>
-      <View style={{ alignSelf: 'stretch' }}>
-        <Button
-          testID="request-feedback-rate"
-          mode={'contained'}
-          onPress={() => onAction('review')}
+    <View style={[{ gap: 20 }, style]}>
+      <Divider />
+      <View style={{ gap: 4 }}>
+        <Text
+          variant="titleMedium"
+          style={{ textAlign: 'center', fontWeight: 'bold' }}
         >
-          {t('requestFeedback.rateButton', { storeName: mobileStoreName })}
+          {t('requestFeedback.question')}
+        </Text>
+        <Text style={{ textAlign: 'center' }}>
+          {t('requestFeedback.questionSub')}
+        </Text>
+      </View>
+      <Button
+        testID="request-feedback-rate"
+        mode="contained"
+        style={{ boxShadow: primaryShadow(theme) }}
+        onPress={() => onAction('review')}
+      >
+        {t('requestFeedback.rateButton', { storeName: mobileStoreName })}
+      </Button>
+      <View style={{ gap: 8 }}>
+        <Text style={{ textAlign: 'center' }}>
+          {t('requestFeedback.feedbackPrompt')}
+        </Text>
+        <Button
+          testID="request-feedback-feedback-link"
+          mode="outlined"
+          onPress={() => navigation.navigate('Feedback')}
+        >
+          {t('requestFeedback.feedbackButton')}
         </Button>
       </View>
-      <View>
+      <View
+        style={{
+          flexDirection: 'row',
+          flexWrap: 'wrap',
+          justifyContent: 'center',
+        }}
+      >
         <Button
           testID="request-feedback-later"
-          mode={'text'}
+          mode="text"
           textColor={theme.colors.onSurface}
           onPress={() => onAction('later')}
         >
           {t('requestFeedback.later')}
         </Button>
-      </View>
-      <View>
-        <Text style={{ textAlign: 'center' }}>
-          {t('requestFeedback.feedbackBefore')}{' '}
-          <Text
-            testID="request-feedback-feedback-link"
-            style={{ color: theme.colors.primary }}
-            onPress={() => navigation.navigate('Feedback')}
-          >
-            {t('requestFeedback.feedbackLink')}
-          </Text>
-          {t('requestFeedback.feedbackAfter')}
-        </Text>
-      </View>
-      <View>
         <Button
           testID="request-feedback-never"
           mode="text"

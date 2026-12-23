@@ -760,16 +760,14 @@ const translations: BaseTranslations = {
     continue: 'Öğrenmeye devam et',
   },
   requestFeedback: {
-    question:
-      'İnsanlar Vocably gibi uygulamaları değerlendirmeler sayesinde keşfeder. Senin değerlendirmen de birinin bu uygulamayı seçmesine yardımcı olabilir.',
-    questionSub: 'Bir dakikadan az sürer ve benim için çok şey ifade eder.',
+    question: "Vocably'yi beğeniyor musun?",
+    questionSub: 'Değerlendirmen başkalarının onu bulmasına yardımcı olur.',
     rateButton: "Vocably'yi {{storeName}}'da değerlendir",
-    later: 'Daha sonra sor',
-    feedbackBefore:
-      'Bir şey eksikse veya beğenmediğin bir şey varsa, her zaman',
-    feedbackLink: 'bana bildirebilirsin',
-    feedbackAfter: '. Her geri bildirimi ciddiye alıyorum.',
-    neverAgain: 'Bu mesajı bir daha görmek istemiyorum',
+    feedbackPrompt:
+      'Bir fikrin mi var, eksik bir şey mi gördün? Her mesajı okuyorum.',
+    feedbackButton: 'Geri bildirim gönder',
+    later: 'Daha sonra',
+    neverAgain: 'Bir daha sorma',
   },
   cardDefinition: {
     relatedWords: 'İlgili:',

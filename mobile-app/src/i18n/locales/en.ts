@@ -763,17 +763,13 @@ const translations = {
     continue: 'Keep learning',
   },
   requestFeedback: {
-    question:
-      'People discover apps like Vocably through ratings. Your rating could help someone choose this app.',
-    questionSub:
-      "It'll take less than a minute, and it would mean a lot to me.",
+    question: 'Enjoying Vocably?',
+    questionSub: 'Your rating helps others find it.',
     rateButton: 'Rate Vocably on {{storeName}}',
-    later: 'Ask me later',
-    feedbackBefore:
-      "If you are missing or don't like something, you can always",
-    feedbackLink: 'let me know',
-    feedbackAfter: '. I take every feedback seriously.',
-    neverAgain: "I don't want to see this message again",
+    feedbackPrompt: 'Got an idea, or missing something? I read every message.',
+    feedbackButton: 'Share your feedback',
+    later: 'Later',
+    neverAgain: "Don't ask again",
   },
   cardDefinition: {
     relatedWords: 'Related:',
