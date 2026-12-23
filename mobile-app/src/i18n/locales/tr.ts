@@ -288,6 +288,18 @@ const translations: BaseTranslations = {
     addOrRemoveTags: 'Kart etiketlerini (klasörler) ekle veya kaldır',
     resetStudyProgress: 'Çalışma ilerlemesini sıfırla',
     rawCardData: 'Ham kart verisi',
+    reviewSchedule: {
+      nextReview: 'Sonraki tekrar',
+      today: 'bugün',
+      showIn: 'Şu kadar sonra göster',
+      days: 'gün',
+      prompt: {
+        title: 'Bu kart {{count}} gün sonra gösterilsin mi?',
+        message: 'Sonraki tekrar: {{date}}\nBu işlem geri alınamaz.',
+        confirm: 'Ertele',
+      },
+      unableToReschedule: 'Kart ertelenemedi. Lütfen tekrar dene.',
+    },
   },
   editDeck: {
     studySettings: 'Çalışma ayarları',

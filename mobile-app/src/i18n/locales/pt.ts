@@ -291,6 +291,19 @@ const translations: BaseTranslations = {
     addOrRemoveTags: 'Adicionar ou remover tags do cartão (pastas)',
     resetStudyProgress: 'Redefinir progresso de estudo',
     rawCardData: 'Dados brutos do cartão',
+    reviewSchedule: {
+      nextReview: 'Próxima revisão',
+      today: 'hoje',
+      showIn: 'Mostrar em',
+      days: 'dias',
+      prompt: {
+        title: 'Mostrar este cartão em {{count}} dias?',
+        message: 'Próxima revisão: {{date}}\nEsta ação não pode ser desfeita.',
+        confirm: 'Reagendar',
+      },
+      unableToReschedule:
+        'Não foi possível reagendar o cartão. Tente novamente.',
+    },
   },
   editDeck: {
     studySettings: 'Configurações de estudo',

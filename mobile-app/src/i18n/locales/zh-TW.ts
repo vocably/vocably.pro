@@ -265,6 +265,18 @@ const translations: BaseTranslations = {
     addOrRemoveTags: '新增或移除卡片標籤（資料夾）',
     resetStudyProgress: '重設學習進度',
     rawCardData: '卡片原始資料',
+    reviewSchedule: {
+      nextReview: '下次複習',
+      today: '今天',
+      showIn: '多久後顯示',
+      days: '天',
+      prompt: {
+        title: '要在 {{count}} 天後顯示這張卡片嗎？',
+        message: '下次複習：{{date}}\n此操作無法復原。',
+        confirm: '重新安排',
+      },
+      unableToReschedule: '無法重新安排卡片，請再試一次。',
+    },
   },
   editDeck: {
     studySettings: '學習設定',

@@ -304,6 +304,18 @@ const translations: BaseTranslations = {
     addOrRemoveTags: 'Додати або видалити теги (папки)',
     resetStudyProgress: 'Скинути прогрес навчання',
     rawCardData: 'Сирі дані картки',
+    reviewSchedule: {
+      nextReview: 'Наступне повторення',
+      today: 'сьогодні',
+      showIn: 'Показати через',
+      days: 'днів',
+      prompt: {
+        title: 'Показати цю картку через {{count}} днів?',
+        message: 'Наступне повторення: {{date}}\nЦю дію неможливо скасувати.',
+        confirm: 'Перенести',
+      },
+      unableToReschedule: 'Не вдалося перенести картку. Спробуйте ще раз.',
+    },
   },
   editDeck: {
     studySettings: 'Налаштування навчання',

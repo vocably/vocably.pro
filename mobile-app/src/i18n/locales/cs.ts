@@ -306,6 +306,19 @@ const translations: BaseTranslations = {
     addOrRemoveTags: 'Přidat nebo odebrat štítky kartičky (složky)',
     resetStudyProgress: 'Obnovit pokrok v učení',
     rawCardData: 'Nezpracovaná data kartičky',
+    reviewSchedule: {
+      nextReview: 'Další opakování',
+      today: 'dnes',
+      showIn: 'Zobrazit za',
+      days: 'dní',
+      prompt: {
+        title: 'Zobrazit tuto kartičku za {{count}} dní?',
+        message: 'Další opakování: {{date}}\nTuto operaci nelze vrátit zpět.',
+        confirm: 'Přeplánovat',
+      },
+      unableToReschedule:
+        'Kartičku se nepodařilo přeplánovat. Zkuste to prosím znovu.',
+    },
   },
   editDeck: {
     studySettings: 'Nastavení učení',

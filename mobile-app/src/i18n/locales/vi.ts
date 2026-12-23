@@ -283,6 +283,20 @@ const translations: BaseTranslations = {
     addOrRemoveTags: 'Thêm hoặc xóa tag của thẻ (thư mục)',
     resetStudyProgress: 'Đặt lại tiến trình học',
     rawCardData: 'Dữ liệu thô của thẻ',
+    reviewSchedule: {
+      nextReview: 'Lần ôn tập tiếp theo',
+      today: 'hôm nay',
+      showIn: 'Hiển thị sau',
+      days: 'ngày',
+      prompt: {
+        title: 'Hiển thị thẻ này sau {{count}} ngày?',
+        message:
+          'Lần ôn tập tiếp theo: {{date}}\nThao tác này không thể hoàn tác.',
+        confirm: 'Đổi lịch',
+      },
+      unableToReschedule:
+        'Không thể đổi lịch ôn tập của thẻ. Vui lòng thử lại.',
+    },
   },
   editDeck: {
     studySettings: 'Cài đặt học tập',

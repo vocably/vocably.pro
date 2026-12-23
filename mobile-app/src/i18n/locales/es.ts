@@ -292,6 +292,19 @@ const translations: BaseTranslations = {
     addOrRemoveTags: 'Añadir o quitar etiquetas de la tarjeta (carpetas)',
     resetStudyProgress: 'Reiniciar progreso de estudio',
     rawCardData: 'Datos en bruto de la tarjeta',
+    reviewSchedule: {
+      nextReview: 'Próximo repaso',
+      today: 'hoy',
+      showIn: 'Mostrar en',
+      days: 'días',
+      prompt: {
+        title: '¿Mostrar esta tarjeta en {{count}} días?',
+        message: 'Próximo repaso: {{date}}\nEsta acción no se puede deshacer.',
+        confirm: 'Reprogramar',
+      },
+      unableToReschedule:
+        'No se pudo reprogramar la tarjeta. Inténtalo de nuevo.',
+    },
   },
   editDeck: {
     studySettings: 'Ajustes de estudio',

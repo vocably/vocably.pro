@@ -304,6 +304,18 @@ const translations: BaseTranslations = {
     addOrRemoveTags: 'Dodaj lub usuń tagi fiszki (foldery)',
     resetStudyProgress: 'Resetuj postęp nauki',
     rawCardData: 'Surowe dane fiszki',
+    reviewSchedule: {
+      nextReview: 'Następna powtórka',
+      today: 'dzisiaj',
+      showIn: 'Pokaż za',
+      days: 'dni',
+      prompt: {
+        title: 'Pokazać tę fiszkę za {{count}} dni?',
+        message: 'Następna powtórka: {{date}}\nTej operacji nie można cofnąć.',
+        confirm: 'Przełóż',
+      },
+      unableToReschedule: 'Nie udało się przełożyć fiszki. Spróbuj ponownie.',
+    },
   },
   editDeck: {
     studySettings: 'Ustawienia nauki',

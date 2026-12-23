@@ -2,7 +2,6 @@ import { SHOW_SRS_STATS } from '@env';
 import { NavigationProp, Route } from '@react-navigation/native';
 import { CardItem, TagItem } from '@vocably/model';
 import { createSrsItem } from '@vocably/srs';
-import { isNew } from '@vocably/srs/dist/esm/isNew';
 import React, {
   FC,
   useCallback,
@@ -19,6 +18,8 @@ import { CardForm } from './CardForm';
 import { RelatedWordsInputRef } from './RelatedWordsInput';
 import { useLanguageDeck } from './languageDeck/useLanguageDeck';
 import { Loader } from './loaders/Loader';
+import { formatReviewDate, rescheduleItem } from './reviewSchedule';
+import { ReviewScheduleCard } from './ReviewScheduleCard';
 import { TagsSelector } from './TagsSelector';
 import { CustomScrollView } from './ui/CustomScrollView';
 import { CustomSurface } from './ui/CustomSurface';
@@ -45,9 +46,9 @@ export const EditCardScreen: FC<Props> = ({ route, navigation }) => {
   const [savingTags, setSavingTags] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
   const [isResettingStudyProgress, setResettingStudyProgress] = useState(false);
-  const [hasReset, setHasReset] = useState(false);
+  const [reschedulingDays, setReschedulingDays] = useState<number | null>(null);
   const theme = useTheme();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const relatedWordsRef = useRef<RelatedWordsInputRef>(null);
 
   useEffect(() => {
@@ -163,7 +164,6 @@ export const EditCardScreen: FC<Props> = ({ route, navigation }) => {
             setResettingStudyProgress(false);
 
             if (updateResult.success === false) {
-              setIsDeleting(false);
               Alert.alert(t('editCard.unableToReset'));
               return;
             }
@@ -172,7 +172,6 @@ export const EditCardScreen: FC<Props> = ({ route, navigation }) => {
               ...cardData,
               ...srsItemValues,
             }));
-            setHasReset(true);
           },
         },
         { text: t('common.cancel'), onPress: () => {} },
@@ -181,9 +180,48 @@ export const EditCardScreen: FC<Props> = ({ route, navigation }) => {
     );
   };
 
+  const reschedule = (days: number) => {
+    const { dueDate } = rescheduleItem(cardData, days);
+
+    Alert.alert(
+      t('editCard.reviewSchedule.prompt.title', { count: days }),
+      t('editCard.reviewSchedule.prompt.message', {
+        date: formatReviewDate(dueDate, i18n.language),
+      }),
+      [
+        {
+          text: t('editCard.reviewSchedule.prompt.confirm'),
+          onPress: async () => {
+            setReschedulingDays(days);
+            const srsItemValues = rescheduleItem(cardData, days);
+            const updateResult = await deck.update(card.id, srsItemValues);
+            setReschedulingDays(null);
+
+            if (updateResult.success === false) {
+              Alert.alert(t('editCard.reviewSchedule.unableToReschedule'));
+              return;
+            }
+
+            setCardData((cardData) => ({ ...cardData, ...srsItemValues }));
+          },
+        },
+        { text: t('common.cancel'), style: 'cancel' },
+      ],
+      { cancelable: true }
+    );
+  };
+
   return (
     <CustomScrollView automaticallyAdjustKeyboardInsets={true}>
       <View style={{ gap: 16 }}>
+        <ReviewScheduleCard
+          item={cardData}
+          reschedulingDays={reschedulingDays}
+          isResetting={isResettingStudyProgress}
+          onReschedule={reschedule}
+          onReset={resetStudyProgress}
+        />
+
         <View
           style={{
             alignItems: 'flex-start',
@@ -250,17 +288,6 @@ export const EditCardScreen: FC<Props> = ({ route, navigation }) => {
           >
             {t('common.delete')}
           </Button>
-          {
-            <Button
-              testID="edit-card-reset-progress"
-              style={{ marginLeft: 'auto' }}
-              disabled={isNew(card) || hasReset || isResettingStudyProgress}
-              loading={isResettingStudyProgress}
-              onPress={resetStudyProgress}
-            >
-              {t('editCard.resetStudyProgress')}
-            </Button>
-          }
         </View>
         {SHOW_SRS_STATS === 'true' && (
           <CustomSurface

@@ -305,6 +305,20 @@ const translations: BaseTranslations = {
     addOrRemoveTags: 'Pridať alebo odobrať štítky kartičky (priečinky)',
     resetStudyProgress: 'Obnoviť pokrok v učení',
     rawCardData: 'Nespracované údaje kartičky',
+    reviewSchedule: {
+      nextReview: 'Ďalšie opakovanie',
+      today: 'dnes',
+      showIn: 'Zobraziť o',
+      days: 'dní',
+      prompt: {
+        title: 'Zobraziť túto kartičku o {{count}} dní?',
+        message:
+          'Ďalšie opakovanie: {{date}}\nTúto operáciu nie je možné vrátiť späť.',
+        confirm: 'Preplánovať',
+      },
+      unableToReschedule:
+        'Kartičku sa nepodarilo preplánovať. Skúste to znova.',
+    },
   },
   editDeck: {
     studySettings: 'Nastavenia učenia',

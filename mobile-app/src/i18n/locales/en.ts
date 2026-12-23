@@ -289,6 +289,19 @@ const translations = {
     addOrRemoveTags: 'Add or remove card tags (folders)',
     resetStudyProgress: 'Reset study progress',
     rawCardData: 'Raw card data',
+    reviewSchedule: {
+      nextReview: 'Next review',
+      today: 'today',
+      showIn: 'Show in',
+      // The day options (10, 30, 60, 90) all take the same plural form
+      days: 'days',
+      prompt: {
+        title: 'Show this card in {{count}} days?',
+        message: 'Next review: {{date}}\nThis operation cannot be undone.',
+        confirm: 'Reschedule',
+      },
+      unableToReschedule: 'Unable to reschedule the card. Please try again.',
+    },
   },
   editDeck: {
     studySettings: 'Study settings',
