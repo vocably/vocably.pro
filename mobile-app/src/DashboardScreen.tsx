@@ -626,6 +626,10 @@ export const DashboardScreen: FC<Props> = ({ navigation }) => {
             sections={sections}
             data={cards}
             useSectionList={isSectionList}
+            // By default the hidden row keeps the height measured on the first
+            // layout, so its buttons stick out when the card gets smaller.
+            // This sizes it to 100% of the row instead.
+            disableHiddenLayoutCalculation={true}
             ItemSeparatorComponent={Separator}
             keyExtractor={keyExtractor}
             stickySectionHeadersEnabled={true}
