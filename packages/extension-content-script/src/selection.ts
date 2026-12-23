@@ -122,7 +122,9 @@ const getShadowSelection = (selection: Selection): TextSelection | null => {
     rangeCount: 1,
     anchorNode: range.startContainer,
     getRangeAt: () => range,
-    toString: () => range.toString(),
+    // Unlike the text of the range, the text of the selection keeps the line
+    // breaks between blocks. It's empty in the browsers that don't support it.
+    toString: () => selection.toString() || range.toString(),
   };
 };
 
