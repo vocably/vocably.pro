@@ -1,6 +1,7 @@
 import { MAX_SYMBOLS_TO_BE_TRANSLATED } from '@vocably/model';
 import { getSelection } from '../selection';
 import { setWordSelectionStyles, wordSelectionStyles } from '../styles';
+import { LimitPosition } from './limitMessage';
 import { getWordsBetween, joinWords } from './wordAtPoint';
 
 /**
@@ -33,9 +34,10 @@ const selectWithinLimit = (range: Range): boolean => {
 
 /**
  * Selects the words from one to another. When the text is too long to be
- * translated, the selection stops at the last word that fits.
+ * translated, the selection stops at the last word that fits, and the position
+ * of the character it stopped at is returned.
  */
-export const selectWords = (from: Range, to: Range) => {
+export const selectWords = (from: Range, to: Range): LimitPosition | null => {
   const words = getWordsBetween(from, to, MAX_SYMBOLS_TO_BE_TRANSLATED);
   let fitting = from;
   let low = 0;
@@ -55,6 +57,25 @@ export const selectWords = (from: Range, to: Range) => {
   }
 
   selectRange(fitting);
+
+  if (high === words.length - 1) {
+    return null;
+  }
+
+  const isForward = from.compareBoundaryPoints(Range.START_TO_START, to) < 0;
+  const lastCharacter = document.createRange();
+  if (isForward) {
+    lastCharacter.setStart(fitting.endContainer, fitting.endOffset - 1);
+    lastCharacter.setEnd(fitting.endContainer, fitting.endOffset);
+  } else {
+    lastCharacter.setStart(fitting.startContainer, fitting.startOffset);
+    lastCharacter.setEnd(fitting.startContainer, fitting.startOffset + 1);
+  }
+
+  return {
+    rect: lastCharacter.getBoundingClientRect(),
+    isAbove: !isForward,
+  };
 };
 
 /**

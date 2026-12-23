@@ -7,11 +7,18 @@ import {
   selectWords,
 } from './wordSelection/highlight';
 import {
+  hideLimitMessage,
+  scheduleHideLimitMessage,
+  showLimitMessage,
+} from './wordSelection/limitMessage';
+import {
   getWordAtPoint,
   isSameRange,
   joinWords,
   Point,
 } from './wordSelection/wordAtPoint';
+
+const limitMessageDelay = 1000;
 
 type WordSelectionOptions = {
   onStart: () => void;
@@ -128,7 +135,13 @@ export const initWordSelection = ({
     }
 
     reachedWord = word;
-    selectWords(draggedWord, word);
+    const limitPosition = selectWords(draggedWord, word);
+    if (limitPosition) {
+      // The settings aren't available when the extension is disconnected.
+      showLimitMessage(limitPosition).catch(() => {});
+    } else {
+      hideLimitMessage();
+    }
   };
 
   const stopEvent = (event: Event) => {
@@ -137,6 +150,8 @@ export const initWordSelection = ({
   };
 
   const finishDrag = () => {
+    // Leaves some time to read the message after a quick drag.
+    scheduleHideLimitMessage(limitMessageDelay);
     draggedWord = null;
     reachedWord = null;
     hoveredWord = null;
