@@ -779,8 +779,8 @@ const translations: BaseTranslations = {
     continue: 'Продовжити навчання',
   },
   requestFeedback: {
-    question: 'Подобається Вокеблі?',
-    questionSub: 'Ваша оцінка допоможе іншим знайти застосунок.',
+    question:
+      'Я роблю Вокеблі самотужки, і кожна оцінка допомагає мені розвивати цей проєкт далі.',
     rateButton: 'Оцінити Вокеблі у {{storeName}}',
     feedbackPrompt: 'Маєте ідею чи чогось бракує? Я читаю кожне повідомлення.',
     feedbackButton: 'Поділитися думкою',

@@ -760,8 +760,8 @@ const translations: BaseTranslations = {
     continue: 'Öğrenmeye devam et',
   },
   requestFeedback: {
-    question: "Vocably'yi beğeniyor musun?",
-    questionSub: 'Değerlendirmen başkalarının onu bulmasına yardımcı olur.',
+    question:
+      "Vocably'yi tek başıma geliştiriyorum ve her değerlendirme bu projeyi daha ileriye taşımama yardımcı oluyor.",
     rateButton: "Vocably'yi {{storeName}}'da değerlendir",
     feedbackPrompt:
       'Bir fikrin mi var, eksik bir şey mi gördün? Her mesajı okuyorum.',

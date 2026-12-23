@@ -750,8 +750,8 @@ const translations: BaseTranslations = {
     continue: 'Tiếp tục học',
   },
   requestFeedback: {
-    question: 'Bạn thích Vocably chứ?',
-    questionSub: 'Đánh giá của bạn giúp người khác tìm thấy ứng dụng.',
+    question:
+      'Tôi tự mình phát triển Vocably, và mỗi đánh giá đều giúp tôi đưa dự án này tiến xa hơn.',
     rateButton: 'Đánh giá Vocably trên {{storeName}}',
     feedbackPrompt:
       'Bạn có ý tưởng hay thấy thiếu điều gì? Tôi đọc mọi tin nhắn.',

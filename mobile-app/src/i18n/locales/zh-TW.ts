@@ -714,8 +714,8 @@ const translations: BaseTranslations = {
     continue: '繼續學習',
   },
   requestFeedback: {
-    question: '喜歡 Vocably 嗎？',
-    questionSub: '你的評分能幫助更多人發現它。',
+    question:
+      'Vocably 由我一個人開發，每一則評分都能幫助我把這個專案做得更好。',
     rateButton: '到 {{storeName}} 為 Vocably 評分',
     feedbackPrompt: '有想法，或覺得缺少什麼？每則訊息我都會看。',
     feedbackButton: '分享你的意見',

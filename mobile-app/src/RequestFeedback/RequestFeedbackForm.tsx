@@ -23,17 +23,9 @@ export const RequestFeedbackForm: FC<Props> = ({
   return (
     <View style={[{ gap: 20 }, style]}>
       <Divider />
-      <View style={{ gap: 4 }}>
-        <Text
-          variant="titleMedium"
-          style={{ textAlign: 'center', fontWeight: 'bold' }}
-        >
-          {t('requestFeedback.question')}
-        </Text>
-        <Text style={{ textAlign: 'center' }}>
-          {t('requestFeedback.questionSub')}
-        </Text>
-      </View>
+      <Text style={{ textAlign: 'center', fontWeight: 'bold' }}>
+        {t('requestFeedback.question')}
+      </Text>
       <Button
         testID="request-feedback-rate"
         mode="contained"

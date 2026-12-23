@@ -763,8 +763,8 @@ const translations = {
     continue: 'Keep learning',
   },
   requestFeedback: {
-    question: 'Enjoying Vocably?',
-    questionSub: 'Your rating helps others find it.',
+    question:
+      'I build Vocably on my own, and every rating helps me take it further.',
     rateButton: 'Rate Vocably on {{storeName}}',
     feedbackPrompt: 'Got an idea, or missing something? I read every message.',
     feedbackButton: 'Share your feedback',

@@ -785,8 +785,8 @@ const translations: BaseTranslations = {
     continue: 'Učiť sa ďalej',
   },
   requestFeedback: {
-    question: 'Páči sa vám Vocably?',
-    questionSub: 'Vaše hodnotenie pomáha ostatným nájsť túto aplikáciu.',
+    question:
+      'Vocably je projekt jedného človeka a každé hodnotenie mi pomáha ďalej ho rozvíjať.',
     rateButton: 'Ohodnoťte Vocably v {{storeName}}',
     feedbackPrompt: 'Máte nápad alebo vám niečo chýba? Čítam každú správu.',
     feedbackButton: 'Podeliť sa o názor',
