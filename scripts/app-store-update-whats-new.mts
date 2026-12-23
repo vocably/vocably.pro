@@ -29,40 +29,64 @@ dotenv.config({ path: `${scriptsDir}/.env`, quiet: true });
 // version.
 const whatsNew: Record<string, string> = {
   en: [
-    'Every card now comes with related words. They help you understand the meaning better and remember the card for longer.',
+    '- Every card now comes with related words. They help you understand the meaning better and remember the card for longer.',
+    "- You can now adjust a card's progress manually. Open the card for editing and choose to see it again in 10, 30, 60 or 90 days.",
+    '- You can now learn Latin with Vocably.',
   ].join('\n'),
   ru: [
-    'Теперь у каждой карточки есть связанные слова. Они помогают лучше понять значение и надолго запомнить карточку.',
+    '- Теперь у каждой карточки есть связанные слова. Они помогают лучше понять значение и надолго запомнить карточку.',
+    '- Прогресс карточки теперь можно менять вручную. Откройте карточку для редактирования и выберите, через сколько дней показать её снова: 10, 30, 60 или 90.',
+    '- С Vocably теперь можно учить латинский язык.',
   ].join('\n'),
   uk: [
-    'Тепер кожна картка має пов’язані слова. Вони допомагають краще зрозуміти значення й надовго запам’ятати картку.',
+    '- Тепер кожна картка має пов’язані слова. Вони допомагають краще зрозуміти значення й надовго запам’ятати картку.',
+    '- Прогрес картки тепер можна змінювати вручну. Відкрийте картку для редагування й виберіть, через скільки днів показати її знову: 10, 30, 60 чи 90.',
+    '- З Vocably тепер можна вчити латинську мову.',
   ].join('\n'),
   es: [
-    'Ahora cada tarjeta incluye palabras relacionadas. Te ayudan a entender mejor el significado y a recordar la tarjeta por más tiempo.',
+    '- Ahora cada tarjeta incluye palabras relacionadas. Te ayudan a entender mejor el significado y a recordar la tarjeta por más tiempo.',
+    '- Ahora puedes ajustar manualmente el progreso de una tarjeta. Abre la tarjeta para editarla y elige si quieres volver a verla en 10, 30, 60 o 90 días.',
+    '- Ahora puedes aprender latín con Vocably.',
   ].join('\n'),
   pt: [
-    'Agora cada flashcard vem com palavras relacionadas. Elas ajudam você a entender melhor o significado e a lembrar do flashcard por mais tempo.',
+    '- Agora cada flashcard vem com palavras relacionadas. Elas ajudam você a entender melhor o significado e a lembrar do flashcard por mais tempo.',
+    '- Agora você pode ajustar manualmente o progresso de um flashcard. Abra o flashcard para edição e escolha se quer vê-lo de novo em 10, 30, 60 ou 90 dias.',
+    '- Agora você pode aprender latim com o Vocably.',
   ].join('\n'),
   tr: [
-    'Artık her kartta ilgili kelimeler var. Anlamı daha iyi kavramanıza ve kartı daha uzun süre hatırlamanıza yardımcı olurlar.',
+    '- Artık her kartta ilgili kelimeler var. Anlamı daha iyi kavramanıza ve kartı daha uzun süre hatırlamanıza yardımcı olurlar.',
+    '- Artık bir kartın ilerlemesini elle ayarlayabilirsiniz. Kartı düzenlemek için açın ve 10, 30, 60 veya 90 gün sonra yeniden gösterilmesini seçin.',
+    '- Artık Vocably ile Latince öğrenebilirsiniz.',
   ].join('\n'),
   vi: [
-    'Giờ đây mỗi thẻ đều có các từ liên quan. Chúng giúp bạn hiểu nghĩa rõ hơn và ghi nhớ thẻ lâu hơn.',
+    '- Giờ đây mỗi thẻ đều có các từ liên quan. Chúng giúp bạn hiểu nghĩa rõ hơn và ghi nhớ thẻ lâu hơn.',
+    '- Giờ đây bạn có thể tự điều chỉnh tiến trình học của từng thẻ. Mở thẻ để chỉnh sửa và chọn xem lại thẻ sau 10, 30, 60 hoặc 90 ngày.',
+    '- Giờ đây bạn có thể học tiếng Latinh với Vocably.',
   ].join('\n'),
   zh: [
-    '现在每张单词卡都附有相关词语，帮助你更好地理解词义，把单词卡记得更牢。',
+    '- 现在每张单词卡都附有相关词语，帮助你更好地理解词义，把单词卡记得更牢。',
+    '- 现在可以手动调整单词卡的学习进度。打开单词卡的编辑页面，选择在 10、30、60 或 90 天后再次显示。',
+    '- 现在可以用 Vocably 学习拉丁语。',
   ].join('\n'),
   'zh-TW': [
-    '現在每張單字卡都附有相關字詞，幫助你更深入理解字義，把單字卡記得更牢。',
+    '- 現在每張單字卡都附有相關字詞，幫助你更深入理解字義，把單字卡記得更牢。',
+    '- 現在可以手動調整單字卡的學習進度。開啟單字卡的編輯畫面，選擇在 10、30、60 或 90 天後再次顯示。',
+    '- 現在可以用 Vocably 學習拉丁文。',
   ].join('\n'),
   pl: [
-    'Każda fiszka ma teraz powiązane słowa. Pomagają lepiej zrozumieć znaczenie i na dłużej zapamiętać fiszkę.',
+    '- Każda fiszka ma teraz powiązane słowa. Pomagają lepiej zrozumieć znaczenie i na dłużej zapamiętać fiszkę.',
+    '- Postęp nauki fiszki można teraz zmieniać ręcznie. Otwórz fiszkę do edycji i wybierz, za ile dni ma pojawić się ponownie: 10, 30, 60 lub 90.',
+    '- Z Vocably możesz teraz uczyć się łaciny.',
   ].join('\n'),
   sk: [
-    'Každá kartička teraz obsahuje súvisiace slová. Pomôžu vám lepšie pochopiť význam a dlhšie si kartičku zapamätať.',
+    '- Každá kartička teraz obsahuje súvisiace slová. Pomôžu vám lepšie pochopiť význam a dlhšie si kartičku zapamätať.',
+    '- Pokrok kartičky teraz môžete upraviť ručne. Otvorte kartičku na úpravu a vyberte, o koľko dní sa má znova zobraziť: 10, 30, 60 alebo 90.',
+    '- S Vocably sa teraz môžete učiť latinčinu.',
   ].join('\n'),
   cs: [
-    'Každá kartička nyní obsahuje související slova. Pomohou vám lépe pochopit význam a déle si kartičku zapamatovat.',
+    '- Každá kartička nyní obsahuje související slova. Pomohou vám lépe pochopit význam a déle si kartičku zapamatovat.',
+    '- Pokrok kartičky nyní můžete upravit ručně. Otevřete kartičku k úpravě a vyberte, za kolik dní se má znovu zobrazit: 10, 30, 60 nebo 90.',
+    '- S Vocably se nyní můžete učit latinu.',
   ].join('\n'),
 };
 
