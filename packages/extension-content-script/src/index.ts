@@ -304,6 +304,13 @@ export const registerContentScript = async (
   defineCustomElements();
   initYoutube(youTubeOptions);
   configureContentScript(contentScript);
+  // Has to be the first one to listen to the mouse events, so it's able to keep
+  // the events of its own clicks and drags from the listeners below.
+  initWordSelection({
+    onStart: destroyButton,
+    onSelect: () => showPopup({ isTouchscreen: false }),
+  });
+
   document.addEventListener('mouseup', onPageEvent(onMouseUp));
   document.addEventListener('mousedown', onPageEvent(onMouseDown));
   // The popup overlay stops mouse events from propagating past the body,
@@ -316,11 +323,6 @@ export const registerContentScript = async (
     'dblclick',
     showOnDbClick({ isTouchscreen: false })
   );
-
-  initWordSelection({
-    onStart: destroyButton,
-    onSelect: () => showPopup({ isTouchscreen: false }),
-  });
 
   // A web page that embeds the content script has no extension runtime.
   browserEnv?.runtime?.onMessage?.addListener((request) => {

@@ -14,6 +14,7 @@ import {
 } from './wordSelection/limitMessage';
 import {
   getWordAtPoint,
+  isInsidePopup,
   isSameRange,
   joinWords,
   Point,
@@ -52,9 +53,10 @@ export const initWordSelection = ({
   let draggedWord: Range | null = null;
   // The word the drag has reached.
   let reachedWord: Range | null = null;
+  let draggedRange: Range | null = null;
   let restoreSelection: (() => void) | null = null;
   // The selection made by a click or a drag stays after Alt is released.
-  let hasOwnSelection = false;
+  let ownSelection: Range | null = null;
   // The page shouldn't react to the mouse events of a click or a drag.
   let isGestureHandled = false;
   // Alt was used for something else, like a keyboard shortcut.
@@ -75,9 +77,25 @@ export const initWordSelection = ({
     }
   };
 
+  const saveCurrentSelection = (isPopupOpen: boolean): (() => void) => {
+    const range = ownSelection;
+
+    if (!range) {
+      return saveSelection();
+    }
+
+    // The word the popup was opened for stays selected while it's open.
+    return isPopupOpen
+      ? () => {
+          selectRange(range);
+          ownSelection = range;
+        }
+      : () => window.getSelection()?.removeAllRanges();
+  };
+
   const cancelHover = () => {
     hoveredWord = null;
-    setPointerCursor(false);
+    setPointerCursor(null);
 
     if (!restoreSelection) {
       return;
@@ -89,19 +107,16 @@ export const initWordSelection = ({
   };
 
   const hover = (point: Point) => {
-    if (
-      isDisconnected ||
-      isSuspended ||
-      isTranslating ||
-      // The overlay of a new popup doesn't cover the page right away.
-      document.querySelector('vocably-overlay')
-    ) {
+    if (isDisconnected || isSuspended || isTranslating) {
       return;
     }
 
     const word = getWordAtPoint(point);
+    const popup = [...document.querySelectorAll('vocably-popup')].pop();
 
-    if (!word) {
+    // Only the text of the last popup is available while it's open. Its overlay
+    // doesn't cover everything else right away, so it has to be checked.
+    if (!word || (popup && !isInsidePopup(word, popup))) {
       cancelHover();
       return;
     }
@@ -111,17 +126,15 @@ export const initWordSelection = ({
     }
 
     if (!restoreSelection) {
-      restoreSelection = hasOwnSelection
-        ? () => window.getSelection()?.removeAllRanges()
-        : saveSelection();
-      hasOwnSelection = false;
+      restoreSelection = saveCurrentSelection(popup !== undefined);
+      ownSelection = null;
       checkConnection();
     }
 
     hoveredWord = word;
     selectRange(word);
     animateSelection(word);
-    setPointerCursor(true);
+    setPointerCursor(word);
   };
 
   const drag = (point: Point) => {
@@ -138,7 +151,8 @@ export const initWordSelection = ({
     }
 
     reachedWord = word;
-    const limitPosition = selectWords(draggedWord, word);
+    const { range, limitPosition } = selectWords(draggedWord, word);
+    draggedRange = range;
     if (limitPosition) {
       // The settings aren't available when the extension is disconnected.
       showLimitMessage(limitPosition).catch(() => {});
@@ -159,8 +173,9 @@ export const initWordSelection = ({
     reachedWord = null;
     hoveredWord = null;
     restoreSelection = null;
-    hasOwnSelection = true;
-    setPointerCursor(false);
+    ownSelection = draggedRange;
+    draggedRange = null;
+    setPointerCursor(null);
   };
 
   const onMouseMove = (event: MouseEvent) => {
@@ -212,26 +227,22 @@ export const initWordSelection = ({
       stopEvent(event);
       draggedWord = hoveredWord;
       reachedWord = hoveredWord;
+      draggedRange = hoveredWord;
       onStart();
       return;
     }
 
-    const isInsidePopup = event
+    const isPopupEvent = event
       .composedPath()
       .some((node) => (node as Element).tagName === 'VOCABLY-POPUP');
 
-    if (
-      !hasOwnSelection ||
-      isInsidePopup ||
-      event.button !== 0 ||
-      event.shiftKey
-    ) {
+    if (!ownSelection || isPopupEvent || event.button !== 0 || event.shiftKey) {
       return;
     }
 
     // Browsers keep the selection when a selected link or a button is clicked,
     // which would translate it once again.
-    hasOwnSelection = false;
+    ownSelection = null;
     resetSelectionStyles();
     window.getSelection()?.removeAllRanges();
   };

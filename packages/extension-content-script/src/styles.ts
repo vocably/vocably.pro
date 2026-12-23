@@ -60,6 +60,21 @@ export const wordSelectionStyles = {
   duration: 150,
 };
 
+const selectionRule = `{
+    background-color: var(${wordSelectionStyles.colorProperty}, ${wordSelectionStyles.color}) !important;
+    color: currentColor !important;
+  }`;
+
+const cursorRule = `{
+    cursor: pointer !important;
+  }`;
+
+// The styles of the document don't reach the text inside of the popup.
+export const wordSelectionShadowStyles = {
+  selection: `::selection ${selectionRule}`,
+  cursor: `* ${cursorRule}`,
+};
+
 let wordSelectionStylesAreSet = false;
 
 export const setWordSelectionStyles = () => {
@@ -79,15 +94,10 @@ export const setWordSelectionStyles = () => {
     initial-value: ${color};
   }
 
-  html[${attribute}] ::selection {
-    background-color: var(${colorProperty}, ${color}) !important;
-    color: currentColor !important;
-  }
+  html[${attribute}] ::selection ${selectionRule}
 
   html[${hoverAttribute}],
-  html[${hoverAttribute}] * {
-    cursor: pointer !important;
-  }
+  html[${hoverAttribute}] * ${cursorRule}
 `;
   document.head.appendChild(style);
 };

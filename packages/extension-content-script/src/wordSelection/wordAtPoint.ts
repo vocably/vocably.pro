@@ -21,12 +21,7 @@ const maxLookAround = 100;
 
 const maxSentenceEndLength = 10;
 
-const ownElements = [
-  'VOCABLY-OVERLAY',
-  'VOCABLY-POPUP',
-  'VOCABLY-BUTTON',
-  'VOCABLY-MOBILE-BUTTON',
-];
+const ownElements = ['VOCABLY-BUTTON', 'VOCABLY-MOBILE-BUTTON'];
 
 const isText = (node: Node | null): node is Text =>
   node?.nodeType === Node.TEXT_NODE;
@@ -277,6 +272,21 @@ export const getWordAtPoint = (
   }
 
   return word.range;
+};
+
+/**
+ * Whether the popup contains the word, no matter how deep in its shadow roots.
+ */
+export const isInsidePopup = (word: Range, popup: Element): boolean => {
+  let node: Node | null = word.startContainer;
+  while (node) {
+    if (popup.contains(node)) {
+      return true;
+    }
+    const root: Node = node.getRootNode();
+    node = root instanceof ShadowRoot ? root.host : null;
+  }
+  return false;
 };
 
 export const isSameRange = (a: Range | null, b: Range | null): boolean =>

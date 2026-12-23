@@ -1,8 +1,18 @@
 import { MAX_SYMBOLS_TO_BE_TRANSLATED } from '@vocably/model';
 import { getSelection } from '../selection';
-import { setWordSelectionStyles, wordSelectionStyles } from '../styles';
+import {
+  setWordSelectionStyles,
+  wordSelectionShadowStyles,
+  wordSelectionStyles,
+} from '../styles';
 import { LimitPosition } from './limitMessage';
+import { createShadowStyles } from './shadowStyles';
 import { getWordsBetween, joinWords } from './wordAtPoint';
+
+const selectionShadowStyles = createShadowStyles(
+  wordSelectionShadowStyles.selection
+);
+const cursorShadowStyles = createShadowStyles(wordSelectionShadowStyles.cursor);
 
 /**
  * Selects the range. The document's selection is used, so the selected text
@@ -16,6 +26,7 @@ export const selectRange = (range: Range) => {
 
   setWordSelectionStyles();
   document.documentElement.setAttribute(wordSelectionStyles.attribute, '');
+  selectionShadowStyles.apply(range.startContainer.getRootNode());
 
   // Unlike addRange(), it's able to select text inside of a shadow root.
   selection.setBaseAndExtent(
@@ -35,9 +46,12 @@ const selectWithinLimit = (range: Range): boolean => {
 /**
  * Selects the words from one to another. When the text is too long to be
  * translated, the selection stops at the last word that fits, and the position
- * of the character it stopped at is returned.
+ * of the character it stopped at is returned as well.
  */
-export const selectWords = (from: Range, to: Range): LimitPosition | null => {
+export const selectWords = (
+  from: Range,
+  to: Range
+): { range: Range; limitPosition: LimitPosition | null } => {
   const words = getWordsBetween(from, to, MAX_SYMBOLS_TO_BE_TRANSLATED);
   let fitting = from;
   let low = 0;
@@ -59,7 +73,7 @@ export const selectWords = (from: Range, to: Range): LimitPosition | null => {
   selectRange(fitting);
 
   if (high === words.length - 1) {
-    return null;
+    return { range: fitting, limitPosition: null };
   }
 
   const isForward = from.compareBoundaryPoints(Range.START_TO_START, to) < 0;
@@ -73,8 +87,11 @@ export const selectWords = (from: Range, to: Range): LimitPosition | null => {
   }
 
   return {
-    rect: lastCharacter.getBoundingClientRect(),
-    isAbove: !isForward,
+    range: fitting,
+    limitPosition: {
+      rect: lastCharacter.getBoundingClientRect(),
+      isAbove: !isForward,
+    },
   };
 };
 
@@ -105,15 +122,22 @@ export const animateSelection = (range: Range) => {
 /**
  * Shows that the word under the cursor can be clicked.
  */
-export const setPointerCursor = (isPointer: boolean) => {
+export const setPointerCursor = (word: Range | null) => {
   document.documentElement.toggleAttribute(
     wordSelectionStyles.hoverAttribute,
-    isPointer
+    word !== null
   );
+
+  if (word) {
+    cursorShadowStyles.apply(word.startContainer.getRootNode());
+  } else {
+    cursorShadowStyles.remove();
+  }
 };
 
 export const resetSelectionStyles = () => {
   document.documentElement.removeAttribute(wordSelectionStyles.attribute);
+  selectionShadowStyles.remove();
 };
 
 /**
