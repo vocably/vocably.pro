@@ -27,6 +27,15 @@ export const rescheduleItem = (
   ...(isNew({ data: item }) && { interval: 1 }),
 });
 
+/**
+ * Whether the review date was changed to a day after today.
+ */
+export const isRescheduledForLater = (
+  before: SrsItem,
+  after: SrsItem
+): boolean =>
+  before.dueDate !== after.dueDate && (daysUntilReview(after) ?? 0) > 0;
+
 export const formatReviewDate = (dueDate: number, locale: string): string => {
   const date = new Date(dueDate);
   return date.toLocaleDateString(locale, {

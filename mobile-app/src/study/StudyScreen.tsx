@@ -1,4 +1,8 @@
-import { NavigationProp, Route } from '@react-navigation/native';
+import {
+  NavigationProp,
+  Route,
+  useFocusEffect,
+} from '@react-navigation/native';
 import { CardItem, GoogleLanguage, SrsItem } from '@vocably/model';
 import { craftTheStrategy, grade, slice, SrsScore } from '@vocably/srs';
 import { setBadgeCountAsync } from 'expo-notifications';
@@ -6,9 +10,11 @@ import { cloneDeep, omit, shuffle } from 'lodash-es';
 import { usePostHog } from 'posthog-react-native';
 import React, {
   FC,
+  useCallback,
   useContext,
   useEffect,
   useLayoutEffect,
+  useRef,
   useState,
 } from 'react';
 import { Alert, View } from 'react-native';
@@ -27,6 +33,7 @@ import {
   getPlayRandomExample,
   getRandomizerEnabled,
 } from '../Settings/StudySettingsScreen';
+import { isRescheduledForLater } from '../reviewSchedule';
 import { ScreenLayout } from '../ui/ScreenLayout';
 import { useAsync } from '../useAsync';
 import { UserMetadataContext } from '../UserMetadataContainer';
@@ -190,6 +197,47 @@ export const StudyScreen: Props = ({ route, navigation }) => {
     }
   }, [cards, cardsStudied, setCardsStudied]);
 
+  // The card as it was when the user opened it for editing
+  const editedCardRef = useRef<CardItem | null>(null);
+
+  // When the user comes back from the edit screen after moving the review
+  // to a later day, the card leaves the session and the next one takes its place
+  useFocusEffect(
+    useCallback(() => {
+      const cardBefore = editedCardRef.current;
+      if (!cardBefore || !cards) {
+        return;
+      }
+
+      const cardAfter = filteredCards.find(({ id }) => id === cardBefore.id);
+      if (
+        !cardAfter ||
+        !isRescheduledForLater(cardBefore.data, cardAfter.data)
+      ) {
+        return;
+      }
+
+      editedCardRef.current = null;
+
+      const index = cards.findIndex(({ id }) => id === cardBefore.id);
+      if (index === -1) {
+        return;
+      }
+
+      const remainingCards = cards.filter(({ id }) => id !== cardBefore.id);
+      setCards(remainingCards);
+
+      // The card was already answered, and the user went back to it
+      if (index < cardsStudied) {
+        setCardsStudied(cardsStudied - 1);
+      }
+
+      if (currentCardIndex === remainingCards.length) {
+        setBadgeCountAsync(0).catch(console.error);
+      }
+    }, [cards, filteredCards, cardsStudied, currentCardIndex])
+  );
+
   const onGrade = (score: SrsScore) => {
     if (cards === undefined) {
       return;
@@ -198,6 +246,9 @@ export const StudyScreen: Props = ({ route, navigation }) => {
     if (cards.length === 0) {
       return;
     }
+
+    // Grading changes the due date too, and that is not a reschedule
+    editedCardRef.current = null;
 
     const { strategy } = craftTheStrategy({
       studySteps: studySteps,
@@ -316,11 +367,13 @@ export const StudyScreen: Props = ({ route, navigation }) => {
                 testID="study-edit-card"
                 icon={'pencil'}
                 size={24}
-                onPress={() =>
+                onPress={() => {
+                  // The store updates the card in place, hence the copy
+                  editedCardRef.current = cloneDeep(originalCard);
                   navigation.navigate('EditCardModal', {
                     card: originalCard,
-                  })
-                }
+                  });
+                }}
                 style={{
                   backgroundColor: theme.colors.background,
                 }}
@@ -360,6 +413,7 @@ export const StudyScreen: Props = ({ route, navigation }) => {
     });
   }, [
     cards,
+    currentCardIndex,
     autoPlayResult,
     loadDeckStatus,
     isRandomizerEnabledResult,
