@@ -251,6 +251,9 @@ const translations = {
       generatorTitle: 'Generate a batch of cards',
       generatorDescription:
         'Pick a topic and add a dozen useful words at once.',
+      iosTranslatorTitle: 'Make Vocably your default translator',
+      iosTranslatorDescription:
+        'Translate any text you select on the screen and save it as a card.',
       safariTitle: 'Translate right in Safari',
       safariDescription:
         'Turn on the Vocably extension and save words while you read any website.',

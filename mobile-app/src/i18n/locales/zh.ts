@@ -229,6 +229,8 @@ const translations: BaseTranslations = {
       lookUpDescription: '每次发现新单词都打开词典，一键保存。',
       generatorTitle: '批量生成卡片',
       generatorDescription: '选择一个主题，一次添加十几个实用单词。',
+      iosTranslatorTitle: '将 Vocably 设为默认翻译应用',
+      iosTranslatorDescription: '翻译屏幕上选中的任何文字，并保存为单词卡。',
       safariTitle: '直接在 Safari 中翻译',
       safariDescription: '启用 Vocably 扩展程序，浏览任何网站时都能保存单词。',
       androidTitle: '在任何应用中翻译',

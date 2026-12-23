@@ -253,6 +253,9 @@ const translations: BaseTranslations = {
       generatorTitle: 'Gere um lote de cartões',
       generatorDescription:
         'Escolha um tema e adicione uma dúzia de palavras úteis de uma vez.',
+      iosTranslatorTitle: 'Torne o Vocably seu tradutor padrão',
+      iosTranslatorDescription:
+        'Traduza qualquer texto que você selecionar na tela e salve como cartão.',
       safariTitle: 'Traduza direto no Safari',
       safariDescription:
         'Ative a extensão do Vocably e salve palavras enquanto lê qualquer site.',

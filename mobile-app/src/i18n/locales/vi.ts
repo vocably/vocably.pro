@@ -247,6 +247,9 @@ const translations: BaseTranslations = {
       generatorTitle: 'Tạo nhiều thẻ cùng lúc',
       generatorDescription:
         'Chọn một chủ đề và thêm cả chục từ hữu ích trong một lần.',
+      iosTranslatorTitle: 'Đặt Vocably làm trình dịch mặc định',
+      iosTranslatorDescription:
+        'Dịch mọi văn bản bạn chọn trên màn hình và lưu thành thẻ.',
       safariTitle: 'Dịch ngay trong Safari',
       safariDescription:
         'Bật tiện ích Vocably và lưu từ khi đang đọc bất kỳ trang web nào.',

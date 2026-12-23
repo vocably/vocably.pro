@@ -262,6 +262,9 @@ const translations: BaseTranslations = {
       generatorTitle: 'Створити одразу багато карток',
       generatorDescription:
         'Оберіть тему й додайте дюжину корисних слів за раз.',
+      iosTranslatorTitle: 'Зробіть Vocably типовим перекладачем',
+      iosTranslatorDescription:
+        'Перекладайте будь-який текст, виділений на екрані, і зберігайте його як картку.',
       safariTitle: 'Перекладайте просто в Safari',
       safariDescription:
         'Увімкніть розширення Vocably й зберігайте слова, читаючи будь-який сайт.',

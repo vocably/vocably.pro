@@ -263,6 +263,9 @@ const translations: BaseTranslations = {
       generatorTitle: 'Vygenerovať sadu kartičiek',
       generatorDescription:
         'Vyberte tému a pridajte naraz tucet užitočných slov.',
+      iosTranslatorTitle: 'Nastavte si Vocably ako predvolený prekladač',
+      iosTranslatorDescription:
+        'Prekladajte akýkoľvek text označený na obrazovke a ukladajte ho ako kartičku.',
       safariTitle: 'Prekladajte priamo v Safari',
       safariDescription:
         'Zapnite rozšírenie Vocably a ukladajte slová pri čítaní akéhokoľvek webu.',

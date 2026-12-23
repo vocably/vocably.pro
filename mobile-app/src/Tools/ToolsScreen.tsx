@@ -11,20 +11,13 @@ import { CustomScrollView } from '../ui/CustomScrollView';
 import { CustomSurface } from '../ui/CustomSurface';
 import { ListItem } from '../ui/ListItem';
 import { GoogleLanguage } from '@vocably/model';
-import { mobileStoreName, mobileStoreUrl } from '../mobilePlatform';
+import {
+  mobileStoreName,
+  mobileStoreUrl,
+  supportsIosTranslator,
+} from '../mobilePlatform';
 
 type Props = {};
-
-// Choosing the system translation app arrived in iOS 18.4
-const supportsIosTranslator = (() => {
-  if (Platform.OS !== 'ios') {
-    return false;
-  }
-  const [major = 0, minor = 0] = String(Platform.Version)
-    .split('.')
-    .map(Number);
-  return major > 18 || (major === 18 && minor >= 4);
-})();
 
 const grammarCheckerExamples: Partial<Record<GoogleLanguage, string>> = {
   en: 'She is doing a coffee.',

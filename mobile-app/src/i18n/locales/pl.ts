@@ -262,6 +262,9 @@ const translations: BaseTranslations = {
       generatorTitle: 'Wygeneruj zestaw fiszek',
       generatorDescription:
         'Wybierz temat i dodaj od razu kilkanaście przydatnych słów.',
+      iosTranslatorTitle: 'Ustaw Vocably jako domyślnego tłumacza',
+      iosTranslatorDescription:
+        'Tłumacz dowolny tekst zaznaczony na ekranie i zapisuj go jako fiszkę.',
       safariTitle: 'Tłumacz bezpośrednio w Safari',
       safariDescription:
         'Włącz rozszerzenie Vocably i zapisuj słowa podczas czytania dowolnej strony.',

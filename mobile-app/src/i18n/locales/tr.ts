@@ -250,6 +250,9 @@ const translations: BaseTranslations = {
       generatorTitle: 'Toplu kart oluşturun',
       generatorDescription:
         'Bir konu seçin ve tek seferde bir düzine faydalı kelime ekleyin.',
+      iosTranslatorTitle: "Vocably'yi varsayılan çevirmeniniz yapın",
+      iosTranslatorDescription:
+        'Ekranda seçtiğiniz her metni çevirin ve kart olarak kaydedin.',
       safariTitle: "Doğrudan Safari'de çevirin",
       safariDescription:
         'Vocably uzantısını açın ve herhangi bir siteyi okurken kelimeleri kaydedin.',

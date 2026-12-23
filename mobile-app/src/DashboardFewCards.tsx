@@ -18,6 +18,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import { ActionTile, ScalePressable } from './DashboardEmptyState';
+import { supportsIosTranslator } from './mobilePlatform';
 import { setSourceLanguage } from './SourceLanguageButton';
 import { mainPadding } from './styles';
 import { useAppTheme } from './ThemeProvider';
@@ -291,7 +292,25 @@ export const DashboardFewCards: FC<Props> = ({
             navigateWithDeckLanguage('GenerateCards');
           }}
         />
-        {isIos ? (
+        {supportsIosTranslator ? (
+          <ActionTile
+            animated={animated}
+            testID="dashboard-few-cards-ios-translator"
+            index={2}
+            highlighted={false}
+            icon="gesture-tap-hold"
+            title={t('dashboard.fewCards.iosTranslatorTitle')}
+            description={t('dashboard.fewCards.iosTranslatorDescription')}
+            onPress={() => {
+              posthog.capture('dashboardFewCardsIosTranslator', { cardsCount });
+              navigation.navigate('Tools', {
+                screen: 'HowToSetUpIosTranslator',
+                // Keeps the tools menu under the instruction to go back to
+                initial: false,
+              });
+            }}
+          />
+        ) : isIos ? (
           <ActionTile
             animated={animated}
             testID="dashboard-few-cards-safari"

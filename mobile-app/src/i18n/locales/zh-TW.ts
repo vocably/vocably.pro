@@ -231,6 +231,8 @@ const translations: BaseTranslations = {
       lookUpDescription: '每次發現新單字都打開字典，一鍵儲存。',
       generatorTitle: '批次產生卡片',
       generatorDescription: '選擇一個主題，一次加入十幾個實用單字。',
+      iosTranslatorTitle: '將 Vocably 設為預設翻譯 App',
+      iosTranslatorDescription: '翻譯螢幕上選取的任何文字，並儲存為單字卡。',
       safariTitle: '直接在 Safari 中翻譯',
       safariDescription: '啟用 Vocably 擴充功能，瀏覽任何網站時都能儲存單字。',
       androidTitle: '在任何 App 中翻譯',
