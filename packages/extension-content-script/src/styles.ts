@@ -53,6 +53,7 @@ export const setYouTubeStyles = () => {
 
 export const wordSelectionStyles = {
   attribute: 'data-vocably-word-selection',
+  hoverAttribute: 'data-vocably-word-hover',
   colorProperty: '--vocably-word-selection-color',
   // Translucent, so the text keeps its color on both light and dark pages.
   color: 'rgba(40, 165, 255, 0.45)',
@@ -68,7 +69,8 @@ export const setWordSelectionStyles = () => {
 
   wordSelectionStylesAreSet = true;
 
-  const { attribute, colorProperty, color } = wordSelectionStyles;
+  const { attribute, hoverAttribute, colorProperty, color } =
+    wordSelectionStyles;
   const style = document.createElement('style');
   style.innerHTML = `
   @property ${colorProperty} {
@@ -80,6 +82,11 @@ export const setWordSelectionStyles = () => {
   html[${attribute}] ::selection {
     background-color: var(${colorProperty}, ${color}) !important;
     color: currentColor !important;
+  }
+
+  html[${hoverAttribute}],
+  html[${hoverAttribute}] * {
+    cursor: pointer !important;
   }
 `;
   document.head.appendChild(style);

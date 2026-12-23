@@ -5,6 +5,7 @@ import {
   saveSelection,
   selectRange,
   selectWords,
+  setPointerCursor,
 } from './wordSelection/highlight';
 import {
   hideLimitMessage,
@@ -76,6 +77,7 @@ export const initWordSelection = ({
 
   const cancelHover = () => {
     hoveredWord = null;
+    setPointerCursor(false);
 
     if (!restoreSelection) {
       return;
@@ -119,6 +121,7 @@ export const initWordSelection = ({
     hoveredWord = word;
     selectRange(word);
     animateSelection(word);
+    setPointerCursor(true);
   };
 
   const drag = (point: Point) => {
@@ -157,6 +160,7 @@ export const initWordSelection = ({
     hoveredWord = null;
     restoreSelection = null;
     hasOwnSelection = true;
+    setPointerCursor(false);
   };
 
   const onMouseMove = (event: MouseEvent) => {

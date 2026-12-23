@@ -102,6 +102,16 @@ export const animateSelection = (range: Range) => {
   );
 };
 
+/**
+ * Shows that the word under the cursor can be clicked.
+ */
+export const setPointerCursor = (isPointer: boolean) => {
+  document.documentElement.toggleAttribute(
+    wordSelectionStyles.hoverAttribute,
+    isPointer
+  );
+};
+
 export const resetSelectionStyles = () => {
   document.documentElement.removeAttribute(wordSelectionStyles.attribute);
 };
