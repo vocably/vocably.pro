@@ -62,15 +62,8 @@ registerContentScript({
       // @ts-ignore
       document.getElementById('hasProxyLanguage').checked = true;
     },
-    isActive: () =>
-      Promise.resolve(
-        (document.getElementById('isActive') as HTMLInputElement).checked
-      ),
-    isEligibleForTrial: () =>
-      Promise.resolve(
-        (document.getElementById('isEligibleForTrial') as HTMLInputElement)
-          .checked
-      ),
+    isActive: () => Promise.resolve(true),
+    isEligibleForTrial: () => Promise.resolve(true),
     analyze: (payload) => {
       console.info('Analyze request', payload);
       return new Promise((resolve) => {

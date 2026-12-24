@@ -12,7 +12,7 @@
   <body>
     <div class="container-lg">
       <h1>Extension Content Script Test Page</h1>
-      <form>
+      <form id="preferences" autocomplete="off">
         <div class="mb-3">
           <div class="form-check form-check-inline form-switch">
             <input
@@ -34,26 +34,6 @@
             />
             <label class="form-check-label" for="hasProxyLanguage"
               >Has proxy language</label
-            >
-          </div>
-          <div class="form-check form-check-inline form-switch">
-            <input
-              class="form-check-input"
-              type="checkbox"
-              id="isActive"
-              checked
-            />
-            <label class="form-check-label" for="isActive">Is active</label>
-          </div>
-          <div class="form-check form-check-inline form-switch">
-            <input
-              class="form-check-input"
-              type="checkbox"
-              id="isEligibleForTrial"
-              checked
-            />
-            <label class="form-check-label" for="isEligibleForTrial"
-              >Is eligible for trial</label
             >
           </div>
           <div class="form-check form-check-inline form-switch">
@@ -82,7 +62,6 @@
               class="form-check-input"
               type="checkbox"
               id="showOnDoubleClick"
-              checked
             />
             <label class="form-check-label" for="showOnDoubleClick"
               >Show on Double Click</label
@@ -94,7 +73,6 @@
               class="form-check-input"
               type="checkbox"
               id="showOnSelection"
-              checked
             />
             <label class="form-check-label" for="showOnSelection"
               >Show on Selection</label
@@ -165,6 +143,57 @@
           <textarea class="form-control" id="response" rows="3"></textarea>
         </div>
       </form>
+      <script>
+        // Keeps the form preferences in the query params, so they survive a
+        // reload. Only the values that differ from the defaults are stored.
+        (() => {
+          const form = document.getElementById('preferences');
+          const inputs = [...form.querySelectorAll('input[id]')];
+          const isCheckbox = (input) => input.type === 'checkbox';
+
+          const params = new URLSearchParams(location.search);
+          inputs.forEach((input) => {
+            const value = params.get(input.id);
+            if (value === null) {
+              return;
+            }
+            if (isCheckbox(input)) {
+              input.checked = value === 'true';
+            } else {
+              input.value = value;
+            }
+          });
+
+          const save = () => {
+            const url = new URL(location.href);
+            inputs.forEach((input) => {
+              const [value, defaultValue] = isCheckbox(input)
+                ? [input.checked, input.defaultChecked]
+                : [input.value, input.defaultValue];
+
+              if (value === defaultValue) {
+                url.searchParams.delete(input.id);
+              } else {
+                url.searchParams.set(input.id, value);
+              }
+            });
+            history.replaceState(history.state, '', url);
+          };
+
+          form.addEventListener('input', save);
+
+          // Pressing Enter in the delay field would drop the query params
+          form.addEventListener('submit', (event) => event.preventDefault());
+
+          // The mobile button is configured by its change listener, which
+          // index.ts has added by the time of the load event
+          window.addEventListener('load', () => {
+            document
+              .getElementById('showMobileButton')
+              .dispatchEvent(new Event('change'));
+          });
+        })();
+      </script>
       <div class="mb-4">
         <div class="p-4 border lead" contenteditable="true">
           Editable content
