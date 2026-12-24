@@ -1,5 +1,5 @@
-// WAF for the Cognito user pool: rate limits per IP address. Prod only, since
-// it has a fixed monthly cost.
+// WAF for the Cognito user pool: rate limits per IP address and a block on
+// python-requests. Prod only, since it has a fixed monthly cost.
 //
 // It covers the public user pool API and managed login. Calls signed with AWS
 // credentials (the lambdas, the dashboard scripts) don't go through it.
@@ -12,11 +12,47 @@ resource "aws_wafv2_web_acl" "auth" {
   count = local.auth_waf_count
 
   name        = "vocably-${terraform.workspace}-auth"
-  description = "Rate limits per IP for the Cognito user pool"
+  description = "Rate limits and bot blocking for the Cognito user pool"
   scope       = "REGIONAL"
 
   default_action {
     allow {}
+  }
+
+  // The sign-up attack of 24 December 2026 came from python-requests, partly
+  // through about 200 IPs with one request each, which no rate limit catches.
+  // No Vocably client uses it.
+  rule {
+    name     = "block-python-requests"
+    priority = 0
+
+    action {
+      block {}
+    }
+
+    statement {
+      byte_match_statement {
+        positional_constraint = "CONTAINS"
+        search_string         = "python-requests"
+
+        field_to_match {
+          single_header {
+            name = "user-agent"
+          }
+        }
+
+        text_transformation {
+          priority = 0
+          type     = "LOWERCASE"
+        }
+      }
+    }
+
+    visibility_config {
+      cloudwatch_metrics_enabled = true
+      metric_name                = "vocably-${terraform.workspace}-auth-block-python-requests"
+      sampled_requests_enabled   = true
+    }
   }
 
   // Registering takes two matching requests (SignUp and ConfirmSignUp), so this
@@ -24,7 +60,7 @@ resource "aws_wafv2_web_acl" "auth" {
   // towards the rate too: a script that keeps going stays blocked.
   rule {
     name     = "sign-up-rate-limit"
-    priority = 0
+    priority = 1
 
     action {
       block {}
@@ -109,7 +145,7 @@ resource "aws_wafv2_web_acl" "auth" {
   // Generous, because many users can share one IP (mobile carriers, schools).
   rule {
     name     = "rate-limit"
-    priority = 1
+    priority = 2
 
     action {
       block {}
