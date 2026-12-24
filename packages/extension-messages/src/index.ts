@@ -38,6 +38,23 @@ export const [isLoggedIn, onIsLoggedInRequest] = createScopedMessage<
   boolean
 >('isLoggedIn');
 
+export type YouTubeSettings = {
+  isEnabled: boolean;
+  showTranslation: boolean;
+  // The language the user translates to is used when it's null.
+  translationLanguage: GoogleLanguage | null;
+  autoPause: boolean;
+  showTranscript: boolean;
+};
+
+export const defaultYouTubeSettings: YouTubeSettings = {
+  isEnabled: true,
+  showTranslation: true,
+  translationLanguage: null,
+  autoPause: false,
+  showTranscript: false,
+};
+
 export type ExtensionSettings = {
   showOnDoubleClick: boolean;
   showOnSelection: boolean;
@@ -46,6 +63,7 @@ export type ExtensionSettings = {
   autodetectLanguage: boolean;
   showOnHotKey: boolean;
   locale: Locale;
+  youTube: YouTubeSettings;
 };
 
 export const [getSettings, onGetSettingsRequest] = createScopedMessage<

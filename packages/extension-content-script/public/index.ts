@@ -8,6 +8,7 @@ import {
   TagItem,
   TranslationCards,
 } from '@vocably/model';
+import { defaultYouTubeSettings } from '@vocably/extension-messages';
 import { cloneDeep, isEqual } from 'lodash-es';
 import { registerContentScript } from '../src';
 import { configureContentScript } from '../src/configuration';
@@ -244,6 +245,7 @@ registerContentScript({
 
           autodetectLanguage: false,
           locale: 'en',
+          youTube: defaultYouTubeSettings,
         });
       }),
 
@@ -465,7 +467,7 @@ registerContentScript({
     },
   },
   youTube: {
-    ytHosts: ['localhost:8020'],
+    ytHosts: [],
   },
   contentScript: {
     askForRatingEnabled: true,
@@ -486,14 +488,6 @@ document
       displayMobileLookupButton: event.target.checked,
     });
   });
-
-(window as any).putCaptions = () => {
-  const captionSegment = document.querySelector('.ytp-caption-segment');
-
-  if (captionSegment) {
-    captionSegment.innerHTML = `These orbits, these arcs\n...something.`;
-  }
-};
 
 const successfulResponse: Result<TranslationCards> = {
   success: true,

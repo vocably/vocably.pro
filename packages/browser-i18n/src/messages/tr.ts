@@ -1,7 +1,19 @@
 export const tr = {
   // youtube
-  'youtube.press_alt_to_select': 'Metni seçmek için Alt tuşuna basın',
-  'youtube.press_option_to_select': 'Metni seçmek için Option ⌥ tuşuna basın',
+  'youtube.turn_on': 'Vocably altyazılarını aç',
+  'youtube.turn_off': 'Vocably altyazılarını kapat',
+  'youtube.settings': 'Vocably altyazı ayarları',
+  'youtube.no_subtitles': 'Bu videonun altyazısı yok',
+  'youtube.load_failed': 'Altyazılar yüklenemedi',
+  'youtube.subtitles': 'Altyazılar',
+  'youtube.parallel_translation': 'Paralel çeviri',
+  'youtube.translation_language': 'Çeviri dili',
+  'youtube.translation_failed': 'Çeviri şu anda kullanılamıyor',
+  'youtube.auto_pause': 'Her altyazıdan sonra duraklat',
+  'youtube.transcript': 'Transkript',
+  'youtube.previous': 'Önceki altyazı',
+  'youtube.repeat': 'Altyazıyı tekrarla',
+  'youtube.next': 'Sonraki altyazı',
 
   // selection
   'selection.limit_reached': 'Çeviri {limit} karakterle sınırlıdır',

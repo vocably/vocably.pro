@@ -1,7 +1,19 @@
 export const en = {
   // youtube
-  'youtube.press_alt_to_select': 'Press Alt to select text',
-  'youtube.press_option_to_select': 'Press Option ⌥ to select text',
+  'youtube.turn_on': 'Turn on Vocably subtitles',
+  'youtube.turn_off': 'Turn off Vocably subtitles',
+  'youtube.settings': 'Vocably subtitle settings',
+  'youtube.no_subtitles': 'This video has no subtitles',
+  'youtube.load_failed': 'The subtitles could not be loaded',
+  'youtube.subtitles': 'Subtitles',
+  'youtube.parallel_translation': 'Parallel translation',
+  'youtube.translation_language': 'Translation language',
+  'youtube.translation_failed': 'The translation is not available right now',
+  'youtube.auto_pause': 'Pause after every subtitle',
+  'youtube.transcript': 'Transcript',
+  'youtube.previous': 'Previous subtitle',
+  'youtube.repeat': 'Repeat subtitle',
+  'youtube.next': 'Next subtitle',
 
   // selection
   'selection.limit_reached': 'Translation is limited to {limit} characters',

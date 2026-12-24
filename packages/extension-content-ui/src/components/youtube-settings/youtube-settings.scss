@@ -1,0 +1,121 @@
+@import '../../styles/component';
+
+:host {
+  @include base-font();
+  display: block;
+  visibility: visible !important;
+  text-align: start;
+  text-shadow: none;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px;
+  background-color: #ffffff;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.label {
+  font-size: 13px;
+  line-height: 1.2;
+  font-weight: 600;
+}
+
+select {
+  @include select(12px, 9px);
+  font-family: inherit !important;
+  color: $v-light-color-emphasize !important;
+  cursor: pointer;
+  text-overflow: ellipsis;
+  padding-right: 34px !important;
+
+  &:focus-visible {
+    box-shadow: 0 0 0 2px rgba($v-light-color-primary, 0.35) !important;
+  }
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+input {
+  appearance: none;
+  flex: none;
+  position: relative;
+  width: 36px;
+  height: 20px;
+  margin: 0;
+  border-radius: 10px;
+  background-color: #c4c7cc;
+  cursor: pointer;
+  transition: background-color 150ms;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 2px;
+    top: 2px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background-color: #ffffff;
+    transition: transform 150ms;
+  }
+
+  &:checked {
+    background-color: $v-light-color-primary;
+
+    &::before {
+      transform: translateX(16px);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid rgba($v-light-color-primary, 0.5);
+    outline-offset: 2px;
+  }
+}
+
+.note {
+  font-size: 13px;
+  line-height: 1.4;
+  color: #b3261e;
+}
+
+.shortcuts {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 12px;
+  border-top: $internal-border;
+  font-size: 13px;
+}
+
+.shortcut {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+kbd {
+  min-width: 22px;
+  box-sizing: border-box;
+  padding: 1px 6px;
+  border: 1px solid $v-light-color-border;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 12px;
+  text-align: center;
+}

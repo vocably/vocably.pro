@@ -99,6 +99,13 @@ const settings: ExtensionSettings = {
   autodetectLanguage: true,
   showOnHotKey: false,
   locale: detectLocale(),
+  youTube: {
+    isEnabled: false,
+    showTranslation: false,
+    translationLanguage: null,
+    autoPause: false,
+    showTranscript: false,
+  },
 };
 
 const analyze = async (

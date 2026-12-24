@@ -23,6 +23,7 @@ import {
   setSettings,
   updateCard,
   updateTag,
+  defaultYouTubeSettings,
 } from '@vocably/extension-messages';
 import { merge } from 'lodash-es';
 import { environmentLocal } from './environmentLocal';
@@ -38,6 +39,7 @@ let settings: ExtensionSettings = {
   autodetectLanguage: false,
   showOnHotKey: false,
   locale: detectLocale(),
+  youTube: defaultYouTubeSettings,
 };
 
 const timeout = async (ms: number) => {

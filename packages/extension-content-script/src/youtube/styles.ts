@@ -1,0 +1,310 @@
+import { probeAttribute } from './protocol';
+
+const primary = '#0050ff';
+
+export const youTubeClassNames = {
+  layer: 'vocably-youtube-layer',
+  lines: 'vocably-youtube-lines',
+  subtitle: 'vocably-youtube-subtitle',
+  translation: 'vocably-youtube-translation',
+  controls: 'vocably-youtube-controls',
+  toggle: 'vocably-youtube-toggle',
+  toggleTrack: 'vocably-youtube-toggle-track',
+  toggleKnob: 'vocably-youtube-toggle-knob',
+  cog: 'vocably-youtube-cog',
+  settings: 'vocably-youtube-settings-container',
+  transcript: 'vocably-youtube-transcript',
+  transcriptHeader: 'vocably-youtube-transcript-header',
+  transcriptClose: 'vocably-youtube-transcript-close',
+  transcriptList: 'vocably-youtube-transcript-list',
+  transcriptRow: 'vocably-youtube-transcript-row',
+  transcriptTime: 'vocably-youtube-transcript-time',
+  transcriptText: 'vocably-youtube-transcript-text',
+  transcriptTranslation: 'vocably-youtube-transcript-translation',
+};
+
+// Set on the player while the subtitles are displayed instead of its own ones.
+export const activeAttribute = 'data-vocably-subtitles';
+
+const c = youTubeClassNames;
+
+const css = `
+  [${activeAttribute}] .ytp-caption-window-container,
+  [${probeAttribute}] .ytp-caption-window-container {
+    display: none !important;
+  }
+
+  .${c.layer} {
+    position: absolute;
+    inset: 0;
+    z-index: 40;
+    container-type: size;
+    pointer-events: none;
+  }
+
+  .ad-showing .${c.layer},
+  .ytp-player-minimized .${c.layer} {
+    display: none;
+  }
+
+  .${c.lines} {
+    position: absolute;
+    left: 5%;
+    right: 5%;
+    bottom: 76px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    font-family: 'YouTube Noto', Roboto, Arial, Helvetica, sans-serif;
+    font-size: clamp(14px, 3.6cqh, 40px);
+    line-height: 1.35;
+    text-align: center;
+    transition: bottom 150ms ease-out;
+  }
+
+  /* The text doesn't run away from the cursor. */
+  .ytp-autohide .${c.lines}:not(:hover) {
+    bottom: max(16px, 4cqh);
+  }
+
+  .${c.subtitle},
+  .${c.translation} {
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 0.1em 0.5em;
+    border-radius: 6px;
+    background-color: rgba(8, 8, 8, 0.78);
+    color: #ffffff;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+    pointer-events: auto;
+    cursor: text;
+    -webkit-user-select: text;
+    user-select: text;
+  }
+
+  .${c.translation} {
+    font-size: 0.8em;
+    color: #ffe58a;
+    cursor: default;
+    /* The selection of the subtitle doesn't continue here. */
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  .${c.subtitle}:empty,
+  .${c.translation}:empty {
+    display: none;
+  }
+
+  .${c.controls} {
+    display: inline-flex;
+    align-items: center;
+    vertical-align: top;
+    height: 100%;
+  }
+
+  .${c.toggle},
+  .${c.cog} {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    margin: 0;
+    padding: 0 6px;
+    border: none;
+    background: none;
+    color: #ffffff;
+    cursor: pointer;
+  }
+
+  .${c.toggle}[aria-disabled='true'] {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .${c.toggle}:focus-visible,
+  .${c.cog}:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: -4px;
+    border-radius: 8px;
+  }
+
+  .${c.toggleTrack} {
+    position: relative;
+    width: 36px;
+    height: 16px;
+    border-radius: 8px;
+    background-color: rgba(255, 255, 255, 0.35);
+    transition: background-color 150ms;
+  }
+
+  .${c.toggleKnob} {
+    position: absolute;
+    left: 0;
+    top: -2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background-color: #ffffff;
+    transition: transform 150ms;
+  }
+
+  .${c.toggleKnob} svg {
+    width: 12px;
+    height: 12px;
+    fill: #606060;
+  }
+
+  .${c.toggle}[aria-checked='true'] .${c.toggleTrack} {
+    background-color: ${primary};
+  }
+
+  .${c.toggle}[aria-checked='true'] .${c.toggleKnob} {
+    transform: translateX(16px);
+  }
+
+  .${c.toggle}[aria-checked='true'] .${c.toggleKnob} svg {
+    fill: ${primary};
+  }
+
+  .${c.cog} svg {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+  }
+
+  .${c.settings} {
+    position: absolute;
+    right: 12px;
+    bottom: 76px;
+    z-index: 80;
+    display: block;
+    width: 320px;
+    max-width: calc(100% - 24px);
+    max-height: calc(100% - 92px);
+    overflow-y: auto;
+    border-radius: 12px;
+  }
+
+  .${c.transcript} {
+    --vocably-background: #ffffff;
+    --vocably-text: #0f0f0f;
+    --vocably-secondary: #606060;
+    --vocably-border: rgba(0, 0, 0, 0.1);
+    --vocably-current: rgba(0, 80, 255, 0.1);
+    --vocably-accent: ${primary};
+    display: flex;
+    flex-direction: column;
+    height: min(480px, 60vh);
+    margin-bottom: 16px;
+    overflow: hidden;
+    border: 1px solid var(--vocably-border);
+    border-radius: 12px;
+    background-color: var(--vocably-background);
+    color: var(--vocably-text);
+    font-family: Roboto, Arial, sans-serif;
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  html[dark] .${c.transcript} {
+    --vocably-background: #0f0f0f;
+    --vocably-text: #f1f1f1;
+    --vocably-secondary: #aaaaaa;
+    --vocably-border: rgba(255, 255, 255, 0.2);
+    --vocably-current: rgba(40, 165, 255, 0.2);
+    --vocably-accent: #28a5ff;
+  }
+
+  .${c.transcriptHeader} {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 8px 8px 16px;
+    border-bottom: 1px solid var(--vocably-border);
+    font-size: 16px;
+    font-weight: 500;
+  }
+
+  .${c.transcriptClose} {
+    display: flex;
+    padding: 6px;
+    border: none;
+    border-radius: 50%;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .${c.transcriptClose} svg {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+  }
+
+  .${c.transcriptList} {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .${c.transcriptRow} {
+    display: grid;
+    grid-template-columns: 52px 1fr;
+    column-gap: 8px;
+    padding: 6px 16px 6px 8px;
+  }
+
+  .${c.transcriptRow}[aria-current] {
+    background-color: var(--vocably-current);
+  }
+
+  .${c.transcriptTime} {
+    align-self: start;
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--vocably-accent);
+    font: inherit;
+    font-size: 12px;
+    text-align: right;
+    cursor: pointer;
+  }
+
+  .${c.transcriptTime},
+  .${c.transcriptTranslation} {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  .${c.transcriptText} {
+    cursor: text;
+    -webkit-user-select: text;
+    user-select: text;
+  }
+
+  .${c.transcriptTranslation} {
+    grid-column: 2;
+    color: var(--vocably-secondary);
+    font-size: 13px;
+  }
+`;
+
+let areStylesSet = false;
+
+export const setYouTubeStyles = () => {
+  if (areStylesSet) {
+    return;
+  }
+
+  areStylesSet = true;
+  const style = document.createElement('style');
+  style.textContent = css;
+  document.head.append(style);
+};

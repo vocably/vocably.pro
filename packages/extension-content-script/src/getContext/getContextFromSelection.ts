@@ -130,13 +130,3 @@ export const getContextFromSelection = (selection: TextSelection): string => {
     range.endOffset
   );
 };
-
-export const getContextFromHTMLElement = (htmlElement: HTMLElement) => {
-  return parseForward(
-    getNextSibling(htmlElement),
-    parseBackward(
-      getPreviousSibling(htmlElement),
-      htmlElement.textContent ?? ''
-    )
-  );
-};

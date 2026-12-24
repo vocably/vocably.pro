@@ -1,466 +1,572 @@
-import { browser } from '@vocably/browser';
 import { detectLocale } from '@vocably/browser-i18n';
-import { setLocale, t } from '@vocably/extension-content-ui/src/i18n';
+import { setLocale } from '@vocably/extension-content-ui/src/i18n';
+import {
+  defaultYouTubeSettings,
+  YouTubeSettings,
+} from '@vocably/extension-messages';
+import { GoogleLanguage } from '@vocably/model';
 import { api } from './api';
-import { contextLanguages } from './contextLanguages';
-import { detectLanguage } from './detectLanguage';
-import { getContext } from './getContext';
-import { isHtmlElement } from './isHtmlElement';
-import { createPopup, destroyAllOverlays } from './popup';
-import { getGlobalRect } from './position';
-import { setYouTubeStyles, youtubeHighlightDuration } from './styles';
-import { extractTokens } from './tokenizer/extractTokens';
+import { browserEnv } from './browserEnv';
 import { destroyButton } from './button';
-import { showSnackbar } from './snackbar';
-
-const ytPlayerTagName = 'ytd-player';
-
-// The distance the cursor has to travel with the button pressed
-// for the movement to be considered a drag attempt.
-const dragThreshold = 5;
-
-const selectableCaptionsClassName = 'vocably-selectable-captions';
-const highlightedCaptionsClassName = 'vocably-selectable-captions-highlighted';
-
-export const getPlayerElements = (): HTMLElement[] => {
-  const players = document.querySelectorAll(ytPlayerTagName);
-  return Array.from(players) as HTMLElement[];
-};
+import { destroyAllOverlays } from './popup';
+import { isDirectSelection } from './wordSelection/directSelection';
+import { createControls, mountControls } from './youtube/controls';
+import { Cue, findCue } from './youtube/cues';
+import { isolateEvents } from './youtube/dom';
+import { createLayer } from './youtube/layer';
+import { loadSubtitles } from './youtube/loadSubtitles';
+import {
+  createAutoPause,
+  getNavigationStep,
+  getStepTime,
+} from './youtube/navigation';
+import {
+  CaptionTrack,
+  PageRequest,
+  PageState,
+  requestEventName,
+  stateEventName,
+} from './youtube/protocol';
+import {
+  activeAttribute,
+  setYouTubeStyles,
+  youTubeClassNames,
+} from './youtube/styles';
+import { isSameLanguage, pickTrack, pickTranslation } from './youtube/tracks';
+import {
+  createTranscript,
+  mountTranscript,
+  Transcript,
+} from './youtube/transcript';
 
 export type InitYouTubeOptions = {
   ytHosts: string[];
 };
 
-let textHintShowed = false;
-
-const showSelectTextHint = async () => {
-  const { locale } = await api.getSettings();
-  setLocale(locale ?? detectLocale());
-
-  showSnackbar(
-    browser.getOS().name === 'macOS'
-      ? t('youtube.press_option_to_select')
-      : t('youtube.press_alt_to_select')
-  );
-
-  textHintShowed = true;
-  setTimeout(() => {
-    textHintShowed = false;
-  }, 1000);
+type YouTubeCallbacks = {
+  // The text under the cursor may be different now.
+  onSubtitleChange: () => void;
 };
 
-// The captions are not selectable unless Alt (Option) is pressed,
-// so a drag attempt is a good moment to explain how to select them.
-const watchDragAttempt = (event: MouseEvent) => {
-  if (event.altKey) {
+type Session = {
+  videoId: string;
+  page: PageState | null;
+  // The track chosen by the user for this video.
+  chosenTrackId: string | null;
+  track: CaptionTrack | null;
+  // What is displayed or being loaded at the moment.
+  cuesKey: string | null;
+  translationKey: string | null;
+  cues: Cue[];
+  translation: Cue[];
+  hasLoadingFailed: boolean;
+  hasTranslationFailed: boolean;
+};
+
+const watchInterval = 500;
+
+const createSession = (videoId: string): Session => ({
+  videoId,
+  page: null,
+  chosenTrackId: null,
+  track: null,
+  cuesKey: null,
+  translationKey: null,
+  cues: [],
+  translation: [],
+  hasLoadingFailed: false,
+  hasTranslationFailed: false,
+});
+
+const getVideoId = (): string | null =>
+  window.location.pathname === '/watch'
+    ? new URLSearchParams(window.location.search).get('v')
+    : null;
+
+const getPlayer = (): HTMLElement | null =>
+  document.querySelector<HTMLElement>('#movie_player');
+
+const getVideo = (): HTMLVideoElement | null =>
+  getPlayer()?.querySelector('video') ?? null;
+
+export const isYouTubeText = (range: Range | null): boolean =>
+  isDirectSelection(range?.startContainer ?? null);
+
+export const pauseYouTube = () => {
+  getVideo()?.pause();
+};
+
+export const initYoutube = async (
+  options: InitYouTubeOptions,
+  { onSubtitleChange }: YouTubeCallbacks
+) => {
+  // YouTube's own iframes run the content script as well.
+  if (
+    !options.ytHosts.includes(window.location.host) ||
+    window.top !== window
+  ) {
     return;
   }
 
-  const { clientX: startX, clientY: startY } = event;
+  api.incrementYouTubeCounter('opened');
 
-  const stopWatching = () => {
-    document.removeEventListener('mousemove', onMouseMove, true);
-    document.removeEventListener('mouseup', stopWatching, true);
+  let settings: YouTubeSettings = defaultYouTubeSettings;
+  let studyLanguage: GoogleLanguage | null = null;
+  let targetLanguage: GoogleLanguage = 'en';
+
+  const loadLanguages = async () => {
+    const [{ locale: storedLocale }, source, target] = await Promise.all([
+      api.getSettings(),
+      api.getInternalSourceLanguage(),
+      api.getInternalProxyLanguage(),
+    ]);
+    const locale = storedLocale ?? detectLocale();
+    setLocale(locale);
+    studyLanguage = source;
+    targetLanguage = target ?? locale;
   };
 
-  const onMouseMove = (moveEvent: MouseEvent) => {
-    if (moveEvent.altKey) {
-      stopWatching();
+  const [storedSettings] = await Promise.all([
+    api.getSettings(),
+    loadLanguages(),
+  ]);
+  settings = { ...defaultYouTubeSettings, ...storedSettings.youTube };
+  setYouTubeStyles();
+
+  let session: Session | null = null;
+  let transcript: Transcript | null = null;
+  let settingsPopup: HTMLVocablyYoutubeSettingsElement | null = null;
+  let playedVideo: HTMLVideoElement | null = null;
+  let displayedCue = -1;
+  let frame = 0;
+  let shouldPause = createAutoPause();
+
+  const layer = createLayer();
+  const controls = createControls({
+    onToggle: () => changeSettings({ isEnabled: !settings.isEnabled }),
+    onSettings: () => (settingsPopup ? closeSettings() : openSettings()),
+  });
+
+  const getTranslationLanguage = (): GoogleLanguage =>
+    settings.translationLanguage ?? targetLanguage;
+
+  const isAvailable = (): boolean =>
+    !session?.page || (!session.page.isLive && session.page.tracks.length > 0);
+
+  const isActive = (): boolean =>
+    settings.isEnabled && session !== null && session.cues.length > 0;
+
+  const isAdShowing = (): boolean =>
+    getPlayer()?.classList.contains('ad-showing') ?? false;
+
+  const requestState = (current: Session) => {
+    const request: PageRequest = {
+      videoId: current.videoId,
+      isTokenNeeded: settings.isEnabled,
+    };
+    document.dispatchEvent(
+      new CustomEvent(requestEventName, { detail: JSON.stringify(request) })
+    );
+  };
+
+  const loadTranslation = async (current: Session) => {
+    const { page, track } = current;
+    if (!page?.token || !track) {
+      return;
+    }
+
+    const language = getTranslationLanguage();
+    const isNeeded =
+      settings.showTranslation && !isSameLanguage(language, track.languageCode);
+    const key = isNeeded ? `${track.id}>${language}` : null;
+    if (current.translationKey === key) {
+      return;
+    }
+
+    const show = (cues: Cue[], hasFailed: boolean) => {
+      // Something else was requested while it was loading.
+      if (current !== session || current.translationKey !== key) {
+        return;
+      }
+      current.translation = cues;
+      current.hasTranslationFailed = hasFailed;
+      transcript?.setTranslation(cues);
+      render();
+    };
+
+    current.translationKey = key;
+    show([], false);
+    if (!isNeeded) {
+      return;
+    }
+
+    const source = pickTranslation(
+      page.tracks,
+      track,
+      language,
+      page.translationLanguages
+    );
+    if (!source) {
+      show([], true);
+      return;
+    }
+
+    try {
+      show(
+        await loadSubtitles(
+          current.videoId,
+          source.track,
+          page.token,
+          source.translateTo
+        ),
+        false
+      );
+    } catch {
+      show([], true);
+    }
+  };
+
+  const loadCues = async (current: Session) => {
+    const { page } = current;
+    if (!page || !settings.isEnabled || !isAvailable()) {
+      return;
+    }
+
+    const track =
+      page.tracks.find(({ id }) => id === current.chosenTrackId) ??
+      pickTrack(page.tracks, studyLanguage, page.defaultTrackId);
+    current.track = track;
+    if (!track || !page.token) {
+      return;
+    }
+
+    if (current.cuesKey === track.id) {
+      await loadTranslation(current);
+      return;
+    }
+
+    const show = (cues: Cue[], hasFailed: boolean) => {
+      if (current !== session || current.cuesKey !== track.id) {
+        return;
+      }
+      current.cues = cues;
+      current.hasLoadingFailed = hasFailed;
+      shouldPause = createAutoPause();
+      layer.setLanguage(track.languageCode);
+      transcript?.setCues(cues, track.languageCode);
+      displayedCue = -1;
+      render();
+    };
+
+    current.cuesKey = track.id;
+    show([], false);
+    loadTranslation(current);
+
+    try {
+      show(await loadSubtitles(current.videoId, track, page.token), false);
+      transcript?.setTranslation(current.translation);
+    } catch {
+      show([], true);
+    }
+  };
+
+  const updateSettingsPopup = () => {
+    if (!settingsPopup) {
+      return;
+    }
+
+    settingsPopup.settings = settings;
+    settingsPopup.tracks = isAvailable() ? (session?.page?.tracks ?? []) : [];
+    settingsPopup.trackId = session?.track?.id ?? null;
+    settingsPopup.translationLanguage = getTranslationLanguage();
+    settingsPopup.hasLoadingFailed = session?.hasLoadingFailed ?? false;
+    settingsPopup.hasTranslationFailed = session?.hasTranslationFailed ?? false;
+  };
+
+  const updateTranscript = () => {
+    if (!isActive() || !settings.showTranscript) {
+      transcript?.element.remove();
+      transcript = null;
+      return;
+    }
+
+    if (!transcript) {
+      transcript = createTranscript({
+        onSeek: (time) => seek(time + 0.01),
+        onClose: () => changeSettings({ showTranscript: false }),
+      });
+      transcript.setCues(session!.cues, session!.track?.languageCode ?? '');
+      transcript.setTranslation(session!.translation);
+      displayedCue = -1;
+    }
+    mountTranscript(transcript.element);
+  };
+
+  const renderSubtitle = () => {
+    const video = getVideo();
+    if (!isActive() || !session || !video) {
+      return;
+    }
+
+    const { cues, translation } = session;
+    const index = findCue(cues, video.currentTime);
+    const translationIndex = findCue(translation, video.currentTime);
+    const hasChanged = layer.render(
+      cues[index]?.text ?? '',
+      translation[translationIndex]?.text ?? ''
+    );
+
+    if (index !== displayedCue) {
+      displayedCue = index;
+      transcript?.setCurrent(index);
+    }
+
+    if (hasChanged) {
+      onSubtitleChange();
+    }
+  };
+
+  // Brings everything on the page in line with the state.
+  const render = () => {
+    const player = getPlayer();
+    if (!player) {
+      return;
+    }
+
+    controls.update({
+      isEnabled: settings.isEnabled,
+      isAvailable: isAvailable(),
+    });
+
+    if (session) {
+      mountControls(player, controls.element);
+    } else {
+      controls.element.remove();
+    }
+
+    player.toggleAttribute(activeAttribute, isActive());
+    if (isActive()) {
+      if (layer.element.parentElement !== player) {
+        player.append(layer.element);
+      }
+    } else {
+      layer.element.remove();
+    }
+
+    updateTranscript();
+    updateSettingsPopup();
+    renderSubtitle();
+  };
+
+  const onFrame = () => {
+    frame = requestAnimationFrame(onFrame);
+    const video = getVideo();
+    if (!isActive() || !session || !video || isAdShowing()) {
       return;
     }
 
     if (
-      Math.abs(moveEvent.clientX - startX) < dragThreshold &&
-      Math.abs(moveEvent.clientY - startY) < dragThreshold
+      settings.autoPause &&
+      !video.paused &&
+      shouldPause(session.cues, video.currentTime)
+    ) {
+      video.pause();
+      // The subtitle that has just ended stays on the screen.
+      return;
+    }
+
+    if (!settings.autoPause || !video.paused || video.seeking) {
+      renderSubtitle();
+    }
+  };
+
+  const seek = (time: number) => {
+    const video = getVideo();
+    if (video) {
+      video.currentTime = time;
+    }
+  };
+
+  const changeSettings = async (change: Partial<YouTubeSettings>) => {
+    settings = { ...settings, ...change };
+    render();
+    if (session) {
+      requestState(session);
+      loadCues(session);
+    }
+    await api.setSettings({ youTube: settings });
+  };
+
+  const onOutsideClick = (event: Event) => {
+    const path = event.composedPath();
+    if (
+      settingsPopup &&
+      !path.includes(settingsPopup) &&
+      !path.includes(controls.element)
+    ) {
+      closeSettings();
+    }
+  };
+
+  const onSettingsKeyDown = (event: KeyboardEvent) => {
+    if (event.key === 'Escape') {
+      event.stopImmediatePropagation();
+      closeSettings();
+    }
+  };
+
+  const closeSettings = () => {
+    settingsPopup?.remove();
+    settingsPopup = null;
+    window.removeEventListener('pointerdown', onOutsideClick, true);
+    window.removeEventListener('keydown', onSettingsKeyDown, true);
+  };
+
+  const openSettings = () => {
+    const player = getPlayer();
+    if (!player) {
+      return;
+    }
+
+    settingsPopup = document.createElement('vocably-youtube-settings');
+    settingsPopup.classList.add(youTubeClassNames.settings);
+    isolateEvents(settingsPopup, [
+      'mousedown',
+      'mouseup',
+      'click',
+      'dblclick',
+      'contextmenu',
+      'keydown',
+      'keyup',
+      'wheel',
+    ]);
+    settingsPopup.addEventListener('settingsChange', (event) =>
+      changeSettings((event as CustomEvent<Partial<YouTubeSettings>>).detail)
+    );
+    settingsPopup.addEventListener('trackChange', (event) => {
+      if (session) {
+        session.chosenTrackId = (event as CustomEvent<string>).detail;
+        loadCues(session);
+      }
+    });
+    updateSettingsPopup();
+    refreshLanguages();
+    player.append(settingsPopup);
+    window.addEventListener('pointerdown', onOutsideClick, true);
+    window.addEventListener('keydown', onSettingsKeyDown, true);
+  };
+
+  const onPageState = (event: Event) => {
+    let page: PageState;
+    try {
+      page = JSON.parse((event as CustomEvent<string>).detail);
+    } catch {
+      return;
+    }
+
+    if (!session || page.videoId !== session.videoId) {
+      return;
+    }
+
+    session.page = page;
+    loadCues(session);
+    render();
+  };
+
+  const refreshLanguages = async () => {
+    try {
+      await loadLanguages();
+    } catch {
+      // The extension was updated, see `watch`.
+      return;
+    }
+    if (session) {
+      loadCues(session);
+    }
+    updateSettingsPopup();
+  };
+
+  const onPlay = () => {
+    window.getSelection()?.removeAllRanges();
+    destroyAllOverlays();
+    destroyButton();
+    // They may have been changed in the popup that was open.
+    refreshLanguages();
+  };
+
+  const onKeyDown = (event: KeyboardEvent) => {
+    const step = getNavigationStep(event);
+    const video = getVideo();
+    if (
+      step === null ||
+      !video ||
+      !session ||
+      !isActive() ||
+      isAdShowing() ||
+      document.querySelector('vocably-popup') ||
+      // These keys look around in 360° videos.
+      getPlayer()?.querySelector('.ytp-webgl-spherical')
     ) {
       return;
     }
 
-    stopWatching();
-    showSelectTextHint();
-  };
-
-  // The captions handle mouseup themselves and stop its propagation,
-  // so the listeners have to be attached on the capture phase.
-  document.addEventListener('mouseup', stopWatching, true);
-  document.addEventListener('mousemove', onMouseMove, true);
-};
-
-const handlePlayerElement = (player: HTMLElement): (() => void) => {
-  let videoElement: HTMLVideoElement | null = null;
-
-  const observer = new MutationObserver((mutations) => {
-    mutations.forEach((mutation) => {
-      if (mutation.type !== 'childList') return;
-      if (!mutation.target) return;
-      if (!isHtmlElement(mutation.target)) return;
-      if (!mutation.target.classList) return;
-      if (!mutation.target.classList.contains('ytp-caption-segment')) return;
-
-      if (!videoElement) {
-        videoElement = player.querySelector('video');
-        videoElement?.addEventListener('play', () => {
-          window.getSelection()?.removeAllRanges();
-          destroyAllOverlays();
-          destroyButton();
-        });
-      }
-
-      mutation.addedNodes.forEach((node) => {
-        if (isHtmlElement(node) && node.classList.contains('replaced')) return;
-
-        const tokens = extractTokens(node.textContent ?? '');
-
-        if (tokens === false) {
-          return;
-        }
-
-        const span = document.createElement('span');
-        span.classList.add('replaced');
-
-        tokens.forEach((token, index) => {
-          if (token.type !== 'word') {
-            span.append(document.createTextNode(token.text));
-            return;
-          }
-
-          const anchor = document.createElement('span');
-          anchor.classList.add('vocably-word');
-          anchor.innerText = token.text;
-
-          anchor.addEventListener('mousedown', (e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            watchDragAttempt(e);
-          });
-
-          anchor.addEventListener('mouseup', (e) => {
-            e.preventDefault();
-            e.stopPropagation();
-          });
-
-          anchor.addEventListener('click', async () => {
-            if (textHintShowed) {
-              return;
-            }
-
-            api.incrementYouTubeCounter('translated');
-
-            videoElement?.pause();
-            const detectedLanguage = await detectLanguage(anchor);
-            await createPopup({
-              detectedLanguage,
-              text: anchor.textContent ?? '',
-              globalRect: getGlobalRect(anchor.getBoundingClientRect()),
-              isTouchscreen: false,
-              initiator: 'youtube',
-              context:
-                detectedLanguage && contextLanguages.includes(detectedLanguage)
-                  ? getContext(anchor)
-                  : undefined,
-            });
-          });
-
-          span.append(anchor);
-        });
-
-        if ((node as any).parentNode) {
-          const captionWindow = (node as any).parentNode.closest(
-            '.caption-window'
-          );
-          captionWindow.removeAttribute('tabindex');
-        }
-
-        if ((node as any).replaceWith) {
-          (node as any).replaceWith(span);
-        }
-      });
-    });
-  });
-
-  observer.observe(player, {
-    attributes: false,
-    childList: true,
-    subtree: true,
-  });
-
-  return () => {
-    observer.disconnect();
-  };
-};
-
-type SelectableCaptions = {
-  captionContainerList: HTMLElement[];
-  captionContainersCloneList: HTMLElement[];
-};
-
-const makeCaptionsSelectable = (): SelectableCaptions => {
-  const captionContainerList: HTMLElement[] = [];
-  const captionContainersCloneList: HTMLElement[] = [];
-
-  getPlayerElements().forEach((player) => {
-    player.style.userSelect = 'auto';
-    player.style.webkitUserSelect = 'auto';
-
-    const container = player.querySelector('.ytd-player');
-    if (isHtmlElement(container)) {
-      container.style.userSelect = 'auto';
-      container.style.webkitUserSelect = 'auto';
-    }
-
-    const captionContainer = player.querySelector(
-      '#ytp-caption-window-container'
-    );
-    if (!isHtmlElement(captionContainer)) {
+    const time = getStepTime(session.cues, video.currentTime, step);
+    if (time === null) {
       return;
     }
 
-    captionContainer.style.userSelect = 'auto';
-    captionContainer.style.webkitUserSelect = 'auto';
-
-    const captionContainerClone = captionContainer.cloneNode(
-      true
-    ) as HTMLElement;
-    captionContainerClone.classList.add(selectableCaptionsClassName);
-    captionContainerList.push(captionContainer);
-    captionContainersCloneList.push(captionContainerClone);
-    captionContainer.hidden = true;
-    captionContainer.before(captionContainerClone);
-    captionContainerClone
-      .querySelectorAll('.caption-window')
-      .forEach((captionWindow) => {
-        if (!isHtmlElement(captionWindow)) {
-          return;
-        }
-
-        captionWindow.draggable = false;
-        captionWindow.style.userSelect = 'auto';
-        captionWindow.style.webkitUserSelect = 'auto';
-
-        captionWindow.querySelectorAll('.captions-text').forEach((element) => {
-          if (!isHtmlElement(element)) {
-            return;
-          }
-
-          element.style.userSelect = 'auto';
-          element.style.webkitUserSelect = 'auto';
-        });
-
-        captionWindow
-          .querySelectorAll('.ytp-caption-segment')
-          .forEach((segment) => {
-            if (!isHtmlElement(segment)) {
-              return;
-            }
-
-            segment.style.cursor = 'text';
-          });
-
-        captionWindow
-          .querySelectorAll('.vocably-word')
-          .forEach((word) => word.classList.add('vocably-word-disabled'));
-      });
-  });
-
-  return { captionContainerList, captionContainersCloneList };
-};
-
-const hasTextSelection = (): boolean => {
-  const selection = window.getSelection();
-
-  if (!selection || selection.isCollapsed) {
-    return false;
-  }
-
-  return selection.toString().trim() !== '';
-};
-
-export const initYoutube = async (options: InitYouTubeOptions) => {
-  if (!options.ytHosts.includes(window.location.host)) {
-    return;
-  }
-
-  // YouTube's own iframes run the content script as well,
-  // so only the top frame counts as a visit.
-  if (window.top === window) {
-    api.incrementYouTubeCounter('opened');
-  }
-
-  setYouTubeStyles();
-
-  getPlayerElements().forEach((player) => {
-    handlePlayerElement(player);
-  });
-
-  const playerObserver = new MutationObserver((mutations) => {
-    mutations.forEach((mutation) => {
-      mutation.addedNodes.forEach((node) => {
-        if (!isHtmlElement(node)) {
-          return;
-        }
-
-        if (node.tagName === ytPlayerTagName) {
-          handlePlayerElement(node);
-          return;
-        }
-
-        const players = node.getElementsByTagName(ytPlayerTagName);
-        for (const player of players) {
-          if (!isHtmlElement(player)) {
-            continue;
-          }
-          handlePlayerElement(player);
-        }
-      });
-    });
-  });
-
-  playerObserver.observe(document.body, {
-    childList: true,
-    subtree: true,
-  });
-
-  let isAltDown = false;
-  let isMouseDown = false;
-  let selectableCaptions: SelectableCaptions | null = null;
-  let fadingOutCaptions: SelectableCaptions | null = null;
-  let tearDownTimeout: ReturnType<typeof setTimeout> | null = null;
-  let removeCaptionsTimeout: ReturnType<typeof setTimeout> | null = null;
-
-  const cancelScheduledTearDown = () => {
-    if (tearDownTimeout === null) {
-      return;
-    }
-
-    clearTimeout(tearDownTimeout);
-    tearDownTimeout = null;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    seek(time);
+    video.play().catch(() => {});
   };
 
-  const cancelScheduledRemoval = (): SelectableCaptions | null => {
-    if (removeCaptionsTimeout !== null) {
-      clearTimeout(removeCaptionsTimeout);
-      removeCaptionsTimeout = null;
-    }
-
-    const captions = fadingOutCaptions;
-    fadingOutCaptions = null;
-
-    return captions;
+  const destroy = () => {
+    clearInterval(watcher);
+    cancelAnimationFrame(frame);
+    document.removeEventListener(stateEventName, onPageState);
+    window.removeEventListener('keydown', onKeyDown, true);
+    playedVideo?.removeEventListener('play', onPlay);
+    closeSettings();
+    session = null;
+    render();
   };
 
-  const removeCaptions = (captions: SelectableCaptions) => {
-    captions.captionContainersCloneList.forEach((element) => element.remove());
-    captions.captionContainerList.forEach(
-      (element) => (element.hidden = false)
-    );
+  // YouTube changes videos and rebuilds the player without reloading the page.
+  const watch = () => {
+    // An updated extension leaves the old content script on the page.
+    if (!browserEnv?.runtime?.id) {
+      destroy();
+      return;
+    }
+
+    const videoId = getPlayer() ? getVideoId() : null;
+    if (videoId !== (session?.videoId ?? null)) {
+      closeSettings();
+      session = videoId ? createSession(videoId) : null;
+      displayedCue = -1;
+    }
+
+    const video = session ? getVideo() : null;
+    if (video !== playedVideo) {
+      playedVideo?.removeEventListener('play', onPlay);
+      video?.addEventListener('play', onPlay);
+      playedVideo = video;
+    }
+
+    if (
+      session &&
+      (!session.page || (settings.isEnabled && !session.page.token))
+    ) {
+      requestState(session);
+    }
+
+    render();
   };
 
-  const setUp = () => {
-    cancelScheduledTearDown();
-
-    if (selectableCaptions === null) {
-      selectableCaptions = cancelScheduledRemoval() ?? makeCaptionsSelectable();
-    }
-
-    selectableCaptions.captionContainersCloneList.forEach((element) => {
-      // Forces a reflow, so the highlight is transitioned in
-      // instead of being applied right away.
-      void element.offsetHeight;
-      element.classList.add(highlightedCaptionsClassName);
-    });
-  };
-
-  const tearDown = () => {
-    cancelScheduledTearDown();
-
-    isAltDown = false;
-    isMouseDown = false;
-
-    if (selectableCaptions === null) {
-      return;
-    }
-
-    const captions = selectableCaptions;
-    selectableCaptions = null;
-    fadingOutCaptions = captions;
-
-    captions.captionContainersCloneList.forEach((element) =>
-      element.classList.remove(highlightedCaptionsClassName)
-    );
-
-    removeCaptionsTimeout = setTimeout(() => {
-      removeCaptionsTimeout = null;
-      fadingOutCaptions = null;
-      removeCaptions(captions);
-    }, youtubeHighlightDuration);
-  };
-
-  const isInUse = (): boolean => isAltDown || isMouseDown || hasTextSelection();
-
-  const scheduleTearDown = () => {
-    cancelScheduledTearDown();
-
-    if (selectableCaptions === null || isInUse()) {
-      return;
-    }
-
-    tearDownTimeout = setTimeout(() => {
-      tearDownTimeout = null;
-
-      if (isInUse()) {
-        return;
-      }
-
-      tearDown();
-    }, 100);
-  };
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key !== 'Alt' || isAltDown) {
-      return;
-    }
-
-    isAltDown = true;
-    setUp();
-  });
-
-  document.addEventListener('keyup', (e) => {
-    if (e.key !== 'Alt' || !isAltDown) {
-      return;
-    }
-
-    isAltDown = false;
-    scheduleTearDown();
-  });
-
-  document.addEventListener('mousedown', (e) => {
-    if (e.button !== 0) {
-      return;
-    }
-
-    isMouseDown = true;
-  });
-
-  document.addEventListener('mouseup', (e) => {
-    if (e.button !== 0) {
-      return;
-    }
-
-    isMouseDown = false;
-    scheduleTearDown();
-  });
-
-  document.addEventListener('selectionchange', () => {
-    scheduleTearDown();
-  });
-
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) {
-      tearDown();
-    }
-  });
-
-  window.addEventListener('blur', () => {
-    tearDown();
-  });
+  document.addEventListener(stateEventName, onPageState);
+  window.addEventListener('keydown', onKeyDown, true);
+  const watcher = setInterval(watch, watchInterval);
+  onFrame();
+  watch();
 };

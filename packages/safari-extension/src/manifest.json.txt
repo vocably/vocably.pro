@@ -27,6 +27,12 @@
       "js": ["content-script.js", "play-audio.js"],
       "exclude_matches": [{{ process.env.CONTENT_SCRIPT_EXCLUDED_MATCHES }}],
       "all_frames": true
+    },
+    {
+      "matches": ["*://www.youtube.com/*"],
+      "js": ["youtube-page.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
     }
   ],
 

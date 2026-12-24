@@ -18,6 +18,7 @@ const prodConfig = {
     'content-script': './src/content-script.ts',
     'service-worker': './src/service-worker.ts',
     'play-audio': './src/play-audio.ts',
+    'youtube-page': './src/youtube-page.ts',
   },
   module: {
     rules: [
