@@ -88,6 +88,9 @@ export const assertValidTemplate = (templateHtml: string) => {
 const nowrap = (text: string): string =>
   `<span class="text-nowrap">${htmlSpecialChars(text)}</span>`;
 
+const boldSource = (item: AnalysisItem): string =>
+  `<strong class="text-nowrap">${htmlSpecialChars(item.source)}</strong>`;
+
 /** "feminine, plural: die Übungen" for nouns, empty for other words. */
 const nounForms = (item: AnalysisItem): string =>
   item.partOfSpeech === 'noun'
@@ -137,7 +140,7 @@ const buildSeoParagraph = (translationCards: TranslationCards): string => {
 
   const mainSentence = `<strong>${htmlSpecialChars(word)}</strong> in ${
     languageList[translationCards.sourceLanguage]
-  } is ${alternatives.length > 0 ? 'usually ' : ''}${nowrap(main.source)}${
+  } is ${alternatives.length > 0 ? 'usually ' : ''}${boldSource(main)}${
     main.ipa
       ? ` <span class="text-nowrap text-body-secondary">/${htmlSpecialChars(
           main.ipa
@@ -151,7 +154,7 @@ const buildSeoParagraph = (translationCards: TranslationCards): string => {
 
   const listed = alternatives.slice(0, maxAlternatives).map(
     (item) =>
-      nowrap(item.source) +
+      boldSource(item) +
       // The meanings of phrase variants only restate the phrase.
       (item.partOfSpeech === 'phrase'
         ? ''

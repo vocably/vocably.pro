@@ -1,3 +1,4 @@
+import { createRateLimiter } from '@vocably/lambda-shared';
 import { Callback, Context, PreSignUpTriggerEvent } from 'aws-lambda';
 import { listUsersByEmail } from './listUsersByEmail';
 
@@ -6,6 +7,22 @@ import { listUsersByEmail } from './listUsersByEmail';
  */
 const EMAIL_REQUIRED =
   'An email address is required. Please sign up in the Vocably app.';
+
+/**
+ * The clients recognize this text, see getAuthErrorCode in packages/sulna.
+ */
+const TOO_MANY_SIGN_UPS = 'Too many sign ups. Please try again later.';
+
+/**
+ * One limit for all sign-ups together: the trigger event has no caller IP, and
+ * the per-IP limit of the WAF misses attacks spread over many addresses.
+ */
+const signUpLimiter = createRateLimiter({
+  name: 'auth-pre-sign-up',
+  limit: 20,
+  windowSeconds: 10 * 60,
+  tableName: process.env.RATE_LIMITS_DYNAMO_TABLE,
+});
 
 const emailTaken = (providers: string) =>
   `An account with this email already exists. Please sign in with ${providers}.`;
@@ -94,6 +111,17 @@ export const authPreSignUp = async (
         new Error(emailTaken(describeProviders(conflicting))),
         event
       );
+    }
+
+    // Checked after the validation, so that malformed requests, which cost
+    // nothing, don't use up the limit.
+    const { allowed, retryAfterSeconds } = await signUpLimiter.hit();
+
+    if (!allowed) {
+      console.log(
+        `Rejecting ${triggerSource} for "${userName}": too many sign-ups, the limit resets in ${retryAfterSeconds}s.`
+      );
+      return callback(new Error(TOO_MANY_SIGN_UPS), event);
     }
 
     // Email verification is deliberately left on: the confirmation code is the

@@ -147,14 +147,20 @@ workflows:
           env_name: PROD
   branch:
     when:
-      equal: ['webhook', << pipeline.trigger_source >>]
+      not:
+        or:
+          - equal: ['api', << pipeline.trigger.type >>]
+          - equal: ['schedule', << pipeline.trigger.type >>]
     jobs:
       - validateBranch:
           <<: *non_main
 
   bumpNewVersion:
     when:
-      equal: ['webhook', << pipeline.trigger_source >>]
+      not:
+        or:
+          - equal: ['api', << pipeline.trigger.type >>]
+          - equal: ['schedule', << pipeline.trigger.type >>]
     jobs:
       - bumpNewVersion:
           <<: *main_only

@@ -13,6 +13,7 @@ module.exports = {
   externals: {
     '@aws-sdk/client-cognito-identity-provider':
       '@aws-sdk/client-cognito-identity-provider',
+    '@aws-sdk/client-dynamodb': '@aws-sdk/client-dynamodb',
   },
   resolve: {
     extensions: ['.js', '.jsx', '.json', '.ts', '.tsx'],
