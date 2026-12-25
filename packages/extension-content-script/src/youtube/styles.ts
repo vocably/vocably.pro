@@ -51,6 +51,7 @@ const css = `
     position: absolute;
     left: 5%;
     right: 5%;
+    /* Leaves room for the controls, so the text stays put when they appear. */
     bottom: 76px;
     display: flex;
     flex-direction: column;
@@ -60,12 +61,6 @@ const css = `
     font-size: clamp(14px, 3.6cqh, 40px);
     line-height: 1.35;
     text-align: center;
-    transition: bottom 150ms ease-out;
-  }
-
-  /* The text doesn't run away from the cursor. */
-  .ytp-autohide .${c.lines}:not(:hover) {
-    bottom: max(16px, 4cqh);
   }
 
   .${c.subtitle},
