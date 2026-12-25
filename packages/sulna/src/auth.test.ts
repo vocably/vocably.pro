@@ -133,6 +133,17 @@ describe('getAuthErrorCode', () => {
     ).toEqual('invalidEmail');
   });
 
+  it('recognizes the sign-up rate limit', () => {
+    expect(
+      getAuthErrorCode(
+        cognitoError(
+          'UserLambdaValidationException',
+          'PreSignUp failed with error Too many sign ups. Please try again later.'
+        )
+      )
+    ).toEqual('tooManyAttempts');
+  });
+
   it('parses a raw, URL-encoded error_description', () => {
     expect(
       getAuthErrorCode(

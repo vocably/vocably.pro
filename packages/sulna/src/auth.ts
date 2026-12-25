@@ -123,7 +123,10 @@ const errorCodeFromMessage = (message: string): AuthErrorCode | undefined => {
     return 'cancelled';
   }
 
-  if (text.includes('Password attempts exceeded')) {
+  if (
+    text.includes('Password attempts exceeded') ||
+    text.includes('Too many sign ups')
+  ) {
     return 'tooManyAttempts';
   }
 

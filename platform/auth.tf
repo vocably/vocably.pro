@@ -3,6 +3,7 @@ locals {
 BREVO_API_KEY="${var.brevo_api_key}"
 USER_FILES_BUCKET="${aws_s3_bucket.user_files.bucket}"
 WWW_BASE_URL="${local.www_base_url}"
+RATE_LIMITS_DYNAMO_TABLE="${aws_dynamodb_table.rate_limits.name}"
   EOT
 }
 
@@ -148,7 +149,7 @@ resource "aws_cloudwatch_metric_alarm" "auth_post_confirmation_error" {
 
 // Pre sign-up lambda
 //
-// Two jobs, both of which the user pool cannot do itself:
+// Three jobs, all of which the user pool cannot do itself:
 //   1. Reject any sign-up that arrives without an email attribute. Managed
 //      login renders only *required* attributes on its sign-up form and email
 //      is not required on this pool (immutable after creation), so its form
@@ -157,6 +158,8 @@ resource "aws_cloudwatch_metric_alarm" "auth_post_confirmation_error" {
 //   2. Reject an email that already belongs to a federated account, and vice
 //      versa. The pool has no username_attributes/alias_attributes (also
 //      immutable), so Cognito only enforces uniqueness on the username.
+//   3. Limit the total number of sign-ups per time window, whatever IPs they
+//      come from. The WAF in auth-waf.tf only limits single IPs.
 
 resource "aws_iam_role" "auth_pre_sign_up_lambda_execution" {
   name               = "vocably-${terraform.workspace}-auth_pre_sign_up-lambda-execution"
@@ -199,6 +202,14 @@ resource "aws_iam_policy" "auth_pre_sign_up_lambda_execution" {
           "cognito-idp:ListUsers"
         ],
         "Resource" : aws_cognito_user_pool.users.arn
+      },
+      {
+        "Sid" : "RateLimits",
+        "Effect" : "Allow",
+        "Action" : [
+          "dynamodb:UpdateItem"
+        ],
+        "Resource" : aws_dynamodb_table.rate_limits.arn
       }
     ]
   })

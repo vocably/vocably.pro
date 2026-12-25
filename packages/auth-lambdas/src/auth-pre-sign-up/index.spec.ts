@@ -13,6 +13,13 @@ jest.mock('./listUsersByEmail', () => ({
     listUsersByEmail(...args),
 }));
 
+type Hit = () => Promise<{ allowed: boolean; retryAfterSeconds: number }>;
+
+const hit = jest.fn<Hit>();
+jest.mock('@vocably/lambda-shared', () => ({
+  createRateLimiter: () => ({ hit: () => hit() }),
+}));
+
 import { authPreSignUp } from './index';
 
 const buildEvent = (
@@ -48,6 +55,8 @@ describe('authPreSignUp', () => {
   beforeEach(() => {
     listUsersByEmail.mockReset();
     listUsersByEmail.mockResolvedValue([]);
+    hit.mockReset();
+    hit.mockResolvedValue({ allowed: true, retryAfterSeconds: 0 });
   });
 
   it('allows a sign up with an unused email', async () => {
@@ -149,6 +158,24 @@ describe('authPreSignUp', () => {
 
     expect(callback).toHaveBeenCalledWith(null, expect.anything());
     expect(listUsersByEmail).not.toHaveBeenCalled();
+  });
+
+  it('rejects a sign up over the rate limit', async () => {
+    hit.mockResolvedValue({ allowed: false, retryAfterSeconds: 60 });
+
+    const callback = await invoke(
+      buildEvent('PreSignUp_SignUp', { email: 'someone@example.com' })
+    );
+
+    expect(errorFrom(callback).message).toContain('Too many sign ups');
+  });
+
+  it('does not count admin-created and malformed sign ups', async () => {
+    await invoke(buildEvent('PreSignUp_AdminCreateUser', {}));
+    await invoke(buildEvent('PreSignUp_SignUp', {}));
+    await invoke(buildEvent('PreSignUp_SignUp', { email: 'a"b@example.com' }));
+
+    expect(hit).not.toHaveBeenCalled();
   });
 
   it('fails closed when the lookup throws', async () => {
