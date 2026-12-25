@@ -155,8 +155,14 @@ const css = `
   }
 
   .${c.toggleKnob} svg {
+    /* The logo is drawn for this exact size. */
+    position: relative;
+    top: 0.5px;
+    flex: none;
     width: 12px;
-    height: 12px;
+    height: 14px;
+    /* YouTube puts a shadow under every icon, which blurs the logo. */
+    filter: none !important;
     fill: #606060;
   }
 
