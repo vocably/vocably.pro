@@ -59,6 +59,19 @@ data "archive_file" "backend_build" {
   output_path = "backend_build.zip"
 }
 
+locals {
+  // The biggest prod files in December 2026: 2.9 MB for a language deck, 0.4 MB
+  // for a user file
+  s3_upload_max_length = 5 * 1024 * 1024
+
+  // The request template of the JSON uploads that go straight to S3. Neither API
+  // Gateway nor S3 can limit the size of an upload, so a body that is too big
+  // gets a storage class that doesn't exist: S3 refuses to store it with a 400,
+  // which the method has to turn into a 413. The length is in characters, not
+  // bytes.
+  s3_upload_template = "#if($input.body.length() > ${local.s3_upload_max_length})#set($context.requestOverride.header.x-amz-storage-class = \"TOO_LARGE\")#end$input.body"
+}
+
 resource "aws_api_gateway_rest_api" "rest_api" {
   name                     = "vocably-${terraform.workspace}-app-api"
   minimum_compression_size = "0"
@@ -128,6 +141,7 @@ resource "aws_api_gateway_deployment" "deployment" {
     aws_api_gateway_integration.delete_language,
     aws_api_gateway_integration.list_languages,
     aws_api_gateway_integration_response.put_language_200,
+    aws_api_gateway_integration_response.put_language_413,
     aws_api_gateway_integration_response.delete_language_200,
     aws_api_gateway_integration_response.get_language_200,
     aws_api_gateway_integration_response.get_language_4xx,
@@ -136,6 +150,7 @@ resource "aws_api_gateway_deployment" "deployment" {
     aws_api_gateway_integration.get_user_file,
     aws_api_gateway_integration.delete_user_file,
     aws_api_gateway_integration_response.put_user_file_200,
+    aws_api_gateway_integration_response.put_user_file_413,
     aws_api_gateway_integration_response.delete_user_file_200,
     aws_api_gateway_integration_response.get_user_file_200,
     aws_api_gateway_integration_response.get_user_file_4xx,

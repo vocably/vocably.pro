@@ -171,6 +171,13 @@ resource "aws_api_gateway_integration" "put_language" {
     "integration.request.path.userId"   = "context.authorizer.claims.sub",
     "integration.request.path.language" = "method.request.path.language"
   }
+
+  // NEVER rejects other content types with a 415. Otherwise they would skip the
+  // template, and the size limit with it.
+  passthrough_behavior = "NEVER"
+  request_templates = {
+    "application/json" = local.s3_upload_template
+  }
 }
 
 resource "aws_api_gateway_integration_response" "put_language_200" {
@@ -190,6 +197,33 @@ resource "aws_api_gateway_integration_response" "put_language_200" {
     "method.response.header.Content-Type"                  = "integration.response.header.Content-Type"
     "method.response.header.ETag"                          = "integration.response.header.ETag"
     "method.response.header.Access-Control-Expose-Headers" = "'ETag'"
+  }
+}
+
+// The deck is too big, see local.s3_upload_template
+resource "aws_api_gateway_method_response" "put_language_413" {
+  rest_api_id = aws_api_gateway_rest_api.rest_api.id
+  resource_id = aws_api_gateway_method.put_language.resource_id
+  http_method = aws_api_gateway_method.put_language.http_method
+  status_code = "413"
+
+  response_parameters = {
+    "method.response.header.Access-Control-Allow-Origin" = true
+  }
+}
+
+resource "aws_api_gateway_integration_response" "put_language_413" {
+  depends_on = [aws_api_gateway_integration.put_language]
+
+  rest_api_id = aws_api_gateway_rest_api.rest_api.id
+  resource_id = aws_api_gateway_method.put_language.resource_id
+  http_method = aws_api_gateway_method.put_language.http_method
+  status_code = aws_api_gateway_method_response.put_language_413.status_code
+
+  selection_pattern = "400"
+
+  response_parameters = {
+    "method.response.header.Access-Control-Allow-Origin" = "'*'"
   }
 }
 
