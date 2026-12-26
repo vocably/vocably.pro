@@ -40,7 +40,7 @@ resource "aws_api_gateway_model" "tts" {
       text = {
         type      = "string"
         minLength = 1
-        maxLength = 1000
+        maxLength = 500
       }
       language = {
         type = "string"
