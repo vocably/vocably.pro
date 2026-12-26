@@ -181,9 +181,10 @@ resource "aws_api_gateway_integration" "put_user_file" {
     "integration.request.path.userFile" = "method.request.path.userFile"
   }
 
-  // NEVER rejects other content types with a 415. Otherwise they would skip the
-  // template, and the size limit with it.
-  passthrough_behavior = "NEVER"
+  // Other content types skip the template, and the size limit with it. Don't set
+  // passthrough_behavior to prevent that: changing it replaces the integration,
+  // and with the create_before_destroy of the deployment that deletes the new
+  // integration and its responses.
   request_templates = {
     "application/json" = local.s3_upload_template
   }
