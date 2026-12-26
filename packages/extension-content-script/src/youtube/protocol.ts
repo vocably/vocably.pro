@@ -30,6 +30,7 @@ export type PageState = {
   tracks: CaptionTrack[];
   defaultTrackId: string | null;
   translationLanguages: string[];
-  // The parameters YouTube requires to download the subtitles.
+  // The parameters YouTube requires to download the subtitles. Null until the
+  // player has downloaded captions itself.
   token: Record<string, string> | null;
 };

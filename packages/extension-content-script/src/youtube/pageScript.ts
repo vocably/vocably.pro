@@ -29,15 +29,22 @@ const getPlayer = (): Player | null =>
 const getCurrentVideoId = (): string | null =>
   new URLSearchParams(window.location.search).get('v');
 
-const observeUrl = (rawUrl: unknown) => {
+/**
+ * Remembers the parameters of the player's request for captions. YouTube
+ * doesn't require `pot` from everybody. Without it the parameters are only good
+ * after the player has got the captions: the response is empty when `pot` is
+ * required.
+ */
+const observeUrl = (rawUrl: unknown, isAnswered: boolean) => {
   try {
     const url = new URL(String(rawUrl), window.location.href);
-    if (!url.pathname.endsWith('/api/timedtext')) {
+    const videoId = url.searchParams.get('v');
+    if (!isCaptionsUrl(rawUrl) || !videoId) {
       return;
     }
 
-    const videoId = url.searchParams.get('v');
-    if (!videoId || !url.searchParams.get('pot')) {
+    const hasPot = !!url.searchParams.get('pot');
+    if (!hasPot && (!isAnswered || tokens.has(videoId))) {
       return;
     }
 
@@ -56,20 +63,68 @@ const observeUrl = (rawUrl: unknown) => {
   }
 };
 
+const isCaptionsUrl = (rawUrl: unknown): boolean => {
+  try {
+    return new URL(String(rawUrl), window.location.href).pathname.endsWith(
+      '/api/timedtext'
+    );
+  } catch {
+    return false;
+  }
+};
+
+const hasContent = (request: XMLHttpRequest): boolean => {
+  if (request.status !== 200) {
+    return false;
+  }
+  const { response } = request;
+  return response instanceof ArrayBuffer
+    ? response.byteLength > 0
+    : response instanceof Blob
+      ? response.size > 0
+      : !!response;
+};
+
 const observeRequests = () => {
   const { open } = XMLHttpRequest.prototype;
   XMLHttpRequest.prototype.open = function (
     this: XMLHttpRequest,
     ...args: any[]
   ) {
-    observeUrl(args[1]);
+    const url = args[1];
+    if (isCaptionsUrl(url)) {
+      observeUrl(url, false);
+      this.addEventListener(
+        'load',
+        () => {
+          if (hasContent(this)) {
+            observeUrl(url, true);
+          }
+        },
+        { once: true }
+      );
+    }
     return (open as Function).apply(this, args);
   } as typeof open;
 
   const { fetch } = window;
   window.fetch = function (this: unknown, ...args: any[]) {
-    observeUrl(args[0] instanceof Request ? args[0].url : args[0]);
-    return (fetch as Function).apply(this ?? window, args);
+    const url = args[0] instanceof Request ? args[0].url : args[0];
+    const response: Promise<Response> = (fetch as Function).apply(
+      this ?? window,
+      args
+    );
+    if (isCaptionsUrl(url)) {
+      observeUrl(url, false);
+      response
+        .then(async (result) => {
+          if (result.ok && (await result.clone().text())) {
+            observeUrl(url, true);
+          }
+        })
+        .catch(() => {});
+    }
+    return response;
   } as typeof fetch;
 };
 
