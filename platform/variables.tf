@@ -172,6 +172,18 @@ variable "paddle_webhook_secret_key" {
   sensitive = true
 }
 
+# Main API throttle limits
+
+variable "api_tts_throttle_rate_limit" {
+  type    = number
+  default = 10
+}
+
+variable "api_tts_throttle_burst_limit" {
+  type    = number
+  default = 20
+}
+
 variable "public_api_throttle_rate_limit" {
   type    = string
   default = 20

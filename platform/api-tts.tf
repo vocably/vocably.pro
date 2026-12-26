@@ -24,11 +24,65 @@ module "tts_cors" {
   api_resource_id = aws_api_gateway_resource.tts.id
 }
 
+// Limits what a caller can send to Google: a longer text costs more, and the
+// template puts `audioEncoding` into the Google request as is, so only the
+// known values are allowed.
+resource "aws_api_gateway_model" "tts" {
+  rest_api_id  = aws_api_gateway_rest_api.rest_api.id
+  name         = "TTSPayload"
+  content_type = "application/json"
+
+  schema = jsonencode({
+    "$schema" = "http://json-schema.org/draft-04/schema#"
+    type      = "object"
+    required  = ["text"]
+    properties = {
+      text = {
+        type      = "string"
+        minLength = 1
+        maxLength = 1000
+      }
+      language = {
+        type = "string"
+      }
+      audioEncoding = {
+        type = "string"
+        enum = ["MP3", "OGG_OPUS", "LINEAR16"]
+      }
+    }
+  })
+}
+
+resource "aws_api_gateway_request_validator" "tts" {
+  rest_api_id           = aws_api_gateway_rest_api.rest_api.id
+  name                  = "tts-body"
+  validate_request_body = true
+}
+
+// No authorization: the website, the browser extension and the iOS translation
+// extension play sounds for signed-out users too.
 resource "aws_api_gateway_method" "tts" {
-  rest_api_id   = aws_api_gateway_rest_api.rest_api.id
-  resource_id   = aws_api_gateway_resource.tts.id
-  http_method   = "POST"
-  authorization = "NONE"
+  rest_api_id          = aws_api_gateway_rest_api.rest_api.id
+  resource_id          = aws_api_gateway_resource.tts.id
+  http_method          = "POST"
+  authorization        = "NONE"
+  request_validator_id = aws_api_gateway_request_validator.tts.id
+
+  request_models = {
+    "application/json" = aws_api_gateway_model.tts.name
+  }
+}
+
+// The limit is shared by all callers, it's not per IP address.
+resource "aws_api_gateway_method_settings" "tts" {
+  rest_api_id = aws_api_gateway_rest_api.rest_api.id
+  stage_name  = aws_api_gateway_stage.stage.stage_name
+  method_path = "${aws_api_gateway_resource.tts.path_part}/${aws_api_gateway_method.tts.http_method}"
+
+  settings {
+    throttling_rate_limit  = var.api_tts_throttle_rate_limit
+    throttling_burst_limit = var.api_tts_throttle_burst_limit
+  }
 }
 
 resource "aws_api_gateway_method_response" "tts_200" {
