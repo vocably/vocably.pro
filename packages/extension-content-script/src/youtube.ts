@@ -11,7 +11,7 @@ import { destroyButton } from './button';
 import { destroyAllOverlays } from './popup';
 import { isDirectSelection } from './wordSelection/directSelection';
 import { createControls, mountControls } from './youtube/controls';
-import { Cue, findCue } from './youtube/cues';
+import { Cue, findDisplayedCue } from './youtube/cues';
 import { isolateEvents } from './youtube/dom';
 import { createLayer } from './youtube/layer';
 import { loadSubtitles } from './youtube/loadSubtitles';
@@ -309,8 +309,8 @@ export const initYoutube = async (
     }
 
     const { cues, translation } = session;
-    const index = findCue(cues, video.currentTime);
-    const translationIndex = findCue(translation, video.currentTime);
+    const index = findDisplayedCue(cues, video.currentTime);
+    const translationIndex = findDisplayedCue(translation, video.currentTime);
     const hasChanged = layer.render(
       cues[index]?.text ?? '',
       translation[translationIndex]?.text ?? ''

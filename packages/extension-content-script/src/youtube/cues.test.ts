@@ -1,4 +1,10 @@
-import { findCue, findStartedCue, getParallelText, parseCues } from './cues';
+import {
+  findCue,
+  findDisplayedCue,
+  findStartedCue,
+  getParallelText,
+  parseCues,
+} from './cues';
 
 const cue = (start: number, end: number, text: string) => ({
   start,
@@ -76,6 +82,16 @@ describe('findCue', () => {
     expect([0, 2.5, 9].map((time) => findStartedCue(cues, time))).toEqual([
       -1, 0, 1,
     ]);
+  });
+});
+
+describe('findDisplayedCue', () => {
+  it('keeps the cue until the next one, except for the last one', () => {
+    const cues = [cue(1, 2, 'a'), cue(3, 4, 'b')];
+    expect(
+      [0, 1, 2, 2.9, 3, 4].map((time) => findDisplayedCue(cues, time))
+    ).toEqual([-1, 0, 0, 0, 1, -1]);
+    expect(findDisplayedCue([], 1)).toEqual(-1);
   });
 });
 

@@ -71,11 +71,21 @@ export const findStartedCue = (cues: Cue[], time: number): number => {
 };
 
 /**
- * The index of the cue that is displayed at the time, or -1.
+ * The index of the cue that is spoken at the time, or -1.
  */
 export const findCue = (cues: Cue[], time: number): number => {
   const index = findStartedCue(cues, time);
   return index !== -1 && time < cues[index].end ? index : -1;
+};
+
+/**
+ * The index of the cue to display at the time, or -1. A cue stays until the
+ * next one starts: the subtitle and the translation have gaps at different
+ * moments, so they would blink out of sync. Only the last cue disappears.
+ */
+export const findDisplayedCue = (cues: Cue[], time: number): number => {
+  const index = findStartedCue(cues, time);
+  return index === cues.length - 1 ? findCue(cues, time) : index;
 };
 
 /**
