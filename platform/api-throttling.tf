@@ -126,10 +126,24 @@ locals {
       burst  = 40
     }
   }
+
+  api_throttling_other = {
+    // Every request sends an email. Usage: 4 requests in 60 days
+    user_feedback = {
+      path   = aws_api_gateway_resource.user_feedback.path_part
+      method = "POST"
+      rate   = 1
+      burst  = 5
+    }
+  }
 }
 
 resource "aws_api_gateway_method_settings" "throttling" {
-  for_each = merge(local.api_throttling_ai, local.api_throttling_storage)
+  for_each = merge(
+    local.api_throttling_ai,
+    local.api_throttling_storage,
+    local.api_throttling_other
+  )
 
   rest_api_id = aws_api_gateway_rest_api.rest_api.id
   stage_name  = aws_api_gateway_stage.stage.stage_name
