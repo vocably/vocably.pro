@@ -206,16 +206,6 @@ variable "public_api_analyze_throttle_burst_limit" {
   default = 20
 }
 
-variable "public_api_audio_throttle_rate_limit" {
-  type    = number
-  default = 20
-}
-
-variable "public_api_audio_throttle_burst_limit" {
-  type    = number
-  default = 20
-}
-
 variable "public_api_feedback_throttle_rate_limit" {
   type    = number
   default = 20

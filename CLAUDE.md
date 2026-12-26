@@ -198,7 +198,6 @@ All APIs use types from `@vocably/model`. Client library: `@vocably/api`.
 **Public API** (`public-api.vocably.pro`) - No authentication:
 
 - `POST /analyze`
-- `POST /play-sound`
 - `POST /user-feedback`
 
 **WWW API** (`www-api.vocably.pro`) - Webhooks:

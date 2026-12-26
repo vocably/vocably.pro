@@ -51,12 +51,6 @@ resource "aws_apigatewayv2_stage" "public_api" {
   }
 
   route_settings {
-    route_key              = "GET /audio"
-    throttling_burst_limit = var.public_api_audio_throttle_burst_limit
-    throttling_rate_limit  = var.public_api_audio_throttle_rate_limit
-  }
-
-  route_settings {
     route_key              = "POST /feedback"
     throttling_burst_limit = var.public_api_feedback_throttle_burst_limit
     throttling_rate_limit  = var.public_api_feedback_throttle_rate_limit
