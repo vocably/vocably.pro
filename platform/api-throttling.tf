@@ -128,6 +128,15 @@ locals {
   }
 
   api_throttling_other = {
+    // Only old client versions use it, the current ones play sounds with `/tts`.
+    // Usage: 35 requests in 60 days
+    play_sound = {
+      path   = aws_api_gateway_resource.play_sound.path_part
+      method = "GET"
+      rate   = 1
+      burst  = 5
+    }
+
     // Every request sends an email. Usage: 4 requests in 60 days
     user_feedback = {
       path   = aws_api_gateway_resource.user_feedback.path_part
