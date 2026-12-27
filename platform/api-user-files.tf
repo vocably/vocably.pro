@@ -319,11 +319,14 @@ resource "aws_api_gateway_integration" "get_user_file" {
   uri                     = "arn:aws:apigateway:${data.aws_region.current.region}:s3:path/${aws_s3_bucket.user_files.bucket}/{userId}/files/{userFile}"
   credentials             = aws_iam_role.user_files_api_bucket.arn
 
+  // If-None-Match and If-Modified-Since are not passed to S3 on purpose, so it
+  // never answers with a 304. The iOS builds from 436 on (Expo's fetch) turn a
+  // 304 into a 200 with an old body from the system HTTP cache, and the next
+  // sync saves that old body over the current file. Don't pass them again while
+  // those builds are in use.
   request_parameters = {
-    "integration.request.path.userId"              = "context.authorizer.claims.sub",
-    "integration.request.path.userFile"            = "method.request.path.userFile"
-    "integration.request.header.If-None-Match"     = "method.request.header.If-None-Match"
-    "integration.request.header.If-Modified-Since" = "method.request.header.If-Modified-Since"
+    "integration.request.path.userId"   = "context.authorizer.claims.sub",
+    "integration.request.path.userFile" = "method.request.path.userFile"
   }
 }
 
@@ -352,6 +355,7 @@ resource "aws_api_gateway_integration_response" "get_user_file_200" {
 
 // S3 answers a matching If-None-Match / If-Modified-Since with 304 Not Modified,
 // which lets the browser serve its cached copy.
+// Unused while the integration above does not pass these headers.
 resource "aws_api_gateway_integration_response" "get_user_file_304" {
   depends_on = [aws_api_gateway_integration.get_user_file]
 
