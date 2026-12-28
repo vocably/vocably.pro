@@ -121,6 +121,7 @@ module "language_cors" {
     "X-Amz-Date",
     "X-Amz-Security-Token",
     "X-Api-Key",
+    "X-If-None-Match",
   ]
 }
 
@@ -238,9 +239,8 @@ resource "aws_api_gateway_method" "get_language" {
   authorizer_id = aws_api_gateway_authorizer.rest_api_cognito.id
 
   request_parameters = {
-    "method.request.path.language"            = true
-    "method.request.header.If-None-Match"     = false
-    "method.request.header.If-Modified-Since" = false
+    "method.request.path.language"          = true
+    "method.request.header.X-If-None-Match" = false
   }
 }
 
@@ -310,14 +310,15 @@ resource "aws_api_gateway_integration" "get_language" {
   uri                     = "arn:aws:apigateway:${data.aws_region.current.region}:s3:path/${aws_s3_bucket.cards.bucket}/{userId}/languages/{language}"
   credentials             = aws_iam_role.cards_api_bucket.arn
 
-  // If-None-Match and If-Modified-Since are not passed to S3 on purpose, so it
-  // never answers with a 304. The iOS builds from 436 on (Expo's fetch) turn a
-  // 304 into a 200 with an old body from the system HTTP cache, and the next
-  // sync saves that old body over the current file. Don't pass them again while
-  // those builds are in use.
+  // S3 gets its If-None-Match from X-If-None-Match, sent by the clients that
+  // handle a 304. The iOS builds 436-441 send only If-None-Match and turn a 304 into
+  // a 200 with an old body from the system HTTP cache, and the next sync saves
+  // that old body over the current file. So never pass If-None-Match or
+  // If-Modified-Since themselves.
   request_parameters = {
-    "integration.request.path.userId"   = "context.authorizer.claims.sub",
-    "integration.request.path.language" = "method.request.path.language"
+    "integration.request.path.userId"          = "context.authorizer.claims.sub",
+    "integration.request.path.language"        = "method.request.path.language"
+    "integration.request.header.If-None-Match" = "method.request.header.X-If-None-Match"
   }
 }
 
@@ -344,9 +345,8 @@ resource "aws_api_gateway_integration_response" "get_language_200" {
   }
 }
 
-// S3 answers a matching If-None-Match / If-Modified-Since with 304 Not Modified,
-// which lets the browser serve its cached copy.
-// Unused while the integration above does not pass these headers.
+// S3 answers a matching ETag with 304 Not Modified, which lets the client use its
+// cached copy.
 resource "aws_api_gateway_integration_response" "get_language_304" {
   depends_on = [aws_api_gateway_integration.get_language]
 
