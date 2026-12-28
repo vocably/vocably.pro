@@ -40,7 +40,7 @@ class AppDelegate: ExpoAppDelegate {
 /// without the system HTTP cache.
 ///
 /// Expo's `fetch` ignores `cache: 'no-store'`. With the system cache on, iOS
-/// answers a 304 to the `If-None-Match` of `@vocably/api` with a 200, the
+/// can turn a 304 (see `cachedGet` in `@vocably/api`) into a 200 with the
 /// current ETag and whatever old body it has cached, and the next sync saves
 /// that old deck over the current one.
 private func makeFetchSessionConfiguration() -> URLSessionConfiguration {

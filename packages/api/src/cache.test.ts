@@ -60,7 +60,7 @@ describe('cachedGet', () => {
     const result = await cachedGet('/languages/en');
 
     expect(result).toEqual({ success: true, value: { cards: [1] } });
-    expect(sentHeaders(0)['If-None-Match']).toBeUndefined();
+    expect(sentHeaders(0)['X-If-None-Match']).toBeUndefined();
     expect(
       JSON.parse((await storage.getItem('vocably-api-cache:/languages/en'))!)
     ).toEqual({
@@ -78,7 +78,11 @@ describe('cachedGet', () => {
     await cachedGet('/languages/en');
     const result = await cachedGet('/languages/en');
 
+    expect(sentHeaders(1)['X-If-None-Match']).toBe('"a"');
+    // Without these two the HTTP client (OkHttp on Android, browsers) can turn
+    // the 304 into a 200 with an old body from its own cache.
     expect(sentHeaders(1)['If-None-Match']).toBe('"a"');
+    expect(fetchMock.mock.calls[1][1].cache).toBe('no-store');
     expect(result).toEqual({ success: true, value: { cards: [1] } });
   });
 
@@ -98,7 +102,7 @@ describe('cachedGet', () => {
       success: true,
       value: { cards: [2] },
     });
-    expect(sentHeaders(2)['If-None-Match']).toBe('"b"');
+    expect(sentHeaders(2)['X-If-None-Match']).toBe('"b"');
   });
 
   it('forgets the entry when the resource is gone', async () => {
@@ -112,7 +116,7 @@ describe('cachedGet', () => {
     await cachedGet('/languages/en');
     await cachedGet('/languages/en');
 
-    expect(sentHeaders(2)['If-None-Match']).toBeUndefined();
+    expect(sentHeaders(2)['X-If-None-Match']).toBeUndefined();
   });
 
   it('refetches unconditionally on an unexpected 304', async () => {
@@ -166,7 +170,7 @@ describe('cachedPut', () => {
     const result = await cachedGet('/languages/en');
 
     expect(fetchMock.mock.calls[0][1].body).toBe('{"cards":[3]}');
-    expect(sentHeaders(1)['If-None-Match']).toBe('"p"');
+    expect(sentHeaders(1)['X-If-None-Match']).toBe('"p"');
     expect(result).toEqual({ success: true, value: { cards: [3] } });
   });
 
@@ -181,7 +185,7 @@ describe('cachedPut', () => {
     await cachedPut('/languages/en', { cards: [2] });
     await cachedGet('/languages/en');
 
-    expect(sentHeaders(2)['If-None-Match']).toBeUndefined();
+    expect(sentHeaders(2)['X-If-None-Match']).toBeUndefined();
   });
 });
 
@@ -196,6 +200,6 @@ describe('removeCached', () => {
     await removeCached('/languages/en');
     await cachedGet('/languages/en');
 
-    expect(sentHeaders(1)['If-None-Match']).toBeUndefined();
+    expect(sentHeaders(1)['X-If-None-Match']).toBeUndefined();
   });
 });
