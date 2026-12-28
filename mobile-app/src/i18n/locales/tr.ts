@@ -675,7 +675,7 @@ const translations: BaseTranslations = {
       editCards: 'Kartları düzenle',
       groupCards: 'Kartları grupla (klasörlerde)',
       importExportCsv: 'CSV içe ve dışa aktar',
-      studyPlan: 'Çalışma planı',
+      allCardsList: 'Tüm kartlar tek listede',
       androidTranslate:
         'Telefonundaki herhangi bir uygulamada seçilen metni nasıl çevirirsin.',
       iosTranslate:
@@ -733,13 +733,12 @@ const translations: BaseTranslations = {
       translation: 'Çeviri',
     },
     howToViewStudyStatistics: {
-      title: 'Çalışma planı',
-      para1:
-        '<bold>Çalışma Planı</bold> varsayılan olarak etkindir ve bugün için planlanan, yaklaşan günler için planlanan ve süresi dolup gözden geçirilmesi gereken kartlara dair genel bir bakış sağlar. Bu, hedefte kalmana, geciken kartları yetiştirmene ve öğrenmeye daha stratejik yaklaşmana yardımcı olur.',
-      para2:
-        'Çalışma planını görmek için <myCards>Kartlarım</myCards> sekmesine git ve sol üst köşedeki <chartBoxIcon/> düğmesine dokun.',
-      para3:
-        "<bold>Önemli:</bold> Kartlar rastgele seçildiğinde çalışma planı kullanılamaz. Rastgele kart seçimini devre dışı bırakmak için <studySettings>Çalışma ayarları</studySettings>'na git.",
+      title: 'Tüm kartlar tek listede',
+      intro:
+        'Tüm kartlarını yeniden eskiye doğru tek bir listede görmeyi tercih ediyorsan <myCards>Kartlarım</myCards> sekmesine git ve istatistik düğmesine (<statisticsIcon/>) dokun.',
+      backToPlan: 'Çalışma planına dönmek için düğmeye tekrar dokun.',
+      randomSelection:
+        'Çalışılacak kartlar rastgele seçildiğinde istatistik düğmesi görünmez ve kartlar her zaman tek bir listede gösterilir. Bunu <studySettings>Çalışma ayarları</studySettings> bölümünden değiştirebilirsin.',
     },
   },
   shareIntent: {

@@ -631,7 +631,7 @@ const translations: BaseTranslations = {
       editCards: '編輯卡片',
       groupCards: '將卡片分組（放入資料夾）',
       importExportCsv: '匯入和匯出 CSV',
-      studyPlan: '學習計畫',
+      allCardsList: '以單一清單檢視所有卡片',
       androidTranslate: '如何在手機上的任何應用程式中翻譯選取的文字。',
       iosTranslate:
         '使用 Vocably iOS Safari 延伸功能翻譯任何網站上的任何單字。',
@@ -688,13 +688,12 @@ const translations: BaseTranslations = {
       translation: '翻譯',
     },
     howToViewStudyStatistics: {
-      title: '學習計畫',
-      para1:
-        '<bold>學習計畫</bold>預設為啟用，可讓你概覽今天、接下來幾天排定的卡片，以及已過期需要複習的卡片。這能幫助你維持進度、補上逾期的卡片，並以更有策略的方式學習。',
-      para2:
-        '若要查看你的學習計畫，請前往<myCards>我的卡片</myCards>分頁，然後點按左上角的 <chartBoxIcon/> 按鈕。',
-      para3:
-        '<bold>重要：</bold>當學習卡片為隨機選取時，無法使用學習計畫。若要停用隨機選取卡片，請前往<studySettings>學習設定</studySettings>。',
+      title: '以單一清單檢視所有卡片',
+      intro:
+        '如果你想在單一清單中由新到舊檢視所有卡片，請前往<myCards>我的卡片</myCards>分頁，然後點按統計按鈕（<statisticsIcon/>）。',
+      backToPlan: '若要返回學習計畫，請再次點按該按鈕。',
+      randomSelection:
+        '隨機選取學習卡片時，不會顯示統計按鈕，卡片一律以單一清單顯示。你可以在<studySettings>學習設定</studySettings>中變更此選項。',
     },
   },
   shareIntent: {

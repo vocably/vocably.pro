@@ -226,14 +226,14 @@ export const ToolsScreen: FC<Props> = () => {
         ></ListItem>
         <Divider style={{ alignSelf: 'stretch' }} />
         <ListItem
-          testID="tools-study-plan"
+          testID="tools-all-cards-list"
           order="last"
-          title={t('tips.menu.studyPlan')}
+          title={t('tips.menu.allCardsList')}
           onPress={() => {
             navigation.navigate('HowToViewStudyStatistics');
             posthog.capture('tip-view-stats-clicked');
           }}
-          leftIcon="chart-box-outline"
+          leftIcon="format-list-bulleted"
           rightIcon="menu-right"
         ></ListItem>
       </CustomSurface>

@@ -694,7 +694,7 @@ const translations: BaseTranslations = {
       editCards: 'Edytowanie fiszek',
       groupCards: 'Grupowanie fiszek (w folderach)',
       importExportCsv: 'Import i eksport CSV',
-      studyPlan: 'Plan nauki',
+      allCardsList: 'Wszystkie fiszki na jednej liście',
       androidTranslate:
         'Jak przetłumaczyć dowolny zaznaczony tekst w dowolnej aplikacji na telefonie.',
       iosTranslate:
@@ -752,13 +752,12 @@ const translations: BaseTranslations = {
       translation: 'Tłumaczenie',
     },
     howToViewStudyStatistics: {
-      title: 'Plan nauki',
-      para1:
-        '<bold>Plan nauki</bold> jest domyślnie włączony i pokazuje fiszki zaplanowane na dziś, na kolejne dni oraz te zaległe, które wymagają powtórki. Pomaga to trzymać się planu, nadrabiać zaległości i podchodzić do nauki bardziej strategicznie.',
-      para2:
-        'Aby zobaczyć swój plan nauki, przejdź do karty <myCards>Moje fiszki</myCards> i dotknij przycisku <chartBoxIcon/> w lewym górnym rogu.',
-      para3:
-        '<bold>Ważne:</bold> plan nauki nie jest dostępny, gdy fiszki do nauki są wybierane losowo. Aby wyłączyć losowy wybór fiszek, przejdź do <studySettings>Ustawień nauki</studySettings>.',
+      title: 'Wszystkie fiszki na jednej liście',
+      intro:
+        'Jeśli wolisz widzieć wszystkie fiszki na jednej liście, od najnowszych do najstarszych, przejdź do karty <myCards>Moje fiszki</myCards> i dotknij przycisku statystyk (<statisticsIcon/>).',
+      backToPlan: 'Aby wrócić do planu nauki, dotknij przycisku ponownie.',
+      randomSelection:
+        'Gdy fiszki do nauki są wybierane losowo, przycisk statystyk jest niewidoczny, a fiszki są zawsze wyświetlane na jednej liście. Możesz to zmienić w <studySettings>Ustawieniach nauki</studySettings>.',
     },
   },
   shareIntent: {

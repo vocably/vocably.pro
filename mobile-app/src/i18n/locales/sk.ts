@@ -700,7 +700,7 @@ const translations: BaseTranslations = {
       editCards: 'Úprava kartičiek',
       groupCards: 'Zoskupenie kartičiek (do priečinkov)',
       importExportCsv: 'Import a export CSV',
-      studyPlan: 'Plán učenia',
+      allCardsList: 'Všetky kartičky v jednom zozname',
       androidTranslate:
         'Ako preložiť akýkoľvek označený text v akejkoľvek aplikácii v mobile.',
       iosTranslate:
@@ -758,13 +758,12 @@ const translations: BaseTranslations = {
       translation: 'Preklad',
     },
     howToViewStudyStatistics: {
-      title: 'Plán učenia',
-      para1:
-        '<bold>Plán učenia</bold> je predvolene zapnutý a ukazuje prehľad kartičiek naplánovaných na dnes, na ďalšie dni aj tých zmeškaných, ktoré treba zopakovať. Pomáha vám držať tempo, dobehnúť zmeškané kartičky a pristupovať k učeniu strategickejšie.',
-      para2:
-        'Plán učenia zobrazíte na karte <myCards>Moje kartičky</myCards> ťuknutím na tlačidlo <chartBoxIcon/> v ľavom hornom rohu.',
-      para3:
-        '<bold>Dôležité:</bold> plán učenia nie je dostupný, keď sa kartičky na učenie vyberajú náhodne. Náhodný výber kartičiek vypnete v <studySettings>Nastaveniach učenia</studySettings>.',
+      title: 'Všetky kartičky v jednom zozname',
+      intro:
+        'Ak chcete vidieť všetky kartičky v jednom zozname, od najnovších po najstaršie, prejdite na kartu <myCards>Moje kartičky</myCards> a ťuknite na tlačidlo štatistík (<statisticsIcon/>).',
+      backToPlan: 'K plánu učenia sa vrátite ďalším ťuknutím na tlačidlo.',
+      randomSelection:
+        'Keď sa kartičky na učenie vyberajú náhodne, tlačidlo štatistík sa nezobrazuje a kartičky sú vždy v jednom zozname. Zmeniť to môžete v <studySettings>Nastaveniach učenia</studySettings>.',
     },
   },
   shareIntent: {
