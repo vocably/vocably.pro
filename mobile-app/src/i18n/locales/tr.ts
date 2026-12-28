@@ -109,8 +109,6 @@ const translations: BaseTranslations = {
     tapOnNew: 'Veya yeni eklenen bir kartta <tagPlusIcon /> düğmesine bas.',
     studyByTag:
       'En az bir etiket oluşturulduğunda, seçili bir etiketi veya etiket grubunu çalışmak için Çalış düğmesindeki <tagIcon /> simgesine bas.',
-    swipeToEdit:
-      'Listede etiketi düzenlemek veya silmek için üzerinde kaydır. Kartların silinmez.',
   },
   subscription: {
     loadingCustomerStatus: 'Müşteri durumu yükleniyor',

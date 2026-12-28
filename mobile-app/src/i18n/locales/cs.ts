@@ -110,8 +110,6 @@ const translations: BaseTranslations = {
       'Nebo stiskněte tlačítko <tagPlusIcon /> na nově přidané kartičce.',
     studyByTag:
       'Jakmile vytvoříte alespoň jeden štítek, stiskněte ikonu <tagIcon /> na tlačítku Učit se a učte se vybraný štítek nebo skupinu vybraných štítků.',
-    swipeToEdit:
-      'Přejeďte po libovolném štítku v seznamu a upravte ho nebo smažte. Vaše kartičky smazány nebudou.',
   },
   subscription: {
     loadingCustomerStatus: 'Načítám stav zákazníka',

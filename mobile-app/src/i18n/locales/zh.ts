@@ -102,7 +102,6 @@ const translations: BaseTranslations = {
     tapOnNew: '或在新添加的卡片上点击 <tagPlusIcon /> 按钮。',
     studyByTag:
       '创建至少一个标签后，点击“学习”按钮上的 <tagIcon /> 图标，即可学习所选标签或一组所选标签。',
-    swipeToEdit: '滑动列表中的任意标签即可编辑或删除，你的卡片不会被删除。',
   },
   subscription: {
     loadingCustomerStatus: '正在加载订阅状态',

@@ -108,8 +108,6 @@ const translations: BaseTranslations = {
     tapOnNew: 'Hoặc nhấn nút <tagPlusIcon /> trên thẻ vừa được thêm.',
     studyByTag:
       'Khi đã tạo ít nhất một tag, nhấn biểu tượng <tagIcon /> trên nút Học để học một tag hoặc nhóm tag đã chọn.',
-    swipeToEdit:
-      'Vuốt bất kỳ tag nào trong danh sách để chỉnh sửa hoặc xóa. Các thẻ của bạn sẽ không bị xóa.',
   },
   subscription: {
     loadingCustomerStatus: 'Đang tải trạng thái khách hàng',

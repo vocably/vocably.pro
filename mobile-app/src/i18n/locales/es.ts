@@ -109,8 +109,6 @@ const translations: BaseTranslations = {
     tapOnNew: 'O pulsa el botón <tagPlusIcon /> en una tarjeta recién añadida.',
     studyByTag:
       'Cuando haya al menos una etiqueta, pulsa el icono <tagIcon /> del botón Estudiar para estudiar una etiqueta o un grupo de ellas.',
-    swipeToEdit:
-      'Desliza cualquier etiqueta de la lista para editarla o eliminarla. Tus tarjetas no se eliminarán.',
   },
   subscription: {
     loadingCustomerStatus: 'Cargando estado del cliente',

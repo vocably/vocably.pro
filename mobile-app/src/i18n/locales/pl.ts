@@ -109,8 +109,6 @@ const translations: BaseTranslations = {
     tapOnNew: 'Albo naciśnij przycisk <tagPlusIcon /> na nowo dodanej fiszce.',
     studyByTag:
       'Gdy utworzysz co najmniej jeden tag, naciśnij ikonę <tagIcon /> na przycisku Ucz się, aby uczyć się wybranego tagu lub grupy wybranych tagów.',
-    swipeToEdit:
-      'Przesuń dowolny tag na liście, aby go edytować lub usunąć. Twoje fiszki nie zostaną usunięte.',
   },
   subscription: {
     loadingCustomerStatus: 'Wczytywanie statusu klienta',

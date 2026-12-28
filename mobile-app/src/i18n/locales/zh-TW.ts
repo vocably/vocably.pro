@@ -104,7 +104,6 @@ const translations: BaseTranslations = {
     tapOnNew: '或在新加入的卡片上按下 <tagPlusIcon /> 按鈕。',
     studyByTag:
       '建立至少一個標籤後，按下「學習」按鈕上的 <tagIcon /> 圖示，即可學習所選的標籤或標籤組合。',
-    swipeToEdit: '滑動清單中的任何標籤即可編輯或刪除，你的卡片不會被刪除。',
   },
   subscription: {
     loadingCustomerStatus: '正在載入使用者狀態',

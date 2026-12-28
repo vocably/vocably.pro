@@ -109,8 +109,6 @@ const translations = {
     tapOnNew: 'Or press the <tagPlusIcon /> button on a newly added card.',
     studyByTag:
       'When at least one tag is created, press the <tagIcon /> icon on the Study button to study a selected tag or a group of selected tags.',
-    swipeToEdit:
-      'Swipe any tag in the list to edit or delete it. Your cards will not be deleted.',
   },
   subscription: {
     loadingCustomerStatus: 'Loading customer status',

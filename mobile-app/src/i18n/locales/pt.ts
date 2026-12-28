@@ -110,8 +110,6 @@ const translations: BaseTranslations = {
       'Ou toque no botão <tagPlusIcon /> em um cartão recém-adicionado.',
     studyByTag:
       'Quando pelo menos uma tag for criada, toque no ícone <tagIcon /> no botão Estudar para estudar uma tag selecionada ou um grupo de tags.',
-    swipeToEdit:
-      'Deslize qualquer tag na lista para editar ou excluir. Seus cartões não serão excluídos.',
   },
   subscription: {
     loadingCustomerStatus: 'Carregando status do cliente',
