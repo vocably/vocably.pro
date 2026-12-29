@@ -110,8 +110,6 @@ const translations: BaseTranslations = {
       'Ou toque no botão <tagPlusIcon /> em um cartão recém-adicionado.',
     studyByTag:
       'Quando pelo menos uma tag for criada, toque no ícone <tagIcon /> no botão Estudar para estudar uma tag selecionada ou um grupo de tags.',
-    swipeToEdit:
-      'Deslize qualquer tag na lista para editar ou excluir. Seus cartões não serão excluídos.',
   },
   subscription: {
     loadingCustomerStatus: 'Carregando status do cliente',
@@ -680,7 +678,7 @@ const translations: BaseTranslations = {
       editCards: 'Editar cartões',
       groupCards: 'Agrupar cartões (em pastas)',
       importExportCsv: 'Importar e exportar CSV',
-      studyPlan: 'Plano de estudo',
+      allCardsList: 'Todos os cartões em uma lista',
       androidTranslate:
         'Como traduzir qualquer texto selecionado em qualquer app no seu celular.',
       iosTranslate:
@@ -738,13 +736,12 @@ const translations: BaseTranslations = {
       translation: 'Tradução',
     },
     howToViewStudyStatistics: {
-      title: 'Plano de estudo',
-      para1:
-        'O <bold>Plano de Estudo</bold> está ativado por padrão e oferece uma visão geral dos cartões programados para hoje, próximos dias e os que estão atrasados e precisam ser revisados. Isso ajuda você a manter o ritmo, recuperar cartões atrasados e estudar de forma mais estratégica.',
-      para2:
-        'Para ver seu plano de estudo, vá para a aba <myCards>Meus cartões</myCards> e toque no botão <chartBoxIcon/> no canto superior esquerdo.',
-      para3:
-        '<bold>Importante:</bold> o plano de estudo não está disponível quando os cartões são selecionados aleatoriamente. Para desativar a seleção aleatória, vá em <studySettings>Configurações de estudo</studySettings>.',
+      title: 'Todos os cartões em uma lista',
+      intro:
+        'Se você prefere ver todos os seus cartões em uma única lista, dos mais novos aos mais antigos, vá para <myCards>Meus cartões</myCards> e toque no botão de estatísticas (<statisticsIcon/>).',
+      backToPlan: 'Para voltar ao plano de estudo, toque no botão novamente.',
+      randomSelection:
+        'Quando os cartões de estudo são selecionados aleatoriamente, o botão de estatísticas não aparece e os cartões são sempre exibidos em uma única lista. Você pode mudar isso em <studySettings>Configurações de estudo</studySettings>.',
     },
   },
   shareIntent: {

@@ -108,8 +108,6 @@ const translations: BaseTranslations = {
     tapOnNew: 'Hoặc nhấn nút <tagPlusIcon /> trên thẻ vừa được thêm.',
     studyByTag:
       'Khi đã tạo ít nhất một tag, nhấn biểu tượng <tagIcon /> trên nút Học để học một tag hoặc nhóm tag đã chọn.',
-    swipeToEdit:
-      'Vuốt bất kỳ tag nào trong danh sách để chỉnh sửa hoặc xóa. Các thẻ của bạn sẽ không bị xóa.',
   },
   subscription: {
     loadingCustomerStatus: 'Đang tải trạng thái khách hàng',
@@ -667,7 +665,7 @@ const translations: BaseTranslations = {
       editCards: 'Chỉnh sửa thẻ',
       groupCards: 'Nhóm thẻ (theo thư mục)',
       importExportCsv: 'Nhập và xuất CSV',
-      studyPlan: 'Kế hoạch học',
+      allCardsList: 'Tất cả thẻ trong một danh sách',
       androidTranslate:
         'Cách dịch bất kỳ văn bản được chọn nào trong bất kỳ ứng dụng nào trên di động.',
       iosTranslate:
@@ -725,13 +723,12 @@ const translations: BaseTranslations = {
       translation: 'Dịch thuật',
     },
     howToViewStudyStatistics: {
-      title: 'Kế hoạch học',
-      para1:
-        '<bold>Kế hoạch học</bold> được bật mặc định và cung cấp tổng quan về các thẻ cần học hôm nay, những ngày sắp tới, và những thẻ đã hết hạn cần ôn lại. Điều này giúp bạn bám sát kế hoạch, theo kịp thẻ quá hạn và tiếp cận việc học một cách chiến lược hơn.',
-      para2:
-        'Để xem kế hoạch học, vào tab <myCards>Thẻ của tôi</myCards> và chạm vào nút <chartBoxIcon/> ở góc trên bên trái.',
-      para3:
-        '<bold>Quan trọng:</bold> kế hoạch học không khả dụng khi thẻ được chọn ngẫu nhiên. Để tắt chọn thẻ ngẫu nhiên, vào <studySettings>Cài đặt học tập</studySettings>.',
+      title: 'Tất cả thẻ trong một danh sách',
+      intro:
+        'Nếu bạn muốn xem tất cả thẻ trong một danh sách, từ mới đến cũ, hãy vào tab <myCards>Thẻ của tôi</myCards> và chạm vào nút thống kê (<statisticsIcon/>).',
+      backToPlan: 'Để quay lại kế hoạch học, hãy chạm vào nút đó lần nữa.',
+      randomSelection:
+        'Khi thẻ học được chọn ngẫu nhiên, nút thống kê không hiển thị và các thẻ luôn nằm trong một danh sách. Bạn có thể thay đổi điều này trong <studySettings>Cài đặt học tập</studySettings>.',
     },
   },
   shareIntent: {

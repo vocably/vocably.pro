@@ -110,8 +110,6 @@ const translations: BaseTranslations = {
       'Nebo stiskněte tlačítko <tagPlusIcon /> na nově přidané kartičce.',
     studyByTag:
       'Jakmile vytvoříte alespoň jeden štítek, stiskněte ikonu <tagIcon /> na tlačítku Učit se a učte se vybraný štítek nebo skupinu vybraných štítků.',
-    swipeToEdit:
-      'Přejeďte po libovolném štítku v seznamu a upravte ho nebo smažte. Vaše kartičky smazány nebudou.',
   },
   subscription: {
     loadingCustomerStatus: 'Načítám stav zákazníka',
@@ -700,7 +698,7 @@ const translations: BaseTranslations = {
       editCards: 'Úprava kartiček',
       groupCards: 'Seskupení kartiček (do složek)',
       importExportCsv: 'Import a export CSV',
-      studyPlan: 'Plán učení',
+      allCardsList: 'Všechny kartičky v jednom seznamu',
       androidTranslate:
         'Jak přeložit jakýkoli označený text v jakékoli aplikaci v mobilu.',
       iosTranslate:
@@ -758,13 +756,12 @@ const translations: BaseTranslations = {
       translation: 'Překlad',
     },
     howToViewStudyStatistics: {
-      title: 'Plán učení',
-      para1:
-        '<bold>Plán učení</bold> je ve výchozím nastavení zapnutý a ukazuje přehled kartiček naplánovaných na dnešek, na další dny i těch zmeškaných, které je potřeba zopakovat. Pomáhá vám držet tempo, dohnat zameškané kartičky a přistupovat k učení strategičtěji.',
-      para2:
-        'Plán učení zobrazíte na kartě <myCards>Moje kartičky</myCards> klepnutím na tlačítko <chartBoxIcon/> v levém horním rohu.',
-      para3:
-        '<bold>Důležité:</bold> plán učení není dostupný, když se kartičky k učení vybírají náhodně. Náhodný výběr kartiček vypnete v <studySettings>Nastavení učení</studySettings>.',
+      title: 'Všechny kartičky v jednom seznamu',
+      intro:
+        'Pokud chcete vidět všechny kartičky v jednom seznamu, od nejnovějších po nejstarší, přejděte na kartu <myCards>Moje kartičky</myCards> a klepněte na tlačítko statistik (<statisticsIcon/>).',
+      backToPlan: 'K plánu učení se vrátíte dalším klepnutím na tlačítko.',
+      randomSelection:
+        'Když se kartičky k učení vybírají náhodně, tlačítko statistik se nezobrazuje a kartičky jsou vždy v jednom seznamu. Změnit to můžete v <studySettings>Nastavení učení</studySettings>.',
     },
   },
   shareIntent: {

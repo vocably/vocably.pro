@@ -18,6 +18,11 @@ class AppDelegate: ExpoAppDelegate {
     _ application: UIApplication,
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil
   ) -> Bool {
+    // Must be set before the first `fetch` creates Expo's URL session.
+    ExpoFetchCustomExtension.setCustomURLSessionConfigurationProvider {
+      makeFetchSessionConfiguration()
+    }
+
     let delegate = ReactNativeDelegate()
     let factory = ExpoReactNativeFactory(delegate: delegate)
     delegate.dependencyProvider = RCTAppDependencyProvider()
@@ -29,6 +34,23 @@ class AppDelegate: ExpoAppDelegate {
 
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
   }
+}
+
+/// The session of Expo's `fetch`, which replaces the global one: Expo's defaults
+/// without the system HTTP cache.
+///
+/// Expo's `fetch` ignores `cache: 'no-store'`. With the system cache on, iOS
+/// can turn a 304 (see `cachedGet` in `@vocably/api`) into a 200 with the
+/// current ETag and whatever old body it has cached, and the next sync saves
+/// that old deck over the current one.
+private func makeFetchSessionConfiguration() -> URLSessionConfiguration {
+  let configuration = URLSessionConfiguration.default
+  configuration.httpShouldSetCookies = true
+  configuration.httpCookieAcceptPolicy = .always
+  configuration.httpCookieStorage = HTTPCookieStorage.shared
+  configuration.urlCache = nil
+  configuration.requestCachePolicy = .reloadIgnoringLocalCacheData
+  return configuration
 }
 
 // The iOS 27 SDK requires the UIScene life cycle, so the window lives here.

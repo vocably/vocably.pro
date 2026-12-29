@@ -9,7 +9,7 @@ export type RawResponse = {
 };
 
 // Like `request`, but also returns the status and the headers. A 304 Not
-// Modified (an answer to `If-None-Match`) is a success without a value.
+// Modified (an answer to a current ETag) is a success without a value.
 export const requestWithResponse = async (
   url: string,
   init: RequestInit

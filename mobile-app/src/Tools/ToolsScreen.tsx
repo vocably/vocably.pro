@@ -77,7 +77,7 @@ export const ToolsScreen: FC<Props> = () => {
         <Divider style={{ alignSelf: 'stretch' }} />
         <ListItem
           testID="tools-grammar-checker"
-          order="last"
+          order="middle"
           leftIcon="spellcheck"
           title={t('tips.menu.grammarChecker')}
           onPress={() => {
@@ -117,6 +117,18 @@ export const ToolsScreen: FC<Props> = () => {
 
             Linking.openURL(url.toString());
           }}
+        ></ListItem>
+        <Divider style={{ alignSelf: 'stretch' }} />
+        <ListItem
+          testID="tools-import-export"
+          order="last"
+          title={t('tips.menu.importExportCsv')}
+          onPress={() => {
+            navigation.navigate('HowToImportAndExport');
+            posthog.capture('tip-import-export-clicked');
+          }}
+          leftIcon={'swap-vertical'}
+          rightIcon="menu-right"
         ></ListItem>
       </CustomSurface>
 
@@ -214,26 +226,14 @@ export const ToolsScreen: FC<Props> = () => {
         ></ListItem>
         <Divider style={{ alignSelf: 'stretch' }} />
         <ListItem
-          testID="tools-import-export"
-          order="middle"
-          title={t('tips.menu.importExportCsv')}
-          onPress={() => {
-            navigation.navigate('HowToImportAndExport');
-            posthog.capture('tip-import-export-clicked');
-          }}
-          leftIcon={'swap-vertical'}
-          rightIcon="menu-right"
-        ></ListItem>
-        <Divider style={{ alignSelf: 'stretch' }} />
-        <ListItem
-          testID="tools-study-plan"
+          testID="tools-all-cards-list"
           order="last"
-          title={t('tips.menu.studyPlan')}
+          title={t('tips.menu.allCardsList')}
           onPress={() => {
             navigation.navigate('HowToViewStudyStatistics');
             posthog.capture('tip-view-stats-clicked');
           }}
-          leftIcon="chart-box-outline"
+          leftIcon="format-list-bulleted"
           rightIcon="menu-right"
         ></ListItem>
       </CustomSurface>

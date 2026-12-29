@@ -102,7 +102,6 @@ const translations: BaseTranslations = {
     tapOnNew: '或在新添加的卡片上点击 <tagPlusIcon /> 按钮。',
     studyByTag:
       '创建至少一个标签后，点击“学习”按钮上的 <tagIcon /> 图标，即可学习所选标签或一组所选标签。',
-    swipeToEdit: '滑动列表中的任意标签即可编辑或删除，你的卡片不会被删除。',
   },
   subscription: {
     loadingCustomerStatus: '正在加载订阅状态',
@@ -627,7 +626,7 @@ const translations: BaseTranslations = {
       editCards: '编辑卡片',
       groupCards: '将卡片分组（放入文件夹）',
       importExportCsv: '导入和导出 CSV',
-      studyPlan: '学习计划',
+      allCardsList: '在一个列表中查看所有卡片',
       androidTranslate: '如何在手机上的任意应用中翻译选中的文本。',
       iosTranslate: '使用 Vocably iOS Safari 扩展翻译任意网站上的任意单词。',
       desktopExtension:
@@ -682,13 +681,12 @@ const translations: BaseTranslations = {
       translation: '翻译',
     },
     howToViewStudyStatistics: {
-      title: '学习计划',
-      para1:
-        '<bold>学习计划</bold>默认启用，可让你概览今天和接下来几天计划复习的卡片，以及已过期需要复习的卡片。这能帮助你保持进度、补上逾期的卡片，并更有策略地安排学习。',
-      para2:
-        '若要查看你的学习计划，请前往<myCards>我的卡片</myCards>标签页，然后点击左上角的 <chartBoxIcon/> 按钮。',
-      para3:
-        '<bold>重要：</bold>随机选择学习卡片时，无法使用学习计划。若要关闭随机选择卡片，请前往<studySettings>学习设置</studySettings>。',
+      title: '在一个列表中查看所有卡片',
+      intro:
+        '如果你想在一个列表中从新到旧查看所有卡片，请前往<myCards>我的卡片</myCards>标签页，然后点击统计按钮（<statisticsIcon/>）。',
+      backToPlan: '若要返回学习计划，请再次点击该按钮。',
+      randomSelection:
+        '随机选择学习卡片时，不会显示统计按钮，卡片始终显示在一个列表中。你可以在<studySettings>学习设置</studySettings>中更改此选项。',
     },
   },
   shareIntent: {

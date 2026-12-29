@@ -109,8 +109,6 @@ const translations = {
     tapOnNew: 'Or press the <tagPlusIcon /> button on a newly added card.',
     studyByTag:
       'When at least one tag is created, press the <tagIcon /> icon on the Study button to study a selected tag or a group of selected tags.',
-    swipeToEdit:
-      'Swipe any tag in the list to edit or delete it. Your cards will not be deleted.',
   },
   subscription: {
     loadingCustomerStatus: 'Loading customer status',
@@ -680,7 +678,7 @@ const translations = {
       editCards: 'Edit cards',
       groupCards: 'Group cards (in folders)',
       importExportCsv: 'Import and export CSV',
-      studyPlan: 'Study plan',
+      allCardsList: 'All cards in one list',
       androidTranslate:
         'How to translate any selected text in any app on your mobile.',
       iosTranslate:
@@ -738,13 +736,12 @@ const translations = {
       translation: 'Translation',
     },
     howToViewStudyStatistics: {
-      title: 'Study plan',
-      para1:
-        'The <bold>Study Plan</bold> is enabled by default and provides an overview of the cards scheduled for today, upcoming days, and those that have expired and need review. This helps you stay on track, catch up on overdue cards, and approach your learning more strategically.',
-      para2:
-        'To view your study plan, go to the <myCards>My cards</myCards> tab and tap the <chartBoxIcon/> button in the top-left corner.',
-      para3:
-        '<bold>Important:</bold> the study plan is not available when cards for study are selected randomly. To disable the random card selection, go to <studySettings>Study settings</studySettings>.',
+      title: 'All cards in one list',
+      intro:
+        'If you prefer to see all your cards in one list, from newest to oldest, go to <myCards>My cards</myCards> and tap the statistics button (<statisticsIcon/>).',
+      backToPlan: 'To return to the study plan, tap the button again.',
+      randomSelection:
+        'When cards for study are selected randomly, there is no statistics button and the cards are always shown in one list. You can change this in <studySettings>Study settings</studySettings>.',
     },
   },
   shareIntent: {

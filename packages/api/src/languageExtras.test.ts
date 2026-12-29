@@ -90,7 +90,7 @@ describe('loadLanguageExtras', () => {
     await loadLanguageExtras('en');
     const result = await loadLanguageExtras('en');
 
-    expect(call(1).init.headers['If-None-Match']).toBe('"a"');
+    expect(call(1).init.headers['X-If-None-Match']).toBe('"a"');
     expect(result).toEqual({ success: true, value: extras });
   });
 });
@@ -128,6 +128,6 @@ describe('deleteLanguageExtras', () => {
     expect(call(1).init.method).toBe('DELETE');
 
     await loadLanguageExtras('en');
-    expect(call(2).init.headers['If-None-Match']).toBeUndefined();
+    expect(call(2).init.headers['X-If-None-Match']).toBeUndefined();
   });
 });

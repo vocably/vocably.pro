@@ -1,135 +1,31 @@
 import { NavigationProp, useNavigation } from '@react-navigation/native';
-import { FC, PropsWithChildren, useContext, useEffect } from 'react';
+import { FC, useContext, useEffect } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
-import {
-  DimensionValue,
-  Linking,
-  StyleProp,
-  StyleSheet,
-  View,
-  ViewStyle,
-} from 'react-native';
+import { DimensionValue, Linking, StyleSheet, View } from 'react-native';
 import { Button, Text } from 'react-native-paper';
-import Animated, {
-  Easing,
-  SharedValue,
-  useAnimatedStyle,
-  useReducedMotion,
-  useSharedValue,
-  withRepeat,
-  withTiming,
-} from 'react-native-reanimated';
+import Animated, { useAnimatedStyle } from 'react-native-reanimated';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import { AuthContext } from '../auth/AuthContainer';
 import { useAppTheme } from '../ThemeProvider';
 import { CustomScrollView } from '../ui/CustomScrollView';
-import { CustomSurface } from '../ui/CustomSurface';
+import {
+  Bar,
+  Finger,
+  IconItem,
+  Illustration,
+  MENU_BUTTON_SIZE,
+  MockListRow,
+  FINGER_SIZE,
+  phase,
+  SwipeMenuButton,
+  useLoop,
+} from './illustrations';
 
 const styles = StyleSheet.create({
   text: {
     fontSize: 18,
   },
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-  },
 });
-
-const LOOP_DURATION = 4200;
-const MENU_BUTTON_SIZE = 52;
-const FINGER_SIZE = 34;
-
-// 0 before `start`, 1 after `end`, smoothly eased in between
-const phase = (t: number, start: number, end: number) => {
-  'worklet';
-  const x = Math.min(Math.max((t - start) / (end - start), 0), 1);
-  return x * x * (3 - 2 * x);
-};
-
-// A 0..1 value that loops forever. With reduced motion it stays at
-// `staticValue`, a frame that still explains the gesture.
-const useLoop = (staticValue: number): SharedValue<number> => {
-  const reducedMotion = useReducedMotion();
-  const progress = useSharedValue(reducedMotion ? staticValue : 0);
-
-  useEffect(() => {
-    if (reducedMotion) {
-      return;
-    }
-    progress.value = withRepeat(
-      withTiming(1, { duration: LOOP_DURATION, easing: Easing.linear }),
-      -1,
-      false
-    );
-  }, [reducedMotion, progress]);
-
-  return progress;
-};
-
-// Grey placeholder for a line of text in the illustrations
-const Bar: FC<{
-  width?: DimensionValue;
-  height?: number;
-  color?: string;
-}> = ({ width, height = 8, color }) => {
-  const theme = useAppTheme();
-  return (
-    <View
-      style={{
-        height,
-        width,
-        borderRadius: height / 2,
-        backgroundColor: color ?? theme.colors.inputBg,
-      }}
-    />
-  );
-};
-
-const Finger: FC<{ style: any }> = ({ style }) => {
-  const theme = useAppTheme();
-  return (
-    <Animated.View
-      pointerEvents="none"
-      style={[
-        {
-          position: 'absolute',
-          width: FINGER_SIZE,
-          height: FINGER_SIZE,
-          borderRadius: FINGER_SIZE / 2,
-          backgroundColor: theme.dark
-            ? 'rgba(255, 255, 255, 0.35)'
-            : 'rgba(0, 0, 0, 0.18)',
-          borderWidth: 2,
-          borderColor: theme.dark
-            ? 'rgba(255, 255, 255, 0.7)'
-            : 'rgba(255, 255, 255, 0.9)',
-        },
-        style,
-      ]}
-    />
-  );
-};
-
-const Illustration: FC<PropsWithChildren> = ({ children }) => (
-  <CustomSurface style={{ padding: 12, overflow: 'hidden' }}>
-    {children}
-  </CustomSurface>
-);
-
-const MockListRow: FC<{ dimmed?: boolean }> = ({ dimmed }) => {
-  const theme = useAppTheme();
-  return (
-    <View style={{ gap: 8, paddingVertical: 12, opacity: dimmed ? 0.5 : 1 }}>
-      <View style={styles.row}>
-        <Icon name="play-circle" size={18} color={theme.colors.onSurface} />
-        <Bar width="35%" height={12} color={theme.colors.onSurface} />
-      </View>
-      <Bar width="70%" color={`rgba(${theme.colors.primaryRgb}, 0.5)`} />
-      <Bar width="50%" />
-    </View>
-  );
-};
 
 // A card in the list slides left and reveals the edit menu
 const SwipeIllustration: FC = () => {
@@ -158,21 +54,6 @@ const SwipeIllustration: FC = () => {
     return { transform: [{ scale: 1 + 0.25 * pulse }] };
   });
 
-  const menuButton = (icon: string, backgroundColor: string, style?: any) => (
-    <View
-      style={{
-        width: MENU_BUTTON_SIZE,
-        backgroundColor,
-        alignItems: 'center',
-        justifyContent: 'center',
-      }}
-    >
-      <Animated.View style={style}>
-        <Icon name={icon} size={22} color={theme.colors.onPrimary} />
-      </Animated.View>
-    </View>
-  );
-
   return (
     <Illustration>
       <MockListRow dimmed />
@@ -186,8 +67,12 @@ const SwipeIllustration: FC = () => {
             justifyContent: 'flex-end',
           }}
         >
-          {menuButton('pencil', theme.colors.primaryVariant, editStyle)}
-          {menuButton('tag-plus', theme.colors.primary)}
+          <SwipeMenuButton
+            icon="pencil"
+            color={theme.colors.primaryVariant}
+            iconStyle={editStyle}
+          />
+          <SwipeMenuButton icon="tag-plus" color={theme.colors.primary} />
         </View>
         <Animated.View
           style={[
@@ -285,7 +170,14 @@ const StudySessionIllustration: FC = () => {
   return (
     <Illustration>
       <View style={{ height: 230 }}>
-        <View style={[styles.row, { justifyContent: 'flex-end', gap: 4 }]}>
+        <View
+          style={{
+            flexDirection: 'row',
+            alignItems: 'center',
+            justifyContent: 'flex-end',
+            gap: 4,
+          }}
+        >
           {headerIcon('creation')}
           <View>
             <Animated.View
@@ -393,24 +285,6 @@ const StudySessionIllustration: FC = () => {
         </Animated.View>
       </View>
     </Illustration>
-  );
-};
-
-// A line of text with an icon in place of the bullet
-const IconItem: FC<
-  PropsWithChildren<{ icon: string; style?: StyleProp<ViewStyle> }>
-> = ({ icon, style, children }) => {
-  const theme = useAppTheme();
-  return (
-    <View style={[{ flexDirection: 'row', gap: 10 }, style]}>
-      <Icon
-        name={icon}
-        size={22}
-        color={theme.colors.primary}
-        style={{ marginTop: 2 }}
-      />
-      <Text style={[styles.text, { flex: 1 }]}>{children}</Text>
-    </View>
   );
 };
 

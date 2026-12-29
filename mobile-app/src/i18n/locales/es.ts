@@ -109,8 +109,6 @@ const translations: BaseTranslations = {
     tapOnNew: 'O pulsa el botón <tagPlusIcon /> en una tarjeta recién añadida.',
     studyByTag:
       'Cuando haya al menos una etiqueta, pulsa el icono <tagIcon /> del botón Estudiar para estudiar una etiqueta o un grupo de ellas.',
-    swipeToEdit:
-      'Desliza cualquier etiqueta de la lista para editarla o eliminarla. Tus tarjetas no se eliminarán.',
   },
   subscription: {
     loadingCustomerStatus: 'Cargando estado del cliente',
@@ -684,7 +682,7 @@ const translations: BaseTranslations = {
       editCards: 'Editar tarjetas',
       groupCards: 'Agrupar tarjetas (en carpetas)',
       importExportCsv: 'Importar y exportar CSV',
-      studyPlan: 'Plan de estudio',
+      allCardsList: 'Todas las tarjetas en una lista',
       androidTranslate:
         'Cómo traducir cualquier texto seleccionado en cualquier app del móvil.',
       iosTranslate:
@@ -742,13 +740,12 @@ const translations: BaseTranslations = {
       translation: 'Traducción',
     },
     howToViewStudyStatistics: {
-      title: 'Plan de estudio',
-      para1:
-        'El <bold>Plan de estudio</bold> está activado por defecto y muestra un resumen de las tarjetas previstas para hoy, los próximos días y las que han caducado y necesitan repaso. Esto te ayuda a no perder el ritmo, recuperar las atrasadas y enfocar el aprendizaje de forma más estratégica.',
-      para2:
-        'Para ver tu plan de estudio, ve a la pestaña <myCards>Mis tarjetas</myCards> y pulsa el botón <chartBoxIcon/> de la esquina superior izquierda.',
-      para3:
-        '<bold>Importante:</bold> el plan de estudio no está disponible cuando las tarjetas se eligen al azar. Para desactivar la selección aleatoria, ve a <studySettings>Ajustes de estudio</studySettings>.',
+      title: 'Todas las tarjetas en una lista',
+      intro:
+        'Si prefieres ver todas tus tarjetas en una sola lista, de las más nuevas a las más antiguas, ve a <myCards>Mis tarjetas</myCards> y pulsa el botón de estadísticas (<statisticsIcon/>).',
+      backToPlan: 'Para volver al plan de estudio, pulsa el botón de nuevo.',
+      randomSelection:
+        'Cuando las tarjetas de estudio se eligen al azar, el botón de estadísticas no aparece y las tarjetas siempre se muestran en una sola lista. Puedes cambiarlo en <studySettings>Ajustes de estudio</studySettings>.',
     },
   },
   shareIntent: {

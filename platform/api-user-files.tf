@@ -130,6 +130,7 @@ module "user_file_cors" {
     "X-Amz-Date",
     "X-Amz-Security-Token",
     "X-Api-Key",
+    "X-If-None-Match",
   ]
 }
 
@@ -180,6 +181,14 @@ resource "aws_api_gateway_integration" "put_user_file" {
     "integration.request.path.userId"   = "context.authorizer.claims.sub",
     "integration.request.path.userFile" = "method.request.path.userFile"
   }
+
+  // Other content types skip the template, and the size limit with it. Don't set
+  // passthrough_behavior to prevent that: changing it replaces the integration,
+  // and with the create_before_destroy of the deployment that deletes the new
+  // integration and its responses.
+  request_templates = {
+    "application/json" = local.s3_upload_template
+  }
 }
 
 resource "aws_api_gateway_integration_response" "put_user_file_200" {
@@ -202,6 +211,33 @@ resource "aws_api_gateway_integration_response" "put_user_file_200" {
   }
 }
 
+// The file is too big, see local.s3_upload_template
+resource "aws_api_gateway_method_response" "put_user_file_413" {
+  rest_api_id = aws_api_gateway_rest_api.rest_api.id
+  resource_id = aws_api_gateway_method.put_user_file.resource_id
+  http_method = aws_api_gateway_method.put_user_file.http_method
+  status_code = "413"
+
+  response_parameters = {
+    "method.response.header.Access-Control-Allow-Origin" = true
+  }
+}
+
+resource "aws_api_gateway_integration_response" "put_user_file_413" {
+  depends_on = [aws_api_gateway_integration.put_user_file]
+
+  rest_api_id = aws_api_gateway_rest_api.rest_api.id
+  resource_id = aws_api_gateway_method.put_user_file.resource_id
+  http_method = aws_api_gateway_method.put_user_file.http_method
+  status_code = aws_api_gateway_method_response.put_user_file_413.status_code
+
+  selection_pattern = "400"
+
+  response_parameters = {
+    "method.response.header.Access-Control-Allow-Origin" = "'*'"
+  }
+}
+
 // Get user_file:
 
 resource "aws_api_gateway_method" "get_user_file" {
@@ -212,9 +248,8 @@ resource "aws_api_gateway_method" "get_user_file" {
   authorizer_id = aws_api_gateway_authorizer.rest_api_cognito.id
 
   request_parameters = {
-    "method.request.path.userFile"            = true
-    "method.request.header.If-None-Match"     = false
-    "method.request.header.If-Modified-Since" = false
+    "method.request.path.userFile"          = true
+    "method.request.header.X-If-None-Match" = false
   }
 }
 
@@ -284,11 +319,15 @@ resource "aws_api_gateway_integration" "get_user_file" {
   uri                     = "arn:aws:apigateway:${data.aws_region.current.region}:s3:path/${aws_s3_bucket.user_files.bucket}/{userId}/files/{userFile}"
   credentials             = aws_iam_role.user_files_api_bucket.arn
 
+  // S3 gets its If-None-Match from X-If-None-Match, sent by the clients that
+  // handle a 304. The iOS builds 436-441 send only If-None-Match and turn a 304 into
+  // a 200 with an old body from the system HTTP cache, and the next sync saves
+  // that old body over the current file. So never pass If-None-Match or
+  // If-Modified-Since themselves.
   request_parameters = {
-    "integration.request.path.userId"              = "context.authorizer.claims.sub",
-    "integration.request.path.userFile"            = "method.request.path.userFile"
-    "integration.request.header.If-None-Match"     = "method.request.header.If-None-Match"
-    "integration.request.header.If-Modified-Since" = "method.request.header.If-Modified-Since"
+    "integration.request.path.userId"          = "context.authorizer.claims.sub",
+    "integration.request.path.userFile"        = "method.request.path.userFile"
+    "integration.request.header.If-None-Match" = "method.request.header.X-If-None-Match"
   }
 }
 
@@ -315,8 +354,8 @@ resource "aws_api_gateway_integration_response" "get_user_file_200" {
   }
 }
 
-// S3 answers a matching If-None-Match / If-Modified-Since with 304 Not Modified,
-// which lets the browser serve its cached copy.
+// S3 answers a matching ETag with 304 Not Modified, which lets the client use its
+// cached copy.
 resource "aws_api_gateway_integration_response" "get_user_file_304" {
   depends_on = [aws_api_gateway_integration.get_user_file]
 

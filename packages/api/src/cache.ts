@@ -7,10 +7,22 @@ import { requestWithResponse } from './restClient';
 // ETag-based caching for API endpoints backed by S3 objects.
 //
 // `cachedPut` remembers the body it sent under the ETag the server returned,
-// and `cachedGet` sends that ETag as `If-None-Match`: a 304 Not Modified is
+// and `cachedGet` sends that ETag as `X-If-None-Match`: a 304 Not Modified is
 // answered from the cache, a 200 replaces the cached entry. The ETag is the
 // hash of the object's content, so a 304 means the cached body is exactly
 // what the server holds.
+//
+// The ETag goes in two headers, and both are needed:
+// - `X-If-None-Match` is the one the server acts on: API Gateway passes it to S3
+//   as `If-None-Match`. The standard one is ignored there because the iOS app
+//   builds 436-441 send it and can't handle a 304: iOS gives them an old body.
+// - `If-None-Match` tells the HTTP client that the request is conditional, so it
+//   keeps its own HTTP cache out of it. Without it Android (OkHttp) turns the 304
+//   into a 200 with an old body: Expo's `fetch` ignores `cache: 'no-store'`.
+const etagHeaders = (etag: string) => ({
+  'X-If-None-Match': etag,
+  'If-None-Match': etag,
+});
 
 type CacheEntry = {
   etag: string;
@@ -68,9 +80,10 @@ export const cachedGet = async (url: string): Promise<Result<any>> => {
 
   const result = await requestWithResponse(url, {
     method: 'GET',
-    // Browsers would otherwise revalidate against their own HTTP cache.
+    // Keeps the browser's own HTTP cache out of it: it could answer the 304
+    // with an old body.
     cache: 'no-store',
-    headers: entry ? { 'If-None-Match': entry.etag } : {},
+    headers: entry ? etagHeaders(entry.etag) : {},
   });
 
   if (result.success === false) {

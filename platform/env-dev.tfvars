@@ -23,8 +23,6 @@ paddle_lifetime_premium_id                = "pri_01jz0pve2gry96kxkrk4n237qa"
 # Public API route-specific throttle limits
 public_api_analyze_throttle_rate_limit                   = 20
 public_api_analyze_throttle_burst_limit                  = 20
-public_api_audio_throttle_rate_limit                     = 20
-public_api_audio_throttle_burst_limit                    = 20
 public_api_feedback_throttle_rate_limit                  = 20
 public_api_feedback_throttle_burst_limit                 = 20
 public_api_generate_units_of_speech_throttle_rate_limit  = 20

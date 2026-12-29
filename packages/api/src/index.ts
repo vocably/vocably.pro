@@ -28,7 +28,6 @@ export * from './publicAnalyze';
 export * from './publicAnalyzeUnitsOfSpeech';
 export * from './publicChatWithCard';
 export * from './publicGenerateUnitsOfSpeech';
-export * from './publicPlaySound';
 export * from './publicPredefinedOptions';
 export * from './publicStaticFile';
 export * from './publicUserFeedback';
