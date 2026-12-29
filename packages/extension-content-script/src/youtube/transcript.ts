@@ -9,6 +9,8 @@ export type Transcript = {
   setCues: (cues: Cue[], language: string) => void;
   setTranslation: (cues: Cue[]) => void;
   setCurrent: (index: number) => void;
+  // Highlights the line and scrolls to it, even if the user has scrolled away.
+  goTo: (index: number) => void;
   setExpanded: (isExpanded: boolean) => void;
 };
 
@@ -140,6 +142,12 @@ export const createTranscript = ({
     rows[current]?.element.setAttribute('aria-current', 'true');
   };
 
+  const highlight = (index: number) => {
+    rows[current]?.element.removeAttribute('aria-current');
+    current = index;
+    rows[current]?.element.setAttribute('aria-current', 'true');
+  };
+
   return {
     element,
     setCues: (newCues, newLanguage) => {
@@ -178,10 +186,17 @@ export const createTranscript = ({
         return;
       }
 
-      rows[current]?.element.removeAttribute('aria-current');
-      current = index;
-      rows[current]?.element.setAttribute('aria-current', 'true');
+      highlight(index);
       follow();
+    },
+    goTo: (index) => {
+      highlight(index);
+      isFollowing = true;
+      if (index === -1) {
+        list.scrollTop = 0;
+      } else {
+        follow();
+      }
     },
   };
 };

@@ -11,7 +11,7 @@ import { destroyButton } from './button';
 import { destroyAllOverlays } from './popup';
 import { isDirectSelection } from './wordSelection/directSelection';
 import { createControls, mountControls } from './youtube/controls';
-import { Cue, findDisplayedCue } from './youtube/cues';
+import { Cue, findDisplayedCue, findStartedCue } from './youtube/cues';
 import { ignoreClick, isolateEvents } from './youtube/dom';
 import { createLayer } from './youtube/layer';
 import { loadSubtitles } from './youtube/loadSubtitles';
@@ -556,6 +556,17 @@ export const initYoutube = async (
     refreshLanguages();
   };
 
+  // The player, its shortcuts and the navigation buttons all end up here.
+  const onSeeking = () => {
+    const video = getVideo();
+    if (!isActive() || !session || !video || isAdShowing()) {
+      return;
+    }
+
+    renderSubtitle();
+    transcript?.goTo(findStartedCue(session.cues, video.currentTime));
+  };
+
   const onKeyDown = (event: KeyboardEvent) => {
     const step = getNavigationStep(event);
     if (
@@ -578,6 +589,7 @@ export const initYoutube = async (
     document.removeEventListener(stateEventName, onPageState);
     window.removeEventListener('keydown', onKeyDown, true);
     playedVideo?.removeEventListener('play', onPlay);
+    playedVideo?.removeEventListener('seeking', onSeeking);
     closeSettings();
     session = null;
     render();
@@ -602,7 +614,9 @@ export const initYoutube = async (
     const video = session ? getVideo() : null;
     if (video !== playedVideo) {
       playedVideo?.removeEventListener('play', onPlay);
+      playedVideo?.removeEventListener('seeking', onSeeking);
       video?.addEventListener('play', onPlay);
+      video?.addEventListener('seeking', onSeeking);
       playedVideo = video;
     }
 
