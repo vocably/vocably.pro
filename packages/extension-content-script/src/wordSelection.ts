@@ -1,4 +1,5 @@
 import { api } from './api';
+import { isDirectSelection } from './wordSelection/directSelection';
 import {
   animateSelection,
   resetSelectionStyles,
@@ -23,12 +24,20 @@ import {
 const limitMessageDelay = 1000;
 
 type WordSelectionOptions = {
-  onStart: () => void;
-  onSelect: () => Promise<void>;
+  onStart: (word: Range) => void;
+  onSelect: (range: Range | null) => Promise<void>;
 };
 
 const isAltOnly = (event: MouseEvent | KeyboardEvent): boolean =>
   event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey;
+
+const isActivated = (event: MouseEvent): boolean =>
+  isAltOnly(event) ||
+  (!event.altKey &&
+    !event.ctrlKey &&
+    !event.metaKey &&
+    !event.shiftKey &&
+    isDirectSelection(event.composedPath()[0] as Node));
 
 const isTyping = (): boolean => {
   const element = document.activeElement;
@@ -42,6 +51,7 @@ const isTyping = (): boolean => {
 /**
  * While Alt (Option) is pressed, the word under the cursor gets selected.
  * A click translates it, and a drag translates all the words on its way.
+ * Some elements don't need Alt, see `enableDirectSelection`.
  */
 export const initWordSelection = ({
   onStart,
@@ -192,7 +202,7 @@ export const initWordSelection = ({
       finishDrag();
     }
 
-    if (!isAltOnly(event)) {
+    if (!isActivated(event)) {
       isSuspended = false;
       cancelHover();
       return;
@@ -206,16 +216,18 @@ export const initWordSelection = ({
   const onPointerDown = (event: PointerEvent) => {
     isGestureHandled = false;
 
-    if (event.pointerType !== 'mouse' || event.button !== 0) {
+    if (
+      event.button !== 0 ||
+      !isActivated(event) ||
+      (event.pointerType !== 'mouse' && isAltOnly(event))
+    ) {
       return;
     }
 
-    if (isAltOnly(event)) {
-      pointer = { x: event.clientX, y: event.clientY };
-      hover(pointer);
-    }
+    pointer = { x: event.clientX, y: event.clientY };
+    hover(pointer);
 
-    if (isAltOnly(event) && hoveredWord) {
+    if (hoveredWord) {
       isGestureHandled = true;
       // Prevented pointer events don't produce mouse events.
       event.stopImmediatePropagation();
@@ -228,7 +240,7 @@ export const initWordSelection = ({
       draggedWord = hoveredWord;
       reachedWord = hoveredWord;
       draggedRange = hoveredWord;
-      onStart();
+      onStart(hoveredWord);
       return;
     }
 
@@ -259,7 +271,7 @@ export const initWordSelection = ({
     isTranslating = true;
     try {
       if (await checkConnection()) {
-        await onSelect();
+        await onSelect(ownSelection);
       }
     } finally {
       isTranslating = false;
@@ -308,7 +320,10 @@ export const initWordSelection = ({
       event.preventDefault();
     }
 
-    if (!draggedWord) {
+    if (
+      !draggedWord &&
+      !isDirectSelection(hoveredWord?.startContainer ?? null)
+    ) {
       cancelHover();
     }
   };
@@ -341,6 +356,23 @@ export const initWordSelection = ({
     }
   };
 
+  /**
+   * Has to be called when the text of an element with the direct selection
+   * changes, because the word under a still cursor is a different one now.
+   */
+  const refresh = () => {
+    if (!pointer || draggedWord || isTranslating) {
+      return;
+    }
+
+    if (isDirectSelection(document.elementFromPoint(pointer.x, pointer.y))) {
+      hoveredWord = null;
+      hover(pointer);
+    } else if (isDirectSelection(hoveredWord?.startContainer ?? null)) {
+      cancelHover();
+    }
+  };
+
   // The events are caught before they reach the page.
   window.addEventListener('mousemove', onMouseMove, true);
   window.addEventListener('pointerdown', onPointerDown, true);
@@ -354,4 +386,6 @@ export const initWordSelection = ({
   window.addEventListener('scroll', onScroll, { capture: true, passive: true });
   window.addEventListener('blur', onBlur);
   document.documentElement.addEventListener('mouseleave', onLeave);
+
+  return { refresh };
 };

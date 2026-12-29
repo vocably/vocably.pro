@@ -11,6 +11,6 @@
     "emitBOM": true,
     "strict": true
   },
-  "include": ["src/index.ts"],
+  "include": ["src/index.ts", "src/youtube/pageScript.ts"],
   "exclude": ["node_modules"]
 }

@@ -20,7 +20,12 @@ export { lookUpRelatedWord } from './popup';
 import { getGlobalRect } from './position';
 import { getSelection, isValidSelection, TextSelection } from './selection';
 import { initWordSelection } from './wordSelection';
-import { initYoutube, InitYouTubeOptions } from './youtube';
+import {
+  initYoutube,
+  InitYouTubeOptions,
+  isYouTubeText,
+  pauseYouTube,
+} from './youtube';
 
 type RegisterContentScriptOptions = {
   api: ApiConfigOptions;
@@ -184,6 +189,7 @@ const onMouseUp = async (event: MouseEvent) => {
 
 type AutoShowOptions = {
   isTouchscreen: boolean;
+  initiator?: string;
 };
 
 const showOnDbClick = (options: AutoShowOptions) => async () => {
@@ -221,6 +227,7 @@ const showPopup = async (options: AutoShowOptions) => {
     context,
     globalRect: getGlobalRect(selection.getRangeAt(0).getBoundingClientRect()),
     isTouchscreen: options.isTouchscreen,
+    initiator: options.initiator,
   });
 };
 
@@ -302,14 +309,28 @@ export const registerContentScript = async (
 ) => {
   configureApi(apiOptions);
   defineCustomElements();
-  initYoutube(youTubeOptions);
   configureContentScript(contentScript);
   // Has to be the first one to listen to the mouse events, so it's able to keep
   // the events of its own clicks and drags from the listeners below.
-  initWordSelection({
-    onStart: destroyButton,
-    onSelect: () => showPopup({ isTouchscreen: false }),
+  const wordSelection = initWordSelection({
+    onStart: (word) => {
+      destroyButton();
+      if (isYouTubeText(word)) {
+        // The text can't change while it's being selected.
+        pauseYouTube();
+      }
+    },
+    onSelect: async (range) => {
+      if (!isYouTubeText(range)) {
+        await showPopup({ isTouchscreen: false });
+        return;
+      }
+
+      api.incrementYouTubeCounter('translated');
+      await showPopup({ isTouchscreen: false, initiator: 'youtube' });
+    },
   });
+  initYoutube(youTubeOptions, { onSubtitleChange: wordSelection.refresh });
 
   document.addEventListener('mouseup', onPageEvent(onMouseUp));
   document.addEventListener('mousedown', onPageEvent(onMouseDown));
