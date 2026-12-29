@@ -480,6 +480,7 @@ export const initYoutube = async (
         loadCues(session);
       }
     });
+    settingsPopup.addEventListener('close', closeSettings);
     updateSettingsPopup();
     refreshLanguages();
     player.append(settingsPopup);

@@ -8,6 +8,23 @@
   text-shadow: none;
 }
 
+.header {
+  // Stays in sight when the menu doesn't fit into a small player.
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  // The cross is aligned with the content rather than its button.
+  padding: 12px (16px - $close-button-padding) 0 16px;
+  background-color: #ffffff;
+}
+
+.logo {
+  height: 19px;
+}
+
 .container {
   display: flex;
   flex-direction: column;

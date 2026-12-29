@@ -91,6 +91,11 @@ export class VocablyYoutubeSettings {
 
     return (
       <Host role="dialog" aria-label={t('youtube.settings')}>
+        <div class="header">
+          <vocably-logo class="logo"></vocably-logo>
+          {/* Its `close` event bubbles up to the listeners of this element. */}
+          <vocably-close-button></vocably-close-button>
+        </div>
         <div class="container">
           {this.tracks.length === 0 && (
             <div class="note">{t('youtube.no_subtitles')}</div>
