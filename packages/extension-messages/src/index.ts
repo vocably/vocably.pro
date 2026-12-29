@@ -44,6 +44,7 @@ export type YouTubeSettings = {
   // The language the user translates to is used when it's null.
   translationLanguage: GoogleLanguage | null;
   autoPause: boolean;
+  showNavigation: boolean;
   showTranscript: boolean;
 };
 
@@ -52,6 +53,7 @@ export const defaultYouTubeSettings: YouTubeSettings = {
   showTranslation: true,
   translationLanguage: null,
   autoPause: false,
+  showNavigation: true,
   showTranscript: false,
 };
 

@@ -10,6 +10,7 @@ export const en = {
   'youtube.translation_language': 'Translation language',
   'youtube.translation_failed': 'The translation is not available right now',
   'youtube.auto_pause': 'Pause after every subtitle',
+  'youtube.navigation_buttons': 'Subtitle navigation buttons',
   'youtube.transcript': 'Transcript',
   'youtube.previous': 'Previous subtitle',
   'youtube.repeat': 'Repeat subtitle',

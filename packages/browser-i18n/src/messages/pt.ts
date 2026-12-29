@@ -10,6 +10,7 @@ export const pt = {
   'youtube.translation_language': 'Idioma da tradução',
   'youtube.translation_failed': 'A tradução não está disponível no momento',
   'youtube.auto_pause': 'Pausar após cada legenda',
+  'youtube.navigation_buttons': 'Botões de navegação das legendas',
   'youtube.transcript': 'Transcrição',
   'youtube.previous': 'Legenda anterior',
   'youtube.repeat': 'Repetir a legenda',

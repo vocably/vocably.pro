@@ -12,7 +12,7 @@ import { youTubeClassNames } from './styles';
 type NavigationButtons = {
   element: HTMLElement;
   // The labels follow the interface language.
-  update: () => void;
+  update: (isVisible: boolean) => void;
 };
 
 const buttons: {
@@ -62,9 +62,11 @@ export const createNavigationButtons = (
 
   return {
     element,
-    update: () =>
+    update: (isVisible) => {
+      element.hidden = !isVisible;
       labelled.forEach(({ button, key, label }) =>
         setLabel(button, `${t(label)} (${key})`)
-      ),
+      );
+    },
   };
 };

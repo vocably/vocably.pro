@@ -10,6 +10,7 @@ export const uk = {
   'youtube.translation_language': 'Мова перекладу',
   'youtube.translation_failed': 'Переклад зараз недоступний',
   'youtube.auto_pause': 'Пауза після кожного субтитру',
+  'youtube.navigation_buttons': 'Кнопки навігації субтитрами',
   'youtube.transcript': 'Текст відео',
   'youtube.previous': 'Попередній субтитр',
   'youtube.repeat': 'Повторити субтитр',

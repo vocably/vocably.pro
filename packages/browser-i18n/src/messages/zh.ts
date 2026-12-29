@@ -10,6 +10,7 @@ export const zh = {
   'youtube.translation_language': '翻译语言',
   'youtube.translation_failed': '翻译暂时不可用',
   'youtube.auto_pause': '每条字幕后暂停',
+  'youtube.navigation_buttons': '字幕导航按钮',
   'youtube.transcript': '字幕全文',
   'youtube.previous': '上一条字幕',
   'youtube.repeat': '重复当前字幕',

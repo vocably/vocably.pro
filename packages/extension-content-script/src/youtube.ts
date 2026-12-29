@@ -347,7 +347,7 @@ export const initYoutube = async (
       controls.element.remove();
     }
 
-    navigationButtons.update();
+    navigationButtons.update(settings.showNavigation);
     player.toggleAttribute(activeAttribute, isActive());
     if (isActive()) {
       if (layer.element.parentElement !== player) {

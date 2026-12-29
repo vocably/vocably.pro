@@ -104,6 +104,7 @@ const settings: ExtensionSettings = {
     showTranslation: false,
     translationLanguage: null,
     autoPause: false,
+    showNavigation: false,
     showTranscript: false,
   },
 };

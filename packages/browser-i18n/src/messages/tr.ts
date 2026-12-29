@@ -10,6 +10,7 @@ export const tr = {
   'youtube.translation_language': 'Çeviri dili',
   'youtube.translation_failed': 'Çeviri şu anda kullanılamıyor',
   'youtube.auto_pause': 'Her altyazıdan sonra duraklat',
+  'youtube.navigation_buttons': 'Altyazı gezinme düğmeleri',
   'youtube.transcript': 'Transkript',
   'youtube.previous': 'Önceki altyazı',
   'youtube.repeat': 'Altyazıyı tekrarla',

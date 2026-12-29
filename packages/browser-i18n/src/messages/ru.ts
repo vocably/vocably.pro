@@ -10,6 +10,7 @@ export const ru = {
   'youtube.translation_language': 'Язык перевода',
   'youtube.translation_failed': 'Перевод сейчас недоступен',
   'youtube.auto_pause': 'Пауза после каждого субтитра',
+  'youtube.navigation_buttons': 'Кнопки навигации по субтитрам',
   'youtube.transcript': 'Расшифровка видео',
   'youtube.previous': 'Предыдущий субтитр',
   'youtube.repeat': 'Повторить субтитр',

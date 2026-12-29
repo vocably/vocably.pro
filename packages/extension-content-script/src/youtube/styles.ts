@@ -106,6 +106,10 @@ const css = `
     pointer-events: auto;
   }
 
+  .${c.navigation}[hidden] {
+    display: none;
+  }
+
   .${c.navigationButton} {
     display: flex;
     align-items: center;

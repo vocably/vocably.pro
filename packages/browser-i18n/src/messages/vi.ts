@@ -10,6 +10,7 @@ export const vi = {
   'youtube.translation_language': 'Ngôn ngữ dịch',
   'youtube.translation_failed': 'Bản dịch hiện không khả dụng',
   'youtube.auto_pause': 'Tạm dừng sau mỗi câu phụ đề',
+  'youtube.navigation_buttons': 'Các nút điều hướng phụ đề',
   'youtube.transcript': 'Bản chép lời',
   'youtube.previous': 'Câu phụ đề trước',
   'youtube.repeat': 'Lặp lại câu phụ đề',

@@ -10,6 +10,7 @@ export const zhTW = {
   'youtube.translation_language': '翻譯語言',
   'youtube.translation_failed': '目前無法使用翻譯',
   'youtube.auto_pause': '每句字幕後暫停',
+  'youtube.navigation_buttons': '字幕導覽按鈕',
   'youtube.transcript': '字幕全文',
   'youtube.previous': '上一句字幕',
   'youtube.repeat': '重複目前字幕',

@@ -12,7 +12,11 @@ import { YouTubeSettings } from '@vocably/extension-messages';
 import { GoogleLanguage, languageList } from '@vocably/model';
 import { subscribeToLocale, t } from '../../i18n';
 
-type ToggleName = 'showTranslation' | 'autoPause' | 'showTranscript';
+type ToggleName =
+  | 'showTranslation'
+  | 'autoPause'
+  | 'showNavigation'
+  | 'showTranscript';
 
 const shortcuts = [
   ['A', 'youtube.previous'],
@@ -137,6 +141,7 @@ export class VocablyYoutubeSettings {
             <div class="note">{t('youtube.translation_failed')}</div>
           )}
           {this.renderToggle('autoPause', t('youtube.auto_pause'))}
+          {this.renderToggle('showNavigation', t('youtube.navigation_buttons'))}
           {this.renderToggle('showTranscript', t('youtube.transcript'))}
           <div class="shortcuts">
             {shortcuts.map(([key, label]) => (
