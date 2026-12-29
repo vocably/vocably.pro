@@ -19,7 +19,9 @@ import {
   createAutoPause,
   getNavigationStep,
   getStepTime,
+  NavigationStep,
 } from './youtube/navigation';
+import { createNavigationButtons } from './youtube/navigationButtons';
 import {
   CaptionTrack,
   PageRequest,
@@ -141,7 +143,8 @@ export const initYoutube = async (
   let frame = 0;
   let shouldPause = createAutoPause();
 
-  const layer = createLayer();
+  const navigationButtons = createNavigationButtons((step) => goToStep(step));
+  const layer = createLayer(navigationButtons.element);
   const controls = createControls({
     onToggle: () => changeSettings({ isEnabled: !settings.isEnabled }),
     onSettings: () => (settingsPopup ? closeSettings() : openSettings()),
@@ -344,6 +347,7 @@ export const initYoutube = async (
       controls.element.remove();
     }
 
+    navigationButtons.update();
     player.toggleAttribute(activeAttribute, isActive());
     if (isActive()) {
       if (layer.element.parentElement !== player) {
@@ -385,6 +389,33 @@ export const initYoutube = async (
     if (video) {
       video.currentTime = time;
     }
+  };
+
+  // Returns whether there is a subtitle to go to.
+  const goToStep = (step: NavigationStep): boolean => {
+    const video = getVideo();
+    if (!video || !session || !isActive() || isAdShowing()) {
+      return false;
+    }
+
+    // Auto-pause stops so close to the next subtitle that it counts as the
+    // current one, while the one that has just ended is still displayed.
+    const heldCue =
+      settings.autoPause && video.paused
+        ? session.cues[displayedCue]
+        : undefined;
+    const time = getStepTime(
+      session.cues,
+      heldCue?.start ?? video.currentTime,
+      step
+    );
+    if (time === null) {
+      return false;
+    }
+
+    seek(time);
+    video.play().catch(() => {});
+    return true;
   };
 
   const changeSettings = async (change: Partial<YouTubeSettings>) => {
@@ -496,29 +527,18 @@ export const initYoutube = async (
 
   const onKeyDown = (event: KeyboardEvent) => {
     const step = getNavigationStep(event);
-    const video = getVideo();
     if (
       step === null ||
-      !video ||
-      !session ||
-      !isActive() ||
-      isAdShowing() ||
       document.querySelector('vocably-popup') ||
       // These keys look around in 360° videos.
-      getPlayer()?.querySelector('.ytp-webgl-spherical')
+      getPlayer()?.querySelector('.ytp-webgl-spherical') ||
+      !goToStep(step)
     ) {
-      return;
-    }
-
-    const time = getStepTime(session.cues, video.currentTime, step);
-    if (time === null) {
       return;
     }
 
     event.preventDefault();
     event.stopImmediatePropagation();
-    seek(time);
-    video.play().catch(() => {});
   };
 
   const destroy = () => {

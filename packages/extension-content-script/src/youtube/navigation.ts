@@ -1,6 +1,8 @@
 import { Cue, findCue, findStartedCue } from './cues';
 
-const actions: Record<string, -1 | 0 | 1> = { KeyA: -1, KeyS: 0, KeyD: 1 };
+export type NavigationStep = -1 | 0 | 1;
+
+const actions: Record<string, NavigationStep> = { KeyA: -1, KeyS: 0, KeyD: 1 };
 
 // The video may stop slightly before the time it was asked for.
 const tolerance = 0.05;
@@ -18,7 +20,9 @@ const isTyping = (event: KeyboardEvent): boolean => {
  * Which way to go from the current subtitle, or null
  * when the event isn't one of the shortcuts.
  */
-export const getNavigationStep = (event: KeyboardEvent): -1 | 0 | 1 | null => {
+export const getNavigationStep = (
+  event: KeyboardEvent
+): NavigationStep | null => {
   if (
     event.altKey ||
     event.ctrlKey ||
@@ -36,7 +40,7 @@ export const getNavigationStep = (event: KeyboardEvent): -1 | 0 | 1 | null => {
 export const getStepTime = (
   cues: Cue[],
   time: number,
-  step: -1 | 0 | 1
+  step: NavigationStep
 ): number | null => {
   const current = findStartedCue(cues, time + tolerance);
   const index = Math.max(current + step, 0);

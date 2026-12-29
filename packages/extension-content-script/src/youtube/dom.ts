@@ -31,6 +31,22 @@ export const isolateEvents = (element: HTMLElement, names: string[]) => {
   );
 };
 
+// The player would react to the keys that press the buttons.
+export const isolateButtonKeys = (element: HTMLElement) => {
+  ['keydown', 'keyup'].forEach((name) =>
+    element.addEventListener(name, (event) => {
+      if (['Enter', 'Space'].includes((event as KeyboardEvent).code)) {
+        event.stopPropagation();
+      }
+    })
+  );
+};
+
+export const setLabel = (element: HTMLElement, label: string) => {
+  element.title = label;
+  element.setAttribute('aria-label', label);
+};
+
 export const setText = (element: HTMLElement, text: string): boolean => {
   if (element.textContent === text) {
     return false;

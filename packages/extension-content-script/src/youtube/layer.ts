@@ -9,7 +9,7 @@ export type Layer = {
   render: (subtitle: string, translation: string) => boolean;
 };
 
-export const createLayer = (): Layer => {
+export const createLayer = (navigation: HTMLElement): Layer => {
   const element = createElement('div', youTubeClassNames.layer);
   const lines = createElement('div', youTubeClassNames.lines);
   const subtitle = createElement('div', youTubeClassNames.subtitle);
@@ -23,7 +23,7 @@ export const createLayer = (): Layer => {
   );
 
   lines.append(subtitle, translation);
-  element.append(lines);
+  element.append(navigation, lines);
 
   return {
     element,

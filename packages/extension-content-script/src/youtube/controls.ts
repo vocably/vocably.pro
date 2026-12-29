@@ -1,5 +1,11 @@
 import { t } from '@vocably/extension-content-ui/src/i18n';
-import { createElement, createIcon, isolateEvents } from './dom';
+import {
+  createElement,
+  createIcon,
+  isolateButtonKeys,
+  isolateEvents,
+  setLabel,
+} from './dom';
 import { youTubeClassNames } from './styles';
 
 // Drawn for 12x14px, the size of the icon in the styles.
@@ -27,11 +33,6 @@ type ControlsOptions = {
   onSettings: () => void;
 };
 
-const setLabel = (element: HTMLElement, label: string) => {
-  element.title = label;
-  element.setAttribute('aria-label', label);
-};
-
 export const createControls = ({
   onToggle,
   onSettings,
@@ -52,14 +53,7 @@ export const createControls = ({
   cog.append(createIcon('0 0 24 24', cogPaths));
 
   isolateEvents(element, ['mousedown', 'click', 'dblclick']);
-  // The player would react to the keys that press the buttons.
-  ['keydown', 'keyup'].forEach((name) =>
-    element.addEventListener(name, (event) => {
-      if (['Enter', 'Space'].includes((event as KeyboardEvent).code)) {
-        event.stopPropagation();
-      }
-    })
-  );
+  isolateButtonKeys(element);
   toggle.addEventListener('click', () => {
     if (toggle.getAttribute('aria-disabled') !== 'true') {
       onToggle();

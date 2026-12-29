@@ -7,6 +7,8 @@ export const youTubeClassNames = {
   lines: 'vocably-youtube-lines',
   subtitle: 'vocably-youtube-subtitle',
   translation: 'vocably-youtube-translation',
+  navigation: 'vocably-youtube-navigation',
+  navigationButton: 'vocably-youtube-navigation-button',
   controls: 'vocably-youtube-controls',
   toggle: 'vocably-youtube-toggle',
   toggleTrack: 'vocably-youtube-toggle-track',
@@ -49,8 +51,9 @@ const css = `
 
   .${c.lines} {
     position: absolute;
-    left: 5%;
-    right: 5%;
+    /* Leaves room for the navigation, evenly to keep the text centered. */
+    left: max(5%, 56px);
+    right: max(5%, 56px);
     /* Leaves room for the controls, so the text stays put when they appear. */
     bottom: 76px;
     display: flex;
@@ -91,6 +94,51 @@ const css = `
   .${c.subtitle}:empty,
   .${c.translation}:empty {
     display: none;
+  }
+
+  .${c.navigation} {
+    position: absolute;
+    left: 8px;
+    bottom: 76px;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(0px, 1.5cqh, 16px);
+    pointer-events: auto;
+  }
+
+  .${c.navigationButton} {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: none;
+    color: #ffffff;
+    opacity: 0.75;
+    cursor: pointer;
+    transition: opacity 150ms;
+  }
+
+  .${c.navigationButton}:hover,
+  .${c.navigationButton}:focus-visible {
+    opacity: 1;
+  }
+
+  .${c.navigationButton}:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: -2px;
+  }
+
+  .${c.navigationButton} svg {
+    width: 28px;
+    height: 28px;
+    fill: currentColor;
+    /* Keeps the icon visible over a bright video. */
+    filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.8));
   }
 
   .${c.controls} {
