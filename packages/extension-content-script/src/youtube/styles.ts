@@ -17,7 +17,6 @@ export const youTubeClassNames = {
   settings: 'vocably-youtube-settings-container',
   transcript: 'vocably-youtube-transcript',
   transcriptHeader: 'vocably-youtube-transcript-header',
-  transcriptClose: 'vocably-youtube-transcript-close',
   transcriptList: 'vocably-youtube-transcript-list',
   transcriptRow: 'vocably-youtube-transcript-row',
   transcriptTime: 'vocably-youtube-transcript-time',
@@ -306,11 +305,13 @@ const css = `
     --vocably-text: #0f0f0f;
     --vocably-secondary: #606060;
     --vocably-border: rgba(0, 0, 0, 0.1);
+    --vocably-hover: rgba(0, 0, 0, 0.05);
     --vocably-current: rgba(0, 80, 255, 0.1);
     --vocably-accent: ${primary};
     display: flex;
     flex-direction: column;
-    height: min(480px, 60vh);
+    box-sizing: border-box;
+    height: 48px;
     margin-bottom: 16px;
     overflow: hidden;
     border: 1px solid var(--vocably-border);
@@ -320,6 +321,17 @@ const css = `
     font-family: Roboto, Arial, sans-serif;
     font-size: 14px;
     line-height: 20px;
+    transition: height 200ms cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  .${c.transcript}:has(> [aria-expanded='true']) {
+    height: min(480px, 60vh);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .${c.transcript} {
+      transition: none;
+    }
   }
 
   html[dark] .${c.transcript} {
@@ -327,41 +339,92 @@ const css = `
     --vocably-text: #f1f1f1;
     --vocably-secondary: #aaaaaa;
     --vocably-border: rgba(255, 255, 255, 0.2);
+    --vocably-hover: rgba(255, 255, 255, 0.1);
     --vocably-current: rgba(40, 165, 255, 0.2);
     --vocably-accent: #28a5ff;
   }
 
   .${c.transcriptHeader} {
+    position: relative;
+    isolation: isolate;
     display: flex;
+    flex: none;
     align-items: center;
     justify-content: space-between;
-    padding: 8px 8px 8px 16px;
-    border-bottom: 1px solid var(--vocably-border);
-    font-size: 16px;
-    font-weight: 500;
-  }
-
-  .${c.transcriptClose} {
-    display: flex;
-    padding: 6px;
+    width: 100%;
+    height: 46px;
+    margin: 0;
+    padding: 0 12px 0 16px;
     border: none;
-    border-radius: 50%;
     background: none;
     color: inherit;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 500;
+    text-align: start;
     cursor: pointer;
   }
 
-  .${c.transcriptClose} svg {
-    width: 20px;
-    height: 20px;
+  /* Stays away from the edges to look the same whether the transcript is
+     open, closed or in between. */
+  .${c.transcriptHeader}::before {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    z-index: -1;
+    border-radius: 8px;
+    transition: background-color 150ms;
+  }
+
+  .${c.transcriptHeader}:hover::before {
+    background-color: var(--vocably-hover);
+  }
+
+  .${c.transcriptHeader}:active::before {
+    background-color: var(--vocably-border);
+  }
+
+  .${c.transcriptHeader}:focus-visible {
+    outline: none;
+  }
+
+  .${c.transcriptHeader}:focus-visible::before {
+    outline: 2px solid var(--vocably-accent);
+    outline-offset: -2px;
+  }
+
+  .${c.transcriptHeader} svg {
+    flex: none;
+    width: 24px;
+    height: 24px;
     fill: currentColor;
+    transition: transform 200ms;
+  }
+
+  .${c.transcriptHeader}[aria-expanded='true'] svg {
+    transform: rotate(180deg);
   }
 
   .${c.transcriptList} {
-    flex: 1;
-    min-height: 0;
+    flex: none;
+    box-sizing: border-box;
+    /* The closed transcript is cut off while the list keeps its size,
+       so the list can scroll to the current line before it unfolds. */
+    height: calc(min(480px, 60vh) - 48px);
+    border-top: 1px solid var(--vocably-border);
     overflow-y: auto;
     overscroll-behavior: contain;
+    /* Takes the divider away before the edge gets to it. */
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 150ms,
+      visibility 200ms;
+  }
+
+  .${c.transcriptHeader}[aria-expanded='true'] + .${c.transcriptList} {
+    opacity: 1;
+    visibility: visible;
   }
 
   .${c.transcriptRow} {

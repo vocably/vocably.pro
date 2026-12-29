@@ -1,7 +1,7 @@
 import { t } from '@vocably/extension-content-ui/src/i18n';
 import { enableDirectSelection } from '../wordSelection/directSelection';
 import { Cue, getParallelText } from './cues';
-import { createElement, createIcon, setText } from './dom';
+import { createElement, createIcon, isolateButtonKeys, setText } from './dom';
 import { youTubeClassNames } from './styles';
 
 export type Transcript = {
@@ -9,11 +9,12 @@ export type Transcript = {
   setCues: (cues: Cue[], language: string) => void;
   setTranslation: (cues: Cue[]) => void;
   setCurrent: (index: number) => void;
+  setExpanded: (isExpanded: boolean) => void;
 };
 
 type TranscriptOptions = {
   onSeek: (time: number) => void;
-  onClose: () => void;
+  onToggle: () => void;
 };
 
 type Row = {
@@ -21,8 +22,8 @@ type Row = {
   translation: HTMLElement;
 };
 
-const closeIconPaths = [
-  'M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z',
+const chevronPaths = [
+  'M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z',
 ];
 
 export const formatTime = (seconds: number): string => {
@@ -35,27 +36,30 @@ export const formatTime = (seconds: number): string => {
     : `${minutes}:${rest}`;
 };
 
+/**
+ * An accordion: the header is always there and opens the list of subtitles.
+ */
 export const createTranscript = ({
   onSeek,
-  onClose,
+  onToggle,
 }: TranscriptOptions): Transcript => {
   const element = createElement('section', youTubeClassNames.transcript);
-  const header = createElement('header', youTubeClassNames.transcriptHeader);
+  const header = createElement('button', youTubeClassNames.transcriptHeader);
   const title = createElement('span', '');
-  const close = createElement('button', youTubeClassNames.transcriptClose);
   const list = createElement('div', youTubeClassNames.transcriptList);
 
-  title.textContent = t('youtube.transcript');
-  element.setAttribute('aria-label', t('youtube.transcript'));
-  close.type = 'button';
-  close.title = t('close_button.label');
-  close.setAttribute('aria-label', t('close_button.label'));
-  close.append(createIcon('0 0 24 24', closeIconPaths));
-  close.addEventListener('click', onClose);
-  header.append(title, close);
+  header.type = 'button';
+  header.append(title, createIcon('0 0 24 24', chevronPaths));
+  header.addEventListener('click', onToggle);
+  isolateButtonKeys(header);
   element.append(header, list);
 
   let cues: Cue[] = [];
+  let translationCues: Cue[] = [];
+  let language = '';
+  let isExpanded = false;
+  // Long videos have thousands of rows, so they wait for the first opening.
+  let areRowsReady = false;
   let rows: Row[] = [];
   let current = -1;
   // Stops when the user scrolls away, and starts again
@@ -96,7 +100,7 @@ export const createTranscript = ({
     }
   };
 
-  const createRow = (cue: Cue, language: string): Row => {
+  const createRow = (cue: Cue): Row => {
     const row = createElement('div', youTubeClassNames.transcriptRow);
     const time = createElement('button', youTubeClassNames.transcriptTime);
     const text = createElement('div', youTubeClassNames.transcriptText);
@@ -121,20 +125,52 @@ export const createTranscript = ({
     return { element: row, translation };
   };
 
+  const renderTranslation = () => {
+    rows.forEach(({ translation }, index) =>
+      setText(translation, getParallelText(translationCues, cues[index]))
+    );
+  };
+
+  const renderRows = () => {
+    areRowsReady = isExpanded;
+    rows = isExpanded ? cues.map(createRow) : [];
+    list.replaceChildren(...rows.map((row) => row.element));
+    list.scrollTop = 0;
+    renderTranslation();
+    rows[current]?.element.setAttribute('aria-current', 'true');
+  };
+
   return {
     element,
-    setCues: (newCues, language) => {
+    setCues: (newCues, newLanguage) => {
       cues = newCues;
-      rows = cues.map((cue) => createRow(cue, language));
+      language = newLanguage;
       current = -1;
       isFollowing = true;
-      list.replaceChildren(...rows.map((row) => row.element));
-      list.scrollTop = 0;
+      renderRows();
     },
-    setTranslation: (translationCues) => {
-      rows.forEach(({ translation }, index) =>
-        setText(translation, getParallelText(translationCues, cues[index]))
-      );
+    setTranslation: (newTranslationCues) => {
+      translationCues = newTranslationCues;
+      renderTranslation();
+    },
+    setExpanded: (newIsExpanded) => {
+      // The interface language may have changed.
+      setText(title, t('youtube.transcript'));
+      element.setAttribute('aria-label', t('youtube.transcript'));
+      header.setAttribute('aria-expanded', String(newIsExpanded));
+
+      if (newIsExpanded === isExpanded) {
+        return;
+      }
+
+      isExpanded = newIsExpanded;
+      if (isExpanded) {
+        if (!areRowsReady) {
+          renderRows();
+        }
+        isFollowing = true;
+        follow();
+      }
     },
     setCurrent: (index) => {
       // The last line stays highlighted until the next one starts.
@@ -151,19 +187,23 @@ export const createTranscript = ({
 };
 
 /**
- * Puts the transcript next to the video, or under it
- * when the window is too narrow for the second column.
+ * Puts the transcript right above the related videos, wherever they are:
+ * they move under the video when the window is narrow.
  */
 export const mountTranscript = (element: HTMLElement) => {
-  const secondary = document.querySelector<HTMLElement>(
-    'ytd-watch-flexy #secondary-inner'
+  const related = document.querySelector<HTMLElement>(
+    'ytd-watch-flexy #related'
   );
-  const container =
-    secondary && secondary.offsetParent !== null
-      ? secondary
-      : document.querySelector<HTMLElement>('ytd-watch-flexy #below');
 
-  if (container && element.parentElement !== container) {
-    container.prepend(element);
+  if (related && related.offsetParent !== null) {
+    if (element.parentElement !== related.parentElement) {
+      related.before(element);
+    }
+    return;
+  }
+
+  const below = document.querySelector<HTMLElement>('ytd-watch-flexy #below');
+  if (below && element.parentElement !== below) {
+    below.prepend(element);
   }
 };

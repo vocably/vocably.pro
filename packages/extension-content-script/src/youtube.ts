@@ -296,7 +296,7 @@ export const initYoutube = async (
   };
 
   const updateTranscript = () => {
-    if (!isActive() || !settings.showTranscript) {
+    if (!isActive()) {
       transcript?.element.remove();
       transcript = null;
       return;
@@ -305,12 +305,15 @@ export const initYoutube = async (
     if (!transcript) {
       transcript = createTranscript({
         onSeek: (time) => seek(time + 0.01),
-        onClose: () => changeSettings({ showTranscript: false }),
+        onToggle: () =>
+          changeSettings({ showTranscript: !settings.showTranscript }),
       });
       transcript.setCues(session!.cues, session!.track?.languageCode ?? '');
       transcript.setTranslation(session!.translation);
       displayedCue = -1;
     }
+    // Before it's on the page, so that it doesn't unfold on every video.
+    transcript.setExpanded(settings.showTranscript);
     mountTranscript(transcript.element);
   };
 
