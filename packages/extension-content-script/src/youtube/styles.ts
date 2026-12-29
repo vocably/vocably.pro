@@ -265,6 +265,11 @@ const css = `
     max-height: calc(100% - 92px);
     overflow-y: auto;
     border-radius: 12px;
+    box-shadow:
+      0 2px 6px rgba(0, 0, 0, 0.2),
+      0 12px 32px rgba(0, 0, 0, 0.35);
+    /* It grows out of the button that opens it. */
+    transform-origin: bottom right;
   }
 
   .${c.transcript} {

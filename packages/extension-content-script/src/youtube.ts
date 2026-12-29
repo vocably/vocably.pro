@@ -22,6 +22,7 @@ import {
   NavigationStep,
 } from './youtube/navigation';
 import { createNavigationButtons } from './youtube/navigationButtons';
+import { animateIn, animateOut } from './youtube/popupAnimation';
 import {
   CaptionTrack,
   PageRequest,
@@ -447,7 +448,9 @@ export const initYoutube = async (
   };
 
   const closeSettings = () => {
-    settingsPopup?.remove();
+    if (settingsPopup) {
+      animateOut(settingsPopup);
+    }
     settingsPopup = null;
     window.removeEventListener('pointerdown', onOutsideClick, true);
     window.removeEventListener('keydown', onSettingsKeyDown, true);
@@ -484,6 +487,7 @@ export const initYoutube = async (
     updateSettingsPopup();
     refreshLanguages();
     player.append(settingsPopup);
+    animateIn(settingsPopup);
     window.addEventListener('pointerdown', onOutsideClick, true);
     window.addEventListener('keydown', onSettingsKeyDown, true);
   };
