@@ -305,10 +305,12 @@ const css = `
     --vocably-background: #ffffff;
     --vocably-text: #0f0f0f;
     --vocably-secondary: #606060;
+    --vocably-muted: #909090;
     --vocably-border: rgba(0, 0, 0, 0.1);
     --vocably-hover: rgba(0, 0, 0, 0.05);
     --vocably-current: rgba(0, 80, 255, 0.1);
-    --vocably-time: rgba(0, 80, 255, 0.08);
+    --vocably-current-hover: rgba(0, 80, 255, 0.14);
+    --vocably-row-hover: rgba(0, 80, 255, 0.05);
     --vocably-accent: ${primary};
     display: flex;
     flex-direction: column;
@@ -340,10 +342,12 @@ const css = `
     --vocably-background: #0f0f0f;
     --vocably-text: #f1f1f1;
     --vocably-secondary: #aaaaaa;
+    --vocably-muted: #7a7a7a;
     --vocably-border: rgba(255, 255, 255, 0.2);
     --vocably-hover: rgba(255, 255, 255, 0.1);
     --vocably-current: rgba(40, 165, 255, 0.2);
-    --vocably-time: rgba(40, 165, 255, 0.14);
+    --vocably-current-hover: rgba(40, 165, 255, 0.26);
+    --vocably-row-hover: rgba(40, 165, 255, 0.1);
     --vocably-accent: #28a5ff;
   }
 
@@ -434,14 +438,25 @@ const css = `
     display: grid;
     grid-template-columns: 76px 1fr;
     padding-right: 16px;
+    transition: background-color 120ms;
   }
 
-  .${c.transcriptRow}[aria-current] {
+  /* Only the time highlights the row: a click elsewhere in it translates
+     a word instead of moving the video. */
+  .${c.transcriptRow}:has(> .${c.transcriptTime}:hover) {
+    background-color: var(--vocably-row-hover);
+  }
+
+  .${c.transcriptRow}[aria-current],
+  .${c.transcriptRow}:has(> .${c.transcriptTime}:active) {
     background-color: var(--vocably-current);
   }
 
-  /* The button takes the whole left column, and the effects belong to it
-     only: a click elsewhere in the row translates a word instead. */
+  .${c.transcriptRow}[aria-current]:has(> .${c.transcriptTime}:hover) {
+    background-color: var(--vocably-current-hover);
+  }
+
+  /* The button takes the whole left column. */
   .${c.transcriptTime} {
     grid-row: 1 / span 2;
     display: flex;
@@ -458,24 +473,10 @@ const css = `
   .${c.transcriptTimeLabel} {
     padding: 0 6px;
     border-radius: 10px;
-    background-color: var(--vocably-time);
-    color: var(--vocably-accent);
-    font-size: 12px;
+    color: var(--vocably-muted);
+    font-size: 11px;
     line-height: 20px;
     font-variant-numeric: tabular-nums;
-    transition:
-      background-color 100ms,
-      color 100ms,
-      transform 100ms;
-  }
-
-  .${c.transcriptTime}:hover .${c.transcriptTimeLabel} {
-    background-color: var(--vocably-accent);
-    color: var(--vocably-background);
-  }
-
-  .${c.transcriptTime}:active .${c.transcriptTimeLabel} {
-    transform: scale(0.94);
   }
 
   .${c.transcriptTime}:focus-visible {
