@@ -78,3 +78,48 @@ export const animateUnfold = (element: HTMLElement) => {
     );
   }
 };
+
+export type Scroller = {
+  scrollTo: (top: number, isSmooth: boolean) => void;
+  stop: () => void;
+};
+
+const scrollDuration = 250;
+
+/**
+ * Scrolls quickly whatever the distance is. The built-in smooth scrolling
+ * takes much longer to get to a remote place.
+ */
+export const createScroller = (element: HTMLElement): Scroller => {
+  let frame = 0;
+
+  const stop = () => cancelAnimationFrame(frame);
+
+  return {
+    stop,
+    scrollTo: (top, isSmooth) => {
+      stop();
+      if (!isSmooth || isMotionReduced()) {
+        element.scrollTop = top;
+        return;
+      }
+
+      const from = element.scrollTop;
+      const limit = element.scrollHeight - element.clientHeight;
+      const distance = Math.min(Math.max(top, 0), limit) - from;
+      const startedAt = performance.now();
+
+      const step = () => {
+        const progress = Math.min(
+          (performance.now() - startedAt) / scrollDuration,
+          1
+        );
+        element.scrollTop = from + distance * (1 - (1 - progress) ** 3);
+        if (progress < 1) {
+          frame = requestAnimationFrame(step);
+        }
+      };
+      frame = requestAnimationFrame(step);
+    },
+  };
+};

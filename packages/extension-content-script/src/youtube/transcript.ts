@@ -1,5 +1,6 @@
 import { t } from '@vocably/extension-content-ui/src/i18n';
 import { enableDirectSelection } from '../wordSelection/directSelection';
+import { createScroller } from './animation';
 import { Cue, getParallelText } from './cues';
 import { createElement, createIcon, isolateButtonKeys, setText } from './dom';
 import { youTubeClassNames } from './styles';
@@ -67,9 +68,11 @@ export const createTranscript = ({
   // Stops when the user scrolls away, and starts again
   // when the current line is back in sight.
   let isFollowing = true;
+  const scroller = createScroller(list);
 
   const stopFollowing = () => {
     isFollowing = false;
+    scroller.stop();
   };
   list.addEventListener('wheel', stopFollowing, { passive: true });
   list.addEventListener('touchmove', stopFollowing, { passive: true });
@@ -86,7 +89,7 @@ export const createTranscript = ({
     return rowRect.top >= listRect.top && rowRect.bottom <= listRect.bottom;
   };
 
-  const follow = () => {
+  const follow = (isSmooth: boolean) => {
     const row = rows[current]?.element;
     if (!row) {
       return;
@@ -97,14 +100,23 @@ export const createTranscript = ({
       const rowRect = row.getBoundingClientRect();
       const listRect = list.getBoundingClientRect();
       // Unlike scrollIntoView(), it doesn't scroll the page.
-      list.scrollTop +=
-        rowRect.top - listRect.top - (listRect.height - rowRect.height) / 2;
+      scroller.scrollTo(
+        list.scrollTop +
+          rowRect.top -
+          listRect.top -
+          (listRect.height - rowRect.height) / 2,
+        isSmooth
+      );
     }
   };
 
   const createRow = (cue: Cue): Row => {
     const row = createElement('div', youTubeClassNames.transcriptRow);
     const time = createElement('button', youTubeClassNames.transcriptTime);
+    const timeLabel = createElement(
+      'span',
+      youTubeClassNames.transcriptTimeLabel
+    );
     const text = createElement('div', youTubeClassNames.transcriptText);
     const translation = createElement(
       'div',
@@ -112,7 +124,8 @@ export const createTranscript = ({
     );
 
     time.type = 'button';
-    time.textContent = formatTime(cue.start);
+    timeLabel.textContent = formatTime(cue.start);
+    time.append(timeLabel);
     time.addEventListener('click', () => {
       isFollowing = true;
       onSeek(cue.start);
@@ -136,6 +149,7 @@ export const createTranscript = ({
   const renderRows = () => {
     areRowsReady = isExpanded;
     rows = isExpanded ? cues.map(createRow) : [];
+    scroller.stop();
     list.replaceChildren(...rows.map((row) => row.element));
     list.scrollTop = 0;
     renderTranslation();
@@ -177,7 +191,7 @@ export const createTranscript = ({
           renderRows();
         }
         isFollowing = true;
-        follow();
+        follow(false);
       }
     },
     setCurrent: (index) => {
@@ -186,16 +200,18 @@ export const createTranscript = ({
         return;
       }
 
+      // There is nowhere to scroll from when the transcript is new.
+      const isSmooth = current !== -1;
       highlight(index);
-      follow();
+      follow(isSmooth);
     },
     goTo: (index) => {
       highlight(index);
       isFollowing = true;
       if (index === -1) {
-        list.scrollTop = 0;
+        scroller.scrollTo(0, true);
       } else {
-        follow();
+        follow(true);
       }
     },
   };

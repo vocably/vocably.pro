@@ -20,6 +20,7 @@ export const youTubeClassNames = {
   transcriptList: 'vocably-youtube-transcript-list',
   transcriptRow: 'vocably-youtube-transcript-row',
   transcriptTime: 'vocably-youtube-transcript-time',
+  transcriptTimeLabel: 'vocably-youtube-transcript-time-label',
   transcriptText: 'vocably-youtube-transcript-text',
   transcriptTranslation: 'vocably-youtube-transcript-translation',
 };
@@ -307,6 +308,7 @@ const css = `
     --vocably-border: rgba(0, 0, 0, 0.1);
     --vocably-hover: rgba(0, 0, 0, 0.05);
     --vocably-current: rgba(0, 80, 255, 0.1);
+    --vocably-time: rgba(0, 80, 255, 0.08);
     --vocably-accent: ${primary};
     display: flex;
     flex-direction: column;
@@ -341,6 +343,7 @@ const css = `
     --vocably-border: rgba(255, 255, 255, 0.2);
     --vocably-hover: rgba(255, 255, 255, 0.1);
     --vocably-current: rgba(40, 165, 255, 0.2);
+    --vocably-time: rgba(40, 165, 255, 0.14);
     --vocably-accent: #28a5ff;
   }
 
@@ -429,25 +432,59 @@ const css = `
 
   .${c.transcriptRow} {
     display: grid;
-    grid-template-columns: 52px 1fr;
-    column-gap: 8px;
-    padding: 6px 16px 6px 8px;
+    grid-template-columns: 76px 1fr;
+    padding-right: 16px;
   }
 
   .${c.transcriptRow}[aria-current] {
     background-color: var(--vocably-current);
   }
 
+  /* The button takes the whole left column, and the effects belong to it
+     only: a click elsewhere in the row translates a word instead. */
   .${c.transcriptTime} {
-    align-self: start;
-    padding: 0;
+    grid-row: 1 / span 2;
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-end;
+    margin: 0;
+    padding: 6px 8px;
     border: none;
     background: none;
-    color: var(--vocably-accent);
     font: inherit;
-    font-size: 12px;
-    text-align: right;
     cursor: pointer;
+  }
+
+  .${c.transcriptTimeLabel} {
+    padding: 0 6px;
+    border-radius: 10px;
+    background-color: var(--vocably-time);
+    color: var(--vocably-accent);
+    font-size: 12px;
+    line-height: 20px;
+    font-variant-numeric: tabular-nums;
+    transition:
+      background-color 100ms,
+      color 100ms,
+      transform 100ms;
+  }
+
+  .${c.transcriptTime}:hover .${c.transcriptTimeLabel} {
+    background-color: var(--vocably-accent);
+    color: var(--vocably-background);
+  }
+
+  .${c.transcriptTime}:active .${c.transcriptTimeLabel} {
+    transform: scale(0.94);
+  }
+
+  .${c.transcriptTime}:focus-visible {
+    outline: none;
+  }
+
+  .${c.transcriptTime}:focus-visible .${c.transcriptTimeLabel} {
+    outline: 2px solid var(--vocably-accent);
+    outline-offset: 1px;
   }
 
   .${c.transcriptTime},
@@ -457,6 +494,7 @@ const css = `
   }
 
   .${c.transcriptText} {
+    padding-top: 6px;
     cursor: text;
     -webkit-user-select: text;
     user-select: text;
@@ -464,6 +502,7 @@ const css = `
 
   .${c.transcriptTranslation} {
     grid-column: 2;
+    padding-bottom: 6px;
     color: var(--vocably-secondary);
     font-size: 13px;
   }
