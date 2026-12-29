@@ -87,7 +87,7 @@ const css = `
 
   .${c.translation} {
     font-size: 0.8em;
-    color: #85c9ff;
+    font-weight: 300;
     cursor: default;
     /* The selection of the subtitle doesn't continue here. */
     -webkit-user-select: none;
