@@ -101,6 +101,7 @@ const settings: ExtensionSettings = {
   locale: detectLocale(),
   youTube: {
     isEnabled: false,
+    subtitles: null,
     showTranslation: false,
     translationLanguage: null,
     autoPause: false,

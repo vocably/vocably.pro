@@ -48,10 +48,26 @@ describe('findTrack', () => {
 
 describe('pickTrack', () => {
   it('prefers the study language, then the default track', () => {
-    expect(pickTrack(tracks, 'pt', 'a.en')?.id).toBe('.pt-BR');
-    expect(pickTrack(tracks, 'nl', '.iw')?.id).toBe('.iw');
-    expect(pickTrack(tracks, null, null)?.id).toBe('a.en');
-    expect(pickTrack([], 'en', null)).toBe(null);
+    expect(pickTrack(tracks, null, 'pt', 'a.en')?.id).toBe('.pt-BR');
+    expect(pickTrack(tracks, null, 'nl', '.iw')?.id).toBe('.iw');
+    expect(pickTrack(tracks, null, null, null)?.id).toBe('a.en');
+    expect(pickTrack([], null, 'en', null)).toBe(null);
+  });
+
+  it('prefers the chosen track to the study language', () => {
+    const chosen = { trackId: 'a.en', languageCode: 'en' };
+    expect(pickTrack(tracks, chosen, 'pt', '.iw')?.id).toBe('a.en');
+  });
+
+  it('finds the chosen language when the track itself is missing', () => {
+    const chosen = { trackId: '.en-US', languageCode: 'en-US' };
+    expect(pickTrack(tracks, chosen, 'pt', '.iw')?.id).toBe('.en-GB');
+  });
+
+  it('ignores the choice when the video does not have the language', () => {
+    const chosen = { trackId: '.nl', languageCode: 'nl' };
+    expect(pickTrack(tracks, chosen, 'pt', '.iw')?.id).toBe('.pt-BR');
+    expect(pickTrack(tracks, chosen, null, '.iw')?.id).toBe('.iw');
   });
 });
 

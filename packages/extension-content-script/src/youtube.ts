@@ -54,8 +54,6 @@ type YouTubeCallbacks = {
 type Session = {
   videoId: string;
   page: PageState | null;
-  // The track chosen by the user for this video.
-  chosenTrackId: string | null;
   track: CaptionTrack | null;
   // What is displayed or being loaded at the moment.
   cuesKey: string | null;
@@ -71,7 +69,6 @@ const watchInterval = 500;
 const createSession = (videoId: string): Session => ({
   videoId,
   page: null,
-  chosenTrackId: null,
   track: null,
   cuesKey: null,
   translationKey: null,
@@ -244,9 +241,12 @@ export const initYoutube = async (
       return;
     }
 
-    const track =
-      page.tracks.find(({ id }) => id === current.chosenTrackId) ??
-      pickTrack(page.tracks, studyLanguage, page.defaultTrackId);
+    const track = pickTrack(
+      page.tracks,
+      settings.subtitles,
+      studyLanguage,
+      page.defaultTrackId
+    );
     current.track = track;
     if (!track || !page.token) {
       return;
@@ -508,9 +508,12 @@ export const initYoutube = async (
       changeSettings((event as CustomEvent<Partial<YouTubeSettings>>).detail)
     );
     settingsPopup.addEventListener('trackChange', (event) => {
-      if (session) {
-        session.chosenTrackId = (event as CustomEvent<string>).detail;
-        loadCues(session);
+      const trackId = (event as CustomEvent<string>).detail;
+      const track = session?.page?.tracks.find(({ id }) => id === trackId);
+      if (track) {
+        changeSettings({
+          subtitles: { trackId, languageCode: track.languageCode },
+        });
       }
     });
     settingsPopup.addEventListener('close', closeSettings);

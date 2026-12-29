@@ -40,6 +40,8 @@ export const [isLoggedIn, onIsLoggedInRequest] = createScopedMessage<
 
 export type YouTubeSettings = {
   isEnabled: boolean;
+  // The subtitles chosen last. The study language is used when it's null.
+  subtitles: { trackId: string; languageCode: string } | null;
   showTranslation: boolean;
   // The language the user translates to is used when it's null.
   translationLanguage: GoogleLanguage | null;
@@ -50,6 +52,7 @@ export type YouTubeSettings = {
 
 export const defaultYouTubeSettings: YouTubeSettings = {
   isEnabled: true,
+  subtitles: null,
   showTranslation: true,
   translationLanguage: null,
   autoPause: false,

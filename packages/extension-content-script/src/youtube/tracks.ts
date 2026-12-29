@@ -1,3 +1,4 @@
+import { YouTubeSettings } from '@vocably/extension-messages';
 import { GoogleLanguage } from '@vocably/model';
 import { CaptionTrack } from './protocol';
 
@@ -57,11 +58,18 @@ export const findTrack = (
           Number(a.languageCode === language)
     )[0] ?? null;
 
+/**
+ * What the user chose last wins, even if it was on another video.
+ */
 export const pickTrack = (
   tracks: CaptionTrack[],
+  chosen: YouTubeSettings['subtitles'],
   studyLanguage: GoogleLanguage | null,
   defaultTrackId: string | null
 ): CaptionTrack | null =>
+  (chosen &&
+    (tracks.find(({ id }) => id === chosen.trackId) ??
+      findTrack(tracks, chosen.languageCode))) ||
   (studyLanguage && findTrack(tracks, studyLanguage)) ||
   tracks.find(({ id }) => id === defaultTrackId) ||
   tracks[0] ||
