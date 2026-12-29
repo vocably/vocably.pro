@@ -8,9 +8,17 @@ Vocably tłumaczy między 109 językami, w tym 🇬🇧 angielskim, 🇩🇪 nie
 
 Tłumaczenie w kontekście: zaznacz dowolne słowo lub frazę na stronie, aby zobaczyć tłumaczenie, definicję, transkrypcję i przykładowe zdania.
 
-Napisy na YouTube: przytrzymaj Alt (Option ⌥ na Macu), aby zaznaczać i tłumaczyć słowa bezpośrednio w napisach na YouTube podczas oglądania filmów w języku, którego się uczysz.
-
 Kilka języków naraz: uczysz się więcej niż jednego języka? Prowadź osobną kolekcję dla każdego z nich i przełączaj się między nimi w rozszerzeniu i w aplikacji.
+
+＋ Oglądaj YouTube z podwójnymi napisami
+
+Podwójne napisy: oglądaj oryginalne napisy i ich tłumaczenie jednocześnie, w wybranym przez siebie języku.
+
+Tłumaczenie jednym kliknięciem: kliknij dowolne słowo w napisach lub przeciągnij kursorem po kilku słowach, aby zobaczyć tłumaczenie, definicję i przykładowe zdania. Gdy czytasz, film jest wstrzymany.
+
+Nawigacja po napisach: przechodź do poprzedniego lub następnego napisu albo powtarzaj bieżący za pomocą przycisków na ekranie lub klawiszy A, S i D. Vocably może też wstrzymywać film po każdym napisie.
+
+Tekst filmu: czytaj wszystkie napisy obok filmu i klikaj czas przy dowolnym wierszu, aby do niego przejść.
 
 ＋ Zapamiętuj słowa dzięki fiszkom i powtórkom w odstępach
 
@@ -23,7 +31,7 @@ Aplikacja mobilna: twoje słownictwo synchronizuje się z aplikacją Vocably na 
 ＋ Jak to działa
 
 1. Otwórz artykuł, wpis na blogu lub film na YouTube w języku, którego się uczysz.
-2. Zaznacz nieznane słowo lub frazę i kliknij przycisk Vocably, aby je przetłumaczyć.
+2. Zaznacz nieznane słowo lub frazę i kliknij przycisk Vocably, aby je przetłumaczyć. W napisach na YouTube wystarczy kliknąć słowo.
 3. Zapisz słowo w swojej kolekcji jednym kliknięciem.
 4. Powtarzaj fiszki w aplikacji Vocably lub w przeglądarce.
 

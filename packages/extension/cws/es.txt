@@ -8,9 +8,17 @@ Vocably traduce entre 109 idiomas, entre ellos 🇬🇧 inglés, 🇩🇪 alemá
 
 Traducción en contexto: Selecciona cualquier palabra o frase en un sitio web para ver su traducción, definición, transcripción y frases de ejemplo.
 
-Subtítulos de YouTube: Mantén pulsada la tecla Alt (Option ⌥ en Mac) para seleccionar y traducir palabras directamente en los subtítulos de YouTube mientras ves videos en el idioma que estudias.
-
 Varios idiomas a la vez: ¿Aprendes más de un idioma? Ten una colección separada para cada idioma y cambia entre ellas en la extensión y en la app.
+
+＋ Mira YouTube con subtítulos dobles
+
+Subtítulos dobles: Ve los subtítulos originales y su traducción al mismo tiempo, en el idioma que elijas.
+
+Traduce con un clic: Haz clic en cualquier palabra de los subtítulos, o arrastra el cursor sobre varias, para ver la traducción, la definición y frases de ejemplo. El video se pausa mientras lees.
+
+Navegación por subtítulos: Ve al subtítulo anterior o al siguiente, o repite el actual, con los botones en pantalla o las teclas A, S y D. Vocably también puede pausar el video después de cada subtítulo.
+
+Texto del video: Lee todos los subtítulos junto al video y haz clic en el tiempo de cualquier línea para ir a ella.
 
 ＋ Recuerda palabras con flashcards de repetición espaciada
 
@@ -23,7 +31,7 @@ App móvil: Tu vocabulario se sincroniza con la app de Vocably para iOS y Androi
 ＋ Cómo funciona
 
 1. Abre un artículo, una entrada de blog o un video de YouTube en el idioma que estás aprendiendo.
-2. Selecciona una palabra o frase que no conoces y haz clic en el botón de Vocably para traducirla.
+2. Selecciona una palabra o frase que no conoces y haz clic en el botón de Vocably para traducirla. En los subtítulos de YouTube, basta con hacer clic en la palabra.
 3. Guarda la palabra en tu colección con un clic.
 4. Repasa tus flashcards en la app de Vocably o en la web.
 

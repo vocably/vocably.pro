@@ -8,9 +8,17 @@ Vocably prekladá medzi 109 jazykmi, okrem iného 🇬🇧 angličtinou, 🇩�
 
 Preklad v kontexte: označte na webe akékoľvek slovo alebo frázu a uvidíte preklad, definíciu, prepis výslovnosti a ukážkové vety.
 
-Titulky na YouTube: podržte Alt (Option ⌥ na Macu) a označujte a prekladajte slová priamo v titulkoch na YouTube, kým pozeráte videá v jazyku, ktorý sa učíte.
-
 Viac jazykov naraz: učíte sa viac ako jeden jazyk? Majte pre každý jazyk samostatnú zbierku a prepínajte medzi nimi v rozšírení aj v aplikácii.
+
+＋ Pozerajte YouTube s dvojitými titulkami
+
+Dvojité titulky: sledujte pôvodné titulky a ich preklad naraz, v jazyku, ktorý si zvolíte.
+
+Preklad kliknutím: kliknite na ktorékoľvek slovo v titulkoch alebo potiahnite kurzorom cez viac slov a uvidíte preklad, definíciu a ukážkové vety. Kým čítate, video je pozastavené.
+
+Navigácia v titulkoch: prejdite na predchádzajúci alebo nasledujúci titulok alebo zopakujte aktuálny pomocou tlačidiel na obrazovke alebo klávesov A, S a D. Vocably môže video pozastaviť aj po každom titulku.
+
+Text videa: čítajte všetky titulky vedľa videa a kliknutím na čas ktoréhokoľvek riadka naň prejdite.
 
 ＋ Zapamätajte si slová vďaka kartičkám a rozloženému opakovaniu
 
@@ -23,7 +31,7 @@ Mobilná aplikácia: vaša slovná zásoba sa synchronizuje s aplikáciou Vocabl
 ＋ Ako to funguje
 
 1. Otvorte článok, príspevok na blogu alebo video na YouTube v jazyku, ktorý sa učíte.
-2. Označte neznáme slovo alebo frázu a kliknite na tlačidlo Vocably, ktoré ho preloží.
+2. Označte neznáme slovo alebo frázu a kliknite na tlačidlo Vocably, ktoré ho preloží. V titulkoch na YouTube stačí na slovo kliknúť.
 3. Uložte slovo do svojej zbierky jedným kliknutím.
 4. Opakujte kartičky v aplikácii Vocably alebo na webe.
 

@@ -8,9 +8,17 @@ Vocably dịch giữa 109 ngôn ngữ, bao gồm 🇬🇧 tiếng Anh, 🇩🇪 
 
 Dịch theo ngữ cảnh: Chọn bất kỳ từ hoặc cụm từ nào trên trang web để xem bản dịch, định nghĩa, phiên âm và câu ví dụ.
 
-Phụ đề YouTube: Giữ phím Alt (Option ⌥ trên Mac) để chọn và dịch từ ngay trong phụ đề YouTube khi xem video bằng ngôn ngữ bạn đang học.
-
 Học nhiều ngôn ngữ cùng lúc: Bạn học nhiều hơn một ngôn ngữ? Hãy tạo bộ sưu tập riêng cho từng ngôn ngữ và chuyển đổi giữa chúng trong tiện ích và ứng dụng.
+
+＋ Xem YouTube với phụ đề song ngữ
+
+Phụ đề song ngữ: Xem phụ đề gốc và bản dịch cùng lúc, bằng ngôn ngữ bạn chọn.
+
+Nhấp để dịch: Nhấp vào bất kỳ từ nào trong phụ đề, hoặc kéo chuột qua nhiều từ, để xem bản dịch, định nghĩa và câu ví dụ. Video sẽ tạm dừng trong lúc bạn đọc.
+
+Điều hướng phụ đề: Chuyển đến câu phụ đề trước hoặc tiếp theo, hoặc lặp lại câu hiện tại, bằng các nút trên màn hình hoặc phím A, S và D. Vocably cũng có thể tạm dừng video sau mỗi câu phụ đề.
+
+Lời thoại trong video: Đọc toàn bộ phụ đề bên cạnh video và nhấp vào mốc thời gian của bất kỳ dòng nào để chuyển đến dòng đó.
 
 ＋ Ghi nhớ từ bằng thẻ ghi nhớ lặp lại ngắt quãng
 
@@ -23,7 +31,7 @@ Lặp lại ngắt quãng (SRS): Vocably lên lịch ôn tập để chuyển t�
 ＋ Cách hoạt động
 
 1. Mở một bài báo, bài blog hoặc video YouTube bằng ngôn ngữ bạn đang học.
-2. Chọn một từ hoặc cụm từ bạn chưa biết và nhấn nút Vocably để dịch.
+2. Chọn một từ hoặc cụm từ bạn chưa biết và nhấn nút Vocably để dịch. Trong phụ đề YouTube, chỉ cần nhấp vào từ đó.
 3. Lưu từ vào bộ sưu tập của bạn chỉ với một cú nhấp.
 4. Ôn tập thẻ ghi nhớ trong ứng dụng Vocably hoặc trên web.
 

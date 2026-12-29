@@ -8,9 +8,17 @@ Vocably; 🇬🇧 İngilizce, 🇩🇪 Almanca, 🇫🇷 Fransızca, 🇪🇸 İ
 
 Bağlam içinde çeviri: Bir web sitesinde herhangi bir kelimeyi veya ifadeyi seçerek çevirisini, tanımını, okunuşunu ve örnek cümleleri görün.
 
-YouTube altyazıları: Öğrendiğiniz dilde video izlerken Alt tuşunu (Mac'te Option ⌥) basılı tutarak kelimeleri doğrudan YouTube altyazılarında seçin ve çevirin.
-
 Aynı anda birden fazla dil: Birden fazla dil mi öğreniyorsunuz? Her dil için ayrı bir koleksiyon tutun, uzantıda ve uygulamada aralarında geçiş yapın.
+
+＋ YouTube'u çift altyazıyla izleyin
+
+Çift altyazı: Orijinal altyazıları ve seçtiğiniz dildeki çevirilerini aynı anda görün.
+
+Tıklayarak çevirin: Çevirisini, tanımını ve örnek cümleleri görmek için altyazıdaki herhangi bir kelimeye tıklayın veya imleci birkaç kelimenin üzerinde sürükleyin. Siz okurken video duraklatılır.
+
+Altyazılar arasında gezinme: Ekrandaki düğmelerle veya A, S ve D tuşlarıyla önceki ya da sonraki altyazıya geçin veya geçerli altyazıyı tekrarlayın. Vocably, isterseniz videoyu her altyazıdan sonra duraklatabilir.
+
+Video metni: Tüm altyazıları videonun yanında okuyun ve istediğiniz satıra gitmek için o satırın zamanına tıklayın.
 
 ＋ Aralıklı tekrar kartlarıyla kelimeleri hatırlayın
 
@@ -23,7 +31,7 @@ Mobil uygulama: Kelimeleriniz iOS ve Android için Vocably uygulamasıyla senkro
 ＋ Nasıl çalışır?
 
 1. Öğrendiğiniz dilde bir makale, blog yazısı veya YouTube videosu açın.
-2. Bilmediğiniz bir kelimeyi veya ifadeyi seçin ve çevirmek için Vocably düğmesine tıklayın.
+2. Bilmediğiniz bir kelimeyi veya ifadeyi seçin ve çevirmek için Vocably düğmesine tıklayın. YouTube altyazılarında kelimeye tıklamanız yeterlidir.
 3. Kelimeyi tek tıkla koleksiyonunuza kaydedin.
 4. Kartlarınızı Vocably uygulamasında veya web'de tekrar edin.
 

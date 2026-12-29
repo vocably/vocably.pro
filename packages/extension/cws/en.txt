@@ -8,9 +8,17 @@ Vocably translates between 109 languages, including 🇬🇧 English, 🇪🇸 S
 
 Translate in context: Select any word or phrase on a website to see its translation, definition, transcription, and example sentences.
 
-YouTube subtitles: Hold Alt (Option ⌥ on Mac) to select and translate words directly in YouTube subtitles while watching videos in your target language.
-
 Several languages at once: Learning more than one language? Keep a separate collection for each language and switch between them in the extension and the app.
+
+＋ Watch YouTube with Dual Subtitles
+
+Dual subtitles: See the original subtitles and their translation at the same time, in the language you choose.
+
+Click to translate: Click any word in the subtitles, or drag across several words, to see the translation, definition, and example sentences. The video pauses while you read.
+
+Subtitle navigation: Go to the previous or next subtitle, or repeat the current one, with the on-screen buttons or the A, S, and D keys. Vocably can also pause the video after every subtitle.
+
+Video transcript: Read all the subtitles next to the video and click the time of any line to jump to it.
 
 ＋ Remember Words with Spaced Repetition Flashcards
 
@@ -23,7 +31,7 @@ Mobile app: Your vocabulary syncs to the Vocably app for iOS and Android, so you
 ＋ How It Works
 
 1. Open an article, blog post, or YouTube video in the language you're learning.
-2. Select a word or phrase you don't know and click the Vocably button to translate it.
+2. Select a word or phrase you don't know and click the Vocably button to translate it. In YouTube subtitles, just click the word.
 3. Save the word to your collection with one click.
 4. Review your flashcards in the Vocably app or on the web.
 

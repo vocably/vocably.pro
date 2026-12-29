@@ -8,9 +8,17 @@ O Vocably traduz entre 109 idiomas, incluindo 🇬🇧 inglês, 🇪🇸 espanho
 
 Tradução em contexto: Selecione qualquer palavra ou frase em um site para ver a tradução, a definição, a transcrição e frases de exemplo.
 
-Legendas do YouTube: Segure Alt (Option ⌥ no Mac) para selecionar e traduzir palavras diretamente nas legendas do YouTube enquanto assiste a vídeos no idioma que você está estudando.
-
 Vários idiomas ao mesmo tempo: Aprende mais de um idioma? Mantenha uma coleção separada para cada idioma e alterne entre elas na extensão e no app.
+
+＋ Assista ao YouTube com legendas duplas
+
+Legendas duplas: Veja as legendas originais e a tradução ao mesmo tempo, no idioma que você escolher.
+
+Traduza com um clique: Clique em qualquer palavra das legendas, ou arraste o cursor sobre várias, para ver a tradução, a definição e frases de exemplo. O vídeo fica pausado enquanto você lê.
+
+Navegação das legendas: Vá para a legenda anterior ou a próxima, ou repita a atual, com os botões na tela ou as teclas A, S e D. O Vocably também pode pausar o vídeo após cada legenda.
+
+Texto do vídeo: Leia todas as legendas ao lado do vídeo e clique no tempo de qualquer linha para ir até ela.
 
 ＋ Memorize palavras com flashcards de repetição espaçada
 
@@ -23,7 +31,7 @@ App para celular: Seu vocabulário é sincronizado com o app Vocably para iOS e 
 ＋ Como funciona
 
 1. Abra um artigo, post de blog ou vídeo do YouTube no idioma que você está aprendendo.
-2. Selecione uma palavra ou frase que você não conhece e clique no botão do Vocably para traduzi-la.
+2. Selecione uma palavra ou frase que você não conhece e clique no botão do Vocably para traduzi-la. Nas legendas do YouTube, basta clicar na palavra.
 3. Salve a palavra na sua coleção com um clique.
 4. Revise seus flashcards no app Vocably ou na web.
 
