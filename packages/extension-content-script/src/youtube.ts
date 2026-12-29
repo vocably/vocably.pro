@@ -22,7 +22,7 @@ import {
   NavigationStep,
 } from './youtube/navigation';
 import { createNavigationButtons } from './youtube/navigationButtons';
-import { animateIn, animateOut } from './youtube/popupAnimation';
+import { animateIn, animateOut, animateUnfold } from './youtube/animation';
 import {
   CaptionTrack,
   PageRequest,
@@ -295,8 +295,16 @@ export const initYoutube = async (
     settingsPopup.hasTranslationFailed = session?.hasTranslationFailed ?? false;
   };
 
+  // The transcript of the previous video gives way to the next one in place.
+  const isTranscriptLoading = (): boolean =>
+    transcript !== null &&
+    settings.isEnabled &&
+    session !== null &&
+    isAvailable() &&
+    !session.hasLoadingFailed;
+
   const updateTranscript = () => {
-    if (!isActive()) {
+    if (!isActive() && !isTranscriptLoading()) {
       transcript?.element.remove();
       transcript = null;
       return;
@@ -312,9 +320,13 @@ export const initYoutube = async (
       transcript.setTranslation(session!.translation);
       displayedCue = -1;
     }
-    // Before it's on the page, so that it doesn't unfold on every video.
+    // Before it's on the page, where the change would be animated.
     transcript.setExpanded(settings.showTranscript);
+    const isNew = !transcript.element.isConnected;
     mountTranscript(transcript.element);
+    if (isNew && transcript.element.isConnected) {
+      animateUnfold(transcript.element);
+    }
   };
 
   const renderSubtitle = () => {
@@ -583,6 +595,7 @@ export const initYoutube = async (
     if (videoId !== (session?.videoId ?? null)) {
       closeSettings();
       session = videoId ? createSession(videoId) : null;
+      transcript?.setCues([], '');
       displayedCue = -1;
     }
 
