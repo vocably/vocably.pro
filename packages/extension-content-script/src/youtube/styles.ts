@@ -28,6 +28,9 @@ export const youTubeClassNames = {
 // Set on the player while the subtitles are displayed instead of its own ones.
 export const activeAttribute = 'data-vocably-subtitles';
 
+// Set on the controls when no button of the player is visible before them.
+export const firstAttribute = 'data-vocably-first';
+
 const c = youTubeClassNames;
 
 const css = `
@@ -153,6 +156,11 @@ const css = `
     vertical-align: top;
     height: 100%;
     margin: 0 4px;
+  }
+
+  /* The bar of the player has its own padding there. */
+  .${c.controls}[${firstAttribute}] {
+    margin-left: 0;
   }
 
   /* Shows that the switch and the settings belong together. */

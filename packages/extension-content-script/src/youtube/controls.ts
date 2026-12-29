@@ -6,7 +6,7 @@ import {
   isolateEvents,
   setLabel,
 } from './dom';
-import { youTubeClassNames } from './styles';
+import { firstAttribute, youTubeClassNames } from './styles';
 
 // Drawn for 12x14px, the size of the icon in the styles.
 const logoPaths = [
@@ -81,10 +81,31 @@ export const createControls = ({
   };
 };
 
+// The player hides some of its buttons instead of removing them,
+// so the :first-child selector is not enough.
+const isFirstVisible = (element: HTMLElement): boolean => {
+  let previous = element.previousElementSibling;
+  while (previous) {
+    if (previous.getBoundingClientRect().width > 0) {
+      return false;
+    }
+    previous = previous.previousElementSibling;
+  }
+  return true;
+};
+
 /**
  * Puts the controls next to the captions button of the player.
  */
 export const mountControls = (player: HTMLElement, controls: HTMLElement) => {
+  insertControls(player, controls);
+  // Nothing has a size while the whole bar is hidden.
+  if (controls.offsetWidth > 0) {
+    controls.toggleAttribute(firstAttribute, isFirstVisible(controls));
+  }
+};
+
+const insertControls = (player: HTMLElement, controls: HTMLElement) => {
   if (player.contains(controls)) {
     return;
   }
