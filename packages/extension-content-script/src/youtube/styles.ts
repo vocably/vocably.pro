@@ -196,6 +196,30 @@ const css = `
     cursor: not-allowed;
   }
 
+  .${c.cog} {
+    box-sizing: border-box;
+    width: 36px;
+    padding: 0;
+    overflow: hidden;
+    transition:
+      width 200ms cubic-bezier(0.2, 0, 0, 1),
+      opacity 150ms,
+      visibility 200ms;
+  }
+
+  /* There is nothing to set up while the subtitles are off. */
+  .${c.toggle}[aria-checked='false'] + .${c.cog} {
+    width: 0;
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .${c.cog} {
+      transition: none;
+    }
+  }
+
   /* Highlights the part of the common background behind the button. */
   .${c.toggle}::before,
   .${c.cog}::before {

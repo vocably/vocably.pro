@@ -444,6 +444,10 @@ export const initYoutube = async (
 
   const changeSettings = async (change: Partial<YouTubeSettings>) => {
     settings = { ...settings, ...change };
+    if (!settings.isEnabled) {
+      // The button that opens them is about to disappear.
+      closeSettings();
+    }
     render();
     if (session) {
       requestState(session);
