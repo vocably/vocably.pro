@@ -273,7 +273,8 @@ const css = `
   }
 
   .${c.toggle}[aria-checked='true'] .${c.toggleTrack} {
-    background-color: ${primary};
+    /* The primary color is a bit too heavy for the dark player. */
+    background-color: #3d7bff;
   }
 
   .${c.toggle}[aria-checked='true'] .${c.toggleKnob} {
