@@ -169,24 +169,18 @@ const css = `
 
   .${c.toggle},
   .${c.cog} {
+    position: relative;
+    isolation: isolate;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     height: 100%;
     margin: 0;
-    padding: 0 6px;
+    padding: 0 8px;
     border: none;
     background: none;
     color: #ffffff;
     cursor: pointer;
-  }
-
-  .${c.toggle} {
-    padding-left: 8px;
-  }
-
-  .${c.cog} {
-    padding-right: 10px;
   }
 
   .${c.toggle}[aria-disabled='true'] {
@@ -194,11 +188,43 @@ const css = `
     cursor: not-allowed;
   }
 
+  /* Highlights the part of the common background behind the button. */
+  .${c.toggle}::before,
+  .${c.cog}::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    height: min(32px, 100%);
+    margin: auto 0;
+    border-radius: 16px;
+    transition: background-color 150ms;
+  }
+
+  .${c.toggle}:not([aria-disabled='true']):hover::before,
+  .${c.cog}:hover::before {
+    background-color: rgba(255, 255, 255, 0.18);
+  }
+
+  .${c.toggle}:not([aria-disabled='true']):active::before,
+  .${c.cog}:active::before {
+    background-color: rgba(255, 255, 255, 0.32);
+  }
+
   .${c.toggle}:focus-visible,
   .${c.cog}:focus-visible {
+    outline: none;
+  }
+
+  .${c.toggle}:focus-visible::before,
+  .${c.cog}:focus-visible::before {
     outline: 2px solid #ffffff;
-    outline-offset: -4px;
-    border-radius: 8px;
+    outline-offset: -2px;
+  }
+
+  .${c.toggle}:not([aria-disabled='true']):active .${c.toggleTrack},
+  .${c.cog}:active svg {
+    transform: scale(0.92);
   }
 
   .${c.toggleTrack} {
@@ -207,7 +233,9 @@ const css = `
     height: 16px;
     border-radius: 8px;
     background-color: rgba(255, 255, 255, 0.35);
-    transition: background-color 150ms;
+    transition:
+      background-color 150ms,
+      transform 150ms;
   }
 
   .${c.toggleKnob} {
@@ -252,6 +280,7 @@ const css = `
     width: 20px;
     height: 20px;
     fill: currentColor;
+    transition: transform 150ms;
   }
 
   .${c.settings} {
