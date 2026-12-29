@@ -146,10 +146,25 @@ const css = `
   }
 
   .${c.controls} {
+    position: relative;
+    isolation: isolate;
     display: inline-flex;
     align-items: center;
     vertical-align: top;
     height: 100%;
+    margin: 0 4px;
+  }
+
+  /* Shows that the switch and the settings belong together. */
+  .${c.controls}::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    height: min(32px, 100%);
+    margin: auto 0;
+    border-radius: 16px;
+    background-color: rgba(255, 255, 255, 0.16);
   }
 
   .${c.toggle},
@@ -164,6 +179,14 @@ const css = `
     background: none;
     color: #ffffff;
     cursor: pointer;
+  }
+
+  .${c.toggle} {
+    padding-left: 8px;
+  }
+
+  .${c.cog} {
+    padding-right: 10px;
   }
 
   .${c.toggle}[aria-disabled='true'] {
