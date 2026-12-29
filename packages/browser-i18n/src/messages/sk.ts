@@ -11,7 +11,7 @@ export const sk = {
   'youtube.translation_failed': 'Preklad teraz nie je dostupný',
   'youtube.auto_pause': 'Pozastaviť po každom titulku',
   'youtube.navigation_buttons': 'Tlačidlá na navigáciu v titulkoch',
-  'youtube.transcript': 'Prepis videa',
+  'youtube.transcript': 'Text videa',
   'youtube.previous': 'Predchádzajúci titulok',
   'youtube.repeat': 'Zopakovať titulok',
   'youtube.next': 'Nasledujúci titulok',

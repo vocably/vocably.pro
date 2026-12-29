@@ -12,7 +12,7 @@ export const es = {
     'La traducción no está disponible en este momento',
   'youtube.auto_pause': 'Pausar después de cada subtítulo',
   'youtube.navigation_buttons': 'Botones de navegación por subtítulos',
-  'youtube.transcript': 'Transcripción',
+  'youtube.transcript': 'Texto del vídeo',
   'youtube.previous': 'Subtítulo anterior',
   'youtube.repeat': 'Repetir el subtítulo',
   'youtube.next': 'Subtítulo siguiente',

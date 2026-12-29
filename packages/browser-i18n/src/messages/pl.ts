@@ -11,7 +11,7 @@ export const pl = {
   'youtube.translation_failed': 'Tłumaczenie jest teraz niedostępne',
   'youtube.auto_pause': 'Pauza po każdym napisie',
   'youtube.navigation_buttons': 'Przyciski nawigacji po napisach',
-  'youtube.transcript': 'Transkrypcja',
+  'youtube.transcript': 'Tekst filmu',
   'youtube.previous': 'Poprzedni napis',
   'youtube.repeat': 'Powtórz napis',
   'youtube.next': 'Następny napis',
