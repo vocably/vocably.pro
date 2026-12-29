@@ -31,6 +31,29 @@ export const isolateEvents = (element: HTMLElement, names: string[]) => {
   );
 };
 
+/**
+ * Swallows the click that follows the pointer that has just been pressed.
+ */
+export const ignoreClick = () => {
+  // No click follows when the pointer is dragged away,
+  // so the next interaction is not to be affected.
+  const cancelEvents = ['pointerdown', 'keydown'];
+  const stop = () => {
+    window.removeEventListener('click', onClick, true);
+    cancelEvents.forEach((name) =>
+      window.removeEventListener(name, stop, true)
+    );
+  };
+  const onClick = (event: Event) => {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    stop();
+  };
+
+  window.addEventListener('click', onClick, true);
+  cancelEvents.forEach((name) => window.addEventListener(name, stop, true));
+};
+
 // The player would react to the keys that press the buttons.
 export const isolateButtonKeys = (element: HTMLElement) => {
   ['keydown', 'keyup'].forEach((name) =>

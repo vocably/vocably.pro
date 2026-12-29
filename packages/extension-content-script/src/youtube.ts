@@ -12,7 +12,7 @@ import { destroyAllOverlays } from './popup';
 import { isDirectSelection } from './wordSelection/directSelection';
 import { createControls, mountControls } from './youtube/controls';
 import { Cue, findDisplayedCue } from './youtube/cues';
-import { isolateEvents } from './youtube/dom';
+import { ignoreClick, isolateEvents } from './youtube/dom';
 import { createLayer } from './youtube/layer';
 import { loadSubtitles } from './youtube/loadSubtitles';
 import {
@@ -88,6 +88,14 @@ const getVideoId = (): string | null =>
 
 const getPlayer = (): HTMLElement | null =>
   document.querySelector<HTMLElement>('#movie_player');
+
+// A click there plays or pauses the video.
+const isVideoSurface = (target: EventTarget | null): boolean =>
+  target instanceof Element &&
+  (getPlayer()?.contains(target) ?? false) &&
+  !target.closest(
+    `button, a, .ytp-chrome-top, .ytp-chrome-bottom, .${youTubeClassNames.layer}`
+  );
 
 const getVideo = (): HTMLVideoElement | null =>
   getPlayer()?.querySelector('video') ?? null;
@@ -437,6 +445,9 @@ export const initYoutube = async (
       !path.includes(controls.element)
     ) {
       closeSettings();
+      if (isVideoSurface(event.target)) {
+        ignoreClick();
+      }
     }
   };
 
