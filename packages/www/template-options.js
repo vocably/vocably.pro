@@ -1,4 +1,5 @@
 const { defaultUserStaticMetadata } = require('@vocably/model');
+const { renderHomeFaq, toStructuredDataText } = require('./home-faq');
 
 const maxCards = defaultUserStaticMetadata.max_cards;
 const cardsPerDay = defaultUserStaticMetadata.cards_per_day;
@@ -14,78 +15,12 @@ const storeLinks = {
   github: 'https://github.com/vocably/language-learning-tool',
 };
 
-// Home page FAQ: rendered as visible text and as FAQPage structured data.
-// Answers may contain simple HTML (links); an array answer is several paragraphs.
-const homeFaqEntries = [
-  {
-    question: 'What is Vocably?',
-    answer: [
-      'Vocably is a dictionary that helps you remember the words you translate. You look up a word or phrase where you meet it (a website, a YouTube video, any app on your phone), and Vocably saves it as a flashcard that you then learn with spaced repetition.',
-      'Reaching a conversational level in a foreign level (B2) takes 800–1,500 hours of study and practice, and understanding speech and written text requires knowing 6,000–9,000 word families. Vocably lets you spend those hours with real books, news, videos and podcasts, and turns the words you meet there into flashcards so they stay with you. Read more on <a href="/language-learning-is-hard.html">why language learning is hard</a>.',
-    ],
-  },
-  {
-    question: 'Is Vocably free?',
-    answer: `With the free plan, you can save ${maxCards} words as flashcards and then ${cardsPerDay} more every day. Translations are free and unlimited on every platform. Studying has no limits, and you can learn several languages at once. Premium adds unlimited flashcards, the unlimited word frequency indicator and an extra practice question; see <a href="/pricing.html">pricing</a>.`,
-  },
-  {
-    question: 'Which languages does Vocably support?',
-    answer:
-      'Vocably translates between more than 100 languages, including English, Spanish, German, French, Italian, Portuguese, Dutch, Polish, Ukrainian, Russian, Turkish, Japanese, Korean and Chinese (Simplified and Traditional).',
-  },
-  {
-    question: 'Which platforms does Vocably work on?',
-    answer:
-      'Vocably has browser extensions for Chrome, Edge and Safari (macOS and iOS), and apps for iPhone, iPad and Android. Your flashcards sync between the extension and the mobile app through your Vocably account.',
-  },
-  {
-    question: 'How is Vocably different from Google Translate?',
-    answer: [
-      'Google Translate is amazing at translating sentences, but it falls short on individual words. That is why Google Translate users usually end up translating entire sentences, and learn very little from them.',
-      'Vocably is built for individual words, and its extension translates them extraordinarily well: in context, with the part of speech, transcription, gender, definition and an example of use.',
-      'When you do translate a whole sentence with Vocably, it explains the grammatical structure of the sentence and creates a separate flashcard for each word in it.',
-    ],
-  },
-  {
-    question: 'How is Vocably different from Anki?',
-    answer:
-      'Adding a word to Anki takes about 12 steps of copying and pasting. In Vocably it takes 3: select the word, check the translation, and it is already a flashcard. Read <a href="/anki.html">Why not Anki?</a> for the full comparison.',
-  },
-  {
-    question: 'Can I read books with Vocably?',
-    answer: [
-      'Yes, in the reading apps you already use.',
-      '<i class="bi bi-laptop" aria-hidden="true"></i> On a computer, the browser extension translates words in any web-based book reader, such as Google Play Books.',
-      '<i class="bi bi-apple" aria-hidden="true"></i> On iPhone and iPad, set Vocably as the default translation app, and the Translate button in Apple Books opens Vocably.',
-      '<i class="bi bi-android2" aria-hidden="true"></i> On Android, Vocably works with most e-book readers, such as ReadEra.',
-      'Wherever you read, every word you save becomes a flashcard to learn later. See the <a href="/books.html">step-by-step reading guide</a> to set it up on your device.',
-    ],
-  },
-  {
-    question: 'Does Vocably work with YouTube subtitles and PDFs?',
-    answer:
-      'Yes. With the browser extension you can translate words directly in YouTube subtitles, and the <a href="/pdf.html">PDF reader</a> lets you open a PDF in your browser and translate words while you read.',
-  },
-  {
-    question: 'How does Vocably decide which flashcards to review?',
-    answer:
-      'Vocably uses spaced repetition. Each study session shows only the cards that are due: new cards and cards you are about to forget. Every answer moves the card: the better you know it, the later it comes back, so you can keep thousands of cards without reviewing them all. <a href="/srs.html">How Vocably decides which cards to show</a>.',
-  },
-  {
-    question: 'Who makes Vocably?',
-    answer:
-      'Vocably is built and maintained by one independent developer, Dima Sneas, a Ukrainian programmer living in the Netherlands. The code is <a href="https://github.com/vocably/language-learning-tool">open source on GitHub</a>. More on the <a href="/about.html">about page</a>.',
-  },
-];
+const usageLimit = {
+  maxCollectionLength: maxCards,
+  cardsPerDay,
+};
 
-// Icons are decoration: they stay out of the FAQ structured data.
-const stripIcons = (html) =>
-  html.replace(/<i class="bi [^"]*"[^>]*><\/i>\s*/g, '');
-
-const homeFaq = homeFaqEntries.map(({ question, answer }) => ({
-  question,
-  paragraphs: Array.isArray(answer) ? answer : [answer],
-}));
+const homeFaq = renderHomeFaq({ storeLinks, usageLimit });
 
 const baseUrl = 'https://vocably.pro';
 
@@ -154,15 +89,12 @@ const homeStructuredData = {
     {
       '@type': 'FAQPage',
       '@id': `${baseUrl}/#faq`,
-      mainEntity: homeFaq.map(({ question, paragraphs }) => ({
+      mainEntity: homeFaq.map(({ question, answer }) => ({
         '@type': 'Question',
         name: question,
         acceptedAnswer: {
           '@type': 'Answer',
-          text:
-            paragraphs.length > 1
-              ? paragraphs.map((p) => `<p>${stripIcons(p)}</p>`).join('')
-              : stripIcons(paragraphs[0]),
+          text: toStructuredDataText(answer),
         },
       })),
     },
@@ -174,10 +106,7 @@ module.exports = {
     storeLinks,
     homeFaq,
     homeStructuredData,
-    usageLimit: {
-      maxCollectionLength: defaultUserStaticMetadata.max_cards,
-      cardsPerDay: defaultUserStaticMetadata.cards_per_day,
-    },
+    usageLimit,
     languages: [
       { code: 'af', label: 'Afrikaans' },
       { code: 'sq', label: 'Albanian' },

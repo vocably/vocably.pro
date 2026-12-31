@@ -6,6 +6,7 @@ const glob = require('glob');
 const { indexNowKey } = require('./seo/indexNow');
 const { SsrWebComponentsPlugin } = require('./ssr-web-components-plugin');
 const { TemplateDataReloadPlugin } = require('./template-data-reload-plugin');
+const { homeFaqPartialsDir } = require('./home-faq');
 
 const pagesDir = `./src/pages`;
 const handlebarsExtension = `handlebars`;
@@ -18,7 +19,10 @@ const basePath = 'https://vocably.pro';
 const templateDataFiles = [
   `${__dirname}/environment.js`,
   `${__dirname}/template-options.js`,
+  `${__dirname}/home-faq.js`,
 ];
+// The same for any file added, changed or removed in these folders.
+const templateDataDirectories = [homeFaqPartialsDir];
 const loadTemplateData = () => ({
   ...require('./environment').environment,
   ...require('./template-options').templateOptions,
@@ -146,6 +150,7 @@ module.exports = (env) => {
       new TemplateDataReloadPlugin({
         data: templateData,
         files: templateDataFiles,
+        directories: templateDataDirectories,
         load: loadTemplateData,
       }),
       new WebpackWatchPlugin({

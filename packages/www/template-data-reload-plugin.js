@@ -1,3 +1,5 @@
+const path = require('path');
+
 const pluginName = 'TemplateDataReloadPlugin';
 
 // The name of the child compiler that compiles the HtmlWebpackPlugin templates.
@@ -11,22 +13,38 @@ const templateCompilerName = 'HtmlWebpackCompiler';
  */
 class TemplateDataReloadPlugin {
   /**
-   * @param {{ data: object, files: string[], load: () => object }} options
+   * @param {{ data: object, files: string[], directories?: string[], load: () => object }} options
    * `data` is the object the pages read, `files` the absolute paths of the
-   * modules it comes from, and `load` builds the data again from them.
+   * modules it comes from, `directories` the absolute paths of the folders
+   * those modules read files from, and `load` builds the data again from them.
    */
-  constructor({ data, files, load }) {
+  constructor({ data, files, directories = [], load }) {
     this.data = data;
     this.files = files.map((file) => require.resolve(file));
+    this.directories = directories.map((directory) => path.resolve(directory));
     this.load = load;
+  }
+
+  isDataSource(changedPath) {
+    return (
+      this.files.includes(changedPath) ||
+      this.directories.some(
+        (directory) =>
+          changedPath === directory ||
+          changedPath.startsWith(directory + path.sep)
+      )
+    );
   }
 
   apply(compiler) {
     let loadError = null;
 
     compiler.hooks.watchRun.tap(pluginName, () => {
-      const modifiedFiles = compiler.modifiedFiles || new Set();
-      if (!this.files.some((file) => modifiedFiles.has(file))) {
+      const changedPaths = [
+        ...(compiler.modifiedFiles || []),
+        ...(compiler.removedFiles || []),
+      ];
+      if (!changedPaths.some((changed) => this.isDataSource(changed))) {
         return;
       }
 
@@ -53,11 +71,12 @@ class TemplateDataReloadPlugin {
     });
 
     // HtmlWebpackPlugin renders a page again only when its template
-    // compilation changes, so the data files are made dependencies of it.
+    // compilation changes, so the data sources are made dependencies of it.
     // Child compilers inherit the `compilation` hook.
     compiler.hooks.compilation.tap(pluginName, (compilation) => {
       if (compilation.compiler.name === templateCompilerName) {
         compilation.fileDependencies.addAll(this.files);
+        compilation.contextDependencies.addAll(this.directories);
       }
     });
   }
