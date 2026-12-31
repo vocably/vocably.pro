@@ -91,6 +91,7 @@ const exclude = [
   'qr.handlebars',
   'console.handlebars',
   '404.handlebars',
+  'welcome-mobile-user.handlebars',
 ];
 
 export const buildMainSitemap = (baseUrl = 'https://vocably.pro') => {
@@ -99,7 +100,6 @@ export const buildMainSitemap = (baseUrl = 'https://vocably.pro') => {
   );
 
   const lowPriorityPages = [
-    'welcome-mobile-user.handlebars',
     'terms-and-conditions.handlebars',
     'privacy-policy.handlebars',
     'srs.handlebars',
