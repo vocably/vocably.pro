@@ -144,6 +144,9 @@ resource "aws_lambda_function" "seo_render" {
   # Rendering is CPU-bound, and CPU scales with memory.
   memory_size = 1024
   timeout     = 20
+  # Also the maximum: made-up URLs, which CloudFront has no copy of, can't use up
+  # the concurrency of the account. See public-www-api.tf.
+  reserved_concurrent_executions = local.reserve_concurrency ? 30 : -1
 
   environment {
     variables = {

@@ -139,7 +139,8 @@ Packages must be built in this order (handled by `build-packages.mjs`):
 - **API Gateway REST APIs**:
   - `api.vocably.pro` - Main authenticated API (Cognito authorizer)
   - `www-api.vocably.pro` - Webhook handlers (Paddle, RevenueCat)
-  - `public-api.vocably.pro` - Public endpoints (no auth)
+  - `public-api.vocably.pro` - Public endpoints for the extensions and the apps (no auth)
+  - `public-www-api.vocably.pro` - The same public endpoints for the website (no auth)
 - **Lambda Functions**: Backend services (18+ functions)
 - **Cognito User Pools**: Authentication
 - **DynamoDB**: User data, cards, decks, backups
@@ -198,7 +199,17 @@ All APIs use types from `@vocably/model`. Client library: `@vocably/api`.
 **Public API** (`public-api.vocably.pro`) - No authentication:
 
 - `POST /analyze`
-- `POST /user-feedback`
+- `POST /analyze-units-of-speech`
+- `POST /generate-units-of-speech`
+- `POST /explain`
+- `POST /fix-grammar`
+- `POST /chat-with-card`
+- `GET /predefined-options`
+- `POST /feedback`
+
+**Public WWW API** (`public-www-api.vocably.pro`) - No authentication, only for `packages/www`:
+
+The same endpoints and the same code (`packages/public-backend`) as the Public API, but with its own gateway, lambdas, throttling limits and (in prod) reserved lambda concurrency, so an attack on the website doesn't affect Vocably users. The website must never call `public-api`, and the other clients must never call `public-www-api`. An endpoint added to one has to be added to the other: `platform/public-api-*.tf` and the map in `platform/public-www-api.tf`.
 
 **WWW API** (`www-api.vocably.pro`) - Webhooks:
 

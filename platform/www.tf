@@ -5,7 +5,7 @@ module.exports = {
     baseUrl: '${local.www_base_url}',
     apiBaseUrl: 'https://${local.api_domain}',
     umamiWebsiteId: '${var.umami_website_id}',
-    publicApiBaseUrl: 'https://${local.public_api_domain}',
+    publicApiBaseUrl: 'https://${local.public_www_api_domain}',
     authUserPoolId: '${aws_cognito_user_pool.users.id}',
     authUserPoolWebClientId: '${aws_cognito_user_pool_client.client.id}',
     paddleClientSideToken: '${var.paddle_client_side_token}',
@@ -331,6 +331,11 @@ resource "null_resource" "www_upload" {
     # to be in place before it.
     null_resource.seo_search_data_upload,
     aws_lambda_function.seo_render,
+    # The pages call this API, so it has to answer before they are uploaded.
+    aws_apigatewayv2_api_mapping.public_www_api,
+    aws_route53_record.public_www_api,
+    aws_lambda_permission.public_www_api,
+    aws_iam_role_policy.public_www_api,
   ]
 
   triggers = {
