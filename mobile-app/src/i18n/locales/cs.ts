@@ -420,6 +420,20 @@ const translations: BaseTranslations = {
     enableReminders: 'Zapnout připomínky',
     receiveAt: 'Čas',
   },
+  cardsNotifications: {
+    allow: 'Povolit oznámení s kartičkami',
+    description:
+      'Každé oznámení ukazuje náhodnou kartičku. V oznámeních se objevují vaše {{languageName}} kartičky. Nové kartičky se zobrazí v den přidání nebo následující den.',
+    range: 'Od {{from}} do {{to}}',
+    every1h: 'Každou hodinu',
+    every2h: 'Každé 2 hodiny',
+    every3h: 'Každé 3 hodiny',
+    every4h: 'Každé 4 hodiny',
+    lastNoticeTitle: 'Kartičky došly',
+    lastNoticeBody: 'Otevřete Vocably, aby oznámení s kartičkami chodila dál.',
+    failedTitle: 'Oznámení s kartičkami se nepodařilo nastavit',
+    channelName: 'Kartičky',
+  },
   study: {
     loading: 'Načítám...',
     finish: 'Dokončit',

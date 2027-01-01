@@ -19,6 +19,7 @@ import {
 import { CustomScrollView } from '../ui/CustomScrollView';
 import { CustomSurface } from '../ui/CustomSurface';
 import { ListItem } from '../ui/ListItem';
+import { CardsNotifications } from './notifications/CardsNotifications';
 import { NotificationsAllowed } from './notifications/NotificationsAllowed';
 import { NotificationsDenied } from './notifications/NotificationsDenied';
 import { trimLanguage } from '@vocably/sulna';
@@ -124,6 +125,25 @@ export const NotificationsModal: FC<Props> = ({ navigation }) => {
       });
   };
 
+  const requestCardsPermission = async (): Promise<boolean> => {
+    const permission = await requestNotificationsPermission();
+    setNotificationsStatus(permission);
+
+    if (permission !== 'granted') {
+      Alert.alert(
+        t('cardsNotifications.failedTitle'),
+        Platform.OS === 'android'
+          ? t('notifications.failedAndroidMessage')
+          : t('notifications.failedIosMessage')
+      );
+      return false;
+    }
+
+    // The study reminders need the token, and they can be enabled now too.
+    refreshPushToken().catch(console.error);
+    return true;
+  };
+
   return (
     <CustomScrollView>
       {notificationsStatus === 'loading' && (
@@ -156,6 +176,15 @@ export const NotificationsModal: FC<Props> = ({ navigation }) => {
             </Text>
           </View>
         </>
+      )}
+
+      {notificationsStatus !== 'loading' && (
+        <CardsNotifications
+          key={language}
+          language={language}
+          permission={notificationsStatus}
+          onRequestPermission={requestCardsPermission}
+        />
       )}
     </CustomScrollView>
   );

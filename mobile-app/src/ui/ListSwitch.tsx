@@ -45,7 +45,12 @@ export const ListSwitch: FC<Props> = ({
       </View>
 
       <View style={{ width: 48 }}>
-        <Switch testID={testID} value={value} onValueChange={onChange} />
+        <Switch
+          testID={testID}
+          value={value}
+          onValueChange={onChange}
+          disabled={disabled}
+        />
       </View>
     </View>
   );

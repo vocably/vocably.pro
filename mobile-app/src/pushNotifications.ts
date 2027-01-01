@@ -7,6 +7,7 @@ import {
   requestPermissionsAsync,
   setNotificationHandler,
 } from 'expo-notifications';
+import { isCardsNotification } from './cardsNotifications/identifiers';
 import { registerPushToken, setPushToken } from './registerPushToken';
 
 export type NotificationsPermission = 'granted' | 'denied' | 'shouldRequest';
@@ -62,11 +63,11 @@ export const refreshPushToken = async () => {
 export const initializePushNotifications = () => {
   // Reminders received while the app is open are shown as well.
   setNotificationHandler({
-    handleNotification: async () => ({
+    handleNotification: async ({ request }) => ({
       shouldShowBanner: true,
       shouldShowList: true,
       shouldPlaySound: true,
-      shouldSetBadge: true,
+      shouldSetBadge: !isCardsNotification(request.identifier),
     }),
   });
 

@@ -395,6 +395,21 @@ const translations: BaseTranslations = {
     enableReminders: 'Bật nhắc nhở',
     receiveAt: 'Giờ',
   },
+  cardsNotifications: {
+    allow: 'Cho phép thông báo thẻ',
+    description:
+      'Mỗi thông báo hiển thị một thẻ {{languageName}} ngẫu nhiên. Thẻ mới xuất hiện trong ngày bạn thêm hoặc ngày hôm sau.',
+    range: 'Từ {{from}} đến {{to}}',
+    every1h: 'Mỗi giờ',
+    every2h: 'Mỗi 2 giờ',
+    every3h: 'Mỗi 3 giờ',
+    every4h: 'Mỗi 4 giờ',
+    lastNoticeTitle: 'Tiếp tục nhận thẻ',
+    lastNoticeBody:
+      'Mở Vocably để tiếp tục nhận thông báo với các thẻ của bạn.',
+    failedTitle: 'Thông báo thẻ thất bại',
+    channelName: 'Thẻ',
+  },
   study: {
     loading: 'Đang tải...',
     finish: 'Kết thúc',

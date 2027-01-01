@@ -400,6 +400,21 @@ const translations: BaseTranslations = {
     enableReminders: 'Hatırlatıcıları etkinleştir',
     receiveAt: 'Saat',
   },
+  cardsNotifications: {
+    allow: 'Kart bildirimlerine izin ver',
+    description:
+      'Her bildirim, {{languageName}} kartlarından rastgele birini gösterir. Yeni kartlar, eklediğin gün veya ertesi gün gösterilir.',
+    range: 'Saat aralığı: {{from}} – {{to}}',
+    every1h: 'Her saat',
+    every2h: '2 saatte bir',
+    every3h: '3 saatte bir',
+    every4h: '4 saatte bir',
+    lastNoticeTitle: 'Kartlar gelmeye devam etsin',
+    lastNoticeBody:
+      'Kart bildirimleri almaya devam etmek için Vocably uygulamasını aç.',
+    failedTitle: 'Kart bildirimleri başarısız',
+    channelName: 'Kartlar',
+  },
   study: {
     loading: 'Yükleniyor...',
     finish: 'Bitir',

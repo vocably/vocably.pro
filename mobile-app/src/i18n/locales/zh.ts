@@ -365,6 +365,20 @@ const translations: BaseTranslations = {
     enableReminders: '启用提醒',
     receiveAt: '时间',
   },
+  cardsNotifications: {
+    allow: '允许单词卡通知',
+    description:
+      '每条通知随机显示一张{{languageName}}单词卡。新单词卡会在添加当天或次日显示。',
+    range: '{{from}} 至 {{to}}',
+    every1h: '每小时',
+    every2h: '每 2 小时',
+    every3h: '每 3 小时',
+    every4h: '每 4 小时',
+    lastNoticeTitle: '继续接收单词卡',
+    lastNoticeBody: '打开 Vocably，继续接收单词卡通知。',
+    failedTitle: '单词卡通知设置失败',
+    channelName: '单词卡',
+  },
   study: {
     loading: '加载中…',
     finish: '完成',

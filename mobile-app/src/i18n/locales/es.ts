@@ -405,6 +405,21 @@ const translations: BaseTranslations = {
     enableReminders: 'Activar recordatorios',
     receiveAt: 'Hora',
   },
+  cardsNotifications: {
+    allow: 'Permitir notificaciones con tarjetas',
+    description:
+      'Cada notificación muestra una tarjeta aleatoria de {{languageName}}. Las tarjetas nuevas aparecen el día en que las añades o al día siguiente.',
+    range: 'De {{from}} a {{to}}',
+    every1h: 'Cada hora',
+    every2h: 'Cada 2 horas',
+    every3h: 'Cada 3 horas',
+    every4h: 'Cada 4 horas',
+    lastNoticeTitle: 'Sigue recibiendo tarjetas',
+    lastNoticeBody:
+      'Abre Vocably para seguir recibiendo notificaciones con tus tarjetas.',
+    failedTitle: 'Fallo en las notificaciones con tarjetas',
+    channelName: 'Tarjetas',
+  },
   study: {
     loading: 'Cargando...',
     finish: 'Finalizar',

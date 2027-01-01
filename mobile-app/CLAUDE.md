@@ -164,6 +164,15 @@ The app is a bare React Native app with Expo SDK 56 modules. SDK 56 is the one t
 - The backend sends through Pinpoint (`packages/backend/src/lambdas/notifications-sender/sendPushMessage.ts`). Android gets a data-only FCM message carrying both `title`/`message` (read by expo-notifications) and `pinpoint.notification.*` (read by app versions that still have Amplify push), so keep both until those versions are gone.
 - `ExpoAppDelegate` forwards the APNs callbacks; `AppDelegate.swift` must not implement them without calling `super`.
 
+### Cards Notifications
+
+Notifications with a random card (source and translation) are scheduled on the device, without the server. Code is in `src/cardsNotifications/`, the settings UI (per language) is `src/DeckStack/notifications/CardsNotifications.tsx`.
+
+- `planCardsNotifications.ts` is the pure planner. iOS keeps at most 64 pending notifications per app, so it plans 60 cards across all enabled languages, plus one last notice asking the user to open the app. New cards get a slot on the day they were added or the next day.
+- `CardsNotificationsScheduler` replaces the whole plan when the app becomes active and when the cards, settings or UI language change. `CancelCardsNotificationsOnSignOut` has to stay outside `AuthFlow`.
+- Identifiers start with `cards-notification-` (`identifiers.ts`); only those are ever cancelled.
+- They must not produce badges: no `badge` in the content, `shouldSetBadge: false` in the foreground handler, and a separate Android channel (`cards`) with `showBadge: false`.
+
 ## Environment Variables
 
 Uses `react-native-dotenv`, applied only outside `node_modules` (`babel.config.js`): besides `@env` imports it inlines every `process.env.X` from the bundler's environment, and Metro's workers set `JEST_WORKER_ID`, which made Reanimated run in its Jest mode. Required vars in `.env`:

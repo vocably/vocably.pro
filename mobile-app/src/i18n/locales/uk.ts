@@ -417,6 +417,21 @@ const translations: BaseTranslations = {
     enableReminders: 'Увімкнути нагадування',
     receiveAt: 'Час',
   },
+  cardsNotifications: {
+    allow: 'Дозволити сповіщення з картками',
+    description:
+      'Кожне сповіщення показує випадкову картку. Для сповіщень використовуються ваші {{languageName}} картки. Нові картки з’являються в день додавання або наступного дня.',
+    range: 'З {{from}} до {{to}}',
+    every1h: 'Щогодини',
+    every2h: 'Кожні 2 години',
+    every3h: 'Кожні 3 години',
+    every4h: 'Кожні 4 години',
+    lastNoticeTitle: 'Картки закінчилися',
+    lastNoticeBody:
+      'Відкрийте Вокеблі, щоб і далі отримувати сповіщення з картками.',
+    failedTitle: 'Помилка сповіщень із картками',
+    channelName: 'Картки',
+  },
   study: {
     loading: 'Завантажую...',
     finish: 'Завершити',

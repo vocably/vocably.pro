@@ -401,6 +401,21 @@ const translations = {
     enableReminders: 'Enable reminders',
     receiveAt: 'Time',
   },
+  cardsNotifications: {
+    allow: 'Allow cards notifications',
+    description:
+      'Each notification shows a random card from your {{languageName}} cards. New cards appear on the day you add them or the next day.',
+    range: 'From {{from}} to {{to}}',
+    every1h: 'Every hour',
+    every2h: 'Every 2 hours',
+    every3h: 'Every 3 hours',
+    every4h: 'Every 4 hours',
+    lastNoticeTitle: 'Keep the cards coming',
+    lastNoticeBody:
+      'Open Vocably to continue receiving notifications with your cards.',
+    failedTitle: 'Cards notifications failed',
+    channelName: 'Cards',
+  },
   study: {
     loading: 'Loading...',
     finish: 'Finish',

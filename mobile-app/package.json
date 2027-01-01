@@ -124,7 +124,7 @@
       "^lodash-es$": "lodash"
     },
     "transformIgnorePatterns": [
-      "node_modules/(?!((jest-)?react-native|@react-native(-community)?|react-native-.*|@react-navigation|uuid|nanoid)/)"
+      "node_modules/(?!((jest-)?react-native|@react-native(-community)?|@miblanchard|react-native-.*|@react-navigation|uuid|nanoid)/)"
     ],
     "testPathIgnorePatterns": [
       "/node_modules/",
