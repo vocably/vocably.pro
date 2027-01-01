@@ -45,6 +45,16 @@ const translations: BaseTranslations = {
   },
   settings: {
     notRegistered: '尚未注册。',
+    streak: {
+      current: '当前连续学习',
+      longest: '最长连续学习',
+      studiedToday: '今天已学习',
+      notStudiedToday: '今天还没有学习',
+      studiedTodayHint: '明天再来，延续你的连续学习记录。',
+      keepStreakHint: '今天学习一下，保持连续学习记录。',
+      startStreakHint: '今天学习一下，开始新的连续学习记录。',
+      days_other: '{{count}} 天',
+    },
     createAccount: '创建账号',
     appLanguage: '应用语言：{{label}}',
     studySettings: '学习设置',

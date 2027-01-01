@@ -45,6 +45,19 @@ const translations: BaseTranslations = {
   },
   settings: {
     notRegistered: 'Ви ще не зареєстровані.',
+    streak: {
+      current: 'Поточний стрік',
+      longest: 'Найкращий стрік',
+      studiedToday: 'Сьогоднішнє заняття виконано',
+      notStudiedToday: 'Сьогодні занять ще не було',
+      studiedTodayHint: 'Повертайтеся завтра, щоб продовжити стрік.',
+      keepStreakHint: 'Позаймайтеся сьогодні, щоб не перервати стрік.',
+      startStreakHint: 'Позаймайтеся сьогодні, щоб почати новий стрік.',
+      days_one: '{{count}} день',
+      days_few: '{{count}} дні',
+      days_many: '{{count}} днів',
+      days_other: '{{count}} дня',
+    },
     createAccount: 'Створити акаунт',
     appLanguage: 'Мова застосунку: {{label}}',
     studySettings: 'Налаштування навчання',
@@ -137,8 +150,8 @@ const translations: BaseTranslations = {
   debug: {
     menuTitle: 'Меню налагодження',
     languageTransformations: 'Мовні перетворення',
-    studyStreak: 'Серія занять',
-    studyStreakTransformations: 'Перетворення серії занять',
+    studyStreak: 'Стрік',
+    studyStreakTransformations: 'Перетворення стріку',
     clearStorage: 'Очистити дані сховища',
   },
   studySettings: {

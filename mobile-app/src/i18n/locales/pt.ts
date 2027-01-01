@@ -45,6 +45,17 @@ const translations: BaseTranslations = {
   },
   settings: {
     notRegistered: 'Ainda não cadastrado.',
+    streak: {
+      current: 'Sequência atual',
+      longest: 'Maior sequência',
+      studiedToday: 'Você já estudou hoje',
+      notStudiedToday: 'Você ainda não estudou hoje',
+      studiedTodayHint: 'Volte amanhã para aumentar sua sequência.',
+      keepStreakHint: 'Estude hoje para manter sua sequência.',
+      startStreakHint: 'Estude hoje para começar uma nova sequência.',
+      days_one: '{{count}} dia',
+      days_other: '{{count}} dias',
+    },
     createAccount: 'Criar conta',
     appLanguage: 'Idioma do app: {{label}}',
     studySettings: 'Configurações de estudo',

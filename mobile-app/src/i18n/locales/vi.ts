@@ -45,6 +45,16 @@ const translations: BaseTranslations = {
   },
   settings: {
     notRegistered: 'Bạn chưa đăng ký.',
+    streak: {
+      current: 'Streak hiện tại',
+      longest: 'Streak dài nhất',
+      studiedToday: 'Hôm nay bạn đã học',
+      notStudiedToday: 'Hôm nay bạn chưa học',
+      studiedTodayHint: 'Hãy quay lại vào ngày mai để kéo dài streak.',
+      keepStreakHint: 'Hãy học hôm nay để giữ streak.',
+      startStreakHint: 'Hãy học hôm nay để bắt đầu streak mới.',
+      days_other: '{{count}} ngày',
+    },
     createAccount: 'Tạo tài khoản',
     appLanguage: 'Ngôn ngữ ứng dụng: {{label}}',
     studySettings: 'Cài đặt học tập',
@@ -136,8 +146,8 @@ const translations: BaseTranslations = {
   debug: {
     menuTitle: 'Menu gỡ lỗi',
     languageTransformations: 'Biến đổi ngôn ngữ',
-    studyStreak: 'Chuỗi học tập',
-    studyStreakTransformations: 'Biến đổi chuỗi học tập',
+    studyStreak: 'Streak học tập',
+    studyStreakTransformations: 'Các biến đổi streak học tập',
     clearStorage: 'Xóa dữ liệu lưu trữ',
   },
   studySettings: {

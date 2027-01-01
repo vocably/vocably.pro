@@ -44,6 +44,17 @@ const translations = {
   },
   settings: {
     notRegistered: 'Not registered yet.',
+    streak: {
+      current: 'Current streak',
+      longest: 'Longest streak',
+      studiedToday: 'You studied today',
+      notStudiedToday: "You haven't studied today yet",
+      studiedTodayHint: 'Come back tomorrow to extend your streak.',
+      keepStreakHint: 'Study today to keep your streak going.',
+      startStreakHint: 'Study today to start a new streak.',
+      days_one: '{{count}} day',
+      days_other: '{{count}} days',
+    },
     createAccount: 'Create an account',
     appLanguage: 'App language: {{label}}',
     studySettings: 'Study settings',

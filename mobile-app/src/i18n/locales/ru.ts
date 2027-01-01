@@ -45,6 +45,19 @@ const translations: BaseTranslations = {
   },
   settings: {
     notRegistered: 'Вы ещё не зарегистрированы.',
+    streak: {
+      current: 'Текущий стрик',
+      longest: 'Лучший стрик',
+      studiedToday: 'Сегодняшнее занятие выполнено',
+      notStudiedToday: 'Сегодня занятий ещё не было',
+      studiedTodayHint: 'Возвращайтесь завтра, чтобы продлить стрик.',
+      keepStreakHint: 'Позанимайтесь сегодня, чтобы не прервать стрик.',
+      startStreakHint: 'Позанимайтесь сегодня, чтобы начать новый стрик.',
+      days_one: '{{count}} день',
+      days_few: '{{count}} дня',
+      days_many: '{{count}} дней',
+      days_other: '{{count}} дня',
+    },
     createAccount: 'Создать аккаунт',
     appLanguage: 'Язык приложения: {{label}}',
     studySettings: 'Настройки изучения',
@@ -138,8 +151,8 @@ const translations: BaseTranslations = {
   debug: {
     menuTitle: 'Меню отладки',
     languageTransformations: 'Языковые преобразования',
-    studyStreak: 'Серия занятий',
-    studyStreakTransformations: 'Преобразования серии занятий',
+    studyStreak: 'Стрик',
+    studyStreakTransformations: 'Преобразования стрика',
     clearStorage: 'Очистить данные хранилища',
   },
   studySettings: {

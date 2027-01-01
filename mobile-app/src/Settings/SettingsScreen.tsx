@@ -24,6 +24,7 @@ import { CustomSurface } from '../ui/CustomSurface';
 import { ListItem } from '../ui/ListItem';
 import { UserMetadataContext } from '../UserMetadataContainer';
 import { DebugMenu } from './DebugMenu';
+import { StudyStreakCard } from './StudyStreakCard';
 import { Subscription } from './Subscription';
 
 type Props = {
@@ -35,7 +36,8 @@ export const SettingsScreen: FC<Props> = ({ navigation }) => {
   const theme = useTheme();
   const userEmail = useUserEmail();
   const { refresh: refreshCustomerInfo } = useContext(CustomerInfoContext);
-  const { refresh: refreshUserMetadata } = useContext(UserMetadataContext);
+  const { refresh: refreshUserMetadata, studyStreak } =
+    useContext(UserMetadataContext);
   const { status: authStatus } = useContext(AuthContext);
   const { t, i18n } = useTranslation();
 
@@ -139,7 +141,7 @@ export const SettingsScreen: FC<Props> = ({ navigation }) => {
     >
       <View
         style={{
-          marginBottom: marginBottom,
+          marginBottom: 12,
           flexDirection: 'row',
           alignItems: 'center',
           gap: 8,
@@ -155,6 +157,11 @@ export const SettingsScreen: FC<Props> = ({ navigation }) => {
           {isRegisteredUser ? userEmail : t('settings.notRegistered')}
         </Text>
       </View>
+
+      <StudyStreakCard
+        studyStreak={studyStreak}
+        style={{ marginBottom: marginBottom }}
+      />
 
       <CustomSurface style={{ marginBottom: marginBottom }}>
         {!isRegisteredUser && (

@@ -45,6 +45,19 @@ const translations: BaseTranslations = {
   },
   settings: {
     notRegistered: 'Nie masz jeszcze konta.',
+    streak: {
+      current: 'Obecny streak',
+      longest: 'Najdłuższy streak',
+      studiedToday: 'Dzisiejsza nauka zaliczona',
+      notStudiedToday: 'Dziś jeszcze bez nauki',
+      studiedTodayHint: 'Wróć jutro, aby przedłużyć streak.',
+      keepStreakHint: 'Poucz się dziś, aby utrzymać streak.',
+      startStreakHint: 'Poucz się dziś, aby rozpocząć nowy streak.',
+      days_one: '{{count}} dzień',
+      days_few: '{{count}} dni',
+      days_many: '{{count}} dni',
+      days_other: '{{count}} dnia',
+    },
     createAccount: 'Załóż konto',
     appLanguage: 'Język aplikacji: {{label}}',
     studySettings: 'Ustawienia nauki',
@@ -137,8 +150,8 @@ const translations: BaseTranslations = {
   debug: {
     menuTitle: 'Menu debugowania',
     languageTransformations: 'Przekształcenia języków',
-    studyStreak: 'Seria nauki',
-    studyStreakTransformations: 'Przekształcenia serii nauki',
+    studyStreak: 'Streak nauki',
+    studyStreakTransformations: 'Przekształcenia streaka nauki',
     clearStorage: 'Wyczyść dane pamięci',
   },
   studySettings: {

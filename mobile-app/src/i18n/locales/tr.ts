@@ -45,6 +45,17 @@ const translations: BaseTranslations = {
   },
   settings: {
     notRegistered: 'Henüz kayıtlı değilsin.',
+    streak: {
+      current: 'Mevcut seri',
+      longest: 'En uzun seri',
+      studiedToday: 'Bugün çalıştın',
+      notStudiedToday: 'Bugün henüz çalışmadın',
+      studiedTodayHint: 'Serini uzatmak için yarın tekrar gel.',
+      keepStreakHint: 'Serini sürdürmek için bugün çalış.',
+      startStreakHint: 'Yeni bir seri başlatmak için bugün çalış.',
+      days_one: '{{count}} gün',
+      days_other: '{{count}} gün',
+    },
     createAccount: 'Hesap oluştur',
     appLanguage: 'Uygulama dili: {{label}}',
     studySettings: 'Çalışma ayarları',
