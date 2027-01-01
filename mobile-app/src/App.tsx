@@ -9,6 +9,8 @@ import { KeyboardProvider } from 'react-native-keyboard-controller';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { AuthContainer } from './auth/AuthContainer';
 import { AuthFlow } from './auth/AuthFlow';
+import { CancelCardsNotificationsOnSignOut } from './cardsNotifications/CancelCardsNotificationsOnSignOut';
+import { CardsNotificationsScheduler } from './cardsNotifications/CardsNotificationsScheduler';
 import { configurePurchases } from './configurePurchases';
 import { CustomerInfoContainer } from './CustomerInfoContainer';
 import { LanguagesContainer } from './languages/LanguagesContainer';
@@ -60,6 +62,7 @@ const App = () => {
         <NavigationContainer>
           <PostHogProvider>
             <AuthContainer>
+              <CancelCardsNotificationsOnSignOut />
               <AuthFlow>
                 <CustomerInfoContainer>
                   <NotificationsContainer>
@@ -68,6 +71,7 @@ const App = () => {
                         <LanguagesContainer refreshLanguagesOnActive={true}>
                           <TranslationPresetContainer>
                             <PersistCardsLimit />
+                            <CardsNotificationsScheduler />
                             <SafeAreaProvider>
                               <RootModalStack />
                             </SafeAreaProvider>

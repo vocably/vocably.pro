@@ -2,7 +2,7 @@ import { NavigationProp } from '@react-navigation/native';
 import { getNotificationTime, setNotificationTime } from '@vocably/api';
 import { Result } from '@vocably/model';
 import { usePostHog } from 'posthog-react-native';
-import { FC, useEffect, useLayoutEffect, useState } from 'react';
+import { FC, useContext, useEffect, useLayoutEffect, useState } from 'react';
 import { Alert, Platform, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { getTimeZone } from 'react-native-localize';
@@ -19,10 +19,12 @@ import {
 import { CustomScrollView } from '../ui/CustomScrollView';
 import { CustomSurface } from '../ui/CustomSurface';
 import { ListItem } from '../ui/ListItem';
+import { CardsNotifications } from './notifications/CardsNotifications';
 import { NotificationsAllowed } from './notifications/NotificationsAllowed';
 import { NotificationsDenied } from './notifications/NotificationsDenied';
 import { trimLanguage } from '@vocably/sulna';
 import { useCurrentLanguageName } from '../useCurrentLanguageName';
+import { UserMetadataContext } from '../UserMetadataContainer';
 
 type Props = {
   navigation: NavigationProp<any>;
@@ -62,6 +64,7 @@ export const NotificationsModal: FC<Props> = ({ navigation }) => {
   } = useSelectedDeck({ autoReload: false });
 
   const postHog = usePostHog();
+  const { userStaticMetadata } = useContext(UserMetadataContext);
 
   useLayoutEffect(() => {
     navigation.setOptions({
@@ -124,6 +127,25 @@ export const NotificationsModal: FC<Props> = ({ navigation }) => {
       });
   };
 
+  const requestCardsPermission = async (): Promise<boolean> => {
+    const permission = await requestNotificationsPermission();
+    setNotificationsStatus(permission);
+
+    if (permission !== 'granted') {
+      Alert.alert(
+        t('cardsNotifications.failedTitle'),
+        Platform.OS === 'android'
+          ? t('notifications.failedAndroidMessage')
+          : t('notifications.failedIosMessage')
+      );
+      return false;
+    }
+
+    // The study reminders need the token, and they can be enabled now too.
+    refreshPushToken().catch(console.error);
+    return true;
+  };
+
   return (
     <CustomScrollView>
       {notificationsStatus === 'loading' && (
@@ -157,6 +179,28 @@ export const NotificationsModal: FC<Props> = ({ navigation }) => {
           </View>
         </>
       )}
+
+      {userStaticMetadata.cardsNotifications === true &&
+        notificationsStatus !== 'loading' && (
+          <>
+            {/* The feature was requested by a single user. */}
+            <Text
+              style={{
+                paddingHorizontal: 16,
+                marginTop: 32,
+                marginBottom: -24,
+              }}
+            >
+              Specially for ju ju ;-)
+            </Text>
+            <CardsNotifications
+              key={language}
+              language={language}
+              permission={notificationsStatus}
+              onRequestPermission={requestCardsPermission}
+            />
+          </>
+        )}
     </CustomScrollView>
   );
 };

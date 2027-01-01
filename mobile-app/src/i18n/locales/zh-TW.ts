@@ -368,6 +368,20 @@ const translations: BaseTranslations = {
     enableReminders: '啟用提醒',
     receiveAt: '時間',
   },
+  cardsNotifications: {
+    allow: '允許單字卡通知',
+    description:
+      '每則通知隨機顯示一張{{languageName}}單字卡。新單字卡會在新增當天或隔天顯示。',
+    range: '{{from}} 至 {{to}}',
+    every1h: '每小時',
+    every2h: '每 2 小時',
+    every3h: '每 3 小時',
+    every4h: '每 4 小時',
+    lastNoticeTitle: '繼續接收單字卡',
+    lastNoticeBody: '開啟 Vocably，繼續接收單字卡通知。',
+    failedTitle: '單字卡通知設定失敗',
+    channelName: '單字卡',
+  },
   study: {
     loading: '載入中…',
     finish: '完成',

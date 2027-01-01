@@ -404,6 +404,21 @@ const translations: BaseTranslations = {
     enableReminders: 'Ativar lembretes',
     receiveAt: 'Hora',
   },
+  cardsNotifications: {
+    allow: 'Permitir notificações com cartões',
+    description:
+      'Cada notificação mostra um cartão aleatório de {{languageName}}. Os cartões novos aparecem no dia em que você os adiciona ou no dia seguinte.',
+    range: 'Das {{from}} às {{to}}',
+    every1h: 'A cada hora',
+    every2h: 'A cada 2 horas',
+    every3h: 'A cada 3 horas',
+    every4h: 'A cada 4 horas',
+    lastNoticeTitle: 'Continue recebendo cartões',
+    lastNoticeBody:
+      'Abra o Vocably para continuar recebendo notificações com seus cartões.',
+    failedTitle: 'As notificações com cartões falharam',
+    channelName: 'Cartões',
+  },
   study: {
     loading: 'Carregando...',
     finish: 'Finalizar',

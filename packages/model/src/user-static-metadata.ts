@@ -14,6 +14,8 @@ export type UserStaticMetadata = {
   cards_per_day: number;
   thanks_trial: 'none' | 'one-year';
   management_url: string | null;
+  // Shows the cards notifications in the mobile app when true.
+  cardsNotifications?: boolean;
 };
 
 export const defaultUserStaticMetadata: UserStaticMetadata = {

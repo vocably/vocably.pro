@@ -417,6 +417,21 @@ const translations: BaseTranslations = {
     enableReminders: 'Włącz przypomnienia',
     receiveAt: 'Godzina',
   },
+  cardsNotifications: {
+    allow: 'Zezwalaj na powiadomienia z fiszkami',
+    description:
+      'Każde powiadomienie pokazuje losową fiszkę. W powiadomieniach pojawiają się twoje {{languageName}} fiszki. Nowe fiszki są pokazywane w dniu dodania lub następnego dnia.',
+    range: 'Od {{from}} do {{to}}',
+    every1h: 'Co godzinę',
+    every2h: 'Co 2 godziny',
+    every3h: 'Co 3 godziny',
+    every4h: 'Co 4 godziny',
+    lastNoticeTitle: 'Fiszki się skończyły',
+    lastNoticeBody:
+      'Otwórz Vocably, aby dalej otrzymywać powiadomienia z fiszkami.',
+    failedTitle: 'Nie udało się ustawić powiadomień z fiszkami',
+    channelName: 'Fiszki',
+  },
   study: {
     loading: 'Wczytywanie...',
     finish: 'Zakończ',

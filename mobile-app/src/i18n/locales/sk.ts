@@ -420,6 +420,21 @@ const translations: BaseTranslations = {
     enableReminders: 'Zapnúť pripomienky',
     receiveAt: 'Čas',
   },
+  cardsNotifications: {
+    allow: 'Povoliť upozornenia s kartičkami',
+    description:
+      'Každé upozornenie ukazuje náhodnú kartičku. V upozorneniach sa objavujú vaše {{languageName}} kartičky. Nové kartičky sa zobrazia v deň pridania alebo nasledujúci deň.',
+    range: 'Od {{from}} do {{to}}',
+    every1h: 'Každú hodinu',
+    every2h: 'Každé 2 hodiny',
+    every3h: 'Každé 3 hodiny',
+    every4h: 'Každé 4 hodiny',
+    lastNoticeTitle: 'Kartičky sa minuli',
+    lastNoticeBody:
+      'Otvorte Vocably, aby upozornenia s kartičkami chodili ďalej.',
+    failedTitle: 'Upozornenia s kartičkami sa nepodarilo nastaviť',
+    channelName: 'Kartičky',
+  },
   study: {
     loading: 'Načítavam...',
     finish: 'Dokončiť',
