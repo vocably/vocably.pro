@@ -2,7 +2,7 @@ import { NavigationProp } from '@react-navigation/native';
 import { getNotificationTime, setNotificationTime } from '@vocably/api';
 import { Result } from '@vocably/model';
 import { usePostHog } from 'posthog-react-native';
-import { FC, useEffect, useLayoutEffect, useState } from 'react';
+import { FC, useContext, useEffect, useLayoutEffect, useState } from 'react';
 import { Alert, Platform, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { getTimeZone } from 'react-native-localize';
@@ -24,6 +24,7 @@ import { NotificationsAllowed } from './notifications/NotificationsAllowed';
 import { NotificationsDenied } from './notifications/NotificationsDenied';
 import { trimLanguage } from '@vocably/sulna';
 import { useCurrentLanguageName } from '../useCurrentLanguageName';
+import { UserMetadataContext } from '../UserMetadataContainer';
 
 type Props = {
   navigation: NavigationProp<any>;
@@ -63,6 +64,7 @@ export const NotificationsModal: FC<Props> = ({ navigation }) => {
   } = useSelectedDeck({ autoReload: false });
 
   const postHog = usePostHog();
+  const { userStaticMetadata } = useContext(UserMetadataContext);
 
   useLayoutEffect(() => {
     navigation.setOptions({
@@ -178,14 +180,15 @@ export const NotificationsModal: FC<Props> = ({ navigation }) => {
         </>
       )}
 
-      {notificationsStatus !== 'loading' && (
-        <CardsNotifications
-          key={language}
-          language={language}
-          permission={notificationsStatus}
-          onRequestPermission={requestCardsPermission}
-        />
-      )}
+      {userStaticMetadata.cardsNotifications === true &&
+        notificationsStatus !== 'loading' && (
+          <CardsNotifications
+            key={language}
+            language={language}
+            permission={notificationsStatus}
+            onRequestPermission={requestCardsPermission}
+          />
+        )}
     </CustomScrollView>
   );
 };

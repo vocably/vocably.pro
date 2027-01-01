@@ -168,6 +168,7 @@ The app is a bare React Native app with Expo SDK 56 modules. SDK 56 is the one t
 
 Notifications with a random card (source and translation) are scheduled on the device, without the server. Code is in `src/cardsNotifications/`, the settings UI (per language) is `src/DeckStack/notifications/CardsNotifications.tsx`.
 
+- Available only to users with `cardsNotifications: true` in their static metadata (`node setCardsNotifications.mjs <email> <true|false>` in `dashboard/`). Without it the settings are hidden and the scheduler cancels what is pending.
 - `planCardsNotifications.ts` is the pure planner. iOS keeps at most 64 pending notifications per app, so it plans 60 cards across all enabled languages, plus one last notice asking the user to open the app. New cards get a slot on the day they were added or the next day.
 - `CardsNotificationsScheduler` replaces the whole plan when the app becomes active and when the cards, settings or UI language change. `CancelCardsNotificationsOnSignOut` has to stay outside `AuthFlow`.
 - Identifiers start with `cards-notification-` (`identifiers.ts`); only those are ever cancelled.

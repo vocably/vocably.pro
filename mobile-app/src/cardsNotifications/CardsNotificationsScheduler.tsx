@@ -2,6 +2,7 @@ import { FC, useContext, useEffect, useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AppState } from 'react-native';
 import { LanguagesContext } from '../languages/LanguagesContainer';
+import { UserMetadataContext } from '../UserMetadataContainer';
 import { subscribeToCardsNotificationsSettings } from './cardsNotificationsStorage';
 import { NotificationCard } from './planCardsNotifications';
 import { scheduleCardsNotifications } from './scheduleCardsNotifications';
@@ -12,12 +13,15 @@ const DEBOUNCE_MS = 1000;
 // settings. Renders nothing.
 export const CardsNotificationsScheduler: FC = () => {
   const { decks } = useContext(LanguagesContext);
+  const { userStaticMetadata } = useContext(UserMetadataContext);
+  const isAvailable = userStaticMetadata.cardsNotifications === true;
   const { i18n } = useTranslation();
 
   const cards = useMemo(
     () =>
       Object.fromEntries(
-        Object.entries(decks).map(([language, { deck }]) => [
+        // Without cards, the pending notifications are only cancelled.
+        Object.entries(isAvailable ? decks : {}).map(([language, { deck }]) => [
           language,
           deck.cards.map(
             ({ id, created, data }): NotificationCard => ({
@@ -28,7 +32,7 @@ export const CardsNotificationsScheduler: FC = () => {
           ),
         ])
       ),
-    [decks]
+    [decks, isAvailable]
   );
   const cardsRef = useRef(cards);
   cardsRef.current = cards;
