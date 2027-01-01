@@ -182,12 +182,24 @@ export const NotificationsModal: FC<Props> = ({ navigation }) => {
 
       {userStaticMetadata.cardsNotifications === true &&
         notificationsStatus !== 'loading' && (
-          <CardsNotifications
-            key={language}
-            language={language}
-            permission={notificationsStatus}
-            onRequestPermission={requestCardsPermission}
-          />
+          <>
+            {/* The feature was requested by a single user. */}
+            <Text
+              style={{
+                paddingHorizontal: 16,
+                marginTop: 32,
+                marginBottom: -24,
+              }}
+            >
+              Specially for ju ju ;-)
+            </Text>
+            <CardsNotifications
+              key={language}
+              language={language}
+              permission={notificationsStatus}
+              onRequestPermission={requestCardsPermission}
+            />
+          </>
         )}
     </CustomScrollView>
   );
