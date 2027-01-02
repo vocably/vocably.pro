@@ -11,7 +11,11 @@ const execute = promisify(exec);
 const key = process.argv[2];
 
 const deckAsIs =
-  (await execute(`aws s3 cp s3://vocably-prod-cards/${key} -`)).stdout || '""';
+  (
+    await execute(`aws s3 cp s3://vocably-prod-cards/${key} -`, {
+      maxBuffer: 100 * 1024 * 1024,
+    })
+  ).stdout || '""';
 
 const deck = JSON.parse(deckAsIs);
 
