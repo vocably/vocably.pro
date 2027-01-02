@@ -36,18 +36,21 @@ type Side = 'left' | 'right';
 // The heading of a screenshot and what follows it, in a column on one side
 // of the canvas, centered vertically. The mock fills the other side.
 // `inset` is the distance from that side of the canvas. `noWrap` keeps the
-// title on one line, even if it runs past the column.
+// title on one line, even if it runs past the column. `balance` evens out the
+// lines under the title, so none is left with a single word.
 const Text = ({
   side,
   heading: [title, sub],
   inset = '7cqmin',
   noWrap,
+  balance,
   children,
 }: {
   side: Side;
   heading: [string, string];
   inset?: string;
   noWrap?: boolean;
+  balance?: boolean;
   children?: ReactNode;
 }) => (
   <div
@@ -79,7 +82,12 @@ const Text = ({
       <Accent text={title} />
     </div>
     <div
-      style={{ fontSize: '3.6cqmin', lineHeight: 1.35, whiteSpace: 'pre-line' }}
+      style={{
+        fontSize: '3.6cqmin',
+        lineHeight: 1.35,
+        whiteSpace: 'pre-line',
+        textWrap: balance ? 'balance' : undefined,
+      }}
     >
       {sub}
     </div>
@@ -205,8 +213,9 @@ const SelectionLookup = ({ language }: { language: Language }) => {
   );
 };
 
-// A YouTube player with the extension popup above it, its tail pointing at
-// the middle of the clicked subtitle word.
+// A YouTube player with dual subtitles and the extension popup above them,
+// its tail pointing at the middle of the clicked word. The popup is narrower
+// than the player and has no selects, so the video shows around it.
 const SubtitleLookup = ({ language }: { language: Language }) => {
   const copy = localization[language];
   const player = useRef<HTMLDivElement>(null);
@@ -219,24 +228,24 @@ const SubtitleLookup = ({ language }: { language: Language }) => {
         ref={player}
         style={{
           position: 'absolute',
-          left: '14cqmin',
-          top: '43cqmin',
-          width: '72cqmin',
+          left: '6cqmin',
+          bottom: '18cqmin',
+          width: '88cqmin',
         }}
       >
         <YouTubePlayer
           subtitle={copy.subtitle}
-          pointer
-          style={{ fontSize: '1.44cqmin' }}
+          translation={copy.subtitleTranslation}
+          style={{ fontSize: '1.76cqmin' }}
         />
       </div>
       <div
         ref={popup}
         style={{
           position: 'absolute',
-          left: '8cqmin',
-          bottom: '33cqmin',
-          width: '84cqmin',
+          left: '14cqmin',
+          bottom: '41cqmin',
+          width: '72cqmin',
         }}
       >
         <ExtensionPopup
@@ -245,8 +254,8 @@ const SubtitleLookup = ({ language }: { language: Language }) => {
           tail
           tailOffset={tailOffset}
           tailSize="1.8em"
-          // Larger than the player, so the popup stands out against it.
-          style={{ fontSize: '2.4cqmin' }}
+          hideSelects
+          style={{ fontSize: '2.3cqmin' }}
         >
           <Item language={language} />
         </ExtensionPopup>
@@ -367,10 +376,15 @@ export const ChromeScreenshot = () => (
             </Text>
           </Screenshot>
 
-          {/* Clicking a word in YouTube subtitles. */}
+          {/* Dual YouTube subtitles, with a word clicked. */}
           <Screenshot>
             <SubtitleLookup language={language} />
-            <Text side="right" inset="10cqmin" heading={copy.cws.youtube} />
+            <Text
+              side="right"
+              inset="10cqmin"
+              heading={copy.cws.youtube}
+              balance
+            />
           </Screenshot>
 
           {/* Looking up a word during a video call. */}

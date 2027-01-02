@@ -1,11 +1,10 @@
 import type { CSSProperties } from 'react';
-import { Arrow } from './Arrow';
 
 type Props = {
   // The subtitle line: before, the clicked word, after.
   subtitle: [string, string, string];
-  // Points a cursor at the clicked word.
-  pointer?: boolean;
+  // The translated line under the subtitle.
+  translation: string;
   style?: CSSProperties;
 };
 
@@ -42,14 +41,23 @@ const lights: [number, number, number, string][] = [
   [36, 12, 2, 'rgba(200, 220, 255, 0.35)'],
 ];
 
-// A YouTube video with subtitles on, paused on a speaker in a studio. The
+// The lines of the extension's dual subtitles
+// (extension-content-script/src/youtube/styles.ts).
+const line: CSSProperties = {
+  padding: '0.1em 0.5em',
+  borderRadius: '0.3em',
+  background: 'rgba(8, 8, 8, 0.78)',
+  textWrap: 'balance',
+};
+
+// A YouTube video with the extension's dual subtitles on, paused on a speaker in a studio. The
 // clicked word in the subtitle is highlighted the way the extension marks
 // it (`.subtitle-word` in index.css) and is tagged `data-word`. Every size
 // is in em, so the player scales with its `fontSize`, which defaults to
 // 1.6cqmin.
 export const YouTubePlayer = ({
   subtitle: [before, word, after],
-  pointer,
+  translation,
   style,
 }: Props) => (
   <div
@@ -122,43 +130,27 @@ export const YouTubePlayer = ({
     <div
       style={{
         position: 'absolute',
-        left: '10%',
-        right: '10%',
-        bottom: '5.2em',
+        left: '3%',
+        right: '3%',
+        // In the em of this element, 2em of the player's.
+        bottom: '2.4em',
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        gap: '0.25em',
         textAlign: 'center',
-        fontSize: '1.5em',
-        lineHeight: 1.45,
+        fontSize: '2em',
+        lineHeight: 1.35,
       }}
     >
-      <span
-        style={{
-          padding: '0.1em 0.3em',
-          background: 'rgba(8, 8, 8, 0.75)',
-          boxDecorationBreak: 'clone',
-          WebkitBoxDecorationBreak: 'clone',
-        }}
-      >
+      <div style={line}>
         {before}
         <span data-word className="subtitle-word">
           {word}
-          {pointer && (
-            // A mouse pointer coming from below, as the extension popup
-            // sits above the subtitle, its tip on the bottom right corner
-            // of the highlight, which reaches 0.25em right of and 0.12em
-            // below the word.
-            <Arrow
-              direction="up-left"
-              style={{
-                position: 'absolute',
-                left: 'calc(100% - 0.16em)',
-                top: 'calc(100% - 0.24em)',
-                width: '2.5em',
-              }}
-            />
-          )}
         </span>
         {after}
-      </span>
+      </div>
+      <div style={{ ...line, fontSize: '0.85em' }}>{translation}</div>
     </div>
     {/* The progress bar. */}
     <div

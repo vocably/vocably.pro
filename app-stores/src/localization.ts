@@ -70,6 +70,9 @@ type Translations = {
   // The YouTube subtitle of the Chrome Web Store screenshot, split the same
   // way.
   subtitle: [string, string, string];
+  // The second line of the dual subtitles: `subtitle` in the interface
+  // language.
+  subtitleTranslation: string;
   // The web page text of the Safari extension screenshot, in
   // `sourceLanguage`: before, the selected `searchItem.source`, after.
   pageText: [string, string, string];
@@ -239,8 +242,8 @@ export const localization: Record<Language, Translations> = {
         'An AI dictionary that lets you save new words and phrases.',
       ],
       youtube: [
-        'Click any word in *YouTube* subtitles',
-        'Vocably translates the word and helps you learn it.',
+        'Dual *YouTube* subtitles',
+        'See the original and its translation at the same time. Click any word to translate and learn it.',
       ],
       calls: [
         '*Translate* and *save* during video calls',
@@ -267,6 +270,7 @@ export const localization: Record<Language, Translations> = {
     },
     article: magicArticle,
     subtitle: magicSubtitle,
+    subtitleTranslation: 'This is the magic of the moment.',
     pageText: ['mit seiner ', 'Magie', ' und ließ'],
     androidExtension: 'Select, translate,\nand save',
     androidExtensionSub: 'words while surfing the web\nin any mobile browser.',
@@ -368,8 +372,8 @@ export const localization: Record<Language, Translations> = {
         'Un diccionario con IA para guardar palabras y frases nuevas.',
       ],
       youtube: [
-        'Haz clic en cualquier palabra de los subtítulos de *YouTube*',
-        'Vocably la traduce y te ayuda a aprenderla.',
+        'Subtítulos dobles en *YouTube*',
+        'Ve el original y su traducción al mismo tiempo. Haz clic en cualquier palabra para traducirla y aprenderla.',
       ],
       calls: [
         '*Traduce* y *guarda* durante videollamadas',
@@ -396,6 +400,7 @@ export const localization: Record<Language, Translations> = {
     },
     article: reliableArticle,
     subtitle: reliableSubtitle,
+    subtitleTranslation: 'Es la forma más confiable de llegar allí.',
     pageText: reliablePage,
     androidExtension: 'Selecciona, traduce y guarda',
     androidExtensionSub:
@@ -498,8 +503,8 @@ export const localization: Record<Language, Translations> = {
         'Um dicionário com IA para salvar novas palavras e frases.',
       ],
       youtube: [
-        'Clique em qualquer palavra das legendas do *YouTube*',
-        'O Vocably traduz a palavra e ajuda você a aprendê-la.',
+        'Legendas duplas no *YouTube*',
+        'Veja o original e a tradução ao mesmo tempo. Clique em qualquer palavra para traduzi-la e aprendê-la.',
       ],
       calls: [
         '*Traduza* e *salve* durante videochamadas',
@@ -526,6 +531,7 @@ export const localization: Record<Language, Translations> = {
     },
     article: reliableArticle,
     subtitle: reliableSubtitle,
+    subtitleTranslation: 'É a maneira mais confiável de chegar lá.',
     pageText: reliablePage,
     androidExtension: 'Selecione, traduza e salve',
     androidExtensionSub:
@@ -633,8 +639,8 @@ export const localization: Record<Language, Translations> = {
         'ИИ-словарь, в котором можно сохранять новые слова и фразы.',
       ],
       youtube: [
-        'Нажмите на любое слово в субтитрах *YouTube*',
-        'Vocably переведет слово и поможет его выучить.',
+        'Двойные субтитры на *YouTube*',
+        'Смотрите оригинал и перевод одновременно. Нажмите на любое слово, чтобы перевести и выучить его.',
       ],
       calls: [
         '*Переводите* и *сохраняйте* во время видеозвонков',
@@ -661,6 +667,7 @@ export const localization: Record<Language, Translations> = {
     },
     article: reliableArticle,
     subtitle: reliableSubtitle,
+    subtitleTranslation: 'Это самый надежный способ туда добраться.',
     pageText: reliablePage,
     androidExtension: 'Выделяйте, переводите и сохраняйте',
     androidExtensionSub:
@@ -777,8 +784,8 @@ export const localization: Record<Language, Translations> = {
         'ШІ-словник, у якому можна зберігати нові слова та фрази.',
       ],
       youtube: [
-        'Натисніть на будь-яке слово в субтитрах *YouTube*',
-        'Vocably перекладе слово й допоможе його вивчити.',
+        'Подвійні субтитри на *YouTube*',
+        'Дивіться оригінал і переклад одночасно. Натисніть на будь-яке слово, щоб перекласти й вивчити його.',
       ],
       calls: [
         '*Перекладайте* та *зберігайте* під час відеодзвінків',
@@ -805,6 +812,7 @@ export const localization: Record<Language, Translations> = {
     },
     article: reliableArticle,
     subtitle: reliableSubtitle,
+    subtitleTranslation: 'Це найнадійніший спосіб туди дістатися.',
     pageText: reliablePage,
     androidExtension: 'Виділяйте, перекладайте та зберігайте',
     androidExtensionSub:
@@ -924,8 +932,8 @@ export const localization: Record<Language, Translations> = {
         'Yeni kelime ve ifadeleri kaydetmenizi sağlayan yapay zekâ destekli bir sözlük.',
       ],
       youtube: [
-        '*YouTube* altyazılarındaki herhangi bir kelimeye tıklayın',
-        'Vocably kelimeyi çevirir ve öğrenmenize yardımcı olur.',
+        '*YouTube* için çift altyazı',
+        'Orijinal altyazıyı ve\nçevirisini aynı anda görün.\nÇevirmek ve öğrenmek için\nbir kelimeye tıklayın.',
       ],
       calls: [
         'Görüntülü görüşmelerde *çevirin* ve *kaydedin*',
@@ -952,6 +960,7 @@ export const localization: Record<Language, Translations> = {
     },
     article: reliableArticle,
     subtitle: reliableSubtitle,
+    subtitleTranslation: 'Oraya ulaşmanın en güvenilir yolu bu.',
     pageText: reliablePage,
     androidExtension: 'Kelimeleri seçin, çevirin ve kaydedin',
     androidExtensionSub: "herhangi bir mobil tarayıcıda web'de gezinirken.",
@@ -1057,8 +1066,8 @@ export const localization: Record<Language, Translations> = {
         'Từ điển AI giúp bạn lưu từ và cụm từ mới.',
       ],
       youtube: [
-        'Nhấp vào bất kỳ từ nào trong phụ đề *YouTube*',
-        'Vocably sẽ dịch từ đó và giúp bạn ghi nhớ.',
+        'Phụ đề song ngữ trên *YouTube*',
+        'Xem phụ đề gốc và bản dịch cùng lúc. Nhấp vào bất kỳ từ nào để dịch và ghi nhớ.',
       ],
       calls: [
         '*Dịch* và *lưu* trong khi gọi video',
@@ -1085,6 +1094,7 @@ export const localization: Record<Language, Translations> = {
     },
     article: reliableArticle,
     subtitle: reliableSubtitle,
+    subtitleTranslation: 'Đó là cách đáng tin cậy nhất để đến đó.',
     pageText: reliablePage,
     androidExtension: 'Chọn, dịch và lưu',
     androidExtensionSub: 'từ khi lướt web trên bất kỳ trình duyệt di động nào.',
@@ -1207,8 +1217,8 @@ export const localization: Record<Language, Translations> = {
     cws: {
       save: ['保存*翻译过*的单词', '一款 AI 词典，\n帮你保存新单词和短语。'],
       youtube: [
-        '点击 *YouTube*\n字幕中的\n任意单词',
-        'Vocably 会翻译这个单词，\n并帮你记住它。',
+        '*YouTube*\n双语字幕',
+        '同时显示原文和译文。\n点击任意单词，\n即可翻译并记住它。',
       ],
       calls: [
         '视频通话时\n也能*翻译*和*保存*',
@@ -1227,6 +1237,7 @@ export const localization: Record<Language, Translations> = {
     },
     article: reliableArticle,
     subtitle: reliableSubtitle,
+    subtitleTranslation: '这是到达那里最可靠的方式。',
     pageText: reliablePage,
     androidExtension: '选择、翻译并保存单词',
     androidExtensionSub: '在任意移动浏览器中\n浏览网页时即可使用。',
@@ -1328,8 +1339,8 @@ export const localization: Record<Language, Translations> = {
     cws: {
       save: ['儲存*翻譯過*的單字', '一款 AI 字典，\n幫你儲存新單字和片語。'],
       youtube: [
-        '點擊 *YouTube*\n字幕中的\n任何單字',
-        'Vocably 會翻譯這個單字，\n並幫你記住它。',
+        '*YouTube*\n雙語字幕',
+        '同時顯示原文和譯文。\n點擊任何單字，\n即可翻譯並記住它。',
       ],
       calls: [
         '視訊通話時\n也能*翻譯*和*儲存*',
@@ -1348,6 +1359,7 @@ export const localization: Record<Language, Translations> = {
     },
     article: reliableArticle,
     subtitle: reliableSubtitle,
+    subtitleTranslation: '這是到達那裡最可靠的方式。',
     pageText: reliablePage,
     androidExtension: '選取、翻譯並儲存單字',
     androidExtensionSub: '在任何行動瀏覽器中\n瀏覽網頁時即可使用。',
@@ -1458,8 +1470,8 @@ export const localization: Record<Language, Translations> = {
         'Słownik z AI, w którym zapiszesz nowe słowa i frazy.',
       ],
       youtube: [
-        'Kliknij dowolne słowo w napisach na *YouTube*',
-        'Vocably przetłumaczy je i pomoże ci się go nauczyć.',
+        'Podwójne napisy na *YouTube*',
+        'Oglądaj oryginał i tłumaczenie jednocześnie. Kliknij dowolne słowo, aby je przetłumaczyć i zapamiętać.',
       ],
       calls: [
         '*Tłumacz* i *zapisuj* podczas rozmów wideo',
@@ -1486,6 +1498,7 @@ export const localization: Record<Language, Translations> = {
     },
     article: reliableArticle,
     subtitle: reliableSubtitle,
+    subtitleTranslation: 'To najbardziej niezawodny sposób, żeby tam dotrzeć.',
     pageText: reliablePage,
     androidExtension: 'Zaznaczaj, tłumacz i zapisuj',
     androidExtensionSub:
@@ -1597,8 +1610,8 @@ export const localization: Record<Language, Translations> = {
         'Slovník s AI, do ktorého si uložíte nové slová a frázy.',
       ],
       youtube: [
-        'Kliknite na akékoľvek slovo v titulkoch na *YouTube*',
-        'Vocably ho preloží a pomôže vám ho naučiť sa.',
+        'Dvojité titulky na *YouTube*',
+        'Sledujte originál a preklad naraz. Kliknite na ktorékoľvek slovo, preložte si ho a naučte sa ho.',
       ],
       calls: [
         '*Prekladajte* a *ukladajte* počas videohovorov',
@@ -1625,6 +1638,7 @@ export const localization: Record<Language, Translations> = {
     },
     article: reliableArticle,
     subtitle: reliableSubtitle,
+    subtitleTranslation: 'Je to najspoľahlivejší spôsob, ako sa tam dostať.',
     pageText: reliablePage,
     androidExtension: 'Označte, preložte a uložte',
     androidExtensionSub:
@@ -1736,8 +1750,8 @@ export const localization: Record<Language, Translations> = {
         'Slovník s AI, do kterého si uložíte nová slova a fráze.',
       ],
       youtube: [
-        'Klikněte na jakékoli slovo v titulcích na *YouTube*',
-        'Vocably ho přeloží a pomůže vám se ho naučit.',
+        'Dvojité titulky na *YouTube*',
+        'Sledujte originál a překlad najednou. Klikněte na kterékoli slovo, přeložte si ho a naučte se ho.',
       ],
       calls: [
         '*Překládejte* a *ukládejte* při videohovorech',
@@ -1764,6 +1778,7 @@ export const localization: Record<Language, Translations> = {
     },
     article: reliableArticle,
     subtitle: reliableSubtitle,
+    subtitleTranslation: 'Je to nejspolehlivější způsob, jak se tam dostat.',
     pageText: reliablePage,
     androidExtension: 'Označte, přeložte a uložte',
     androidExtensionSub:
